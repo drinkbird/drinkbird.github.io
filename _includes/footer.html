@@ -1,7 +1,9 @@
 <footer class="site-footer">
   <div id="footer-upper">
     <div class="container">
+    {% unless page.hide_subscribe %}
     {% include subscribe-index.html %}
+    {% endunless %}
     </div>
   </div>
   <div id="footer-lower">
