@@ -230,6 +230,16 @@ check from the text or its links. Do not edit the file.
 
 The order matters. Deterministic checks first, because they are cheap and never get tired. Judgment second, from a reader who does not share the author's context. A person last, with both reports in hand.
 
+## Isn't this what software factories do?
+
+"Software factory" is the current name for the next step, where agents pick up a ticket, plan, build, review and open a pull request with little human input along the way. O'Reilly's [hierarchy of needs for agentic software factories](https://www.oreilly.com/radar/the-agentic-software-factory-hierarchy-of-needs/) puts the harness, meaning the tools, workspace and feedback around the model, at the base. A [recent look inside a software factory](https://stackoverflow.blog/2026/11/20/dispatches-from-o-reilly-inside-a-software-factory/) on the Stack Overflow blog asks for one command that runs everything and a separate QA agent, because agents grade their own work generously.
+
+That is this post at a smaller scale. A factory runs many agents for hours without anyone watching, so the station that decides whether work is done matters more as autonomy grows. Without it, the factory produces confident summaries at volume.
+
+The shortcut problem from step 4 also grows with autonomy. Some teams that push toward fully autonomous pipelines [keep their acceptance tests where the coding agent cannot see them](https://hackernoon.com/the-dark-factory-pattern-moving-from-ai-assisted-to-fully-autonomous-coding), much like a holdout set in machine learning, so the agent cannot shape its work to the test. The rules in the instructions file are a softer version of the same wall.
+
+So I would not start with the factory. I would start with one station that works, on one repository, and add the next one once I trust it.
+
 ## Where this breaks
 
 1. **A gate only covers what it checks.** A green `npm run check` says the site builds and the links resolve. It says nothing about whether the change was the right one. It is easy to start reading "check: ok" as "approved", so I try to keep the wording of the summary honest about what ran.
