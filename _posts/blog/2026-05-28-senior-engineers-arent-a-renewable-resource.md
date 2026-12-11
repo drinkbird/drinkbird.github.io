@@ -6,6 +6,9 @@ date: 2026-05-28 00:00:00
 permalink: /senior-engineers-arent-a-renewable-resource/
 comments: true
 categories: blog
+tags:
+  - leadership
+  - ai
 image:
   feature: seniors-1x.jpg
 reads:
