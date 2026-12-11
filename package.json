@@ -9,6 +9,7 @@
     "uglify": "uglifyjs ./assets/js/scripts.js -o ./assets/js/scripts.min.js",
     "postinstall": "npm run uglify",
     "pagefind": "npx -y pagefind --site _site",
+    "check": "bash scripts/check.sh",
     "build": "node scripts/run-workflow.js build",
     "build:drafts": "node scripts/run-workflow.js build:drafts",
     "serve": "node scripts/run-workflow.js serve",
