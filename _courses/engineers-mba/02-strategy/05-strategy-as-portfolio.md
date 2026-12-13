@@ -14,7 +14,7 @@ chapter_summary: "Introduces McKinsey's three horizons and the 70/20/10 allocati
 
 ## Concepts
 
-A company's strategy isn't *one* bet - it's a portfolio. Different bets have different time horizons, risk profiles, and return shapes. The job of the exec team is to balance them. The framework that dominates real strategy meetings is McKinsey's *three horizons*, popularised in the 1999 book [*The Alchemy of Growth*](https://www.amazon.com/Alchemy-Growth-Practical-Insights-Building/dp/0738203092).
+A company's strategy isn't *one* bet - it's a portfolio. Different bets have different time horizons, risk profiles, and return shapes. The job of the exec team is to balance them. One framework that shows up constantly in real strategy meetings is McKinsey's *three horizons*, popularised in the 1999 book [*The Alchemy of Growth*](https://www.amazon.com/Alchemy-Growth-Practical-Insights-Building/dp/0738203092).
 
 ### The three horizons
 
@@ -24,7 +24,7 @@ A company's strategy isn't *one* bet - it's a portfolio. Different bets have dif
 
 **Horizon 3 (H3) - Create new businesses.** Genuinely new bets - new markets, new technologies, transformative ideas that could become future cores. Time horizon: 3+ years. Return profile: high uncertainty, potentially transformative.
 
-The classic illustration is Amazon. AWS started as an H3 bet in the early 2000s, became an H2 business through the 2010s, and is now the H1 profit engine. Retail was H1 in 2005; Prime was H2; the now-flat retail business is mature H1. Alexa and Amazon Ads have been H2/H3 in different phases.
+The classic illustration is Amazon. AWS started as an H3 bet in the early 2000s, became an H2 business in the early 2010s, and is now the H1 profit engine. Retail was H1 in 2005; Prime was H2; the slower-growing retail business is now mature H1. Alexa and Amazon Ads have been H2/H3 in different phases.
 
 ### Why the three-horizon framing matters
 
@@ -32,11 +32,11 @@ The framework's value is that it forces the conversation: *what's the right mix 
 
 The dominant failure modes:
 
-**Over-investing in H1.** The company gets so good at optimising the core that it can't allocate capital or talent to new bets. By the time the core matures, there's nothing to take its place. Microsoft in the 2000s is the canonical case - strong Windows/Office monopoly, almost nothing in H2/H3 for a decade. Their recovery under Satya Nadella required brutal reallocation.
+**Over-investing in H1.** The company gets so good at optimising the core that it can't allocate capital or talent to new bets. By the time the core matures, there's nothing to take its place. Microsoft in the 2000s is the canonical case, though not because it had no new bets: Xbox (2001), Bing (2009) and Azure (announced 2008) were all H2/H3 investments. The Windows/Office core's metrics and politics shaped how those bets were run, and Microsoft largely missed mobile. Its recovery under Satya Nadella required brutal reallocation toward the cloud.
 
-**Starving the core for "innovation."** The opposite failure. The company gets infatuated with H3 narratives and lets the core deteriorate. Yahoo throughout the 2010s.
+**Starving the core for "innovation."** The opposite failure. The company gets infatuated with H3 narratives and lets the core deteriorate. Yahoo in the 2010s is the usual example.
 
-**Killing H3 too early.** H3 bets look terrible on conventional metrics - low revenue, no profitability, uncertain TAM. The H1 finance discipline applied to H3 bets kills them. Most large-company H3 efforts die in their second year because they can't beat H1 ROI hurdles.
+**Killing H3 too early.** H3 bets look terrible on conventional metrics - low revenue, no profitability, uncertain TAM. The H1 finance discipline applied to H3 bets kills them. Many large-company H3 efforts die in their second year because they can't beat H1 ROI hurdles.
 
 **Confusing H2 for H3.** Adjacent products that extend the core (H2) get rebranded as "new businesses" to justify investment. The strategy then claims H3 ambition without actually allocating to genuinely new bets.
 
@@ -58,7 +58,7 @@ A persistent organisational mistake: applying H1 metrics to H2/H3 bets.
 
 H3 bets shouldn't be measured on revenue. They should be measured on *what they teach you* and *what optionality they preserve*. The maturity test is: did we learn what we needed? Did we de-risk the critical unknown?
 
-The most successful H3 efforts (AWS, Google Cloud Platform, GitHub Copilot before launch) had patron-style leadership at the exec level who shielded them from H1 metrics during their early years.
+Successful H3 efforts often have a patron at the exec level who shields them from H1 metrics in their early years; AWS, with Jeff Bezos's direct backing, is the usual example.
 
 ### How engineering work distributes across horizons
 
@@ -76,7 +76,7 @@ A useful exercise: classify your team's roadmap by horizon.
 | Genuinely speculative new-tech R&D | H3 |
 | Acquihires of pre-revenue startups | H3 |
 
-Most engineering teams find their roadmap is ~95% H1. This isn't necessarily wrong - H1 should be the largest bucket - but it's worth knowing. If the company aspires to do anything transformative, somewhere there's an engineering team working on H3, and it's worth identifying who.
+Most engineering teams find their roadmap is overwhelmingly H1. This isn't necessarily wrong - H1 should be the largest bucket - but it's worth knowing. If the company aspires to do anything transformative, somewhere there's an engineering team working on H3, and it's worth identifying who.
 
 ### Reading a company's portfolio from the outside
 
@@ -122,7 +122,6 @@ flowchart LR
   funding --> h3[H3: create new businesses]
   h2 -->|over time| h1
   h3 -->|over time| h2
-  h2 -.maturity transitions.-> h1
 ```
 
 ## Common pitfalls

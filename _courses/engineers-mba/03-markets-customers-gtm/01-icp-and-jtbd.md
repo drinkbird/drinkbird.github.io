@@ -9,12 +9,12 @@ chapter_summary: "Distinguishes three segmentation axes (firmographic, technogra
 ## What you'll learn
 - The three classical bases of market segmentation - firmographic, technographic, behavioural - and when each one matters.
 - What an Ideal Customer Profile (ICP) actually is, and how it differs from a persona.
-- The Jobs-to-be-Done lens and why it consistently outperforms feature/persona thinking.
+- The Jobs-to-be-Done lens and why it often beats feature/persona thinking.
 - How engineering decisions get warped when the ICP isn't crisp.
 
 ## Concepts
 
-Market segmentation is the discipline of dividing a heterogeneous market into groups with similar needs. Every meaningful conversation about product, pricing, positioning, or GTM resolves down to segmentation. "Who are we for?" is the foundational question - and "everyone" is the answer that has bankrupted more startups than any other.
+Market segmentation is the discipline of dividing a heterogeneous market into groups with similar needs. Every meaningful conversation about product, pricing, positioning, or GTM resolves down to segmentation. "Who are we for?" is the foundational question - and "everyone" is the answer that has sunk a lot of startups.
 
 ### The three classical segmentation axes
 
@@ -48,7 +48,7 @@ A product can have one ICP and multiple personas. The technical buyer (a directo
 
 ### Jobs-to-be-Done
 
-The Jobs-to-be-Done (JTBD) lens, from Christensen and Bob Moesta, asks: *what job did the customer hire this product to do?* The job is consistent over time and across customers; the products that do it change.
+The Jobs-to-be-Done (JTBD) lens, from Christensen and Bob Moesta, asks: *what job did the customer hire this product to do?* Jobs are stable over time but defined by the customer's situation; the products that do them change. [Disruption theory and the innovator's dilemma](/courses/engineers-mba/02-strategy/03-disruption-theory/) introduced it through the milkshake example; here it becomes a working tool for segmentation.
 
 A useful JTBD statement has the form:
 
@@ -56,7 +56,7 @@ A useful JTBD statement has the form:
 When [situation], I want to [motivation], so I can [expected outcome].
 ```
 
-For example, a marketing manager evaluating a CRM:
+For example, a sales manager evaluating a CRM:
 
 ```text
 When my pipeline reviews are pulled from spreadsheets every week, I want a system that auto-aggregates from email and meeting notes, so I can spend more time on strategy than data entry.
@@ -152,7 +152,7 @@ flowchart LR
 
 ## Exercises
 
-1. Write down your company's stated ICP as you understand it. Then look at the customer list and identify the top 20% of customers by ARR. Are they consistent with the stated ICP? Most companies find the answer is "no" - the ICP is aspirational, not diagnostic.
+1. Write down your company's stated ICP as you understand it. Then look at the customer list and identify the top 20% of customers by ARR. Are they consistent with the stated ICP? Many companies find the answer is "no" - the ICP is aspirational, not diagnostic.
 2. For your team's last 5 feature commitments, identify which ICP-segment justified each. If two consecutive commitments were for different segments, that's the ICP fragmentation problem in miniature.
 3. Take the JTBD framework. Pick one product you use daily and write the "When..., I want to..., so I can..." statement. Then list three alternative products that could perform the same job. Notice that the competitive set is broader than the marketing category.
 

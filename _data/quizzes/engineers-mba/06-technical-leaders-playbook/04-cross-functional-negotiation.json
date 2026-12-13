@@ -5,37 +5,37 @@
       "id": 1,
       "question": "Sales commits to a feature for a $1.5M deal closing in 6 weeks. Engineering estimates 12 weeks. What's the most productive engineering response?",
       "choices": [
-        "Refuse the ask and tell sales they overcommitted.",
-        "Decompose the ask: what specifically does the customer need? Identify the narrow scope deliverable in 6 weeks (e.g. SAML SSO with one IdP) and commit to that, with the broader scope (full federation) committed on a defined roadmap. Sales gets the deal; engineering ships honest scope; the customer gets a credible roadmap.",
-        "Tell sales the deal isn't worth it.",
-        "Build a different feature instead."
+        "Refuse the commitment and tell sales it overcommitted, so that the pattern doesn't repeat.",
+        "Accept the full scope and add more engineers to the team, so that the 12-week estimate compresses into six.",
+        "Ask sales to push the deal back six weeks, so the feature ships complete before signing.",
+        "Decompose the ask: commit to the narrow part that fits six weeks, and put the rest on a dated roadmap."
       ],
-      "correct": 1,
-      "explanation": "Naive 'we can't ship that' responses make engineering look like a blocker and don't solve the deal. The productive pattern is decomposition: most large feature asks contain a narrow critical-path component that's deliverable quickly and a broader scope that takes longer. Commit to the critical path on the deal timeline; commit to the broader scope on a roadmap. This pattern works for most engineering-sales conflicts and builds engineering's credibility as a problem-solver rather than a blocker."
+      "correct": 3,
+      "explanation": "A flat 'we can't ship that' makes engineering look like a blocker and doesn't help the deal. Most large asks contain a narrow critical-path piece that can ship quickly and a broader scope that takes longer - in the chapter's example, SAML SSO with Microsoft Entra ID in four weeks and full federation on the roadmap. Adding engineers late rarely compresses a schedule. Decomposition builds engineering's credibility as a problem-solver."
     },
     {
       "id": 2,
       "question": "Why is the framing 'finance doesn't understand engineering' usually counter-productive when there's a budget conflict?",
       "choices": [
-        "Finance does understand engineering perfectly.",
-        "Each function is competently doing its job under its own incentive structure. Finance is incentivised on forecast accuracy, capital efficiency, and cash runway - they're not wrong; they have different priorities. Reframing the conflict as 'differing incentives, not differing competence' enables productive negotiation; the 'they don't understand' frame escalates the conflict and damages the relationship.",
-        "Engineering should never argue with finance.",
-        "Finance is always wrong."
+        "Each function is competent under different incentives; calling it incompetence escalates the conflict.",
+        "Finance usually understands engineering in considerable depth, so the complaint is simply factually wrong.",
+        "Engineering should defer to finance on all budget questions, so the framing wastes time.",
+        "Budget conflicts are settled by the CEO, so how engineering frames them changes nothing."
       ],
-      "correct": 1,
-      "explanation": "Cross-functional conflicts are almost always trade-offs between functions optimising different things, not incompetence on one side. Finance is measured on forecast accuracy and capital efficiency; their conservatism on hiring is rational from their incentive structure. Engineering is measured on shipping and capacity; the desire for headcount is rational from its incentive structure. The conflict is real but doesn't reflect anyone's incompetence. Reframing this enables productive negotiation; the 'they don't understand' framing prevents it."
+      "correct": 0,
+      "explanation": "Cross-functional conflicts are almost always trade-offs between functions optimising different things. Finance is measured on forecast accuracy, capital efficiency and runway, so its caution on hiring is rational. Engineering is measured on shipping and capacity, so its push for headcount is rational too. Reframing the conflict as differing incentives rather than differing competence makes negotiation possible; 'they don't understand' prevents it."
     },
     {
       "id": 3,
       "question": "When is the right time to bring legal or compliance into a project that touches data-protection requirements?",
       "choices": [
-        "After the feature is built, for the security review.",
-        "At the *start* of design, before architectural decisions are baked in. Late-stage legal review can require expensive rework (data residency, audit logging, consent management are architectural). Early consultation lets legal partner with engineering on design rather than block at the end. Legal is often happy to be brought in early and frustrated to be brought in late.",
-        "Never - engineering should handle compliance.",
-        "Only if a customer requests it."
+        "After the feature is built, during the final security and compliance review before it launches.",
+        "Only when a customer contract explicitly requires a formal compliance review.",
+        "At the start of design, before decisions such as data residency and audit logging are fixed.",
+        "Never, since engineering can read the regulations and handle compliance itself."
       ],
-      "correct": 1,
-      "explanation": "Late-stage legal involvement creates the worst experience for both sides: legal sees a near-complete feature with embedded compliance issues that require rework; engineering sees its work blocked at the finish line. Early consultation - at the design stage - lets compliance requirements shape the architecture, makes legal a partner rather than a blocker, and dramatically reduces rework. The pattern generalises: bring conservative, risk-managing functions in *early*, not *late*. They'll be more useful and less obstructive when they're partners from the start."
+      "correct": 2,
+      "explanation": "Late legal involvement is the worst experience for both sides: legal finds compliance issues embedded in a near-complete feature, and engineering sees its work blocked at the finish line. Data residency, audit logging and consent management are architectural, so early consultation lets those requirements shape the design and makes legal a partner rather than a blocker. The pattern generalises: bring risk-managing functions in early."
     }
   ]
 }

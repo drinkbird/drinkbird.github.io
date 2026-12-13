@@ -14,7 +14,7 @@ chapter_summary: "Covers QBR mechanics, board-deck reading, the role of pre-meet
 
 ## Concepts
 
-[Module 4 Chapter 2](/courses/engineers-mba/04-operating-a-software-business/02-operating-cadence/) introduced the operating cadence. This chapter goes deeper into the *mechanics* - the rhythm, etiquette, and unwritten rules of exec reviews.
+[Operating cadence: OKRs, planning, business reviews](/courses/engineers-mba/04-operating-a-software-business/02-operating-cadence/) introduced the operating cadence. This chapter goes deeper into the *mechanics* - the rhythm, etiquette, and unwritten rules of exec reviews.
 
 The reason it matters: most strategic decisions get made in these meetings or in the conversations that surround them. Engineers who can participate fluently extract disproportionate value for their teams and their careers. Engineers who can't either skip the meetings or attend them passively, missing the windows where their work could shape the strategy.
 
@@ -53,12 +53,13 @@ Engineers presenting in QBR should anticipate: which question does *this part of
 
 ### Pre-reads
 
-The pre-read is the document distributed 1-3 days before the meeting. It usually includes:
+The QBR pre-read is the document distributed 1-3 days before the meeting. It usually includes:
 
 - The agenda with timing
 - Each function's slide deck or memo
-- The board deck for board meetings
 - Specific decision asks
+
+Board meetings run on a longer clock: the board deck typically goes out 5-7 days ahead, because board members sit outside the company and need time to read it.
 
 The pre-read works *if people actually read it*. Most don't, fully. Most read the executive summary, skim the rest, and arrive at the meeting partially informed. This is sub-optimal but reality.
 
@@ -68,7 +69,7 @@ The implication for presenters: assume your audience has skimmed but not absorbe
 
 The actual decisions in many companies are made *before* the QBR, in 1:1 pre-meetings. Senior leaders meet pairwise to align on positions, surface concerns, and build coalitions. By the time the QBR happens, much of the substantive conversation has already occurred.
 
-This isn't dysfunctional - it's how human organisations work above a certain size. The QBR is a *coordination* event where positions are aired publicly and decisions are made; the pre-meetings are where positions get formed.
+This isn't dysfunctional - it's how human organisations work above a certain size. The QBR is a *coordination* event where positions are aired publicly and decisions are ratified; the pre-meetings are where positions get formed.
 
 For senior engineers, this means:
 - The right time to influence a decision is *before* the QBR, in pre-meetings with the relevant decision-makers.
@@ -88,7 +89,7 @@ A board deck is the document distributed to the board ahead of a meeting. Typica
    - Forward outlook
 
 2. Financial performance (5-10 pages)
-   - The metric tree (Module 4 Chapter 1)
+   - The SaaS metric tree (ARR, NRR, burn, rule of 40)
    - Cohort analyses, segment breakdowns
    - Variance to plan
 

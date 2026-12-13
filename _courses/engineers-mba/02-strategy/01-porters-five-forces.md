@@ -57,10 +57,10 @@ The general trend in software has been *lower* barriers to entry - open source, 
 
 Can the customer's job get done a fundamentally different way?
 
-- **High** when alternative ways exist to satisfy the customer's job-to-be-done. Email replaced postal mail; Slack replaced internal email; LLMs are replacing certain SaaS analytics workflows.
+- **High** when alternative ways exist to satisfy the customer's job-to-be-done. Email replaced postal mail; Slack displaced much internal email; LLMs are replacing certain SaaS analytics workflows.
 - **Low** when the product addresses a job uniquely.
 
-This force is the easiest to underestimate because substitutes often come from outside the industry's mental model. Kodak didn't lose to better film - they lost to phones.
+This force is the easiest to underestimate because substitutes often come from outside the industry's mental model. Kodak didn't lose to better film - it lost to digital imaging, first digital cameras and then phones.
 
 ### 5. Industry rivalry
 
@@ -102,7 +102,7 @@ Let's apply it to three companies engineers know.
 | Force | Grade | Why |
 |---|---|---|
 | Buyer power | Medium-low | Many small merchants (low individual leverage); some enterprise concentration |
-| Supplier power | Medium-high | Card networks (Visa/Mastercard) take a fixed cut; payment processors don't set interchange |
+| Supplier power | Medium-high | Card issuers (via interchange) and networks such as Visa and Mastercard (via scheme fees) take a cut that processors can't negotiate away |
 | New entrants | Medium | Regulatory compliance is a moat; capital required is moderate |
 | Substitutes | Medium | Bank transfers, crypto, BNPL all peripherally compete |
 | Rivalry | Medium-high | Adyen, Block, PayPal, regional players all fight for the same merchants |
@@ -117,9 +117,9 @@ Stripe earns money but the structural caps are clear: the card networks always t
 | Supplier power | Low | Cloud is commoditised; Datadog runs across all of them |
 | New entrants | High | Low capital, well-known patterns, open-source baseline (Prometheus) |
 | Substitutes | High | OSS observability stacks are credible substitutes |
-| Rivalry | High | New Relic, Dynatrace, Splunk, and many newer entrants compete fiercely |
+| Rivalry | High | New Relic, Dynatrace, Splunk (part of Cisco since 2024), and many newer entrants compete fiercely |
 
-Datadog is profitable but constantly under pressure. Their answer has been *product breadth*: become the platform of record so the customer can't credibly multi-vendor. The current rivalry profile explains why they keep launching adjacent products.
+Datadog generates strong free cash flow but is constantly under pressure. Their answer has been *product breadth*: become the platform of record so the customer can't credibly multi-vendor. The current rivalry profile explains why they keep launching adjacent products.
 
 ### Cloudflare (edge networking)
 
@@ -129,7 +129,7 @@ Datadog is profitable but constantly under pressure. Their answer has been *prod
 | Supplier power | Low | Operates own network; not dependent on cloud providers |
 | New entrants | Low | Operating a global edge network is capital-intensive |
 | Substitutes | Medium | DIY proxies and CDN-as-a-service from clouds |
-| Rivalry | Medium | Akamai, Fastly are credible but smaller competitors |
+| Rivalry | Medium | Akamai (larger by revenue) and Fastly (smaller) compete hard on CDN and security; Cloudflare's differentiation is breadth on one network |
 
 Cloudflare's Porter profile is structurally stronger than Datadog's. The capital requirements of running a real global edge network create a barrier most software businesses don't have.
 

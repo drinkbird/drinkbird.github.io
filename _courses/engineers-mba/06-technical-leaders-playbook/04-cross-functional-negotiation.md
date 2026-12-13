@@ -52,12 +52,12 @@ Sales reps work on *quota* - a target for how much new ARR they need to close in
 Finance teams optimise for accurate forecasting, capital efficiency, and not surprising the board. Their incentives flow from the CFO down: hit the operating plan, beat consensus, manage cash.
 
 **Finance vocabulary:**
-- **Burn rate** / **runway** - covered in [Module 1 Chapter 3](/courses/engineers-mba/01-foundations-business-os/03-cash-profit-accruals/).
-- **OpEx / CapEx** - operating expense vs. capital expense (different P&L treatment).
+- **Burn rate** / **runway** - covered in [Cash, profit, accruals: what each actually means](/courses/engineers-mba/01-foundations-business-os/03-cash-profit-accruals/).
+- **OpEx / CapEx** - operating expense vs. capital expense (different P&L treatment). Capitalised software development, covered in [Reading a P&L without panic](/courses/engineers-mba/01-foundations-business-os/02-reading-a-pnl/), is where engineers meet this most.
 - **FTE** - Full-Time Equivalent (1.0 FTE = one full-time employee).
 - **Headcount budget** - the plan for hiring; usually quarterly.
 - **Above plan / below plan** - variance to commitment.
-- **Magic number, burn multiple, rule of 40** - covered in [Module 4 Chapter 1](/courses/engineers-mba/04-operating-a-software-business/01-saas-metric-tree/).
+- **Magic number, burn multiple, rule of 40** - covered in [The SaaS metric tree](/courses/engineers-mba/04-operating-a-software-business/01-saas-metric-tree/).
 
 **What finance is optimising for:**
 - Forecast accuracy (hitting commitments)
@@ -82,7 +82,7 @@ Product managers own the *what* and *why* of the roadmap; engineering owns the *
 
 **Product vocabulary:**
 - **PRD** - Product Requirements Document, the spec for a feature.
-- **OKR / KPI** - covered in [Module 4 Chapter 2](/courses/engineers-mba/04-operating-a-software-business/02-operating-cadence/).
+- **OKR / KPI** - covered in [Operating cadence: OKRs, planning, business reviews](/courses/engineers-mba/04-operating-a-software-business/02-operating-cadence/).
 - **NSM** - North Star Metric, the single metric the product team optimises.
 - **Adoption / activation / engagement / retention** - funnel metrics for a feature.
 - **MVP / scope** - Minimum Viable Product; what's in vs. out.
@@ -110,9 +110,9 @@ Legal teams optimise for *risk reduction*. Their job is to keep the company out 
 
 **Legal vocabulary:**
 - **DPA** - Data Processing Agreement.
-- **SOC 2 / ISO 27001** - security certifications.
+- **SOC 2 / ISO 27001** - a security attestation report (SOC 2) and a security certification (ISO 27001).
 - **GDPR / CCPA** - data-protection regulations.
-- **Indemnification / liability cap** - contractual limits on what the company owes if it screws up.
+- **Indemnification / liability cap** - who covers which losses, and the ceiling on what the company owes if something goes wrong.
 - **Master Service Agreement (MSA)** - the standard customer contract.
 - **Open-source license** - copyleft, permissive, dual-license.
 
@@ -161,11 +161,11 @@ A worked negotiation. Sales wants to commit to shipping a specific federated-ide
 
 **The collaborative response:**
 
-> "Let me understand the deal. What specific federation does the customer need? Okta, Azure AD, generic SAML? Is it for SSO only, or do they need group-syncing too?"
+> "Let me understand the deal. What specific federation does the customer need? Okta, Microsoft Entra ID (formerly Azure AD), generic SAML? Is it for SSO only, or do they need group-syncing too?"
 >
-> [Customer needs only SAML SSO with Azure AD; no group syncing for now.]
+> [Customer needs only SAML SSO with Entra ID; no group syncing for now.]
 >
-> "OK, basic SAML SSO with Azure AD we can ship in 4 weeks. Group syncing and the broader federation we'd need 8-10 weeks for. Can the deal close with 'SAML SSO at GA, full federation roadmap Q3'?"
+> "OK, basic SAML SSO with Entra ID we can ship in 4 weeks. Group syncing and the broader federation we'd need 8-10 weeks for. Can the deal close with 'SAML SSO at GA, full federation roadmap Q3'?"
 
 The negotiation worked because:
 - The full ask was decomposed into components.
@@ -177,15 +177,7 @@ The conversation pattern: don't refuse the high-level ask. *Decompose* it. Find 
 
 ## How it fits together
 
-```mermaid
-flowchart LR
-  conflict[Surface conflict] --> incentives[Understand the function's incentives]
-  incentives --> vocab[Translate to their vocabulary]
-  vocab --> decompose[Decompose into components]
-  decompose --> positive[Find positive-sum option]
-  positive --> commit[Specific commitment]
-  commit --> relationship[Stronger working relationship]
-```
+The sequence is the same with every function. Find out what the other side is measured on, restate the problem in their vocabulary, decompose the ask until some part of it fits both sets of constraints, and commit specifically to that part. Each specific commitment that lands makes the next negotiation easier - the working relationship is the asset that compounds.
 
 ## Common pitfalls
 

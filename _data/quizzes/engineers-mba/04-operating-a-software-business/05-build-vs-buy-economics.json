@@ -5,37 +5,37 @@
       "id": 1,
       "question": "An engineering team compares 'Auth0 for $50k/year' to 'build internal auth for $200k of engineering work.' Why is this comparison usually misleading?",
       "choices": [
-        "Auth0 is too expensive.",
-        "It compares Year-1 build cost to a single year of subscription, omitting (a) ongoing maintenance - typically 0.5-1 FTE/year of an internal auth system, (b) the long tail of features the vendor already has (MFA, federation, audit logging, compliance), and (c) opportunity cost of those engineers not building product. The 3-year TCO of build is typically 5-10x the simple Year-1 comparison.",
-        "Auth0 doesn't support enterprise customers.",
-        "Internal auth is always cheaper."
+        "Auth0's list price is usually discounted by about half, so the subscription side is overstated.",
+        "It compares one year of subscription with the initial build, ignoring maintenance and opportunity cost.",
+        "It ignores that internal auth can be reused across several products, which lowers its effective cost per product.",
+        "It leaves out the cost of migrating existing users, which makes buying look cheaper than it is."
       ],
       "correct": 1,
-      "explanation": "Engineers consistently underestimate the build case because they compare upfront build cost to a single year of vendor pricing. The full 3-year TCO of an internal auth system, including maintenance (security patches, OIDC/SAML evolution, MFA support, audit logs), edge-case handling, and opportunity cost, is typically $1.5-2M+ - vs. a few hundred thousand for the vendor. Build occasionally wins (e.g. when the capability is core to differentiation), but the naive Year-1 comparison gets the answer wrong by an order of magnitude."
+      "explanation": "In the chapter's version of this example, the 3-year TCO of building auth is about $1.49M ($638k in year one, then about $425k a year to maintain) against about $240k for the vendor - roughly 6x. Maintenance covers security patches, SAML/OIDC changes, MFA and audit logging; opportunity cost is what those engineers would have built instead. Build sometimes wins when the capability is core to differentiation, but the naive Year-1 comparison gets the magnitude wrong."
     },
     {
       "id": 2,
       "question": "Why are vendor decisions in deeply regulated or commoditised categories (payments, identity, email delivery, error tracking) almost always 'buy' rather than 'build'?",
       "choices": [
-        "Vendors lobby successfully.",
-        "These categories have high regulatory/compliance overhead (PCI DSS for payments, SOC2 for everything, GDPR/HIPAA depending on data), accumulated engineering complexity that no in-house team can replicate (fraud detection, deliverability, identity federation), and significant operational expertise that's commoditised by specialists - so building costs 5-10x the vendor option and never reaches feature parity.",
-        "Buying is always cheaper.",
-        "Engineering teams can't write secure code."
+        "Vendors in these categories lobby regulators to make in-house builds much harder to certify and audit.",
+        "These vendors offer free tiers large enough to cover most companies for several years.",
+        "Heavy compliance overhead, plus complexity that specialists amortise across thousands of customers.",
+        "Buying is cheaper in every category, so these four are not special cases in any way."
       ],
-      "correct": 1,
-      "explanation": "Categories like payments and identity have decades of accumulated engineering complexity: PCI DSS Level 1 certification, card-network agreements, fraud-detection ML, settlement and chargeback handling, federation protocols (SAML, OIDC), and edge cases that are invisible until they bite. Vendors amortise this across thousands of customers; internal builds amortise it across one. The build case loses on TCO and on capability - the internal version is usually a worse version of the vendor product, at higher cost."
+      "correct": 2,
+      "explanation": "Payments and identity carry years of accumulated complexity: PCI DSS certification, card-network agreements, fraud-detection models, settlement and chargebacks, federation protocols (SAML, OIDC) and edge cases that stay invisible until they bite. Vendors amortise this across thousands of customers; an internal build amortises it across one. Building usually loses on TCO and on capability."
     },
     {
       "id": 3,
       "question": "A company depends heavily on a single SaaS vendor for a critical-path capability. The vendor announces a 4x pricing increase at next renewal. The company's options are limited because they have 2 years of integration accumulated. What's the structural lesson?",
       "choices": [
-        "Always use open-source.",
-        "Critical-path single-vendor dependencies are a structural risk that should be actively managed - through thin abstractions over the vendor (matching your domain not their API), a tested second-source even if not used daily, and contractual protections (price caps, deprecation notice, data portability). The 'we can switch when we need to' assumption is rarely accurate because switching costs accumulate over time.",
-        "Vendor decisions don't matter long-term.",
-        "Only use vendors that promise never to raise prices."
+        "Critical-path capabilities should run on open-source software, which removes vendor pricing risk.",
+        "Vendor choices matter little long term, because switching costs fall as an integration matures.",
+        "Teams should only sign with vendors that contractually guarantee fixed prices for the whole life of the product.",
+        "Critical single-vendor dependencies need active management: thin abstractions, a fallback, contract protections."
       ],
-      "correct": 1,
-      "explanation": "Single-vendor critical-path dependencies become semi-permanent because switching costs compound: data migration, integration re-work, training, parallel operation, and risk of the new vendor being worse. By renewal time, the customer is trapped. Mitigation requires upfront work: thin abstractions matching your domain (not vendor APIs), a tested but unused second source, contractual price caps and data-portability clauses, and active vendor relationship management. The 2022-2024 era taught many companies these lessons the hard way as vendors raised prices."
+      "correct": 3,
+      "explanation": "Critical-path dependencies become semi-permanent because switching costs compound: data migration, integration rework, retraining, parallel running, and the risk that the new vendor is worse. By renewal time the customer is trapped. Mitigation needs upfront work: thin abstractions that match your domain rather than the vendor's API, a tested second source, contractual price caps and data-portability clauses. Open source shifts the risk to operations rather than removing it."
     }
   ]
 }

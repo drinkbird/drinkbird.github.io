@@ -9,7 +9,7 @@ chapter_summary: "Distinguishes value creation from value capture and uses Coase
 ## What you'll learn
 - The difference between *value creation* and *value capture*, and why a great product can still be a bad business.
 - Why firms exist at all instead of every engineer being a freelance contractor - Coase's transaction-cost argument.
-- Where engineering work sits in the [value chain](https://hbr.org/1987/05/from-competitive-advantage-to-corporate-strategy) and why that position determines what your work is worth.
+- Where engineering work sits in the [value chain](https://www.isc.hbs.edu/strategy/business-strategy/Pages/the-value-chain.aspx) and why that position determines what your work is worth.
 - Why "we built the best product" is not a strategy and what the actual strategic levers are.
 
 ## Concepts
@@ -18,7 +18,7 @@ A business is a machine for creating value and capturing some fraction of it. Th
 
 **Value creation** is the gap between what a customer would pay (their *willingness to pay*) and the *opportunity cost* of the inputs - the engineer's next-best job, the AWS bill for the next-best workload, the office rent for the next-best tenant. A firm that creates a lot of value is doing something useful. A firm that creates a little is, at best, redistributing.
 
-**Value capture** is the slice of that gap the firm actually keeps as price minus cost. Anyone who has watched a brilliant engineering team get crushed by a worse competitor with better distribution has seen the mismatch in person. Linux created an extraordinary amount of value; Red Hat captured a sliver of it; AWS captured more than Red Hat did, by operating it. None of those parties built more of Linux than the others.
+**Value capture** is the slice of that gap the firm actually keeps as price minus cost. Anyone who has watched a brilliant engineering team get crushed by a worse competitor with better distribution has seen the mismatch in person. Linux created an extraordinary amount of value; Red Hat captured a sliver of it; AWS captured more than Red Hat did, by operating it. Capture didn't track contribution: Red Hat has long been one of the largest corporate contributors to the kernel, yet the company that ran Linux for other people kept far more of the value.
 
 The two-by-two below is worth tattooing on every engineer's forearm before their first strategy review.
 
@@ -27,7 +27,7 @@ The two-by-two below is worth tattooing on every engineer's forearm before their
 | **Low value creation** | Dead, but quietly | Rent-seeking - usually unstable |
 | **High value creation** | The "great product, bad business" trap | The compounding businesses |
 
-Engineering work disproportionately produces the top row. Strategy work - pricing, distribution, moats - is largely about pulling firms to the right.
+Engineering work disproportionately produces the bottom row (high value creation). Strategy work - pricing, distribution, moats - is largely about pulling firms to the right.
 
 ### Why firms exist at all
 
@@ -51,19 +51,19 @@ A worked example. Suppose your team is choosing between two projects.
 
 ```text
 Project A - Reduce p99 latency on the checkout API from 800ms to 200ms.
-Estimated cost: $300k (2 engineers · 6 months).
+Estimated cost: ~$425k (2 engineers · 6 months = 1 fully loaded engineer-year).
 
 Project B - Add a feature competitors charge $20/user/month for.
-Estimated cost: $300k (2 engineers · 6 months).
+Estimated cost: ~$425k (2 engineers · 6 months = 1 fully loaded engineer-year).
 ```
 
 Both projects create value. Project A creates it for *every user every time they check out*. Project B creates it for *users who want that specific feature*. The crucial question is not which creates more value - it's which lets the firm capture more.
 
-Project A's value capture is *indirect*: faster checkout → fewer abandoned carts → more revenue. Estimating that conversion lift requires the marketing analytics team. If the lift is 0.5% on $200M ARR, that's $1M/year - a 3x return on the investment.
+Project A's value capture is *indirect*: faster checkout → fewer abandoned carts → more revenue. Estimating that conversion lift requires the marketing analytics team. If the lift is 0.5% on $200M of annual checkout revenue, that's $1M/year - roughly 2.4x the one-off cost in the first year, and it recurs. (The ~$425k per engineer-year figure is the fully loaded cost this course uses throughout; [Headcount, capacity & the cost of an engineer](/courses/engineers-mba/04-operating-a-software-business/04-headcount-and-cost-of-engineer/) shows where it comes from.)
 
-Project B's capture is *direct*: it appears on the price sheet. If half of new enterprise prospects ask for that feature and 200 deals close per year, the feature might shift the close rate by a few percentage points - also worth a million or two.
+Project B's capture is *direct*: it appears on the price sheet. Say half of new enterprise prospects ask for that feature, and 200 deals close a year from roughly 800 qualified opportunities at a $50k average. If the feature lifts the close rate from 25% to 28%, that's 24 more deals - about $1.2M of new ARR a year, in the same range as Project A.
 
-The framework lets you evaluate them on the same axis. Neither is obviously better. The point is: a chapter that ends "we should reduce latency because performance matters" is not a business case. A chapter that ends "we should reduce latency because the marketing team estimates a 0.5% lift in conversion at $4M ARR/year" is.
+The framework lets you evaluate them on the same axis. Neither is obviously better. The point is: a proposal that ends "we should reduce latency because performance matters" is not a business case. A proposal that ends "we should reduce latency because the marketing team estimates a 0.5% conversion lift, worth about $1M/year" is.
 
 ## How it fits together
 
@@ -77,7 +77,7 @@ flowchart LR
   reinvest --> inputs
 ```
 
-The loop closes. A firm that captures more than it spends compounds. A firm that doesn't, decays. Engineering work moves units around inside this loop - but the *shape* of the loop is set by strategy, pricing, and competition, which are the next four modules.
+The loop closes. A firm that captures more than it spends compounds. A firm that doesn't, decays. Engineering work moves units around inside this loop - but the *shape* of the loop is set by strategy, pricing, and competition, which the next two modules cover.
 
 ## Common pitfalls
 

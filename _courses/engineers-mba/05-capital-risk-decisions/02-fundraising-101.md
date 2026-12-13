@@ -32,7 +32,7 @@ Companies raise in a sequence of rounds. Each round has a typical purpose, size,
 | Series D+ / growth | $100M+ | Capital for acquisitions, public-market prep | $2B+ |
 | IPO | varies | Liquidity for founders/investors; growth capital | varies |
 
-The numbers shifted dramatically in different eras. 2020-2021 saw inflated rounds at any stage; 2022-2024 saw the same companies struggle to raise at flat or down valuations. The structure is consistent; the multiples are not.
+The numbers shifted dramatically in different eras. 2020-2021 saw inflated rounds at any stage; 2022-2024 saw many of the same companies struggle to raise at flat or down valuations, and since 2025 capital has concentrated heavily in AI companies. The structure is consistent; the multiples are not.
 
 The pattern within software:
 
@@ -93,26 +93,26 @@ Over the full lifecycle, founders typically end with 15-30% of the company by IP
 
 **Preferred stock** is what investors get. Preferred carries protections that common doesn't:
 
-- **Liquidation preference.** At exit, preferred holders get their money back *first* before common holders get anything. 1x preference (the standard) means $X invested → $X out before common. 2x or 3x preferences existed historically but are rare now.
+- **Liquidation preference.** At exit, preferred holders get their money back *first* before common holders get anything. The standard is a 1x *non-participating* preference: each preferred holder gets the greater of its money back or what it would receive by converting to common. 2x or 3x preferences, and *participating* preferred (money back *and* a pro-rata share), existed historically but are rare now.
 - **Anti-dilution protection.** If a future round happens at a lower price, preferred shares get re-priced to limit dilution.
 - **Pro-rata rights.** The right to maintain ownership percentage in future rounds.
-- **Information rights.** Board seats, financial reporting, etc.
+- **Governance and information rights.** Board seats, regular financial reporting, etc.
 - **Veto rights.** Approval over major decisions (acquisition, new fundraising, executive hires).
 
-The implication: at exit, the *split* of proceeds depends heavily on the preference stack. A company that "sold for $100M" might pay $80M to preferred holders (recovering their investment) and only $20M to common. Founders and employees with common-only get the residual.
+The implication: at exit, the *split* of proceeds depends heavily on the preference stack. A company that "sold for $100M" after raising $80M might pay $80M to preferred holders (recovering their investment) and only $20M to common. Founders and employees with common-only get the residual.
 
 Worst-case: a "down exit" where the company sells for less than the total preference stack. Founders and employees can get $0 even from a $50M sale if preferred holders absorb the whole amount.
 
 ### 409A and option strike price
 
-The 409A is an independent valuation of common stock for tax purposes. It must be done by a third-party valuation firm every 12 months or when material events occur (fundraising, large product launch).
+The 409A is an independent valuation of common stock for tax purposes. To get the IRS's safe-harbour treatment, companies use an independent valuation firm and refresh the valuation at least every 12 months, or sooner after material events such as a new funding round.
 
 The 409A sets the *strike price* for new option grants. When you join a company and get options at "$2/share strike," the 409A determined that $2.
 
 Why this matters to you:
 - A *low* 409A is good for new option grants (lower strike = more upside).
 - A *high* 409A means a smaller spread between strike and current value.
-- The 409A is usually 30-50% of the preferred share price. So if a Series B priced at $10/share, the 409A might be $4-5/share.
+- The 409A is often 20-50% of the latest preferred share price. So if a Series B priced at $10/share, the 409A might be $2-5/share.
 
 When a company raises a new round at a higher preferred price, the 409A usually rises too (but with a lag). Employees joining *before* the 409A re-priced get the old strike - sometimes a significant arbitrage.
 
@@ -136,7 +136,7 @@ You usually have legal rights to information about your own grant. Many companie
 Several practical reasons:
 
 1. **Compensation negotiation.** Equity is part of the offer. Understanding the offer requires understanding what stage the company is at, what the dilution path looks like, and what the strike/valuation implies.
-2. **Company-stage signals.** "We raised a $20M Series A at $80M pre" tells you a lot: the company is at growth-acceleration stage; the burn rate is probably ~$5M/year; the next round will need significant revenue scaling.
+2. **Company-stage signals.** "We raised a large $20M Series A at $80M pre" tells you a lot: the company is at growth-acceleration stage; it plans to spend that money over roughly 18-24 months, so burn is likely heading toward $10M/year; the next round will need significant revenue scaling.
 3. **Strategic context.** A company that just raised a big round will spend; a company that hasn't raised in 18 months is either profitable or running out of runway. The fundraising state is a strong signal about company behaviour.
 4. **Personal financial planning.** Your equity is potentially a major asset; treating it as "lottery tickets" without understanding the math is leaving money on the table.
 
@@ -147,42 +147,53 @@ A worked example. You're being offered a Series B startup with these terms:
 ```text
 Offer:
   Base: $200k
-  Equity: 0.10% of the company (1,000 options out of 1,000,000 outstanding)
+  Equity: 0.10% of the company (20,000 options out of 20,000,000 fully diluted shares)
   Strike price: $2.50 per option
   Vesting: 4 years, 1-year cliff, monthly thereafter
 
 Company context:
   Series B raised 6 months ago: $30M at $200M pre, $230M post
-  Preferred Series B price: $11.50/share
+  Preferred Series B price: $11.50/share ($230M / 20M shares)
   409A: $2.50/share (consistent with strike)
-  
-  Total preferred stack across rounds: ~$50M cumulative invested
+  Series B ownership: $30M / $230M ≈ 13%
+
+  Total preferred stack across rounds: ~$50M cumulative invested,
+  all 1x non-participating
 ```
 
 What this offer looks like in different scenarios:
 
 ```text
 Scenario: Company sells for $1B
-  Preferred stack ($50M) gets paid first
-  Remaining $950M distributed by ownership
-  Your 0.10% × $950M = $950k
-  Less strike cost: 1000 × $2.50 = $2.5k
+  Every preferred holder converts to common: its pro-rata share beats
+  getting its money back (Series B: 13% × $1B = $130M vs $30M)
+  Your 0.10% × $1B = $1M
+  Less strike cost: 20,000 × $2.50 = $50k
   Less taxes (~30-40%)
-  Net: ~$570-670k
+  Net: ~$570-665k
 
 Scenario: Company sells for $300M
-  Preferred stack ($50M) gets paid first
-  Remaining $250M distributed
-  Your 0.10% × $250M = $250k
-  Less strike + taxes
+  Still above the Series B post-money ($230M), so preferred still converts
+  Your 0.10% × $300M = $300k
+  Less strike ($50k) and taxes
   Net: ~$150-175k
 
+Scenario: Company sells for $150M
+  Below $230M, Series B does better taking its $30M preference
+  (13% × $150M ≈ $20M), so $30M comes off the top
+  Everyone else splits the remaining $120M pro rata:
+  your share ≈ 0.10% / 87% × $120M ≈ $138k
+  Less strike ($50k) and taxes
+  Net: ~$53-62k
+
 Scenario: Company sells for $50M (down exit)
-  Preferred stack absorbs the entire $50M
-  Common gets $0
+  The $50M preference stack absorbs essentially everything
+  Common gets roughly $0
   Your options: worth $0
   Net loss: time-opportunity cost
 ```
+
+Notice where the preference starts to bite: not at the headline $50M stack, but at the exit value where the *last* round would rather take its money back than convert - here, anything below the Series B post-money. With participating preferred, investors would take their money back *and* their pro-rata share at every exit value, which is why that one term matters so much.
 
 A senior engineer should be able to do this math before signing the offer. The "good" outcome scenarios anchor expectations; the "bad" scenarios reveal the downside risk that equity represents. A reasonable offer evaluation includes some probability-weighting across these scenarios.
 
@@ -213,7 +224,7 @@ flowchart LR
 ## Exercises
 
 1. For your own company (if private), find out the current valuation, the total preferred stack, and the size of the option pool. If you have options, compute the breakeven exit price (the price at which your options become worth exercising).
-2. Read a Form S-1 from a recent tech IPO ([Snowflake](https://www.sec.gov/Archives/edgar/data/1640147/000162828020013010/snowflakes-1.htm), [HashiCorp](https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001783029), etc). Find the cap table section. Note the dilution pattern from seed to IPO, and the founder vs. employee vs. investor splits.
+2. Read a Form S-1 from a well-known tech IPO ([Snowflake](https://www.sec.gov/Archives/edgar/data/1640147/000162828020013010/snowflakes-1.htm), [HashiCorp](https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001720671&type=S-1), etc). Find the cap table section. Note the dilution pattern from seed to IPO, and the founder vs. employee vs. investor splits.
 3. Pretend you've been offered a job at three companies - pre-PMF startup, Series B, and pre-IPO. For each, write down what you'd want to know before signing. The list is longer than most engineers realise.
 
 ## Recap & next

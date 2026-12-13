@@ -14,13 +14,13 @@ chapter_summary: "Walks through the Amazon 6-pager and PRFAQ formats, the silent
 
 ## Concepts
 
-The investment-case memo from [Chapter 5.3](/courses/engineers-mba/05-capital-risk-decisions/03-investment-case/) is the short form. For larger bets - new products, major strategic shifts, multi-year platform investments - the canonical format is the *long memo*. The best-known instance is the [Amazon 6-pager](https://www.aboutamazon.com/news/company-news/2017-letter-to-shareholders).
+The investment-case memo from [The investment case](/courses/engineers-mba/05-capital-risk-decisions/03-investment-case/) is the short form. For larger bets - new products, major strategic shifts, multi-year platform investments - the canonical format is the *long memo*. The best-known instance is the [Amazon 6-pager](https://www.aboutamazon.com/news/company-news/2017-letter-to-shareholders).
 
-The 6-pager isn't six pages because of magic. It's six pages because (a) it's enough space to think rigorously about a real decision, (b) it's short enough that the audience will actually read it, (c) the constraint forces the writer to cut everything that isn't load-bearing. Companies that adopt it (Amazon, Stripe partially, Coinbase, many others) report that decision quality improves measurably.
+The 6-pager isn't six pages because of magic. It's six pages because (a) it's enough space to think rigorously about a real decision, (b) it's short enough that the audience will actually read it, (c) the constraint forces the writer to cut everything that isn't load-bearing. Amazon is the origin; other companies have adopted versions of it, and their leaders credit it with better decisions - a judgement from experience, not a measured result.
 
 ### The Amazon 6-pager
 
-The structure is informal - Amazon doesn't publish a template. The pattern that emerges from reading hundreds of them:
+The structure is informal - Amazon doesn't publish a template. A common pattern:
 
 ```text
 1. Context and problem statement (½-1 page)
@@ -62,7 +62,7 @@ The structure is informal - Amazon doesn't publish a template. The pattern that 
    - Often the most useful section
 ```
 
-The total is 6-8 pages. Not 16, not 4. The constraint is the discipline.
+The body is about six pages; the FAQ sits in an appendix that doesn't count against the limit. Not 16, not 4. The constraint is the discipline.
 
 ### The meeting that follows
 
@@ -71,6 +71,8 @@ A 6-pager isn't a document distributed for asynchronous reading. It's the input 
 1. **Silent reading** - 20-30 minutes at the start. Everyone reads the memo, makes notes, prepares questions. No one talks. This is the part most people find awkward and is also the most important.
 2. **Discussion** - the rest of the meeting (60-90 minutes typically). The author defends, clarifies, and notes follow-ups. The audience pressure-tests the analysis.
 3. **Decision or follow-up** - the meeting ends with either a decision or specific items the author needs to revise.
+
+Many companies that borrow the format send the memo out a day or two ahead instead. That works only if people actually read it beforehand; the Amazon version removes the "if" by reading in the room.
 
 Why the silent reading: because most meetings are dominated by whoever speaks fastest and most confidently. The silent-read flips this - everyone has read the memo before opinions are aired, so the discussion is grounded in the same content. Junior contributors with good questions can ask them; senior contributors don't dominate by reciting from memory what only they have access to.
 
@@ -117,9 +119,9 @@ The PRFAQ forces the team to *start from the customer outcome* - what does the w
 
 | Decision type | Format |
 |---|---|
-| Resource request, < 1 quarter | Slack message / 1-page memo |
-| Feature investment | Investment case ([Chapter 5.3](/courses/engineers-mba/05-capital-risk-decisions/03-investment-case/)) |
-| Multi-quarter project | Full 6-pager |
+| Small resource request (under ~3 engineer-months) | Slack message / 1-page memo |
+| Feature investment | Investment case ([The investment case](/courses/engineers-mba/05-capital-risk-decisions/03-investment-case/)) |
+| Multi-quarter project (6+ engineer-months) | Full 6-pager |
 | New product or major strategic shift | PRFAQ |
 | Tactical decision in a team | Verbal + decision log |
 | Org change | 6-pager + verbal communication plan |
@@ -136,7 +138,7 @@ A persistent question in many companies: should this be a deck or a memo?
 
 **Memo strengths:**
 - Forces complete arguments
-- Async-friendly (read once, return to it)
+- Re-readable (people return to it after the meeting)
 - Critic-friendly (hard to hide weak reasoning)
 - Compresses argument density
 
@@ -148,7 +150,7 @@ A useful test: if the document needs to convince a critical, time-constrained re
 
 The most under-appreciated benefit of the 6-pager isn't communication - it's *the act of writing it*. Forcing yourself to write 6 pages of complete sentences exposes gaps in your thinking that bullet points can hide.
 
-Bezos famously wrote that he could "tell when a 6-pager has been written by someone who hasn't actually thought through the problem" - the prose breaks down, the FAQ is thin, the alternatives section is wave-of-hand. The reverse is true too: when you sit down to write a 6-pager and discover a gap in your reasoning, fixing the gap is the actual benefit.
+In his [2017 letter](https://www.aboutamazon.com/news/company-news/2017-letter-to-shareholders), Bezos wrote that memo quality varies widely, that readers recognise a great memo even when they can't define one, and that weak memos usually come from a wrong expectation of scope: the writer assumes a good six-pager takes a day or two, when it really takes a week or more. You can usually see the shortfall - the prose breaks down, the FAQ is thin, the alternatives section is a wave of the hand. The reverse is true too: when you sit down to write a 6-pager and discover a gap in your reasoning, fixing the gap is the actual benefit.
 
 A senior engineer's productivity boost from this format is often invisible to others but visible to themselves: they make better decisions because they've forced themselves to think them through completely.
 
@@ -163,9 +165,9 @@ A worked outline. You're proposing a new product: an AI-powered code-review assi
    review cycle is 36 hours. Six of nine engineering leaders cite 
    review backlog as a top friction point.
 
-   AI-powered code review is now mature enough to ship (Year 1 of 
-   tools like Cursor, Cody, Copilot Code Review). Two key competitors 
-   announced offerings in Q2.
+   AI-assisted code review is now an established category (GitHub
+   Copilot code review, CodeRabbit, Greptile and others). Two key
+   competitors announced offerings in Q2.
 
    Why now: industry trajectory + internal pain + investor pressure 
    to ship AI features visible to customers.
@@ -207,7 +209,7 @@ A worked outline. You're proposing a new product: an AI-powered code-review assi
      differentiation (security focus, languages).
 
 7. COST AND TIMELINE
-   8 engineers × 9 months → $2.9M loaded
+   8 engineers × 9 months at ~$425k/yr → ~$2.55M loaded
    Vendor (model providers, training infra) → $400k Year 1
    Internal pilot Q3; external GA Q1 next year.
 
@@ -224,7 +226,7 @@ A worked outline. You're proposing a new product: an AI-powered code-review assi
    - Q: How do we measure success? A: ...
 ```
 
-A full memo with each section filled out would be ~6 pages. The FAQ alone might be 2 of those pages. The format forces the proposal to engage with the obvious questions before the meeting, which makes the meeting shorter and more productive.
+A full memo with each section filled out would be ~6 pages, plus a 1.5-2 page FAQ appendix. The format forces the proposal to engage with the obvious questions before the meeting, which makes the meeting shorter and more productive.
 
 ## How it fits together
 
@@ -232,8 +234,8 @@ A full memo with each section filled out would be ~6 pages. The FAQ alone might 
 flowchart TD
   decision[Major decision] --> draft[Author writes memo]
   draft --> faq[Author writes FAQ - hardest part]
-  faq --> distribute[Distribute 24-48h before meeting]
-  distribute --> meeting[Meeting: silent read + discussion]
+  faq --> review[Peer reads it cold; author revises]
+  review --> meeting[Meeting: silent read + discussion]
   meeting --> revise[Revise or decide]
   revise --> final[Final decision logged]
 ```
@@ -242,7 +244,7 @@ flowchart TD
 
 | Pitfall | Why it happens | Fix |
 |---|---|---|
-| Sending the memo too late | Authors run late | Distribute 24-48h in advance; silent-read time eats into the meeting otherwise. |
+| Finishing the memo the night before | Authors run late | Finish a day early and have a peer read it cold; the silent read exposes every gap you didn't have time to fix. |
 | Thin FAQ | "We'll address questions in the meeting" | FAQ is the highest-value section; invest in it. |
 | Hidden assumptions | "Everyone knows this" | Make assumptions explicit; reviewers can challenge them then. |
 | Skipping alternatives section | "Our proposal is obviously best" | Naming alternatives builds credibility; skipping them invites pushback. |
@@ -252,7 +254,7 @@ flowchart TD
 
 1. Take a recent major decision your team made. Outline a 6-pager retrospectively. Notice which sections are hard to fill in - those are usually the parts of the decision that weren't analyzed.
 2. For your next significant proposal, draft a PRFAQ. The press release alone is a useful exercise: can you write a compelling launch story?
-3. Find a public Bezos shareholder letter and read it as a long-form memo. Note the structure, the use of specific numbers, the clear positioning. Bezos has been training the world in this format for 25 years.
+3. Find a public Bezos shareholder letter and read it as a long-form memo. Note the structure, the use of specific numbers, the clear positioning. Bezos wrote one every year from 1997 to 2020.
 
 ## Recap & next
 

@@ -5,37 +5,37 @@
       "id": 1,
       "question": "An engineer wants to deepen their understanding of moats and competitive advantage beyond what this course covered. Which book is the most direct modern follow-up?",
       "choices": [
-        "Zero to One - Peter Thiel.",
-        "7 Powers by Hamilton Helmer - short, dense, and the modern canonical treatment of moats. Builds on Porter's foundational work but updated for software-era examples and competitive dynamics.",
-        "The Lean Startup - Eric Ries.",
-        "Atomic Habits - James Clear."
+        "Zero to One by Peter Thiel, the classic argument for building monopolies.",
+        "The Lean Startup by Eric Ries, the standard guide to validated learning.",
+        "7 Powers by Hamilton Helmer, the modern canonical treatment of moats.",
+        "Crossing the Chasm by Geoffrey Moore, the classic on technology adoption."
       ],
-      "correct": 1,
-      "explanation": "Hamilton Helmer's 7 Powers (2016) is the most directly relevant follow-up to the moats material in this course. It's short (200 pages), dense, and exceptionally well-structured. It covers the seven structural powers (scale economies, network effects, switching costs, cornered resource, counter-positioning, process power, branding) with software-era examples. Porter's Competitive Strategy is the foundational work; 7 Powers is the modern compact version that builds on it."
+      "correct": 2,
+      "explanation": "Hamilton Helmer's 7 Powers (2016) is the most direct follow-up to the course's moats material, which maps its moats onto Helmer's framework. It's short, dense and well structured, covering the seven powers: scale economies, network effects, counter-positioning, switching costs, branding, cornered resource and process power. Porter's Competitive Strategy is the foundational work; 7 Powers is the compact modern treatment. Thiel sketches sources of monopoly but doesn't develop them into a rigorous framework."
     },
     {
       "id": 2,
       "question": "Why are public-company S-1 filings (and 10-Ks, 10-Qs) considered some of the highest-quality, lowest-cost business education available?",
       "choices": [
-        "They're famous.",
-        "They're audited, legally binding 200-400 page documents that lay out the business, financials, strategy, risks, and capital structure in detail - signed by executives and verifiable. They're free to access via SEC EDGAR. Reading 3-4 S-1s from companies in your space teaches more about how those businesses actually run than any internal company document.",
-        "They're easy to read.",
-        "They contain trade secrets."
+        "They're written for a general audience, so they are much easier to read than most business textbooks.",
+        "They disclose trade secrets and internal roadmaps that companies normally keep out of their marketing.",
+        "They're short summaries, usually under 20 pages, so several can be read comfortably in one evening.",
+        "Their financials are audited, the company is liable for their content, and they're free on EDGAR."
       ],
-      "correct": 1,
-      "explanation": "S-1s and 10-Ks are required disclosure documents - every claim, number, and risk factor is legally signed off. They contain extensive MD&A (Management Discussion and Analysis) where executives explain results in their own words. They're free at sec.gov. Almost no engineer reads them, which is unfortunate because they offer the single highest-quality business education available - and one well-spent afternoon with a relevant S-1 builds intuition that's hard to acquire any other way."
+      "correct": 3,
+      "explanation": "S-1s, 10-Ks and 10-Qs are required disclosures. Annual financial statements are audited (quarterly ones are reviewed), executives and directors sign the filings, and the company is legally liable for what they say. They include MD&A, where management explains results in its own words, and they're free on SEC EDGAR. An S-1 runs to hundreds of pages, but one afternoon with a relevant filing builds intuition that's hard to get any other way. Foreign companies file the equivalent F-1."
     },
     {
       "id": 3,
       "question": "An engineer who completes this course wants to build a sustainable learning cadence. Which structure is most likely to produce long-term compounding benefit?",
       "choices": [
-        "Read 30 books in the next 3 months, then stop.",
-        "A consistent monthly cadence: 1 canonical book per month, weekly newsletter (Stratechery), 1 podcast episode per commute, quarterly reading of S-1s/letters. After 2 years, you'll have absorbed 20+ canonical books, hundreds of newsletters, and several S-1s - and the strategic vocabulary and frameworks will feel natural in conversation.",
-        "Watch 10 YouTube videos per week.",
-        "Take another course."
+        "An intensive burst: thirty books in three months, then a long break to let all of the ideas settle in.",
+        "Short videos: ten business videos a week, since they cover more topics in far less time.",
+        "A steady cadence: a book a month, weekly newsletters, podcasts, and filings or letters each quarter.",
+        "Another structured course straight away, since a curriculum beats self-directed reading."
       ],
-      "correct": 1,
-      "explanation": "The compounding benefit of a sustained learning cadence is dramatic, while burst-reading produces little durable benefit. The practical structure: 1 canonical book per month, daily/weekly newsletter reading (Stratechery is the highest-leverage), podcast on commute, quarterly S-1/shareholder-letter reading. Over 2 years, this produces both depth (20+ canonical books) and breadth (newsletters, podcasts, primary-source filings). The vocabulary, frameworks, and intuitions accumulate; strategic conversations that used to feel foreign become legible. Start small; build the habit."
+      "correct": 2,
+      "explanation": "A sustained cadence compounds; burst reading produces little durable benefit. The practical structure: one canonical book a month, regular newsletter reading (Stratechery is the highest-leverage), a podcast on the commute, and S-1s or shareholder letters each quarter. Over two years that adds up to 20+ books plus newsletters, podcasts and primary-source filings. The vocabulary and frameworks accumulate until strategic conversations that felt foreign become legible."
     }
   ]
 }

@@ -5,11 +5,11 @@ course_order: 1
 permalink: /courses/engineers-mba/
 title: "The Engineer's MBA: Business fluency for technical leaders"
 image: engineers-mba.jpg
-description: "Hold own in exec/business reviews AND make better technical decisions with business context"
-last_updated: 2026-05-25
+description: "Hold your own in exec and business reviews, and make better technical decisions with business context"
+last_updated: 2026-12-12
 depth: intermediate
-goal: "Hold own in exec/business reviews AND make better technical decisions with business context"
-time_budget: "20–30 hours"
+goal: "Hold your own in exec and business reviews, and make better technical decisions with business context"
+time_budget: "20-30 hours"
 created_at: 2026-05-25T16:20:36Z
 modules:
   - id: 1
@@ -79,4 +79,4 @@ modules:
       - "Construct a continued-learning roadmap beyond this course"
 ---
 
-Hold own in exec/business reviews AND make better technical decisions with business context
+Hold your own in exec and business reviews, and make better technical decisions with business context

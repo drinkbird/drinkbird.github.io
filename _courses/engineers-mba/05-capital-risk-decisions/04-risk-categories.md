@@ -22,12 +22,12 @@ The four categories most relevant to software companies:
 
 The risk of penalties, bans, or operational restrictions from government bodies. Examples:
 
-- **Data protection** - [GDPR](https://gdpr.eu/), CCPA, sector-specific (HIPAA for healthcare, FERPA for education, PCI DSS for payments).
+- **Data protection** - [GDPR](https://gdpr.eu/), CCPA, sector-specific (HIPAA for healthcare, FERPA for education). PCI DSS for card payments is an industry standard enforced by contract rather than law, but breaching it brings fines and can cost you the ability to take cards.
 - **Antitrust** - Apple, Google, Meta have all faced significant regulatory actions affecting product design.
-- **Sector-specific** - financial services (SOX, FINRA, OCC), aviation (FAA), pharma (FDA).
+- **Sector-specific** - financial services (OCC, plus FINRA, the industry's self-regulatory body), aviation (FAA), pharma (FDA). SOX applies to the financial controls of every US public company.
 - **Trade controls** - export restrictions, sanctioned-country handling, data localisation.
 
-Regulatory risk is *categorical*. A single violation can produce penalties of 4% of global revenue (GDPR), product injunctions, or criminal charges for executives. Compared to operational issues, regulatory risk has the highest "low frequency, catastrophic outcome" profile.
+Regulatory risk is *categorical*. A single violation can produce penalties of up to 4% of global annual turnover or €20M, whichever is higher (GDPR's top tier), product injunctions, or criminal charges for executives. Compared to operational issues, regulatory risk has the highest "low frequency, catastrophic outcome" profile.
 
 **Engineering's role**: Implementing controls (data deletion, consent management, access controls, audit logging, region pinning, content moderation). Engineering owns the *execution* of regulatory compliance even though legal owns the *strategy*.
 
@@ -39,13 +39,13 @@ The risk of breaches, data leaks, or compromise. Categories:
 - **Insider threat** - current or former employee causes damage.
 - **Supply chain** - compromised dependency, contaminated build pipeline ([SolarWinds](https://www.cisa.gov/news-events/news/cisa-issues-emergency-directive-mitigate-compromise-solarwinds-orion-network), [xz-utils](https://en.wikipedia.org/wiki/XZ_Utils_backdoor)).
 - **Account takeover** - credential theft, session hijacking.
-- **Ransomware / availability** - extortion via denial of service.
+- **Ransomware / extortion** - attackers encrypt or steal data and demand payment; DDoS extortion is a related threat to availability.
 
-Security risk has shifted dramatically in the last decade. A decade ago it was an IT concern; today it's a board-level concern with regular cyber-insurance audits, named CISOs, and disclosure requirements for material breaches (SEC's 8-K disclosure rules).
+Security risk has shifted dramatically in the last decade. A decade ago it was an IT concern; today it's a board-level concern with regular cyber-insurance audits, named CISOs, and disclosure requirements for material breaches (in the US, SEC rules adopted in 2023 require public companies to disclose a material cybersecurity incident on Form 8-K within four business days of deciding it is material).
 
 **Engineering's role**: Owns most of the implementation. Authentication, encryption, secrets management, vulnerability management, secure development lifecycle. The CISO sets policy; engineering executes.
 
-The asymmetry: a single breach can cost $10-100M+ in remediation, legal, customer churn, and reputation damage. Comparing this to the ongoing cost of security engineering ($1-5M/year for a typical SaaS company), the math heavily favours over-investment in prevention.
+The asymmetry: a single major breach can cost tens to hundreds of millions in remediation, legal, customer churn, and reputation damage, scaling with the size of the company. Comparing this to the ongoing cost of security engineering ($1-5M/year for a typical SaaS company), the math heavily favours over-investment in prevention.
 
 ### 3. Reputational risk
 
@@ -57,7 +57,7 @@ The risk of public perception damage that affects customer acquisition, retentio
 - **Executive controversies** - public statements, social misconduct, financial impropriety.
 - **Product harms** - algorithmic bias, harmful content, dangerous defaults.
 
-Reputational damage is *slow* to build and *fast* to lose. A company can spend years building trust and lose it in a week. Recovery is asymmetric: building back trust takes 2-3x as long as the time to lose it.
+Reputation is *slow* to build and *fast* to lose. A company can spend years building trust and lose it in a week. Recovery is asymmetric: building back trust takes far longer than losing it.
 
 **Engineering's role**: Reliability (the most underrated reputational asset in B2B), transparency in incidents, public status pages, performance, accessibility, product quality. Every visible engineering failure (outage, bug, security issue) is a small reputational debit.
 
@@ -100,16 +100,16 @@ A useful exercise: ask for the engineering-relevant rows of the risk register. T
 
 ### The economics of risk investment
 
-Risk investment is structurally asymmetric. The downside of a major risk event ($10-100M+) dwarfs the cost of ongoing mitigation ($1-5M/year). Expected-value math almost always favours over-investment.
+Risk investment is structurally asymmetric. The downside of a major risk event (tens to hundreds of millions) dwarfs the cost of ongoing mitigation ($1-5M/year). Expected-value math almost always favours over-investment.
 
 | Risk | Mitigation cost (annual) | Catastrophic downside |
 |---|---|---|
-| Major data breach | $1-5M (security team + tooling) | $50-500M (legal, churn, brand) |
-| GDPR violation | $500k (controls + DPO) | 4% of global revenue |
+| Major data breach | $1-5M (security team + tooling) | $10-500M+ (legal, churn, brand; scales with company size) |
+| GDPR violation | $500k (controls + DPO) | Up to 4% of global turnover |
 | Major outage | $2-3M (SRE team) | $5-20M direct + reputational |
 | Key engineer leaves | $200k (documentation + cross-training) | $1-5M (delay + rebuild knowledge) |
 
-The math is overwhelming. And yet, in steady state, companies often under-invest in risk because the mitigation cost is *visible and ongoing* while the downside is *invisible and possible*. The most expensive mistakes in software business history are mostly risk-event mistakes - Equifax, Target, Uber's pre-2018 controversies, the post-Twitter-acquisition exodus.
+The math is overwhelming. And yet, in steady state, companies often under-invest in risk because the mitigation cost is *visible and ongoing* while the downside is *invisible and possible*. Many of the most expensive mistakes in software business history are risk-event mistakes - the Equifax and Target breaches, Uber's pre-2018 controversies, the faulty CrowdStrike update that crashed millions of Windows machines in 2024.
 
 ### How risk shows up in board decks
 
@@ -124,7 +124,7 @@ Engineering's contribution to the risk slide is usually security/reliability/out
 
 ## Walkthrough
 
-A worked engineering risk assessment. You're the tech lead for the team that owns customer authentication. The annual risk-register review is coming up.
+A worked engineering risk assessment. You're the tech lead for the team that owns customer authentication. The quarterly risk-register review is coming up.
 
 ```text
 Risk: Authentication service has a single-point-of-knowledge.
@@ -135,14 +135,14 @@ Risk: Authentication service has a single-point-of-knowledge.
   potentially open to outside offers.
   Impact: High. New customer onboarding stalls; production incidents 
   in auth go unresolved; ~$2-3M of customer-acquisition slowdown.
-  Owner: Eng manager (you).
+  Owner: Tech lead (you).
   Mitigation status: 1 other engineer has shadowed; documentation 
   partial; no formal cross-training program.
   Residual risk: Medium.
   
 Risk: Credential storage uses bcrypt at outdated cost factor.
-  All passwords currently hashed at cost factor 8; current best 
-  practice is cost factor 12 or argon2.
+  All passwords currently hashed at cost factor 8; OWASP's guidance
+  is Argon2id, or bcrypt with a work factor of at least 10.
   
   Likelihood of "successful brute-force on stolen hashes": Low (no 
   known breach), but rising over time.
@@ -159,11 +159,11 @@ Risk: Auth service relies on a single third-party library no longer
 [Continue for the team's risks]
 ```
 
-This kind of exercise is unusual but valuable. It:
+This kind of exercise is unusual but valuable ([OWASP's Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) is the reference for the second risk). It:
 - Forces the team to think about *what could go wrong* not just *what they're building*.
 - Surfaces investments that are easy to defer but high-EV.
 - Gives the team something concrete to bring to the next QBR.
-- Builds the engineering manager's relationship with the General Counsel and CISO, who own the broader risk function.
+- Builds the tech lead's relationship with the General Counsel and CISO, who run the broader risk function with the CFO.
 
 ## How it fits together
 
@@ -185,18 +185,18 @@ flowchart TD
 | Treating risk as legal/CFO's job | "Not my function" | Engineering owns execution of most risk mitigation. |
 | Under-investing in prevention | Mitigation is visible, downside is invisible | Run the EV math; over-investment in prevention usually wins. |
 | Risk theater | Documents without follow-through | Tie risk mitigation to specific engineering deliverables. |
-| Ignoring key-person risk | "He'd never leave" | Cross-train, document, rotate; cheaper than recovery. |
+| Ignoring key-person risk | "They'd never leave" | Cross-train, document, rotate; cheaper than recovery. |
 | Risk paralysis | "Every change creates risk" | Risk-zero is impossible; manage risk, don't avoid all change. |
 
 ## Exercises
 
 1. Ask your manager or finance partner for the engineering-relevant rows of the risk register. Read them. Note any you weren't aware of.
 2. For your team's largest production system, write a one-page risk register: 4-6 risks with likelihood, impact, owner, mitigation status. Share with your manager.
-3. Identify one key-person risk in your team (a system or process that only one person knows). Propose a 2-3 month mitigation plan: cross-training, documentation, code-review patterns. Most teams find this easy to do and high-leverage.
+3. Identify one key-person risk in your team (a system or process that only one person knows). Propose a 2-3 month mitigation plan: cross-training, documentation, code-review patterns. It is usually cheap to do and high-leverage.
 
 ## Recap & next
 
-- Four major risk categories - regulatory, security, reputational, key-person - show up in every board deck.
+- Four major risk categories - regulatory, security, reputational, key-person - show up in most board decks.
 - Engineering owns execution for most risk mitigation regardless of who owns policy.
 - Risk investment is structurally asymmetric: mitigation costs are visible and small; downside is invisible and catastrophic.
 - The risk register is the formal tracking document; engineers should know what their team's rows say.

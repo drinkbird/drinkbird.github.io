@@ -5,37 +5,37 @@
       "id": 1,
       "question": "An exec claims 'our world-class engineering culture is our moat.' Why is this usually wrong as a strategic claim?",
       "choices": [
-        "Because engineering culture is impossible to build.",
-        "Because operational excellence is rarely a structural moat - competitors can hire your engineers, copy your patterns, and adopt your tools. A real moat is a structural reason it's *hard* to compete with you regardless of execution speed.",
-        "Because culture is unmeasurable.",
-        "Because culture doesn't show up in financials."
+        "Operational excellence is rarely structural: competitors can hire your engineers and copy your practices.",
+        "Engineering culture is too hard to measure, so investors won't accept it as evidence of an advantage.",
+        "Culture doesn't appear in the financial statements, so it cannot affect the company's valuation.",
+        "Culture can only be a moat for infrastructure companies, where engineering quality is the product itself."
       ],
-      "correct": 1,
-      "explanation": "Operational excellence is a force multiplier on whatever moats you have, but it isn't a moat itself. The diagnostic question is: if a well-funded competitor poached your top 50 engineers tomorrow, would they catch up to you? If yes, the 'moat' was execution, not structure. Real moats - network effects, switching costs, scale, data, brand - persist even under heavy attack."
+      "correct": 0,
+      "explanation": "Operational excellence multiplies whatever moats you have, but it usually isn't one. The test: if a well-funded competitor hired your top 50 engineers tomorrow, would they catch up? If yes, the advantage was execution, not structure. Structural powers - network effects, switching costs, scale economies, brand, counter-positioning, cornered resources - persist under attack. Helmer's process power is the narrow exception, and it takes years of embedded practice, like Toyota's production system."
     },
     {
       "id": 2,
       "question": "Which combination of financial signals is most consistent with a company having genuine switching-cost and scale moats?",
       "choices": [
-        "Falling gross margins, rising churn, S&M growing faster than revenue.",
-        "Stable or rising gross margins year-over-year, NRR >110%, logo churn under 7%, operating margin expanding as the company scales.",
-        "Rising revenue but no operating margin improvement.",
-        "Falling S&M ratio combined with falling revenue."
+        "Very fast revenue growth with a flat operating margin, funded by steadily rising sales and marketing spend.",
+        "Stable or rising gross margins, NRR above 110%, low logo churn, and operating margin expanding with scale.",
+        "Sales and marketing falling as a share of revenue, while total revenue is also falling year on year.",
+        "Gross margins slowly falling as the company cuts prices to win market share from its competitors."
       ],
       "correct": 1,
-      "explanation": "Real moats leave fingerprints in financials. Stable/rising gross margins indicate pricing power. NRR >110% and low churn indicate switching costs or value-from-use. Operating margin expansion at scale indicates scale economies. A company claiming moats but showing none of these signals is usually marketing - the financials are the audit."
+      "explanation": "Real moats leave fingerprints in the financials. Stable or rising gross margins indicate pricing power. NRR above 110% and low churn indicate switching costs or value that grows with use. Operating margin expansion at scale indicates scale economies. A company claiming moats but showing none of these signals is usually doing marketing - the financials are the audit."
     },
     {
       "id": 3,
       "question": "Slack's collaboration product benefits from network effects. Which condition would most weaken this moat?",
       "choices": [
-        "Slack adding more features.",
-        "Multi-homing: organisations and individuals routinely using Slack alongside Teams, Discord, or other channels simultaneously, so the cost of leaving any single network is low.",
-        "Slack increasing prices.",
-        "Slack improving reliability."
+        "Slack adding many more features, which makes the product harder for new users to learn.",
+        "Slack raising its prices, which pushes some smaller and price-sensitive teams towards cheaper or bundled chat products.",
+        "Slack improving reliability, which makes customers think less often about alternatives.",
+        "Multi-homing: teams routinely use Slack alongside Teams, Discord or email, so leaving any one costs little."
       ],
-      "correct": 1,
-      "explanation": "Network effects are strongest when users *can't* multi-home. If every team you collaborate with is on the same platform, leaving means coordinating a mass move. If teams routinely use Slack for one project, Teams for another, and Discord for a third, the network advantage of any single platform is diluted. Multi-homing is the structural threat to network-effect moats in software."
+      "correct": 3,
+      "explanation": "Network effects are strongest when users can't multi-home. If every team you work with is on the same platform, leaving means coordinating a mass move. If teams routinely use Slack for one project, Teams for another and Discord for a third, the network advantage of any single platform is diluted. Multi-homing is the structural threat to network-effect moats in software."
     }
   ]
 }

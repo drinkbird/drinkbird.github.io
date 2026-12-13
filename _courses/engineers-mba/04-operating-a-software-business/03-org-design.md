@@ -45,7 +45,7 @@ Most large software companies *evolve* through these structures:
 
 ### Two-pizza teams
 
-Amazon's leadership principle that no team should be larger than two pizzas can feed (5-9 people). The constraint forces:
+Amazon's two-pizza rule - a Jeff Bezos heuristic, not one of Amazon's formal Leadership Principles - says no team should be larger than two pizzas can feed (usually read as fewer than ten people). The constraint forces:
 - Small, focused teams with clear scope
 - Each team owns a service, deployment, and on-call
 - Inter-team contracts via API, not shared code
@@ -59,11 +59,11 @@ The downside: small teams need to be self-sufficient on many dimensions, which r
 
 **Span of control** = number of direct reports per manager. **Layers** = number of management levels from CEO to IC.
 
-The empirical findings:
+Common rules of thumb (judgement, not law):
 - Span of 5-9 is the sweet spot for engineering management
 - More than 9 directs and the manager loses depth on each report
 - Fewer than 5 directs and the manager has too little to do (often a sign of an unnecessary layer)
-- 7-10 layers is typical at 10k employees; 4-5 layers at 1k; 3-4 at 200
+- 5-7 layers is typical at 10k employees; 4-5 layers at 1k; 3-4 at 200 (what spans of 5-9 imply)
 
 Each layer adds:
 - Communication delay (information takes longer to propagate up and down)
@@ -75,10 +75,12 @@ The trade-off: more layers = more management capacity, but slower decisions. The
 
 ### Conway's law
 
-> "Organisations design systems that mirror their communication structure."
-> - Melvin Conway, 1968
+> "Any organization that designs a system (defined broadly) will produce a design whose structure is a copy of the organization's communication structure."
+> - Melvin Conway, ["How Do Committees Invent?"](https://www.melconway.com/Home/Committees_Paper.html) (1968)
 
-The system architecture and the org chart converge. A company with three teams will produce a system with three major components and interfaces matching their team boundaries. A company that reorganises into product divisions will, within 12-18 months, see its architecture restructure along those lines.
+The short version most engineers quote: organisations build systems that mirror their communication structure.
+
+The system architecture and the org chart converge. A company with three teams will produce a system with three major components and interfaces matching their team boundaries. A company that reorganises into product divisions will, over the following year or two, see its architecture restructure along those lines.
 
 The inverse is even more useful: *if you want a specific architecture, design the org chart accordingly*. Want microservices with clean APIs between them? Form teams owning each service. Want a monolith with tight integration? Form one large team. The architecture follows the org.
 
@@ -106,7 +108,7 @@ Reorg costs are usually underestimated:
 - Knowledge loss as relationships re-form
 - Reinvestment in tools, processes, runbooks per the new structure
 
-The empirical guidance: reorgs should be rare (every 18-24 months at most), explicitly tied to a strategic shift, and communicated with the *reasoning* not just the new chart.
+A sensible rule of thumb: reorgs should be rare (every 18-24 months at most), explicitly tied to a strategic shift, and communicated with the *reasoning* not just the new chart.
 
 ### Reading the org chart
 
@@ -124,7 +126,7 @@ A useful exercise: read the org chart, looking for these structural features:
 | 12+ direct reports to CEO | Often a transitional state; layer addition coming |
 | Disproportionate G&A | Often a sign of operational dysfunction |
 
-The org chart is the strategy in human form. A skeptic reading the org chart can often predict the next year's priorities without reading any planning documents.
+The org chart is the strategy in human form. A sceptic reading the org chart can often predict the next year's priorities without reading any planning documents.
 
 ## Walkthrough
 
@@ -151,16 +153,16 @@ Problems:
 - Product roadmap items take 3+ teams to ship
 - Customer feedback gets diluted across many engineering teams
 
-The proposal: reorganise into three product-line teams, each with its own frontend, backend, design, and product, plus a shared platform team.
+The proposal: reorganise into three product-line teams, each with its own frontend, backend and QA engineers plus an embedded designer and PM, and a shared platform team. All 40 engineers land somewhere: 30 in product lines, 10 in platform. QA folds into the product teams - each team owns testing for what it ships, and platform owns the shared test infrastructure.
 
 ```text
 CEO
 ├── Product Eng (3 product lines: Core, Integrations, Analytics)
-│   ├── Core (8 people: frontend, backend, design, PM)
-│   ├── Integrations (8 people: similar mix)
-│   └── Analytics (8 people: similar mix)
-├── Platform Eng (10 people: shared infra, tooling, mobile core)
-├── Design (centralized leadership; ICs embedded in product lines)
+│   ├── Core (10 engineers: frontend, backend, QA; + embedded designer and PM)
+│   ├── Integrations (10 engineers: similar mix)
+│   └── Analytics (10 engineers: similar mix)
+├── Platform Eng (10 engineers: shared infra, tooling, test infra, mobile core)
+├── Design (centralised leadership; ICs embedded in product lines)
 ├── Sales
 └── ...
 ```
@@ -173,6 +175,7 @@ Trade-offs of the new structure:
 | Faster product velocity | Less depth in functional craft |
 | Clearer ownership and accountability | Mobile expertise consolidates in platform - slower for product teams |
 | Customer feedback maps to single owner | Some technical debt risk per product line |
+| Quality owned by the team that ships | Dedicated QA expertise spreads thin across teams |
 
 This is a *Conway's law-aware* reorg: the team structure is being designed to produce the product architecture. The platform-team carve-out is a strategic decision - shared infrastructure will be owned by a dedicated team, preventing duplication.
 

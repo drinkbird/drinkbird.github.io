@@ -32,17 +32,17 @@ The customer pays a recurring fee - monthly or annual - for ongoing access to th
 
 ### 2. Usage-based (consumption)
 
-The customer pays per unit consumed - per API call, per gigabyte stored, per compute-hour. The pioneer is AWS (2006). The model has become dominant in infrastructure and developer tools.
+The customer pays per unit consumed - per API call, per gigabyte stored, per compute-hour. Utilities and telecoms priced this way for a century; in software, AWS (2006) made it mainstream. The model has become dominant in infrastructure and developer tools.
 
 **Mechanics:**
 - Revenue scales with customer usage - uncapped on the upside but volatile on the downside.
-- Often quoted as "NRR" - when usage grows in existing accounts, expansion happens automatically, no negotiation.
+- Shows up as high NRR - when usage grows in existing accounts, expansion happens automatically, no negotiation.
 - Gross margins are typically lower (50–75%) because COGS scales with usage. The customer's heavy use of your service shows up directly in your AWS bill.
 - Forecasting is harder. Revenue can drop suddenly if a major customer cuts usage.
 
 **What engineering optimises for:** metering accuracy, infrastructure efficiency (every margin point matters), throughput, multi-tenant isolation under heavy load.
 
-**Examples:** Twilio, Stripe, Cloudflare, AWS, Datadog (hybrid).
+**Examples:** Twilio, Snowflake, AWS, Stripe (per transaction), Datadog (hybrid). Cloudflare is mostly subscription revenue, with usage-based add-ons such as Workers.
 
 ### 3. Marketplace
 
@@ -51,7 +51,7 @@ The platform connects two sides (buyers and sellers) and takes a "rake" or "take
 **Mechanics:**
 - Revenue is *transactional* - the platform earns a percentage on each unit of activity.
 - Network effects often dominate the economics: more sellers attract more buyers, attracting more sellers.
-- Take rates vary from 1% (large B2B marketplaces) to 30%+ (app stores).
+- Take rates vary from about 1% (large B2B marketplaces) up to 30% (app stores, 15% for smaller developers).
 - Gross margins are typically 60–80% but the unit of "gross profit" is the take, not the GMV.
 
 **What engineering optimises for:** matching quality, trust/safety, dispute resolution, throughput on either side of the marketplace, anti-fraud, search and discovery.
@@ -65,8 +65,8 @@ The customer pays per discrete event - a payment processed, a message sent, an A
 **Mechanics:**
 - Revenue is tied to the customer's own customer activity.
 - Often a take-rate-on-volume model rather than a fixed unit price.
-- Margins vary widely: payments are tightly bounded (~2–3% of transaction value, then ~50% margin on that fee); messaging is higher.
-- Strong negative correlation with customer downturns - when their business slows, yours slows automatically.
+- Margins vary widely: payments are tightly bounded (a fee of ~2–3% of transaction value, much of which passes through to card issuers and networks); messaging is higher.
+- Strong positive correlation with your customers' fortunes - when their business slows, yours slows automatically.
 
 **What engineering optimises for:** transaction latency, reliability, fraud detection, settlement timing, network of partner banks/carriers.
 
@@ -79,12 +79,12 @@ The customer builds *on top of* the platform; the platform sells primitives (com
 **Mechanics:**
 - Often combines subscription floors with usage-based overages.
 - Two-sided value: the platform captures value from app developers *and* their end users (think iOS App Store).
-- Gross margins range widely depending on infrastructure intensity (AWS ~30% operating margin, Cloudflare higher) but are bounded by the underlying cost of compute/storage/bandwidth.
+- Margins range widely with infrastructure intensity and are bounded by the underlying cost of compute, storage and bandwidth. Compare like with like: AWS reports an *operating* margin in the 30s (percent), while Cloudflare reports a *gross* margin in the 70s but, as of its latest annual results, still a GAAP operating loss.
 - Strong moats from switching costs and ecosystem effects.
 
 **What engineering optimises for:** the developer experience for the platform's API surface, throughput, observability, multi-region availability.
 
-**Examples:** AWS, Cloudflare, GitHub, Stripe Connect, HashiCorp.
+**Examples:** AWS, Cloudflare, GitHub, Stripe Connect, HashiCorp (part of IBM since 2025).
 
 ### The model shapes everything
 
@@ -97,15 +97,17 @@ A company's archetype determines an astonishing amount of what its engineering o
 | S&M intensity | Higher % of revenue | Lower % (usage expansion is automatic) |
 | Engineering priorities | Feature breadth, onboarding, reliability | Infra cost, metering, throughput |
 | Sales motion | Annual contracts, multi-year | Often signup-and-go, with enterprise overlay |
-| KPI obsession | NRR, gross margin, payback | Consumption velocity, NDR, cost per unit |
+| KPI obsession | NRR, gross margin, payback | Consumption velocity, NRR (often called NDR), cost per unit |
 
 A subscription SaaS company that wants to reposition as usage-based - common during 2022–2024 - has to rebuild its metering infrastructure, change its pricing page, restructure its sales comp, and retrain its CFO. None of this is reversible cheaply.
 
 ### Hybrid models
 
-Most real companies are hybrids. Datadog charges a subscription floor *plus* usage. Snowflake is pure usage-based. Stripe is transactional with usage-based overlays. The mix matters because each component has different gross margin, different forecastability, and different sales motion.
+Most real companies are hybrids. Datadog charges a subscription floor *plus* usage. Snowflake is consumption-based, but most of its revenue comes from customers who pre-purchase capacity and draw it down. Stripe is transactional with usage-based overlays. The mix matters because each component has different gross margin, different forecastability, and different sales motion.
 
-The most common hybrid in 2025 is "subscription + consumption commit": the customer agrees to a minimum annual spend (commit), and overages bill per-use. This combines the predictability of subscription with the upside of usage-based growth. Confluent, MongoDB-style cloud providers, and Cloudflare Workers all use variants of this.
+One of the most common hybrids is "subscription + consumption commit": the customer agrees to a minimum annual spend (commit), and overages bill per-use. This combines the predictability of subscription with the upside of usage-based growth. Snowflake's capacity contracts, Confluent, MongoDB-style cloud providers, and Cloudflare Workers all use variants of this.
+
+AI features are pushing more products in this direction. Every model call costs inference compute, so a flat seat price can turn a heavy user into a loss-making one. The common answer is a seat price that includes a credit allowance, with usage beyond it billed separately.
 
 ## Walkthrough
 
@@ -130,9 +132,9 @@ Company Y:
 Which model is each? Let's reason:
 
 - **Company X** has 78% gross margin (subscription range), 42% S&M (heavy sales motion), 108% NRR (some expansion but mostly retention). This is subscription SaaS with an enterprise motion - Salesforce-flavoured.
-- **Company Y** has 63% gross margin (usage-based range), 25% S&M (lower because expansion is automatic), 125% NRR (massive expansion). This is usage-based - Snowflake-flavoured.
+- **Company Y** has 63% gross margin (usage-based range), 25% S&M (lower because expansion is automatic), 125% NRR (massive expansion). This is usage-based - an infrastructure or API company in its high-expansion years.
 
-The model can be inferred from the ratios alone. You don't even need the product description.
+The ratios alone usually point to the model. You can make a good first guess before reading the product description.
 
 ## How it fits together
 
@@ -168,7 +170,7 @@ flowchart TD
 
 - Five archetypes - subscription, usage-based, marketplace, transactional, platform - cover most software. Each has a distinct gross margin profile and engineering priority set.
 - The model shapes pricing, sales motion, KPIs, and engineering priorities. It's not just a billing decision.
-- Hybrids dominate in practice; subscription + consumption commit is the modern default.
+- Hybrids dominate in practice; subscription + consumption commit is one of the most common modern patterns, and AI credits are accelerating it.
 - You can usually identify a model from the financial ratios alone.
 
 Next, **Industry structure: Porter's Five Forces, applied to tech** - kicking off Module 2 with the most-used strategy framework.

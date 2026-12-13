@@ -14,7 +14,7 @@ chapter_summary: "Explains Christensen's sustaining-vs-disruptive distinction, w
 
 ## Concepts
 
-Clayton Christensen's [*The Innovator's Dilemma*](https://www.amazon.com/Innovators-Dilemma-Revolutionary-Change-Business/dp/0062060244) is the most-cited business book engineers actually read. It explains a specific puzzle: why do *well-managed* companies - companies doing everything textbooks say to do - get crushed by entrants offering worse products? The disk-drive industry was Christensen's original case; software is full of replays.
+Clayton Christensen's [*The Innovator's Dilemma*](https://www.amazon.com/Innovators-Dilemma-Revolutionary-Change-Business/dp/0062060244) is one of the few business books engineers reliably read. It explains a specific puzzle: why do *well-managed* companies - companies doing everything textbooks say to do - get crushed by entrants offering worse products? The disk-drive industry was Christensen's original case; software is full of replays.
 
 ### Sustaining vs. disruptive innovation
 
@@ -30,7 +30,7 @@ Software examples:
 |---|---|---|---|
 | Linux | Solaris/AIX | Performance, support quality | Cost, accessibility, ecosystem |
 | Salesforce | Siebel | Customisation, on-prem control | Cost, deployment speed, accessibility |
-| Slack | Email, IRC | Search, archive durability | Real-time UX, threading, ecosystem |
+| Slack | Email, IRC | Reach beyond the company, formal record-keeping | Real-time UX, searchable shared channels, ecosystem |
 | Figma | Sketch / Adobe | Single-user power features | Multi-user collaboration |
 | Notion | Confluence + databases | Performance, formality | Flexibility, ease of use |
 
@@ -48,13 +48,13 @@ Christensen's deepest insight is that incumbents fail *rationally*. The asymmetr
 When the incumbent finally responds, it's typically by:
 - Trying to embed disruption into its existing business model (fails because the cost structure is wrong)
 - Acquiring the disruptor (works only if the acquired entity is left alone)
-- Building a separate business unit (rarely works because corporate processes leak in)
+- Building a separate business unit (works only with genuine autonomy - its own cost structure, customers and resource allocation - and corporate processes usually leak in)
 
 ### Jobs-to-be-Done
 
 A complementary lens, also from Christensen. Customers don't buy products for their attributes - they *hire* products to do a *job*. The job is consistent over time; the products that do it change.
 
-Classic example: the milkshake job. McDonald's discovered that morning milkshakes weren't competing with other milkshakes - they were competing with bagels, bananas, and coffee for the "I need something to occupy a long commute and tide me over until lunch" job. Once you see the job, you redesign the product around it.
+Classic example: the milkshake job. Working with a fast-food chain, Christensen's collaborators found that morning milkshakes weren't competing with other milkshakes - they were competing with bagels, bananas, and coffee for the "I need something to occupy a long commute and tide me over until lunch" job. Once you see the job, you redesign the product around it.
 
 For software: a B2B team isn't really "buying project-management software." They're hiring a tool to do the job of "keep multiple stakeholders aligned without me having to chase them." Slack, email, Notion, a Google Doc, and Jira are all candidates. The category your competitor is in may not be the category the *customer* sees you in.
 
@@ -64,7 +64,7 @@ Two distinct types:
 
 **Low-end disruption** - the disruptor enters at the bottom of the existing market, offering a cheaper, simpler product to customers the incumbent over-serves. Toyota's entry into the US auto market began here.
 
-**New-market disruption** - the disruptor brings the product to non-consumers, growing a market that didn't exist. Personal computers vs. mainframes; Squarespace vs. handwritten letters to a web designer.
+**New-market disruption** - the disruptor brings the product to non-consumers, growing a market that didn't exist. Personal computers vs. mainframes; Squarespace vs. hiring a web designer.
 
 The two have different implications. Low-end disruption threatens the incumbent's existing revenue. New-market disruption grows the pie and pulls customers from non-consumption. Both can eventually climb upmarket and threaten the incumbent's core.
 
@@ -84,7 +84,7 @@ For a B2B SaaS observability company (say, Datadog), the questions to ask:
 2. **Is the cheap entrant's product improving faster than our customers' needs?** *Maybe* - managed Prometheus (e.g. Grafana Cloud) is closing the operational-cost gap.
 3. **Is our cost structure compatible with competing on price?** *No* - Datadog's per-host pricing depends on enterprise-margin economics.
 4. **Are there new-category entrants serving non-consumers?** *Yes* - AI-native observability and unified developer-experience tools target teams that previously couldn't afford full observability.
-5. **What's our response?** Datadog has answered with product breadth (Module 2 Chapter 1's note on rivalry) and acquisitions, plus moves into adjacencies the disruptors don't yet serve.
+5. **What's our response?** Datadog has answered with product breadth (the rivalry analysis in [Industry structure: Porter's Five Forces, applied to tech](/courses/engineers-mba/02-strategy/01-porters-five-forces/)) and acquisitions, plus moves into adjacencies the disruptors don't yet serve.
 
 This kind of analysis won't predict the winner. It will help you spot the threats that look small now and matter later. The same exercise is worth running on every major product line in your company.
 
@@ -112,7 +112,7 @@ flowchart LR
 
 1. Identify a disruptor in your own product's category. Note where it's "worse" today and where it's improving fastest. Estimate the rate of improvement vs. the rate at which your customers' needs grow.
 2. Pick a famous "disrupted" incumbent (Blockbuster, Kodak, BlackBerry, Sun Microsystems). Re-read its strategic mistakes through Christensen's lens - what would have been the rational disruptor response? Note that almost none of them tried it.
-3. For your team's roadmap, classify each project as *sustaining* (better for existing customers) or *disruptive* (worse on current dimensions, better on new ones). Most engineering teams will find ~95% of their work is sustaining. That's normal - but worth knowing.
+3. For your team's roadmap, classify each project as *sustaining* (better for existing customers) or *disruptive* (worse on current dimensions, better on new ones). Most engineering teams find that the large majority of their work is sustaining. That's normal - but worth knowing.
 
 ## Recap & next
 
