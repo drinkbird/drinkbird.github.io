@@ -35,7 +35,7 @@ layout: default
           {% if page.retired %}
           <p class="course-overview-eyebrow">Video Course · {% if page.publisher %}{{ page.publisher }} · {% endif %}<span class="course-retired-badge">Retired</span></p>
           {% elsif page.upcoming %}
-          <p class="course-overview-eyebrow">Course · {{ page.depth | capitalize }} · <span class="course-upcoming-badge">Coming soon</span></p>
+          <p class="course-overview-eyebrow">Course · {{ page.depth | capitalize }} · <span class="course-upcoming-badge">In progress</span></p>
           {% else %}
           <p class="course-overview-eyebrow">Course · {{ page.depth | capitalize }}</p>
           {% endif %}
@@ -94,7 +94,7 @@ layout: default
           {% endif %}
           {% if page.upcoming %}
           <div class="course-upcoming-notice">
-            <strong>This course is in the works{% if page.expected %}, expected in {{ page.expected }}{% endif %}.</strong> The outline below shows what it will cover. <a href="#mc_embed_signup">Get the newsletter</a> to hear when it's out.
+            <strong>This course is in progress{% if page.expected %}, expected in {{ page.expected }}{% endif %}.</strong> The outline below shows what it will cover. <a href="#mc_embed_signup">Subscribe</a> to be notified when it's out.
           </div>
           {% endif %}
 

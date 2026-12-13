@@ -1,7 +1,7 @@
 ---
 layout: course-index
 course_slug: teams-that-deliver
-course_order: 3
+course_order: 4
 permalink: /courses/teams-that-deliver/
 title: "Teams That Deliver: Engineering management from senior engineer to senior manager"
 description: "A practical course on engineering management, from the move out of senior engineer to the senior manager promotion. The job is to deliver teams that deliver."

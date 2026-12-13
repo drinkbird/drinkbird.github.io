@@ -46,7 +46,7 @@ pagefind_ignore: true
               <img src="{{ _img1x }}" srcset="{{ _img1x }} 1x, {{ _img2x }} 2x" alt="{{ course_index.title }} feature image" class="img-responsive" width="710" height="360" loading="{{ courseLoading }}" decoding="async">
             </figure>
             {% endif %}
-            <h1>{{ course_index.title }}{% if course_index.retired %} <span class="course-retired-badge">Retired</span>{% elsif course_index.upcoming %} <span class="course-upcoming-badge">Coming soon</span>{% endif %}</h1>
+            <h1>{{ course_index.title }}{% if course_index.retired %} <span class="course-retired-badge">Retired</span>{% elsif course_index.upcoming %} <span class="course-upcoming-badge">In progress</span>{% endif %}</h1>
           </a>
           {% if course_index.retired %}
           <p class="course-card-meta">
