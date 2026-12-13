@@ -524,6 +524,17 @@ $course-sidebar-border:#e3e6ea;
 	}
 }
 
+// Matches the specificity of .course-content .course-content-body p,
+// which would otherwise set it at 18px.
+.course-content .course-content-body .course-overview-disclosure {
+	margin: 24px 0 0;
+	padding: 0;
+	font-size: 13px;
+	line-height: 1.5;
+	font-style: italic;
+	color: $gray;
+}
+
 /* Quiz ------------------------------------------------------------------ */
 
 .course-quiz {

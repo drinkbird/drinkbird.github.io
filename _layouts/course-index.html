@@ -114,6 +114,10 @@ layout: default
             {% endfor %}
           </ol>
           {% endif %}
+
+          {% if page.ai_disclosure %}
+          <p class="course-overview-disclosure">{{ page.ai_disclosure | escape }}</p>
+          {% endif %}
         </div>
 
         <footer class="post-footer">

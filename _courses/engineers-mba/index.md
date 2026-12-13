@@ -10,6 +10,7 @@ last_updated: 2026-12-12
 depth: intermediate
 goal: "Hold your own in exec and business reviews, and make better technical decisions with business context"
 time_budget: "20-30 hours"
+ai_disclosure: "The text was drafted with Claude from an outline and specifications by the author, who directed, reviewed, tested and edited every chapter."
 created_at: 2026-05-25T16:20:36Z
 modules:
   - id: 1
