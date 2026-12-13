@@ -111,7 +111,7 @@
 
 <!-- Twitter Cards -->
 <meta name="twitter:title" content="{{ og_title }}">
-<meta name="twitter:description" content="{{ og_description }}">
+<meta name="twitter:description" content="{{ og_description | escape_once }}">
 {% if site.owner.twitter %}<meta name="twitter:site" content="@{{ site.owner.twitter }}">{% endif %}
 {% if og_image_is_large %}
 <meta name="twitter:card" content="summary_large_image">
@@ -124,7 +124,7 @@
 <meta property="og:locale" content="{{ site.locale }}">
 <meta property="og:type" content="{{ og_type }}">
 <meta property="og:title" content="{{ og_title }}">
-<meta property="og:description" content="{{ og_description }}">
+<meta property="og:description" content="{{ og_description | escape_once }}">
 <meta property="og:url" content="{{ og_canonical_url }}">
 <meta property="og:site_name" content="{{ site.title }}">
 <meta property="og:image" content="{{ og_image }}">
