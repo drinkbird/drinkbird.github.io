@@ -46,13 +46,20 @@ pagefind_ignore: true
               <img src="{{ _img1x }}" srcset="{{ _img1x }} 1x, {{ _img2x }} 2x" alt="{{ course_index.title }} feature image" class="img-responsive" width="710" height="360" loading="{{ courseLoading }}" decoding="async">
             </figure>
             {% endif %}
-            <h1>{{ course_index.title }}{% if course_index.retired %} <span class="course-retired-badge">Retired</span>{% endif %}</h1>
+            <h1>{{ course_index.title }}{% if course_index.retired %} <span class="course-retired-badge">Retired</span>{% elsif course_index.upcoming %} <span class="course-upcoming-badge">Coming soon</span>{% endif %}</h1>
           </a>
           {% if course_index.retired %}
           <p class="course-card-meta">
             <span class="course-card-depth">Video</span>
             {% if course_index.publisher %}<span>·</span><span>{{ course_index.publisher }}</span>{% endif %}
             {% if course_index.released %}<span>·</span><span>{{ course_index.released | date: "%Y" }}</span>{% endif %}
+          </p>
+          {% elsif course_index.upcoming %}
+          <p class="course-card-meta">
+            {% if course_index.depth %}<span class="course-card-depth">{{ course_index.depth | capitalize }}</span><span>·</span>{% endif %}
+            <span>{{ total_modules }} modules</span>
+            {% if course_index.time_budget %}<span>·</span><span>{{ course_index.time_budget }}</span>{% endif %}
+            {% if course_index.expected %}<span>·</span><span>Expected {{ course_index.expected }}</span>{% endif %}
           </p>
           {% else %}
           <p class="course-card-meta">
@@ -66,7 +73,7 @@ pagefind_ignore: true
           {% endif %}
           {% if course_index.goal %}<p>{{ course_index.goal }}</p>{% endif %}
 
-          {% unless course_index.retired %}
+          {% unless course_index.retired or course_index.upcoming %}
           <div class="course-progress course-card-progress" data-course-card-progress hidden>
             <div class="course-progress-bar"><span class="course-progress-bar-fill" style="width: 0%"></span></div>
             <p class="course-progress-text">
