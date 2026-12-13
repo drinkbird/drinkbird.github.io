@@ -119,10 +119,11 @@ A team or company that does all of these will allocate capital better than one t
 A worked decision. An engineering org has $15M of capital for the year (after fixed costs). Three projects compete:
 
 ```text
-Project A: Build enterprise-grade audit log feature
+Project A: Enterprise readiness - audit log, SSO/SCIM, granular roles
   Cost: $1.5M
-  ROI: Unblocks $8M of stalled enterprise pipeline; at a ~30% close rate,
-       ~$2.4M of expected new ARR (~1.6x in year one, recurring)
+  ROI: Unblocks $8M of enterprise pipeline stalled in security review;
+       at a ~30% close rate, ~$2.4M of expected new ARR
+       (~1.6x in year one, recurring)
   Strategic: Strong (enterprise positioning)
   
 Project B: Migrate to a new infrastructure platform
@@ -140,7 +141,7 @@ Total ask: $13.5M for the three projects → fits in the $15M budget
 
 The naive answer: fund all three. But:
 
-- Project A is fundable on ROI alone. $8M of pipeline is not $8M of revenue - at the close rates in [The funnel & pipeline math](/courses/engineers-mba/03-markets-customers-gtm/05-funnel-and-pipeline-math/), it's ~$2.4M of expected ARR - but that ARR recurs every year, so $1.5M for it is a strong deal.
+- Project A is fundable on ROI alone. $8M of pipeline is not $8M of revenue - at the close rates in [The funnel & pipeline math](/courses/engineers-mba/03-markets-customers-gtm/05-funnel-and-pipeline-math/), it's ~$2.4M of expected ARR - but that ARR recurs every year, so $1.5M for it is a strong deal. (The audit log on its own is a much smaller ask - [The investment case](/courses/engineers-mba/05-capital-risk-decisions/03-investment-case/) costs it at ~$283k. Most of Project A's cost is SSO, SCIM provisioning and granular roles.)
 - Project B pays back, but slowly: $10M of savings over 5 years on an $8M cost is ~1.25x, with a 4-year payback - far below the implicit bar of "3-5x in 2-3 years." It also competes against alternative uses of the $8M.
 - Project C may be the highest-expected-value bet, and it is certainly the highest variance. Funding it as a $4M investment with kill criteria at month 6 might be smart; funding it as a no-questions-asked commitment is risky.
 
