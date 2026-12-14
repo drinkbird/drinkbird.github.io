@@ -6,6 +6,8 @@ chapter_summary: "Distinguishes two-way from one-way doors (Bezos), introduces c
 ---
 
 {% raw %}
+> **Play it:** [Who waits, a playable essay](/play/cost-of-delay/). Put five projects in order and see what biggest first, quick wins, doing everything at once and waiting for better numbers cost. Seven steps, about five minutes.
+
 ## What you'll learn
 - Bezos' one-way vs. two-way doors framework and why most decisions are more reversible than they feel.
 - Cost of delay as a first-class engineering economic concept.

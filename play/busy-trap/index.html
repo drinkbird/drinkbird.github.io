@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No time to ask why, a playable essay on the 100% busy trap</title>
+<meta name="claude:search" content="A playable essay about utilization, AI speed and judgment. Five engineers share one queue of changes for a year. AI writes code twice as fast, and you decide how much of the team's week gets booked: 70%, 90%, 100% or anything between. When the queue gets long, engineers skip the conversation about why a change is needed, and more changes come back for rework. It counts changes finished, finished within two weeks of the ask, the wait before work starts, whys skipped and changes that came back, and shows how waits explode as the calendar fills.">
+<meta name="description" content="AI writes the code twice as fast, so a team of five takes on more. Book every hour of their week and watch what goes first: the conversation about why a change is needed.">
+<link rel="canonical" href="https://blog.drinkbird.com/play/busy-trap/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DrinkBird">
+<meta property="og:title" content="No time to ask why, a playable essay">
+<meta property="og:description" content="AI writes the code twice as fast, so a team of five takes on more. Book every hour of their week and watch what goes first: the conversation about why a change is needed.">
+<meta property="og:url" content="https://blog.drinkbird.com/play/busy-trap/">
+<meta property="og:image" content="https://blog.drinkbird.com/play/busy-trap/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@thedrinkbird">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;800;900&display=swap">
+<style>
+
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16120e);--paper:light-dark(#fbf6ee,#1f1a14);--line:light-dark(#e6dccd,#3a3027);
+--ink:light-dark(#2b2118,#f3ece2);--ink2:light-dark(#6b5d50,#b9ab9b);--head:light-dark(#3f2808,#ffe3c7);
+--blue:light-dark(#0078d7,#3d8fe0);--orange:light-dark(#c8640f,#e88a3c);--brand:light-dark(#e67e22,#f0954a);
+--green:light-dark(#2f8a4c,#3fa865);--red:light-dark(#d6342c,#e5534b);--bar:light-dark(#0078d7,#0f3157);
+--btn:light-dark(#d9711c,#e67e22);--btnh:light-dark(#8b5220,#f0954a);--chip:light-dark(#f4ece0,#2a231b);--focus:light-dark(#0078d7,#7cc0ff);
+--new:light-dark(#257de0,#338ced);--back:light-dark(#f47230,#e76624);--why:light-dark(#00b894,#00a888);--open:light-dark(#e9e1d5,#3a332b);--wait:light-dark(#8a7c6e,#8c8073)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Nunito Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+h1,h2,h3{color:var(--head);line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5.2vw,50px);font-weight:900;line-height:1.05;letter-spacing:-.01em}
+h2{font-size:clamp(23px,2.6vw,30px);font-weight:900}
+h3{font-size:19px;font-weight:800}
+p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.band{padding-block:clamp(26px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-60px;background:var(--head);color:var(--bg);padding:10px 14px;z-index:9;font-weight:800}
+.skip:focus{top:8px}
+.top{background:var(--bar);color:#fff;padding:12px max(5vw,16px)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.top a{color:#fff;text-decoration:none;font-weight:800}
+.top a:hover{text-decoration:underline}
+.brand{font-size:20px;font-weight:900!important}
+.hero{padding-bottom:12px}
+.hero .wrap{display:grid;gap:10px}
+.kick{color:var(--orange);font-weight:800}
+.lede{font-size:clamp(18px,2vw,21px);max-width:62ch}
+.by{color:var(--ink2);font-size:15px}
+.stage{padding-top:14px}
+.grid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);grid-template-areas:"story" "left"}
+@media(min-width:980px){.grid{grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"left story";align-items:start}.story{position:sticky;top:12px}}
+.left{grid-area:left;display:grid;gap:18px}
+@media(max-width:979px){#tiles{order:3}.nav2{order:4}}
+.panel{background:var(--paper);border-radius:14px;padding:14px;display:grid;gap:12px;align-content:start}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:4px 12px;flex-wrap:wrap;font-weight:800;color:var(--ink2);font-size:14.5px}
+.phead b{color:var(--ink);font-size:16px}
+.wk{font-variant-numeric:tabular-nums}
+/* the board */
+.qhead{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap;font-size:14px;color:var(--ink2);font-weight:700}
+.qhead b{color:var(--ink);font-size:15.5px;font-weight:900}
+.tokens{display:flex;flex-wrap:wrap;gap:3px;min-height:38px;align-content:flex-start;align-items:center;background:var(--bg);border-radius:10px;padding:8px 10px}
+.tokens i{width:13px;height:13px;border-radius:3px;border:2px solid var(--ink2);background:var(--bg);flex:none}
+.tokens i.old{background:var(--ink2)}
+.tokens i.bk{border-color:var(--back);background:repeating-linear-gradient(135deg,var(--back) 0 2px,var(--bg) 2px 4.5px)}
+.tokens small{font-weight:800;font-size:12.5px;margin-left:4px;color:var(--ink)}
+.tokens .none{font-size:13.5px;color:var(--ink2);font-weight:700}
+.crew{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.crew li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:3px 10px;align-items:center;background:var(--bg);border-radius:10px;padding:7px 10px 8px}
+.av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:13px;background:var(--chip);border:2px solid var(--line);grid-row:span 2}
+.who{display:flex;justify-content:space-between;gap:4px 10px;font-size:14px;font-weight:800;align-items:baseline;flex-wrap:wrap}
+.who span{color:var(--ink2);font-weight:700;font-size:13px}
+.who span b{color:var(--ink)}
+.task{height:12px;border-radius:6px;background:var(--line);overflow:hidden;position:relative}
+.task i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--new);min-width:4px}
+.task i.y{background:var(--why)}
+.task.bk i{background:var(--back)}
+.task.idle{background:repeating-linear-gradient(135deg,var(--line) 0 4px,transparent 4px 8px)}
+.task.nowhy{outline:2px dashed var(--ink);outline-offset:1px}
+.bkey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--ink2);font-weight:700;align-items:center}
+.bkey i{display:inline-block;vertical-align:-1px;margin-right:6px;width:11px;height:11px;border-radius:3px}
+.bkey .k-q{border:2px solid var(--ink2)}
+.bkey .k-o{background:var(--ink2)}
+.bkey .k-b{border:2px solid var(--back);background:repeating-linear-gradient(135deg,var(--back) 0 2px,transparent 2px 4.5px)}
+.bkey .k-n{background:var(--new);width:18px}
+.bkey .k-y{background:var(--why);width:18px}
+.bkey .k-r{background:var(--back);width:18px}
+.bkey .k-s{width:18px;height:9px;border-radius:5px;outline:2px dashed var(--ink);outline-offset:1px;background:var(--new)}
+.orgnote{font-size:13.5px;color:var(--ink2);font-weight:700;display:flex;flex-wrap:wrap;gap:2px 14px}
+.orgnote b{color:var(--ink)}
+/* the year */
+.plot{position:relative}
+.plot svg{display:block;width:100%;overflow:visible}
+.plot svg:focus-visible{outline-offset:4px}
+#yearsvg{height:320px}
+.grid-l{stroke:var(--line);stroke-width:1}
+.qline{stroke:var(--line);stroke-width:1;stroke-dasharray:2 4}
+.tick{fill:var(--ink2);font-size:12.5px;font-variant-numeric:tabular-nums}
+.qlab{fill:var(--ink2);font-size:12.5px;font-weight:800}
+.ghost{fill:none;stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:6 4}
+.waita{fill:var(--wait);opacity:.4}
+.waitl{fill:none;stroke:var(--wait);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.skb{fill:var(--ink2)}
+.bkb{fill:var(--back)}
+.sep{stroke:var(--ink2);stroke-width:1}
+.lab{fill:var(--ink);font-size:13px;font-weight:800}
+.lab2{fill:var(--ink2);font-size:12.5px;font-weight:800}
+.halo{paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.chart .halo{stroke:var(--bg)}
+.dot{fill:var(--wait);stroke:var(--paper);stroke-width:2}
+.xh{stroke:var(--ink2);stroke-width:1}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--bg);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.12);border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.45;white-space:nowrap;z-index:2}
+.tip b{font-size:15px}
+.tip i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tip i.wt{background:var(--wait)}
+.tip i.sk{background:var(--ink2)}
+.tip i.bk{background:var(--back)}
+.tip i.nw{background:var(--new)}
+.tip i.wy{background:var(--why)}
+.tip i.op{background:var(--open);border:1px solid var(--ink2)}
+.tip i.dash{height:0;width:14px;border-radius:0;border-top:2px dashed var(--ink2);vertical-align:3px}
+.tip i.fin{height:0;width:14px;border-radius:0;border-top:3px solid var(--ink2);vertical-align:3px}
+.tip i.in2{height:0;width:14px;border-radius:0;border-top:3px solid var(--blue);vertical-align:3px}
+.tip i.wl{height:0;width:14px;border-radius:0;border-top:3px solid var(--wait);vertical-align:3px}
+.ckey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--ink2);font-weight:700}
+.ckey i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;border-radius:3px}
+.ckey .k-wt{background:var(--wait)}
+.ckey .k-sk{background:var(--ink2)}
+.ckey .k-bk{background:var(--back)}
+.ckey .k-gh{width:16px;height:0;border-radius:0;border-top:2px dashed var(--ink2);vertical-align:3px}
+.ckey .k-gm{border-radius:50%;border:2px solid var(--ink2);background:var(--bg)}
+.ckey .k-nw{background:var(--new)}
+.ckey .k-wy{background:var(--why)}
+.ckey .k-op{background:var(--open);border:1px solid var(--ink2)}
+.ckey .k-fin{width:16px;height:0;border-radius:0;border-top:3px solid var(--ink2);vertical-align:3px}
+.ckey .k-in2{width:16px;height:0;border-radius:0;border-top:3px solid var(--blue);vertical-align:3px}
+.ckey .k-wl{width:16px;height:0;border-radius:0;border-top:3px solid var(--wait);vertical-align:3px}
+.ckey .k-band{width:16px;background:var(--wait);opacity:.3;border-radius:2px}
+.ckey .pt{color:var(--orange);font-weight:800}
+.ticker{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;min-height:28px;align-items:center}
+.ticker li{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.ticker li b{color:var(--orange);margin-right:4px}
+.ticker li.good b{color:var(--green)}
+.ticker .quiet{background:none;border:0;padding:0;color:var(--ink2)}
+/* tiles and story */
+.story{grid-area:story;background:var(--paper);border-radius:14px;padding:18px;display:grid;gap:12px;align-content:start}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media(max-width:700px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.tile{border-top:3px solid var(--line);padding-top:8px;display:grid;gap:2px;align-content:start}
+.tile span{font-size:14px;color:var(--ink2);font-weight:700;line-height:1.3}
+.tile b{font-size:clamp(26px,2.6vw,34px);font-weight:900;line-height:1.05;color:var(--ink)}
+.tile b small{font-size:.5em;color:var(--ink2);font-weight:800}
+.tile small{font-size:13px;color:var(--ink2)}
+.tile small.up{color:var(--green)}.tile small.down{color:var(--red)}
+.count{font-weight:800;color:var(--orange);font-size:15px;display:flex;justify-content:space-between;gap:8px}
+.count span:last-child{color:var(--ink2);font-weight:700}
+.step{display:grid;gap:10px}
+.step p{font-size:16.5px}
+.watch{color:var(--ink2)}
+.watch b{color:var(--ink)}
+.result{background:var(--bg);border-radius:10px;padding:12px 14px;font-weight:700;border-left:4px solid var(--brand)}
+.nav{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-weight:800;cursor:pointer;font-size:15px;line-height:1.25}
+.btn:hover{border-color:var(--ink2)}
+.btn.primary{background:var(--btn);border-color:var(--btn);color:#fff}
+.btn.primary:hover{background:var(--btnh);border-color:var(--btnh)}
+.btn[disabled]{opacity:.45;cursor:default}
+.btn.glow{box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 35%,transparent)}
+.prog{height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--brand)}
+.dots{display:flex;gap:6px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.dots button{min-width:44px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-weight:800;cursor:pointer;font-size:15px}
+.dots button[aria-current=step]{background:var(--head);color:var(--bg);border-color:var(--head)}
+.dots button.done{border-color:var(--brand)}
+.nav2{display:flex;justify-content:flex-end}
+@media(min-width:980px){.nav2{display:none}}
+.speed{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--ink2);font-weight:700}
+.seg{display:flex;flex-wrap:nowrap;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.speed .seg{display:inline-flex}
+.speed .seg button{min-height:36px;min-width:44px}
+.seg button{flex:1 1 auto;border:0;background:transparent;min-height:44px;min-width:44px;padding:6px 6px;font-weight:800;cursor:pointer;font-size:14.5px;color:var(--ink)}
+.seg button+button{border-left:2px solid var(--line)}
+.seg button[aria-checked=true]{background:var(--head);color:var(--bg)}
+.seg button[disabled]{cursor:default}
+.settings{border-top:3px solid var(--line);padding-top:16px;margin-top:24px;display:grid;gap:14px}
+.sethead{display:flex;justify-content:space-between;align-items:baseline;gap:10px 20px;flex-wrap:wrap}
+.sethead p{color:var(--ink2);font-size:15px}
+.linkbtn{background:none;border:0;padding:0;color:var(--blue);text-decoration:underline;cursor:pointer;font-weight:700;min-height:24px}
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
+.set{background:var(--paper);border-radius:12px;padding:12px 14px;display:grid;gap:8px;align-content:start}
+.set .nm2{font-weight:800;font-size:16px}
+@media(min-width:700px){.set.wide{grid-column:span 2}}
+.set p{font-size:14px;color:var(--ink2);line-height:1.45}
+.set .btn{justify-self:start}
+.locked .set button{opacity:.75}
+/* charts */
+.charts{background:var(--paper)}
+.charts .wrap{display:grid;gap:16px}
+.phases{color:var(--ink2);font-size:15px;max-width:75ch}
+.chart{margin:0;background:var(--bg);border-radius:12px;padding:14px 14px 8px;display:grid;gap:8px}
+.chart figcaption{display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;align-items:baseline}
+.chart figcaption b{font-size:17px;color:var(--ink)}
+.chart figcaption span{color:var(--ink2);font-size:14px}
+.barl{fill:var(--ink);font-size:13.5px;font-weight:700}
+.barv{fill:var(--ink);font-size:13.5px;font-weight:800}
+.snew{fill:var(--new)}.swhy{fill:var(--why)}.sback{fill:var(--back)}.sopen{fill:var(--open)}
+.zero{stroke:var(--ink2);stroke-width:1.5}
+.cwait{fill:none;stroke:var(--wait);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.cband{fill:var(--wait);opacity:.22}
+.cfin{fill:none;stroke:var(--ink2);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.cin{fill:none;stroke:var(--blue);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.cmark{stroke:var(--bg);stroke-width:2}
+.cmark.w{fill:var(--wait)}.cmark.f{fill:var(--ink2)}.cmark.i{fill:var(--blue)}
+.gmark{fill:var(--bg);stroke:var(--ink2);stroke-width:2}
+.cur-l{stroke:var(--brand);stroke-width:1.5;stroke-dasharray:4 3}
+.cur-t{fill:var(--head);font-size:12px;font-weight:900}
+.busyt{fill:var(--ink2);font-size:13px;font-weight:700}
+.matrix td,.matrix th{text-align:center;white-space:normal}
+.matrix thead th{min-width:104px;vertical-align:bottom;line-height:1.3}
+.matrix th:first-child,.matrix td:first-child{text-align:left}
+.matrix tbody th,.matrix thead th:first-child{position:sticky;left:0;background:var(--bg);z-index:1;min-width:170px}
+.matrix td{font-weight:700}
+.matrix .k{display:block;font-size:12.5px;color:var(--ink2);font-weight:700}
+.matrix th.cur,.matrix td.cur{background:color-mix(in srgb,var(--brand) 12%,var(--bg))}
+details{background:var(--bg);border-radius:12px;padding:4px 14px}
+summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;width:100%;font-variant-numeric:tabular-nums;margin-bottom:10px}
+th,td{padding:6px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:800}
+.lessons .wrap,.evidence .wrap,.model .wrap,.next .wrap{display:grid;gap:18px}
+.three{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.three article{display:grid;gap:8px;align-content:start;border-top:3px solid var(--brand);padding-top:12px}
+.three article p{font-size:16.5px}
+.three article p.big{font-size:clamp(28px,3.2vw,40px);font-weight:900;color:var(--ink);line-height:1.08}
+.evidence{background:var(--paper)}
+.evidence .three article{border-top-color:var(--line)}
+.src{font-size:14px;color:var(--ink2)}
+.model ul{margin:0;padding-left:20px;display:grid;gap:6px;max-width:75ch}
+.model li{font-size:16px}
+.note{color:var(--ink2);font-size:15px;max-width:75ch}
+.next .three article{border-top-color:var(--blue)}
+.cta{display:inline-flex;align-items:center;min-height:44px;font-weight:800}
+.foot{border-top:1px solid var(--line);color:var(--ink2);font-size:14px}
+.foot .wrap{display:grid;gap:6px}
+.foot em{font-size:13px}
+.nojs{background:var(--paper);border-radius:12px;padding:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{.stage,.top{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#sim">Skip to the game</a>
+<header class="top"><div class="wrap"><a class="brand" href="https://blog.drinkbird.com/">DrinkBird</a><a href="https://blog.drinkbird.com/ai-speed/">Read the essay</a></div></header>
+<main>
+<section class="hero band"><div class="wrap">
+<p class="kick">A playable essay</p>
+<h1>No time to ask why</h1>
+<p class="lede">Five engineers share one queue of work for a year. AI writes their code twice as fast, so the calendar fills up. Book every hour and watch what goes first: the conversation about why a change is needed. Six short steps, about five minutes.</p>
+<p class="by">By <a href="https://blog.drinkbird.com/about/">Tasos Piotopoulos</a>. A companion to the essay <a href="https://blog.drinkbird.com/ai-speed/">Why AI speed won’t save your system</a>.</p>
+</div></section>
+
+<section id="sim" class="stage band" aria-label="The game"><div class="wrap grid">
+<div class="left">
+<div class="tiles" id="tiles">
+<div class="tile"><span>Finished</span><b id="t-fin">–</b><small id="d-fin">&nbsp;</small></div>
+<div class="tile"><span>Within two weeks</span><b id="t-in2">–</b><small id="d-in2">&nbsp;</small></div>
+<div class="tile"><span>Wait to start</span><b id="t-wait">–</b><small id="d-wait">&nbsp;</small></div>
+<div class="tile"><span>Whys skipped</span><b id="t-skip">–</b><small id="d-skip">&nbsp;</small></div>
+<div class="tile"><span>Came back</span><b id="t-back">–</b><small id="d-back">&nbsp;</small></div>
+</div>
+<div class="panel" id="board">
+<div class="phead"><b>The team</b><span class="wk" id="wk">Week 0 of 52</span></div>
+<div class="qhead"><b id="qlbl">Waiting to start</b><span id="qsub">Booked: 70% of the week</span></div>
+<div class="tokens" id="tokens" role="img" aria-labelledby="qlbl"></div>
+<ul class="crew" id="crew" aria-label="The five engineers"></ul>
+<p class="orgnote" id="weeknote"></p>
+<p class="bkey" aria-hidden="true"><span><i class="k-q"></i>waiting</span><span><i class="k-o"></i>waiting over two weeks</span><span><i class="k-b"></i>came back</span><span><i class="k-y"></i>asking why</span><span><i class="k-n"></i>building</span><span><i class="k-s"></i>building, why skipped</span><span><i class="k-r"></i>reworking</span></p>
+</div>
+<div class="panel" id="year">
+<div class="phead"><b>The year</b><span id="yearsub">Changes waiting to start, whys skipped and changes that came back, by week</span></div>
+<div class="plot"><svg id="yearsvg" tabindex="0" role="img" aria-label="Changes waiting by week"></svg><div class="tip" hidden></div></div>
+<p class="ckey" aria-hidden="true"><span><i class="k-wt"></i>waiting to start</span><span><i class="k-sk"></i>whys skipped</span><span><i class="k-bk"></i>came back</span><span id="ghostkey"><i class="k-gh"></i><span id="ghostname">Before AI</span></span><span class="pt">Point at a week to see the team</span></p>
+<ol class="ticker" id="events" aria-label="What happened during the year"></ol>
+</div>
+<div class="nav2"><button class="btn" id="next2" type="button">Next step</button></div>
+</div>
+
+<aside class="story" id="story">
+<p class="count" id="count"><span>Step 1 of 6</span><span id="phase">Week 0</span></p>
+<div class="prog" aria-hidden="true"><i id="prog"></i></div>
+<article class="step" data-step="0">
+<h2>Before AI: 70% booked</h2>
+<p>Five engineers share one queue of changes. An average change takes five person-days, and about 60% of that is writing code.</p>
+<p>Before starting one, the engineer and a reviewer talk through why: why the change is needed and what could break. New work arrives every day, enough to fill 70% of the team’s week. The rest is open time.</p>
+<p class="watch"><b>Watch</b> the queue at the top of the board, and the green at the start of each change: that’s the why.</p>
+<p class="result" hidden>Work waited 0.9 days on average before someone picked it up. The team finished 186 changes, 158 of them within two weeks of the ask, and asked why before every one. Only 14 came back for more work.</p>
+</article>
+<article class="step" data-step="1">
+<h2>AI writes the code twice as fast</h2>
+<p>The team gets AI assistants, and the coding part of every change takes half the time. The why takes as long as it did: AI can’t have that conversation for the team.</p>
+<p>The time AI saved doesn’t stay open for long. The roadmap grows until 90% of the week is booked.</p>
+<p class="watch"><b>Watch</b> the Finished tile.</p>
+<p class="result" hidden>The team finished 324 changes instead of 186, 285 of them within two weeks. The delivery charts look great. Work waited 2.6 days instead of 0.9, and on the busiest days 17 whys were skipped to keep up.</p>
+</article>
+<article class="step" data-step="2">
+<h2>Book every hour</h2>
+<p>Ninety percent looks like waste on a capacity plan, so the last tenth gets booked too. Nothing else changes.</p>
+<p>When more than one change per person is waiting, some engineers skip the why to keep up. At three per person, everyone does. A change that skipped the why is five times as likely to come back, and usually has to be built again.</p>
+<p class="watch"><b>Watch</b> the queue, and the orange changes coming back.</p>
+<p class="result" hidden>The team finished 343, just 19 more than at 90%, but only 127 within two weeks of the ask, 158 fewer. Work waited 10.6 days to start. The why was skipped on 63% of changes, and 71 came back, 58 of them after a skipped why. The team was busy every hour, and the year still ended with 32 changes waiting.</p>
+</article>
+<article class="step" data-step="3">
+<h2>Keep the why, however long the queue</h2>
+<p>Same full calendar. This time the team agrees never to skip the why, and its leaders ask “why?” in reviews themselves, so nobody feels slow for asking.</p>
+<p class="watch"><b>Watch</b> the orange changes coming back.</p>
+<p class="result" hidden>Only 27 changes came back, against 71, and the team finished 354 instead of 343. Asking why every time took 54 more person-days over the year and saved 91 in rework. With every hour still booked, though, work waited 8.7 days to start, and only 119 changes were done within two weeks.</p>
+</article>
+<article class="step" data-step="4">
+<h2>Leave slack</h2>
+<p>Back to the team’s old habit of skipping the why when the queue is long. The only change from step 3: 15% of the week stays unbooked.</p>
+<p class="watch"><b>Watch</b> how often the why gets skipped now.</p>
+<p class="result" hidden>Work waited 1.8 days instead of 10.6, and the why was skipped on 2% of changes without anyone making a rule. This time 272 changes were done within two weeks, against 127 with every hour booked. The team finished 304, 39 fewer, because 74 fewer were asked.</p>
+</article>
+<article class="step" data-step="5">
+<h2>Your turn</h2>
+<p>Book as much of the week as you like. Choose how fast AI writes code, when the why happens and whether tests come first.</p>
+<p>Then run another year with the same settings. The fuller the calendar, the more luck decides how the year goes.</p>
+<p class="watch"><b>Each change</b> reruns the year.</p>
+<p class="result" id="mine" hidden></p>
+</article>
+<div class="nav">
+<button class="btn primary" id="play" type="button">Play</button>
+<button class="btn" id="skip" type="button">Skip ahead</button>
+<button class="btn" id="next" type="button">Next step</button>
+</div>
+<div class="speed"><span id="speedlbl">Speed</span><div class="seg" role="radiogroup" aria-labelledby="speedlbl" id="speed"><button type="button" role="radio" data-v="1">1×</button><button type="button" role="radio" data-v="2">2×</button><button type="button" role="radio" data-v="4">4×</button></div></div>
+<ol class="dots" id="dots" aria-label="Steps"></ol>
+<p class="sr" id="said" aria-live="polite"></p>
+</aside>
+</div>
+
+<div class="wrap settings locked" id="settings">
+<div class="sethead"><h2>Run your own year</h2><p id="setnote">Steps 1 to 5 use fixed settings. In step 6 these are yours. <button class="linkbtn" id="tofree" type="button">Skip to your turn</button></p></div>
+<div class="sets" id="sets"></div>
+<p id="resetrow" hidden><button class="linkbtn" id="reset" type="button">Start again from 70% booked, before AI</button></p>
+</div>
+</section>
+
+<section class="charts band" id="charts" aria-label="Same team, different calendars"><div class="wrap">
+<h2>Same team, different calendars</h2>
+<p class="phases">Every column is the same five people for a year. Only how much of their week gets booked, and what they do when it’s full, changes.</p>
+<figure class="chart" id="ch-matrix"><figcaption><b>Five ways to run the year, and yours</b><span>The highlighted column is the year above</span></figcaption>
+<div class="scroll"><table class="matrix" id="matrix"></table></div></figure>
+<figure class="chart" id="ch-curve"><figcaption><b>How much of the week to book</b><span>Each point averages ten years at that booking. The band runs from the best year to the worst.</span></figcaption>
+<p class="ckey" aria-hidden="true"><span><i class="k-wl"></i>average wait to start</span><span><i class="k-band"></i>best to worst year</span><span><i class="k-fin"></i>finished</span><span><i class="k-in2"></i>within two weeks</span><span id="cghostkey"><i class="k-gh"></i><span id="cghostname">Before AI</span></span></p>
+<div class="plot"><svg tabindex="0" role="img" aria-label="Wait and output by booking"></svg><div class="tip" hidden></div></div></figure>
+<figure class="chart" id="ch-time"><figcaption><b>Where the team’s time went</b><span>Share of five people’s working year</span></figcaption>
+<p class="ckey" aria-hidden="true"><span><i class="k-nw"></i>new changes</span><span><i class="k-wy"></i>asking why</span><span><i class="k-bk"></i>rework on changes that came back</span><span><i class="k-op"></i>open time</span></p>
+<div class="plot"><svg tabindex="0" role="img" aria-label="Where the team’s time went"></svg><div class="tip" hidden></div></div></figure>
+<details id="tablewrap"><summary>Show the numbers, every four weeks</summary><div class="scroll"><table id="table"><thead><tr><th>Week</th><th>Asked so far</th><th>Finished so far</th><th>Within two weeks</th><th>Waiting</th><th>Whys skipped so far</th><th>Came back so far</th></tr></thead><tbody></tbody></table></div></details>
+</div></section>
+
+<section class="lessons band"><div class="wrap">
+<h2>Three things to take back to work</h2>
+<div class="three">
+<article><h3>Don’t book the time AI saves</h3><p class="big">19 more finished, 158 fewer on time</p><p>Booking the last tenth of the week added 19 finished changes and cost 158 that would have been done within two weeks. Waits don’t grow in a straight line. Near a full calendar, every hour booked buys a little output and a lot of waiting.</p></article>
+<article><h3>Protect the why when it’s busiest</h3><p class="big">54 days saved, 91 lost</p><p>Under pressure, the conversation about why goes first. With every hour booked, skipping it saved 54 person-days and cost 91 in rework. Watch for reviews that grow quiet: they’re the first sign.</p></article>
+<article><h3>Plan open time on purpose</h3><p class="big">2% of whys skipped, with no rule</p><p>With 15% of the week unbooked, the team had time to ask why, and work waited 1.8 days instead of 10.6. Open time soaks up the bad weeks, so the thinking doesn’t have to.</p></article>
+</div>
+</div></section>
+
+<section class="evidence band"><div class="wrap">
+<h2>It’s a game. The research behind it isn’t</h2>
+<div class="three">
+<article><p class="big">9 times at 90% busy</p><p>In 1961, John Kingman worked out how long work waits in a queue. Roughly, the wait grows with busy ÷ (1 − busy), multiplied by how much arrivals and job sizes vary and by how long a job takes. At 80% busy that first factor is 4, at 90% it’s 9, at 95% it’s 19, and at 100% the queue never settles.</p><p class="src">J. F. C. Kingman, <a href="https://doi.org/10.1017/S0305004100036094">The single server queue in heavy traffic</a>, Mathematical Proceedings of the Cambridge Philosophical Society, 1961.</p></article>
+<article><p class="big">A tipping point</p><p>Nelson Repenning, Paulo Gonçalves and Laura Black studied product development organizations stuck fighting fires. They found “a threshold for problem-solving activity that, when crossed, causes firefighting to spread rapidly.” Where that threshold sits, they wrote, “is determined by resource utilization in steady state.”</p><p class="src">Repenning, Gonçalves and Black, <a href="https://web.mit.edu/nelsonr/www/CMR_PDv4.doc.html">Past the Tipping Point: The Persistence of Firefighting in Product Development</a>, California Management Review, 2001.</p></article>
+<article><p class="big">An amplifier</p><p>Google’s DORA research found in 2025 that more AI adoption now goes with higher software delivery throughput, but still with lower delivery stability. Its summary: “AI doesn’t fix a team; it amplifies what’s already there.”</p><p class="src">DORA, <a href="https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report">Announcing the 2025 DORA Report</a>, Google Cloud, September 2025.</p></article>
+</div>
+</div></section>
+
+<section class="model band"><div class="wrap">
+<h2>How the game works</h2>
+<ul>
+<li>Five engineers share one queue. New changes arrive at random, on average enough to fill the share of the week you book. Sizes vary: most changes take a few days and a few take weeks. The year starts with work already flowing.</li>
+<li>Before AI, an average change takes five person-days, and about 60% of that is writing code, the only part AI speeds up. Twice as fast is a generous assumption for real work. In one experiment, developers with GitHub Copilot finished a small, well-defined task <a href="https://arxiv.org/abs/2302.06590">55.8% faster</a>, but in another, experienced open source developers took <a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/">19% longer</a> on real issues in their own projects.</li>
+<li>The why takes a quarter of a person-day, and AI doesn’t make it faster. When the why happens only when there’s time, some engineers skip it once more than one change per person is waiting, and everyone skips it at three per person.</li>
+<li>One change in twenty comes back one to four weeks later and needs half its effort again. When the why was skipped, one in four comes back and needs 80% of its effort again, because often the wrong thing was built. Changes that come back go to the front of the queue, and nobody books time for them.</li>
+<li>Tests first add 15% to every change. In exchange, 60% fewer changes come back, the pipeline catches them within days, and each takes 30% of the original effort to fix.</li>
+<li>Within two weeks means done within ten working days of the ask. Wait to start runs from the ask until someone picks the change up. Open time is the part of the week not spent on changes.</li>
+<li>The story follows one typical year, the first of the ten behind the curves. We also ran 30 years at each step’s settings. With every hour booked, skipping the why cost more in rework than it saved in 28 of them, and leaving slack got more done within two weeks than booking every hour in 25.</li>
+</ul>
+<p class="note">These are rules of thumb picked to make the essay’s argument visible, not measurements. Real teams are messier: open time fills with support, help and learning, and urgent work jumps the queue. What holds up is the queueing math: waits explode as a calendar fills, and whatever adds rework makes it happen sooner.</p>
+</div></section>
+
+<section class="next band"><div class="wrap">
+<h2>Keep going</h2>
+<div class="three">
+<article><h3>Read the essays</h3><p>The essay behind this game, the one that follows it on where AI-made work piles up, and what fear does to a team.</p><a class="cta" href="https://blog.drinkbird.com/ai-speed/">Why AI speed won’t save your system</a><a class="cta" href="https://blog.drinkbird.com/ai-bottleneck/">The bottleneck AI just moved</a><a class="cta" href="https://blog.drinkbird.com/psychological-safety/">You can’t threaten your way to effective engineering</a></article>
+<article><h3>Play another one</h3><p>Pile AI-generated work in front of two reviewers, answer six moments as a manager under pressure, or draw the teams that build an online store.</p><a class="cta" href="https://blog.drinkbird.com/play/bottleneck/">The bottleneck AI just moved</a><a class="cta" href="https://blog.drinkbird.com/play/psychological-safety/">Fear works for a quarter</a><a class="cta" href="https://blog.drinkbird.com/play/conways-law/">Where conversations stop</a></article>
+<article><h3>Get the next essay by email</h3><p>One email a month, on the second Wednesday: a new essay on engineering and leadership, plus any new free course or book.</p><a class="cta" href="https://blog.drinkbird.com/#mc_embed_signup">Become a DrinkBird Insider</a></article>
+</div>
+</div></section>
+</main>
+<footer class="foot band"><div class="wrap">
+<p>A playable essay by <a href="https://blog.drinkbird.com/about/">Tasos Piotopoulos</a> for <a href="https://blog.drinkbird.com/">DrinkBird</a>. No tracking and no cookies: the game runs in your browser.</p>
+<p><em>Built with Claude from the essay and a specification by the author, who directed, reviewed and tested it.</em></p>
+</div></footer>
+<noscript><div class="band"><p class="nojs">The game needs JavaScript. The steps above describe each year, and the sections below explain the rules.</p></div></noscript>
+<script>
+{
+/* No time to ask why: a playable essay on the 100% busy trap.
+   The model: five engineers pull changes from one queue. New work arrives each day,
+   enough to fill a chosen share of their week. Before a change, the engineer and a reviewer
+   spend a couple of hours on why it's needed and what could break, unless the queue is long and they skip it.
+   Some changes come back weeks later and need more work, and more of them come back when the why was skipped.
+   Randomness is seeded, so the same settings always give the same year. */
+(function (root) {
+  'use strict';
+
+  var K = {
+    days: 260,          // a working year
+    warm: 40,           // the year starts with work already in the queue: 40 days of the same settings first
+    people: 5,
+    effort: 5,          // person-days for an average change before AI, the why included
+    codeShare: 0.6,     // share of that effort spent writing code, the only part AI speeds up
+    cv: 0.8,            // how much change sizes vary (standard deviation over the mean)
+    why: 0.25,          // person-days for the why: why the change is needed and what could break
+    back: 0.05,         // chance a change comes back when the why happened
+    backSkip: 0.25,     // and when it was skipped
+    backShare: 0.5,     // a change that comes back needs half its effort again
+    skipShare: 0.8,     // or most of it, when nobody asked why
+    backDelay: [5, 20], // it comes back one to four weeks later
+    tests: 0.15,        // tests first: 15% more effort per change
+    testsBack: 0.4,     // 40% as many changes come back
+    testsDelay: [1, 3], // the pipeline catches them within days
+    testsShare: 0.3,    // and they're cheaper to fix
+    skipQueue: 1,       // "when there's time": whys start getting skipped when more than one change per person is waiting
+    skipRamp: 2,        // and are all skipped once three per person are waiting
+    late: 10            // "within two weeks": done within ten working days of the ask
+  };
+  var DEF = { booked: 0.7, ai: 1, why: 'time', tests: false, seed: 5 };
+
+  function rng(seed) { // mulberry32
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function r3(x) { return Math.round(x * 1000) / 1000; }
+
+  function meanEffort(s) {
+    var e = K.effort * ((1 - K.codeShare) + K.codeShare / s.ai);
+    return s.tests ? e * (1 + K.tests) : e;
+  }
+  function skipChance(s, waiting) {
+    if (s.why === 'never') return 1;
+    if (s.why !== 'time') return 0;
+    return Math.min(1, Math.max(0, (waiting - K.skipQueue * K.people) / (K.skipRamp * K.people)));
+  }
+
+  function run(settings) {
+    var s = Object.assign({}, DEF, settings || {});
+    var R = rng(s.seed * 7919 + 17), R2 = rng(s.seed * 104729 + 3), R3 = rng(s.seed * 15485863 + 11);
+    var m = meanEffort(s);
+    var sig2 = Math.log(1 + K.cv * K.cv), mu = Math.log(m) - sig2 / 2, sig = Math.sqrt(sig2);
+    var lambda = s.booked * K.people / m;   // new changes a day
+    function size() { // lognormal with mean m
+      var u1 = Math.max(1e-12, R()), u2 = R();
+      var z = Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+      return Math.exp(mu + sig * z);
+    }
+    function poisson(l) { var L = Math.exp(-l), k = 0, p = 1; do { k++; p *= R(); } while (p > L); return k - 1; }
+
+    var queue = [], backQ = [], later = [], all = [], id = 0;
+    var eng = []; for (var i = 0; i < K.people; i++) eng.push({ item: null });
+    var days = [];
+    var init = null;
+    function snapshot(d) { // what the board shows at the end of a day
+      var ages = [];
+      for (var b = 0; b < backQ.length && ages.length < 60; b++) ages.push(-1);
+      for (var q = 0; q < queue.length && ages.length < 60; q++) ages.push(d + 1 - queue[q].at);
+      return {
+        waiting: queue.length + backQ.length, backWaiting: backQ.length, ages: ages, oldest: queue.length ? d + 1 - queue[0].at : 0,
+        eng: eng.map(function (E) {
+          var x = E.item;
+          return x ? { id: x.id, back: x.back, skip: x.skip, why: x.whyLeft > 1e-9, w: x.skip || x.back ? 0 : r3(Math.min(K.why, x.work) / x.size), p: r3(1 - x.left / x.size) } : null;
+        })
+      };
+    }
+    var cum = { asked: 0, finished: 0, within: 0, starts: 0, skips: 0, back: 0, backSkip: 0, waitSum: 0, waitN: 0, work: 0, why: 0, rework: 0, open: 0 };
+
+    for (var d = -K.warm; d < K.days; d++) {
+      var rec = d >= 0;
+      // new work arrives at the start of the day
+      var n = poisson(lambda);
+      for (var k = 0; k < n; k++) { var it = { id: id++, at: d, work: size(), back: false }; queue.push(it); all.push(it); }
+      if (rec) cum.asked += n;
+      // work that comes back today goes to the front of the queue
+      var backToday = 0, backSkipToday = 0;
+      later = later.filter(function (b) {
+        if (b.at > d) return true;
+        backQ.push(b); all.push(b);
+        if (rec) { backToday++; if (b.fromSkip) backSkipToday++; }
+        return false;
+      });
+      var t0 = { work: 0, why: 0, rework: 0 }, skips = 0, starts = 0, doneNew = 0, doneBack = 0, within = 0;
+      for (var e = 0; e < K.people; e++) {
+        var E = eng[e], t = 0;
+        while (t < 1 - 1e-9) {
+          if (!E.item) {
+            var next = backQ.length ? backQ.shift() : queue.length ? queue.shift() : null;
+            if (!next) break;
+            var waiting = queue.length + backQ.length;
+            var skip = R3() < skipChance(s, waiting);
+            next.skip = skip;
+            next.start = d + t;
+            next.by = e;
+            next.whyLeft = skip ? 0 : Math.min(K.why, next.work);
+            next.left = skip ? Math.max(0.05, next.work - K.why) : next.work;
+            next.size = next.left;
+            E.item = next;
+            if (rec) {
+              starts++; if (skip) skips++;
+              if (!next.back && next.at >= 0) { cum.waitSum += next.start - next.at; cum.waitN++; }
+            }
+          }
+          var x = E.item, use = Math.min(1 - t, x.left);
+          if (rec) {
+            if (x.back) t0.rework += use;
+            else { var wu = Math.min(use, x.whyLeft); t0.why += wu; t0.work += use - wu; }
+          }
+          x.whyLeft = Math.max(0, x.whyLeft - use);
+          x.left -= use; t += use;
+          if (x.left <= 1e-9) {
+            x.done = d + t; E.item = null;
+            if (rec) {
+              if (x.back) doneBack++;
+              else { doneNew++; if (x.at >= 0 && x.done - x.at <= K.late) within++; }
+            }
+            // does it come back?
+            var p = (x.skip ? K.backSkip : K.back) * (s.tests ? K.testsBack : 1);
+            if (R2() < p) {
+              var dl = s.tests ? K.testsDelay : K.backDelay;
+              var when = d + 1 + dl[0] + Math.floor(R2() * (dl[1] - dl[0] + 1));
+              var share = s.tests ? K.testsShare : x.skip ? K.skipShare : K.backShare;
+              later.push({ id: id++, at: when, work: x.size * share, back: true, of: x.id, fromSkip: !!x.skip });
+            }
+          }
+        }
+      }
+      if (!rec) { if (d === -1) init = snapshot(d); continue; }
+      cum.finished += doneNew; cum.within += within; cum.starts += starts; cum.skips += skips;
+      cum.back += backToday; cum.backSkip += backSkipToday;
+      cum.work += t0.work; cum.why += t0.why; cum.rework += t0.rework;
+      var worked = t0.work + t0.why + t0.rework;
+      cum.open += K.people - worked;
+      var rd = snapshot(d);
+      days.push({
+        d: d, wk: Math.floor(d / 5) + 1,
+        arrived: n, backIn: backToday, waiting: rd.waiting, backWaiting: rd.backWaiting, ages: rd.ages, oldest: rd.oldest,
+        busy: r3(worked / K.people), skips: skips, starts: starts, doneNew: doneNew, doneBack: doneBack, eng: rd.eng,
+        cum: { asked: cum.asked, finished: cum.finished, within: cum.within, starts: cum.starts, skips: cum.skips, back: cum.back, backSkip: cum.backSkip,
+          wait: cum.waitN ? r3(cum.waitSum / cum.waitN) : 0, work: r3(cum.work), why: r3(cum.why), rework: r3(cum.rework), open: r3(cum.open) }
+      });
+    }
+    var end = days[days.length - 1].cum;
+    var leads = all.filter(function (x) { return !x.back && x.at >= 0 && x.done != null && x.done < K.days; }).map(function (x) { return x.done - x.at; });
+    var busy = days.reduce(function (a, x) { return a + x.busy; }, 0) / days.length;
+    // weeks, for the charts
+    var weeks = [];
+    for (var w = 0; w < K.days / 5; w++) {
+      var ds = days.slice(w * 5, w * 5 + 5);
+      var st = ds.reduce(function (a, x) { return a + x.starts; }, 0), sk = ds.reduce(function (a, x) { return a + x.skips; }, 0);
+      weeks.push({ w: w + 1, starts: st, skips: sk, back: ds.reduce(function (a, x) { return a + x.backIn; }, 0), waiting: ds[4].waiting, done: ds.reduce(function (a, x) { return a + x.doneNew; }, 0) });
+    }
+    return {
+      set: s, init: init, days: days, weeks: weeks, items: all, lambda: r3(lambda), mean: r3(m),
+      busy: r3(busy), wait: end.wait, lead: r3(leads.reduce(function (a, b) { return a + b; }, 0) / Math.max(1, leads.length)),
+      asked: end.asked, finished: end.finished, within: end.within, cameBack: end.back, cameBackSkip: end.backSkip,
+      starts: end.starts, skips: end.skips, skipShare: end.starts ? r3(end.skips / end.starts) : 0,
+      waitingEnd: days[days.length - 1].waiting, oldestEnd: days[days.length - 1].oldest,
+      time: { work: end.work, why: end.why, rework: end.rework, open: end.open, all: K.people * K.days }
+    };
+  }
+
+  // the averages behind the curves: every booking from 50% to 100%, over ten years
+  var BOOKINGS = [0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1];
+  var YEARS = [5, 6, 7, 8, 9, 10, 1, 2, 3, 4];
+  function curvePoint(settings, b) {
+    var acc = { wait: [], finished: [], within: [], skip: [], busy: [], back: [] };
+    YEARS.forEach(function (seed) {
+      var r = run(Object.assign({}, settings, { booked: b, seed: seed }));
+      acc.wait.push(r.wait); acc.finished.push(r.finished); acc.within.push(r.within); acc.skip.push(r.skipShare); acc.busy.push(r.busy); acc.back.push(r.cameBack);
+    });
+    var o = { booked: b };
+    Object.keys(acc).forEach(function (key) {
+      var a = acc[key].slice().sort(function (p, q) { return p - q; });
+      o[key] = r3(a.reduce(function (p, q) { return p + q; }, 0) / a.length);
+      o[key + 'Lo'] = a[0]; o[key + 'Hi'] = a[a.length - 1];
+    });
+    return o;
+  }
+  function curve(settings) { return BOOKINGS.map(function (b) { return curvePoint(settings, b); }); }
+
+  var api = { K: K, DEF: DEF, run: run, curve: curve, curvePoint: curvePoint, meanEffort: meanEffort, skipChance: skipChance, BOOKINGS: BOOKINGS, YEARS: YEARS };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.XSIM = api;
+})(this);
+
+}
+</script>
+<script>
+{
+const X = window.XSIM;
+const $ = (s, el) => (el || document).querySelector(s);
+const $$ = (s, el) => [...(el || document).querySelectorAll(s)];
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const r0 = v => Math.round(v);
+const f1 = v => (Math.round(v * 10) / 10).toFixed(1);
+const pc = v => Math.round(v * 100);
+const DAYS = X.K.days, WEEKS = DAYS / 5, LATE = X.K.late, YEARS = X.YEARS;
+const PEOPLE = ['Maya', 'Leo', 'Iris', 'Omar', 'Yara'];
+const days = n => n === 1 ? '1 day' : n + ' days';
+const chg = n => n === 1 ? '1 change' : n + ' changes';
+
+const NAMES = ['Before AI', 'AI writes the code', 'Book every hour', 'Keep the why', 'Leave slack', 'Your turn'];
+const S = {
+  before: { booked: 0.7, ai: 1 },
+  ai90: { booked: 0.9, ai: 2 },
+  full: { booked: 1, ai: 2 },
+  keep: { booked: 1, ai: 2, why: 'always' },
+  slack: { booked: 0.85, ai: 2 }
+};
+// each step: its settings, and the year drawn as a dashed line behind it [settings, legend name, short label]
+const STEPS = [
+  { set: S.before, ghost: null },
+  { set: S.ai90, ghost: ['before', 'Before AI', 'Before AI'] },
+  { set: S.full, ghost: ['ai90', '90% booked', '90%'] },
+  { set: S.keep, ghost: ['full', 'Why skipped when busy', 'Skipping'] },
+  { set: S.slack, ghost: ['full', 'Every hour booked', '100%'] },
+  { set: null, ghost: ['full', 'Every hour booked', '100%', 'Twice as fast, why when there’s time'] }
+];
+const LAST = STEPS.length - 1;
+const COLS = [
+  ['Before AI', '70% booked', S.before],
+  ['AI, 90% booked', 'code twice as fast', S.ai90],
+  ['Every hour booked', 'why skipped when busy', S.full],
+  ['Keep the why', 'every hour booked', S.keep],
+  ['Leave slack', '85% booked', S.slack]
+];
+
+function full(s) { return Object.assign({}, X.DEF, s); }
+function norm(s) { const o = full(s); return JSON.stringify([o.booked, o.ai, o.why, !!o.tests, o.seed]); }
+const cache = new Map();
+function runOf(s) {
+  const k = norm(s);
+  if (!cache.has(k)) { if (cache.size > 60) cache.clear(); cache.set(k, X.run(full(s))); }
+  return cache.get(k);
+}
+const dayOf = (run, d) => d <= 0 ? null : run.days[Math.min(d, DAYS) - 1];
+const ZERO = { asked: 0, finished: 0, within: 0, starts: 0, skips: 0, back: 0, backSkip: 0, wait: 0, work: 0, why: 0, rework: 0, open: 0 };
+const cumAt = (run, d) => d <= 0 ? ZERO : dayOf(run, d).cum;
+const stateAt = (run, d) => d <= 0 ? run.init : dayOf(run, d);
+
+// what happened, in words: the first skipped why, the first comeback from one, and how long the queue got
+function evList(run) {
+  const out = [], ds = run.days, add = (i, k, t) => out.push({ d: i + 1, w: Math.floor(i / 5) + 1, k, t });
+  const sk = ds.findIndex(x => x.skips > 0);
+  if (sk >= 0) add(sk, 'skip', 'the first why gets skipped to keep up');
+  const bk = ds.findIndex(x => x.cum.backSkip > 0);
+  if (bk >= 0) add(bk, 'back', 'a change that skipped the why comes back');
+  let hi = -1;
+  [10, 20, 40].forEach(n => { const i = ds.findIndex(x => x.waiting > n); if (i >= 0) { add(i, 'queue', 'more than ' + n + ' changes waiting'); if (n === 10) hi = i; } });
+  if (hi >= 0) { const i = ds.findIndex((x, j) => j > hi && x.waiting === 0); if (i >= 0) add(i, 'clear', 'the queue is empty again'); }
+  return out.sort((a, b) => a.d - b.d);
+}
+
+// ---------- playback: the year becomes a list of beats, one a day ----------
+const BEAT = { day: 42, event: 800 };
+function beatsOf() {
+  const b = [];
+  for (let d = 1; d <= DAYS; d++) b.push({ k: 'day', d, dur: BEAT.day + (EV.some(e => e.d === d) ? BEAT.event : 0) });
+  b.push({ k: 'end', d: DAYS, dur: 0 });
+  return b;
+}
+
+let cur = 0, asm = full({}), R = null, G = null, EV = [], B = [], bi = -1, acc = 0;
+let playing = false, finished = false, speed = 1;
+const doneSteps = new Set();
+const seedNow = () => cur === LAST ? asm.seed : X.DEF.seed;
+const setNow = () => cur === LAST ? full(asm) : full(STEPS[cur].set);
+const ghostOf = () => STEPS[cur].ghost;
+const yearNo = () => YEARS.indexOf(seedNow()) + 1;
+function load() {
+  R = runOf(setNow());
+  const g = ghostOf();
+  G = g ? runOf(Object.assign({}, S[g[0]], { seed: seedNow() })) : null;
+  if (G && norm(G.set) === norm(R.set)) G = null;
+  EV = evList(R);
+  B = beatsOf();
+}
+function goto(i, auto) {
+  cur = i; finished = false; playing = false; acc = 0; bi = -1;
+  load();
+  hoverW = null; lastBoard = ''; lastEv = '';
+  renderStory(); renderSettings(); resetView();
+  if (i === LAST) { if (norm(asm) !== norm(X.DEF)) toEnd(); else renderButtons(); return; }
+  if (auto) play(); else renderButtons();
+}
+function resetView() { $$('.result').forEach(r => { r.hidden = true; }); render(); }
+function play() {
+  if (finished) { finished = false; bi = -1; acc = 0; resetView(); }
+  if (RM.matches) { toEnd(); return; }
+  playing = true;
+  if (bi < 0) { bi = 0; acc = 0; onBeat(); render(); }
+  renderButtons(); kick();
+}
+function pause() { playing = false; renderButtons(); render(); }
+function toEnd() {
+  bi = B.length - 1; acc = 0; playing = false; finished = true;
+  render(); stepDone();
+}
+function stepDone() {
+  playing = false; finished = true; doneSteps.add(cur);
+  if (cur === LAST) renderMine();
+  const r = $('.step[data-step="' + cur + '"] .result');
+  if (r) { r.hidden = false; if (cur !== LAST) say(r.textContent); }
+  renderButtons(); renderDots();
+}
+const narrow = () => innerWidth < 980;
+function inView(el, frac) { const r = el.getBoundingClientRect(); const vis = Math.min(innerHeight, r.bottom) - Math.max(0, r.top); return vis >= Math.min(r.height, innerHeight) * (frac || 0.5); }
+function next() {
+  goto(cur >= LAST ? 0 : cur + 1, !RM.matches);
+  if (RM.matches && cur < LAST) toEnd();
+}
+function say(t) { $('#said').textContent = t; }
+
+let lastT = 0, running = false;
+function kick() { if (!running) { running = true; lastT = 0; requestAnimationFrame(frame); } }
+function frame(ts) {
+  const dt = lastT ? Math.min(0.1, (ts - lastT) / 1000) : 0.016; lastT = ts;
+  if (playing) {
+    acc += dt * 1000 * speed;
+    let moved = false;
+    while (bi < B.length - 1 && acc >= B[bi].dur) { acc -= B[bi].dur; bi++; moved = true; onBeat(); }
+    if (B[bi].k === 'end') { acc = 0; playing = false; finished = true; render(); stepDone(); }
+    else if (moved) render();
+  }
+  if (playing) requestAnimationFrame(frame); else running = false;
+}
+function onBeat() {
+  const b = B[bi];
+  if (!b || b.k !== 'day') return;
+  const ev = EV.filter(e => e.d === b.d);
+  if (ev.length) say(ev.map(e => 'Week ' + e.w + ': ' + e.t + '.').join(' '));
+}
+
+// ---------- the story panel ----------
+function renderStory() {
+  $$('.step').forEach(a => { a.hidden = +a.dataset.step !== cur; });
+  $('#count span').textContent = 'Step ' + (cur + 1) + ' of ' + STEPS.length;
+  renderDots(); renderButtons();
+}
+function renderDots() {
+  const a = document.activeElement, had = a && $('#dots').contains(a) ? a.dataset.i : null;
+  $('#dots').innerHTML = NAMES.map((n, i) => '<li><button type="button" data-i="' + i + '" aria-label="Step ' + (i + 1) + ': ' + esc(n) + '"' +
+    (i === cur ? ' aria-current="step"' : '') + (doneSteps.has(i) && i !== cur ? ' class="done"' : '') + '>' + (i + 1) + '</button></li>').join('');
+  if (had != null) $('#dots button[data-i="' + had + '"]').focus({ preventScroll: true });
+}
+function renderButtons() {
+  const pb = $('#play');
+  pb.textContent = playing ? 'Pause' : finished ? 'Replay' : RM.matches ? 'Run this year' : bi >= 0 ? 'Resume' : 'Play';
+  $('#skip').disabled = finished;
+  const nb = $('#next'), glow = finished && cur < LAST;
+  nb.textContent = cur === LAST ? 'Back to step 1' : 'Next step';
+  nb.classList.toggle('glow', glow); nb.classList.toggle('primary', glow); pb.classList.toggle('primary', !glow);
+  $('#next2').textContent = cur === LAST ? 'Back to step 1' : 'Next step';
+  $$('#speed button').forEach(b => b.setAttribute('aria-checked', String(+b.dataset.v === speed)));
+  $('#resetrow').hidden = cur !== LAST || norm(asm) === norm(X.DEF);
+}
+$('#play').addEventListener('click', () => { playing ? pause() : play(); });
+$('#skip').addEventListener('click', () => { toEnd(); const a = document.activeElement; if (a === document.body || a === $('#skip')) $('#next').focus({ preventScroll: true }); });
+$('#next').addEventListener('click', next);
+$('#next2').addEventListener('click', () => { next(); $('#story').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' }); });
+$('#speed').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; speed = +b.dataset.v; renderButtons(); });
+$('#dots').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (!b) return; const i = +b.dataset.i; goto(i, !RM.matches); if (RM.matches && i < LAST) toEnd(); });
+$('#tofree').addEventListener('click', () => { goto(LAST, false); $('#story').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' }); });
+$('#reset').addEventListener('click', () => { asm = full({}); goto(LAST, false); $('#story').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' }); $('#play').focus({ preventScroll: true }); say('Back to 70% booked, before AI.'); });
+
+// ---------- your year ----------
+const SETS = [
+  { k: 'booked', name: 'Book this much of the week', wide: true, opts: [[0.7, '70%'], [0.8, '80%'], [0.85, '85%'], [0.9, '90%'], [0.95, '95%'], [1, '100%']],
+    hint: 'The rest is open time. Changes that come back aren’t booked: they land on top.' },
+  { k: 'ai', name: 'AI writes the code', opts: [[1, 'No AI'], [2, 'Twice as fast'], [4, '4× as fast']],
+    hint: 'Only the coding part of a change, about 60% of it, gets faster. The why and the rest take as long as before.' },
+  { k: 'why', name: 'The why happens', opts: [['always', 'Always'], ['time', 'When there’s time'], ['never', 'Never']],
+    hint: 'When there’s time: some skip it once more than one change per person is waiting, everyone at three.' },
+  { k: 'tests', name: 'Tests first', opts: [[false, 'No'], [true, 'Yes']],
+    hint: 'Every change takes 15% longer. Fewer come back, the pipeline catches them within days, and they’re cheaper to fix.' }
+];
+const enc = v => typeof v === 'boolean' ? (v ? 'yes' : 'no') : String(v);
+function renderSettings() {
+  const lock = cur < LAST, s = setNow();
+  $('#settings').classList.toggle('locked', lock);
+  $('#setnote').hidden = !lock;
+  $('#sets').innerHTML = SETS.map(x => '<div class="set' + (x.wide ? ' wide' : '') + '"><div class="nm2" id="sn-' + x.k + '">' + esc(x.name) + '</div><div class="seg" role="radiogroup" aria-labelledby="sn-' + x.k + '">' + x.opts.map(([v, l]) =>
+    '<button type="button" role="radio" data-k="' + x.k + '" data-v="' + enc(v) + '" aria-checked="' + (enc(s[x.k]) === enc(v)) + '"' + (lock ? ' disabled' : '') + '>' + esc(l) + '</button>').join('') + '</div><p>' + esc(x.hint) + '</p></div>').join('') +
+    '<div class="set"><div class="nm2">Luck</div><button class="btn" type="button" id="another"' + (lock ? ' disabled' : '') + '>Run another year</button><p id="yearnote">Year ' + yearNo() + ' of ' + YEARS.length + '. Same settings, different luck: work arrives on different days, and different changes come back.</p></div>';
+  $('#resetrow').hidden = cur !== LAST || norm(asm) === norm(X.DEF);
+}
+function rerun(focusSel) {
+  load(); lastBoard = ''; lastEv = '';
+  renderSettings(); toEnd();
+  if (focusSel) { const again = $(focusSel); if (again) again.focus({ preventScroll: true }); }
+}
+const dec = (k, v) => k === 'tests' ? v === 'yes' : k === 'why' ? v : +v;
+$('#settings').addEventListener('click', e => {
+  if (cur < LAST) return;
+  if (e.target.closest('#another')) {
+    asm = Object.assign({}, asm, { seed: YEARS[(YEARS.indexOf(asm.seed) + 1) % YEARS.length] });
+    rerun('#another');
+    say('Year ' + yearNo() + ': ' + chg(R.finished) + ' finished, ' + R.within + ' within two weeks, ' + f1(R.wait) + ' days of waiting to start.');
+    return;
+  }
+  const b = e.target.closest('button[data-k]'); if (!b || b.disabled) return;
+  const k = b.dataset.k, v = b.dataset.v;
+  asm = Object.assign({}, asm, { [k]: dec(k, v) });
+  rerun('#settings [data-k="' + k + '"][data-v="' + v + '"]');
+  say(chg(R.finished) + ' finished, ' + R.within + ' within two weeks, ' + f1(R.wait) + ' days of waiting to start.');
+});
+function renderMine() {
+  const r = R, g = ghostOf();
+  let t = 'Your year: ' + chg(r.finished) + ' finished, ' + r.within + ' of them within two weeks of the ask' + (G ? ' (' + g[1].toLowerCase() + ': ' + G.within + ')' : '') + '. Work waited ' + f1(r.wait) + ' days to start. ';
+  t += r.skips ? 'The why was skipped on ' + pc(r.skipShare) + '% of changes' : 'The why happened before every change';
+  t += ', and ' + r.cameBack + ' came back' + (r.cameBackSkip ? ', ' + r.cameBackSkip + ' of them after a skipped why.' : '.');
+  t += r.waitingEnd ? ' The year ended with ' + chg(r.waitingEnd) + ' waiting.' : ' Nothing was waiting at the end of the year.';
+  $('#mine').textContent = t; $('#mine').hidden = false;
+  say(t);
+}
+
+// ---------- what is visible at the current beat ----------
+function view() {
+  const v = { d: 0 };
+  if (bi < 0) return v;
+  v.d = B[bi].d;
+  return v;
+}
+
+// ---------- render ----------
+function render() {
+  const v = view();
+  renderTiles(v); renderBoard(v); renderYear(v); renderEvents(v);
+  const w = Math.max(1, Math.ceil(v.d / 5));
+  $('#phase').textContent = v.d ? 'Week ' + w + ', Q' + Math.min(4, Math.ceil(w / 13)) : 'Week 0';
+  $('#wk').textContent = 'Week ' + (v.d ? w : 0) + ' of ' + WEEKS;
+  $('#prog').style.width = Math.min(100, v.d / DAYS * 100) + '%';
+  const g = ghostOf();
+  $('#ghostkey').hidden = !G;
+  if (G) $('#ghostname').textContent = g[1];
+  if ($('#tablewrap').open) table();
+  matrix(); curveChart(); timeChart();
+}
+
+// tiles
+function tile(id, html, small, cls) { $('#t-' + id).innerHTML = html; const d = $('#d-' + id); d.innerHTML = small ? esc(small) : '&nbsp;'; d.className = cls || ''; }
+function renderTiles(v) {
+  if (bi < 0) { ['fin', 'in2', 'wait', 'skip', 'back'].forEach(id => tile(id, '–')); return; }
+  const c = cumAt(R, v.d), st = stateAt(R, v.d), end = finished && G, gl = G ? ghostOf()[2] : '';
+  const better = (a, b, lowIsGood) => a === b ? '' : (lowIsGood ? a < b : a > b) ? 'up' : 'down';
+  tile('fin', String(c.finished), end ? gl + ': ' + G.finished : c.asked + ' asked this year', end ? better(c.finished, G.finished) : '');
+  tile('in2', String(c.within), end ? gl + ': ' + G.within : c.finished ? pc(c.within / c.finished) + '% of finished' : '', end ? better(c.within, G.within) : '');
+  tile('wait', f1(c.wait) + '<small> days</small>', end ? gl + ': ' + f1(G.wait) : st.oldest ? 'longest now: ' + days(st.oldest) : 'nobody waiting', end ? better(+f1(c.wait), +f1(G.wait), true) : '');
+  const sk = c.starts ? pc(c.skips / c.starts) : 0;
+  tile('skip', sk + '<small>%</small>', end ? gl + ': ' + pc(G.skipShare) + '%' : c.skips + ' of ' + chg(c.starts), end ? better(sk, pc(G.skipShare), true) : '');
+  tile('back', String(c.back), end ? gl + ': ' + G.cameBack : c.backSkip ? c.backSkip + ' after a skipped why' : c.back ? 'none after a skipped why' : '', end ? better(c.back, G.cameBack, true) : '');
+}
+
+// the board: the queue and the five engineers
+let lastBoard = '';
+function tokenCap() { const w = $('#tokens').clientWidth - 20; return Math.max(16, Math.floor((w + 3) / 16) * 2 - 2); }
+function renderBoard(v, scrubbed) {
+  const st = stateAt(R, v.d), capN = tokenCap();
+  const sig = JSON.stringify([norm(R.set), v.d, capN, !!scrubbed]);
+  if (sig === lastBoard) return;
+  lastBoard = sig;
+  const ages = st.ages, shown = Math.min(ages.length, st.waiting > capN ? capN - 1 : capN);
+  let h = '';
+  for (let i = 0; i < shown; i++) h += '<i' + (ages[i] < 0 ? ' class="bk"' : ages[i] > LATE ? ' class="old"' : '') + '></i>';
+  if (st.waiting > shown) h += '<small>+' + (st.waiting - shown) + '</small>';
+  if (!st.waiting) h = '<span class="none">' + (bi < 0 && !scrubbed ? 'Press Play to start the year.' : 'Nobody’s waiting.') + '</span>';
+  const tk = $('#tokens');
+  tk.innerHTML = h;
+  const old = ages.filter(a => a > LATE).length, bk = st.backWaiting;
+  tk.setAttribute('aria-label', st.waiting ? chg(st.waiting) + ' waiting to start' + (bk ? ', ' + bk + ' of them came back' : '') + (old ? ', ' + old + (st.waiting > ages.length ? ' or more' : '') + ' waiting over two weeks' : '') + '.' : 'Nothing waiting.');
+  $('#qlbl').textContent = 'Waiting to start: ' + st.waiting;
+  $('#qsub').textContent = 'Booked: ' + pc(R.set.booked) + '% of the week' + (cur === LAST && yearNo() > 1 ? ' · Year ' + yearNo() : '');
+  $('#crew').innerHTML = PEOPLE.map((p, i) => {
+    const e = st.eng[i];
+    let cls = 'task', status, fill = '';
+    if (!e) { cls += ' idle'; status = 'Open time'; }
+    else if (e.back) { cls += ' bk'; status = 'Reworking a change that came back'; fill = '<i style="width:' + pc(e.p) + '%"></i>'; }
+    else {
+      status = e.why ? 'Asking why' : e.skip ? 'Building, why skipped' : 'Building';
+      if (e.skip) cls += ' nowhy';
+      const p = Math.max(2, pc(e.p));
+      fill = '<i style="width:' + p + '%"></i>' + (e.w ? '<i class="y" style="width:' + Math.min(p, Math.max(3, e.w * 100)).toFixed(1) + '%"></i>' : '');
+    }
+    return '<li><span class="av" aria-hidden="true">' + p.charAt(0) + '</span><div class="who">' + p + '<span>' + status + '</span></div><div class="' + cls + '" aria-hidden="true">' + fill + '</div></li>';
+  }).join('');
+  // this week so far
+  const w = Math.max(1, Math.ceil(v.d / 5)), from = (w - 1) * 5, to = Math.max(from, v.d);
+  const ds = R.days.slice(from, to);
+  if (!v.d) { $('#weeknote').innerHTML = '<span>Booked: <b>' + pc(R.set.booked) + '%</b> of the week</span><span>AI: <b>' + (R.set.ai > 1 ? 'code ' + (R.set.ai === 2 ? 'twice' : R.set.ai + ' times') + ' as fast' : 'none') + '</b></span>'; return; }
+  const sum = k => ds.reduce((a, x) => a + x[k], 0);
+  const busy = ds.length ? pc(ds.reduce((a, x) => a + x.busy, 0) / ds.length) : 0;
+  $('#weeknote').innerHTML = '<span>Week ' + w + ' so far: <b>' + sum('starts') + '</b> started</span><span><b>' + sum('skips') + '</b> without the why</span><span><b>' + sum('backIn') + '</b> came back</span><span>busy <b>' + busy + '%</b></span>';
+}
+
+// the year: changes waiting, whys skipped and changes that came back
+let hoverW = null;
+function renderYear(v) {
+  const fig = $('#year'), svg = $('#yearsvg'), tip = $('.tip', fig), W = svg.clientWidth || 600, nar = W < 520, H = nar ? 310 : 340;
+  svg.style.height = H + 'px';
+  const m = { l: 34, r: nar ? 62 : 112, t: 24, b: 22 }, pw = W - m.l - m.r;
+  const inner = H - m.t - m.b, gap = 22;
+  const p1 = [m.t, m.t + inner * 0.5], p2 = [p1[1] + gap, p1[1] + gap + inner * 0.2], p3 = [p2[1] + gap, H - m.b];
+  const wmax = Math.max(10, Math.ceil(Math.max(...R.days.map(x => x.waiting), G ? Math.max(...G.days.map(x => x.waiting)) : 0) / 10) * 10);
+  const bmax = Math.max(4, Math.ceil(Math.max(...R.weeks.map(x => x.back), G ? Math.max(...G.weeks.map(x => x.back)) : 0) / 2) * 2);
+  const x = d => m.l + d / DAYS * pw, y1 = val => p1[1] - val / wmax * (p1[1] - p1[0]);
+  const path = pts => pts.map((p, i) => (i ? 'L' : 'M') + x(p[0]).toFixed(1) + ' ' + y1(p[1]).toFixed(1)).join('');
+  const g = ghostOf(), gl = G ? g[2] : '';
+  let s = '';
+  for (let t = wmax / 2; t <= wmax; t += wmax / 2) s += '<line class="grid-l" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y1(t).toFixed(1) + '" y2="' + y1(t).toFixed(1) + '"/><text class="tick" x="' + (m.l - 6) + '" y="' + (y1(t) + 4).toFixed(1) + '" text-anchor="end">' + t + '</text>';
+  s += '<line class="grid-l" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + p2[0] + '" y2="' + p2[0] + '"/><text class="tick" x="' + (m.l - 6) + '" y="' + (p2[0] + 4) + '" text-anchor="end">100%</text>';
+  s += '<line class="grid-l" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + p3[0] + '" y2="' + p3[0] + '"/><text class="tick" x="' + (m.l - 6) + '" y="' + (p3[0] + 4) + '" text-anchor="end">' + bmax + '</text>';
+  for (let q = 1; q < 4; q++) s += '<line class="qline" x1="' + x(q * 65).toFixed(1) + '" x2="' + x(q * 65).toFixed(1) + '" y1="' + m.t + '" y2="' + p3[1] + '"/>';
+  for (let q = 0; q < 4; q++) s += '<text class="qlab" x="' + x(q * 65 + 32.5).toFixed(1) + '" y="' + (H - 5) + '" text-anchor="middle">Q' + (q + 1) + '</text>';
+  if (G) s += '<path class="ghost" d="' + path([[0, G.init.waiting]].concat(G.days.map(p => [p.d + 1, p.waiting]))) + '"/>';
+  const n = Math.min(v.d, DAYS), wp = [[0, R.init.waiting]];
+  for (let d = 1; d <= n; d++) wp.push([d, R.days[d - 1].waiting]);
+  if (wp.length > 1) { const line = path(wp); s += '<path class="waita" d="' + line + 'L' + x(n).toFixed(1) + ' ' + p1[1] + 'L' + x(0) + ' ' + p1[1] + 'Z"/><path class="waitl" d="' + line + '"/>'; }
+  // weekly bars: share of changes started without the why, and changes that came back
+  const bw = Math.max(1, pw / WEEKS - 2);
+  const nw = Math.floor(n / 5);
+  for (let w = 1; w <= nw; w++) {
+    const k = R.weeks[w - 1], bx = x((w - 1) * 5) + 1;
+    if (k.starts && k.skips) { const hgt = k.skips / k.starts * (p2[1] - p2[0]); s += '<rect class="skb" x="' + bx.toFixed(1) + '" y="' + (p2[1] - hgt).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hgt.toFixed(1) + '" rx="1.5"/>'; }
+    if (k.back) { const hgt = Math.min(1, k.back / bmax) * (p3[1] - p3[0]); s += '<rect class="bkb" x="' + bx.toFixed(1) + '" y="' + (p3[1] - hgt).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hgt.toFixed(1) + '" rx="1.5"/>'; }
+  }
+  [p1, p2, p3].forEach(p => { s += '<line class="sep" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + p[1].toFixed(1) + '" y2="' + p[1].toFixed(1) + '"/>'; });
+  s += '<text class="lab2 halo" x="' + (m.l + 6) + '" y="' + (p1[0] + 12) + '">Waiting to start</text>';
+  s += '<text class="lab2 halo" x="' + (m.l + 6) + '" y="' + (p2[0] - 5).toFixed(1) + '">' + (nar ? 'Whys skipped' : 'Whys skipped, share of the week’s changes') + '</text>';
+  s += '<text class="lab2 halo" x="' + (m.l + 6) + '" y="' + (p3[0] - 5).toFixed(1) + '">Came back, per week</text>';
+  // labels at the right edge
+  const lx = W - m.r + 6, labs = [];
+  if (G) labs.push({ y: y1(G.days[DAYS - 1].waiting), t: gl + ' ' + G.days[DAYS - 1].waiting, c: 'lab2' });
+  if (wp.length > 1) {
+    const p = wp[wp.length - 1];
+    if (n >= DAYS) labs.push({ y: y1(p[1]), t: p[1] + (nar ? '' : ' waiting'), c: 'lab' });
+    else s += '<circle class="dot" cx="' + x(p[0]).toFixed(1) + '" cy="' + y1(p[1]).toFixed(1) + '" r="4.5"/><text class="lab halo" x="' + (x(p[0]) + 8).toFixed(1) + '" y="' + Math.max(p1[0] + 28, y1(p[1]) - 8).toFixed(1) + '">' + p[1] + (nar ? '' : ' waiting') + '</text>';
+  }
+  labs.sort((a, b) => a.y - b.y);
+  for (let i = 1; i < labs.length; i++) if (labs[i].y - labs[i - 1].y < 15) labs[i].y = labs[i - 1].y + 15;
+  const over = labs.length ? labs[labs.length - 1].y - (p1[1] - 4) : 0;
+  if (over > 0) labs.forEach(l => { l.y -= over; });
+  labs.forEach(l => { s += '<text class="' + l.c + '" x="' + lx + '" y="' + (Math.max(p1[0] + 4, l.y) + 4).toFixed(1) + '">' + esc(l.t) + '</text>'; });
+  if (hoverW != null && hoverW <= nw) s += '<line class="xh" x1="' + x(hoverW * 5 - 2.5).toFixed(1) + '" x2="' + x(hoverW * 5 - 2.5).toFixed(1) + '" y1="' + m.t + '" y2="' + p3[1] + '"/>';
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.innerHTML = s;
+  svg._m = { m, pw };
+  const lw = nw ? R.weeks[nw - 1] : null;
+  svg.setAttribute('aria-label', 'Changes waiting to start, the share of changes started without the why, and changes that came back, by week. ' + (lw ? 'Week ' + nw + ': ' + lw.waiting + ' waiting, ' + lw.skips + ' of ' + lw.starts + ' started without the why, ' + lw.back + ' came back.' : 'The year hasn’t started.') + (G ? ' The dashed line is ' + g[1].toLowerCase() + '.' : '') + ' Use the arrow keys to read each week. The team above follows the week you read.');
+  if (hoverW != null && hoverW <= nw && hoverW >= 1) {
+    const k = R.weeks[hoverW - 1];
+    let h = '<div><b>Week ' + hoverW + '</b> · Q' + Math.ceil(hoverW / 13) + '</div><div><i class="wt"></i>' + k.waiting + ' waiting at the end of the week</div><div><i class="sk"></i>' + k.skips + ' of ' + chg(k.starts) + ' started without the why</div><div><i class="bk"></i>' + k.back + ' came back</div><div>' + k.done + ' finished</div>';
+    if (G) { const q = G.weeks[hoverW - 1]; h += '<div><i class="dash"></i>' + esc(gl) + ': ' + q.waiting + ' waiting, ' + q.skips + ' whys skipped, ' + q.back + ' came back</div>'; }
+    EV.filter(e => e.w === hoverW).forEach(e => { h += '<div>' + esc(cap(e.t)) + '</div>'; });
+    tip.hidden = false; tip.innerHTML = h;
+    const tw = tip.offsetWidth, px = x(hoverW * 5 - 2.5);
+    tip.style.left = Math.max(0, Math.min(W - tw, px + (px > W / 2 ? -tw - 14 : 14))) + 'px';
+    tip.style.top = (m.t + 4) + 'px';
+  } else tip.hidden = true;
+}
+// pointing at a week shows the team as it was at the end of that week
+function scrub() {
+  if (playing) return;
+  const v = view(), nw = Math.floor(v.d / 5), w = hoverW != null && hoverW <= nw ? hoverW : null;
+  if (w == null) { lastBoard = ''; renderBoard(v); $('#wk').textContent = 'Week ' + (v.d ? Math.ceil(v.d / 5) : 0) + ' of ' + WEEKS; return; }
+  renderBoard({ d: w * 5 }, true);
+  $('#wk').textContent = 'Week ' + w + ' of ' + WEEKS;
+}
+{
+  const svg = $('#yearsvg');
+  const vw = () => Math.floor(view().d / 5);
+  const show = () => { renderYear(view()); scrub(); };
+  const at = e => { const r = svg.getBoundingClientRect(), k = svg._m; if (!k) return null; const w = Math.floor((e.clientX - r.left - k.m.l) / k.pw * WEEKS) + 1; return w >= 1 && w <= vw() ? w : null; };
+  svg.addEventListener('pointermove', e => { const w = at(e); if (w !== hoverW) { hoverW = w; show(); } });
+  svg.addEventListener('pointerleave', () => { hoverW = null; show(); });
+  svg.addEventListener('focus', () => { const n = vw(); hoverW = n ? n : null; show(); });
+  svg.addEventListener('blur', () => { hoverW = null; show(); });
+  svg.addEventListener('keydown', e => {
+    const n = vw(); if (!n) return;
+    let h = hoverW == null ? n : hoverW;
+    if (e.key === 'ArrowLeft') h--; else if (e.key === 'ArrowRight') h++; else if (e.key === 'PageDown') h += 4; else if (e.key === 'PageUp') h -= 4;
+    else if (e.key === 'Home') h = 1; else if (e.key === 'End') h = n;
+    else if (e.key === 'Escape') { hoverW = null; show(); return; } else return;
+    e.preventDefault(); hoverW = Math.max(1, Math.min(n, h)); show();
+  });
+}
+let lastEv = '';
+function renderEvents(v) {
+  const ev = EV.filter(e => e.d <= v.d);
+  const h = ev.map(e => '<li' + (e.k === 'clear' ? ' class="good"' : '') + '><b>Week ' + e.w + ':</b>' + esc(e.t) + '</li>').join('') ||
+    '<li class="quiet">' + (bi < 0 ? 'Press Play to start the year.' : finished ? 'Nothing unusual this year.' : 'Nothing unusual yet.') + '</li>';
+  if (h === lastEv) return;
+  lastEv = h;
+  $('#events').innerHTML = h;
+}
+
+// ---------- charts below ----------
+function columns() {
+  const cn = norm(R.set), seed = seedNow();
+  const cols = COLS.map(([n, k, s]) => { const r = runOf(Object.assign({}, s, { seed })); return [n, k, r, norm(r.set) === cn]; });
+  if (!cols.some(c => c[3])) cols.push(['Your year', 'your settings', R, true]);
+  return cols;
+}
+let lastMatrix = '';
+function matrix() {
+  const cols = columns(), sig = JSON.stringify(cols.map(c => [c[0], norm(c[2].set), c[3]]));
+  if (sig === lastMatrix) return; lastMatrix = sig;
+  let h = '<thead><tr><th scope="col">The year</th>' + cols.map(c => '<th scope="col"' + (c[3] ? ' class="cur"' : '') + '>' + esc(c[0]) + '<span class="k">' + esc(c[1]) + '</span></th>').join('') + '</tr></thead><tbody>';
+  const row = (name, k, f) => '<tr><th scope="row">' + name + (k ? '<span class="k">' + k + '</span>' : '') + '</th>' + cols.map(c => '<td' + (c[3] ? ' class="cur"' : '') + '>' + f(c[2]) + '</td>').join('') + '</tr>';
+  h += row('Booked', 'share of the week', r => pc(r.set.booked) + '%');
+  h += row('Finished', 'changes in the year', r => String(r.finished));
+  h += row('Within two weeks', 'of the ask', r => String(r.within));
+  h += row('Wait to start', 'average days', r => f1(r.wait));
+  h += row('Whys skipped', 'share of changes', r => pc(r.skipShare) + '%');
+  h += row('Came back', 'after a skipped why', r => r.cameBack + ' (' + r.cameBackSkip + ')');
+  h += row('Waiting in December', 'at the end of the year', r => String(r.waitingEnd));
+  h += row('How busy', 'share of the week on changes', r => pc(r.busy) + '%');
+  $('#matrix').innerHTML = h + '</tbody>';
+}
+
+// the curves: ten years at every booking, worked out a little at a time so the page stays smooth
+const curves = new Map(), jobs = [];
+let jobsOn = false;
+const ckey = s => { const o = full(s); return JSON.stringify([o.ai, o.why, !!o.tests]); };
+function curveOf(s) {
+  const k = ckey(s);
+  if (curves.has(k)) return curves.get(k);
+  if (!jobs.some(j => j.k === k)) { jobs.push({ k, s: full(s), i: 0, acc: [] }); if (!jobsOn) { jobsOn = true; setTimeout(work, 30); } }
+  return null;
+}
+function work() {
+  const t0 = performance.now();
+  while (jobs.length && performance.now() - t0 < 5) {
+    const j = jobs[0], bk = X.BOOKINGS[Math.floor(j.i / YEARS.length)], seed = YEARS[j.i % YEARS.length];
+    const r = runOf(Object.assign({}, j.s, { booked: bk, seed }));
+    j.acc.push(r); j.i++;
+    if (j.i === X.BOOKINGS.length * YEARS.length) {
+      const pts = X.BOOKINGS.map((b, bi2) => {
+        const rs = j.acc.slice(bi2 * YEARS.length, (bi2 + 1) * YEARS.length), o = { booked: b };
+        [['wait', 'wait'], ['finished', 'finished'], ['within', 'within'], ['skip', 'skipShare'], ['back', 'cameBack']].forEach(([n, key]) => {
+          const a = rs.map(r2 => r2[key]).sort((p, q) => p - q);
+          o[n] = a.reduce((p, q) => p + q, 0) / a.length; o[n + 'Lo'] = a[0]; o[n + 'Hi'] = a[a.length - 1];
+        });
+        return o;
+      });
+      curves.set(j.k, pts); jobs.shift(); lastCurve = ''; curveChart();
+    }
+  }
+  if (jobs.length) setTimeout(work, playing ? 40 : 16); else jobsOn = false;
+}
+let hoverB = null, lastCurve = '';
+function curveChart(force) {
+  const fig = $('#ch-curve'), svg = $('svg', fig), tip = $('.tip', fig);
+  const W = svg.clientWidth || 600, nar = W < 560, H = nar ? 380 : 400;
+  const s = setNow(), g = ghostOf(), gs = G ? G.set : null;
+  const C = curveOf(s), GC = gs && ckey(gs) !== ckey(s) ? curveOf(gs) : null;
+  const sig = JSON.stringify([ckey(s), s.booked, gs ? ckey(gs) + gs.booked : '', !!C, !!GC, W, hoverB]);
+  if (!force && sig === lastCurve) return; lastCurve = sig;
+  svg.style.height = H + 'px';
+  $('#cghostkey').hidden = !G;
+  if (G) { $('#cghostname').textContent = GC ? g[3] || g[1] : g[1]; $('#cghostkey i').className = GC ? 'k-gh' : 'k-gm'; }
+  if (!C) { svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.innerHTML = '<text class="busyt" x="' + (W / 2) + '" y="' + (H / 2) + '" text-anchor="middle">Running ten years at every booking…</text>'; tip.hidden = true; svg._m = null; return; }
+  const m = { l: 40, r: nar ? 78 : 126, t: 30, b: 34 }, pw = W - m.l - m.r, inner = H - m.t - m.b, gap = 30;
+  const p1 = [m.t, m.t + inner * 0.52], p2 = [p1[1] + gap, H - m.b];
+  const all = C.concat(GC || []);
+  const wtop = Math.max(...all.map(p => p.waitHi)), wq = wtop <= 10 ? 2 : wtop <= 20 ? 5 : 10, wmax = Math.max(4, Math.ceil(wtop / wq) * wq);
+  const fmax = Math.max(100, Math.ceil(Math.max(...C.map(p => p.finished)) / 100) * 100);
+  const bx = b => m.l + (b - 0.5) / 0.5 * pw, yw = v => p1[1] - v / wmax * (p1[1] - p1[0]), yf = v => p2[1] - v / fmax * (p2[1] - p2[0]);
+  const line = (pts, f, k) => pts.map((p, i) => (i ? 'L' : 'M') + bx(p.booked).toFixed(1) + ' ' + f(p[k]).toFixed(1)).join('');
+  let h = '';
+  const wstep = wmax <= 10 ? 2 : wmax <= 20 ? 5 : 10;
+  for (let t = 0; t <= wmax; t += wstep) h += '<line class="grid-l" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + yw(t).toFixed(1) + '" y2="' + yw(t).toFixed(1) + '"/><text class="tick" x="' + (m.l - 6) + '" y="' + (yw(t) + 4).toFixed(1) + '" text-anchor="end">' + t + '</text>';
+  for (let t = 0; t <= fmax; t += 100) h += '<line class="grid-l" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + yf(t).toFixed(1) + '" y2="' + yf(t).toFixed(1) + '"/><text class="tick" x="' + (m.l - 6) + '" y="' + (yf(t) + 4).toFixed(1) + '" text-anchor="end">' + t + '</text>';
+  for (let b = 0.5; b <= 1.0001; b += 0.1) h += '<text class="tick" x="' + bx(b).toFixed(1) + '" y="' + (H - 14) + '" text-anchor="middle">' + pc(b) + '%</text>';
+  h += '<text class="tick" x="' + (W - m.r) + '" y="' + (H) + '" text-anchor="end">of the week booked</text>';
+  h += '<text class="lab2 halo" x="' + (m.l + 6) + '" y="' + (p1[0] + 4) + '">Average wait to start, days</text>';
+  h += '<text class="lab2 halo" x="' + (m.l + 6) + '" y="' + (p2[0] - 8) + '">Changes in a year</text>';
+  // the band from the best year to the worst, then the average
+  h += '<path class="cband" d="' + C.map((p, i) => (i ? 'L' : 'M') + bx(p.booked).toFixed(1) + ' ' + yw(p.waitHi).toFixed(1)).join('') + C.slice().reverse().map(p => 'L' + bx(p.booked).toFixed(1) + ' ' + yw(p.waitLo).toFixed(1)).join('') + 'Z"/>';
+  if (GC) h += '<path class="ghost" d="' + line(GC, yw, 'wait') + '"/>';
+  h += '<path class="cwait" d="' + line(C, yw, 'wait') + '"/>';
+  h += '<path class="cfin" d="' + line(C, yf, 'finished') + '"/><path class="cin" d="' + line(C, yf, 'within') + '"/>';
+  // the current booking, and the one before it
+  const at = (pts, b) => pts.find(p => Math.abs(p.booked - b) < 1e-6);
+  const cp = at(C, s.booked);
+  if (G) {
+    const gp = at(GC || C, gs.booked);
+    if (gp && (GC || Math.abs(gs.booked - s.booked) > 1e-6)) h += '<circle class="gmark" cx="' + bx(gs.booked).toFixed(1) + '" cy="' + yw(gp.wait).toFixed(1) + '" r="5"/>';
+  }
+  if (cp) {
+    const cx = bx(s.booked).toFixed(1);
+    h += '<line class="cur-l" x1="' + cx + '" x2="' + cx + '" y1="' + (m.t - 14) + '" y2="' + p2[1] + '"/><text class="cur-t halo" x="' + cx + '" y="' + (m.t - 18) + '" text-anchor="' + (s.booked > 0.9 ? 'end' : 'middle') + '">Booked ' + pc(s.booked) + '%</text>';
+    h += '<circle class="cmark w" cx="' + cx + '" cy="' + yw(cp.wait).toFixed(1) + '" r="5.5"/><circle class="cmark f" cx="' + cx + '" cy="' + yf(cp.finished).toFixed(1) + '" r="5.5"/><circle class="cmark i" cx="' + cx + '" cy="' + yf(cp.within).toFixed(1) + '" r="5.5"/>';
+  }
+  // names at the right end
+  const last = C[C.length - 1], lx = W - m.r + 8, labs = [];
+  labs.push({ y: yf(last.finished), t: 'Finished', c: 'lab' });
+  labs.push({ y: yf(last.within), t: nar ? 'In 2 weeks' : 'Within two weeks', c: 'lab' });
+  labs.sort((a, b) => a.y - b.y);
+  if (labs[1].y - labs[0].y < 15) labs[1].y = labs[0].y + 15;
+  labs.forEach(l => { h += '<text class="' + l.c + '" x="' + lx + '" y="' + (l.y + 4).toFixed(1) + '">' + l.t + '</text>'; });
+  const wl = [{ y: yw(last.wait), t: (nar ? '' : 'Average ') + f1(last.wait) + ' days', c: 'lab' }];
+  if (GC) wl.push({ y: yw(GC[GC.length - 1].wait), t: g[2] + ' ' + f1(GC[GC.length - 1].wait), c: 'lab2' });
+  wl.sort((a, b) => a.y - b.y);
+  if (wl.length > 1 && wl[1].y - wl[0].y < 15) wl[1].y = wl[0].y + 15;
+  wl.forEach(l => { h += '<text class="' + l.c + '" x="' + lx + '" y="' + (Math.min(p1[1] - 4, Math.max(p1[0] + 10, l.y)) + 4).toFixed(1) + '">' + esc(l.t) + '</text>'; });
+  if (hoverB != null) h += '<line class="xh" x1="' + bx(X.BOOKINGS[hoverB]).toFixed(1) + '" x2="' + bx(X.BOOKINGS[hoverB]).toFixed(1) + '" y1="' + m.t + '" y2="' + p2[1] + '"/>';
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.innerHTML = h;
+  svg._m = { m, pw };
+  svg.setAttribute('aria-label', 'Average wait to start, changes finished and changes finished within two weeks, for every booking from 50% to 100% of the week, averaged over ten years. ' + (cp ? 'At ' + pc(s.booked) + '%: work waits ' + f1(cp.wait) + ' days on average, ' + r0(cp.finished) + ' changes finished, ' + r0(cp.within) + ' within two weeks. ' : '') + 'At 100%: ' + f1(last.wait) + ' days, ' + r0(last.finished) + ' finished, ' + r0(last.within) + ' within two weeks. Use the arrow keys to read each booking.');
+  if (hoverB != null) {
+    const p = C[hoverB], b = X.BOOKINGS[hoverB];
+    let t = '<div><b>Booked ' + pc(b) + '%</b> · ten years</div><div><i class="wl"></i>Wait to start: ' + f1(p.wait) + ' days (' + f1(p.waitLo) + ' to ' + f1(p.waitHi) + ')</div><div><i class="fin"></i>' + r0(p.finished) + ' finished</div><div><i class="in2"></i>' + r0(p.within) + ' within two weeks</div><div>Whys skipped: ' + pc(p.skip) + '%</div>';
+    if (GC) t += '<div><i class="dash"></i>' + esc(g[3] || g[1]) + ': ' + f1(GC[hoverB].wait) + ' days, ' + r0(GC[hoverB].within) + ' within two weeks</div>';
+    tip.hidden = false; tip.innerHTML = t;
+    const tw = tip.offsetWidth, px = bx(b);
+    tip.style.left = Math.max(0, Math.min(W - tw, px + (px > W / 2 ? -tw - 14 : 14))) + 'px';
+    tip.style.top = (m.t + 6) + 'px';
+  } else tip.hidden = true;
+}
+{
+  const svg = $('#ch-curve svg'), n = X.BOOKINGS.length;
+  const at = e => { const r = svg.getBoundingClientRect(), k = svg._m; if (!k) return null; const f = (e.clientX - r.left - k.m.l) / k.pw; const i = Math.round(f * (n - 1)); return i >= 0 && i < n && f > -0.05 && f < 1.05 ? i : null; };
+  svg.addEventListener('pointermove', e => { const i = at(e); if (i !== hoverB) { hoverB = i; curveChart(); } });
+  svg.addEventListener('pointerleave', () => { hoverB = null; curveChart(); });
+  svg.addEventListener('focus', () => { const s = setNow(); hoverB = X.BOOKINGS.findIndex(b => Math.abs(b - s.booked) < 1e-6); if (hoverB < 0) hoverB = n - 1; curveChart(); });
+  svg.addEventListener('blur', () => { hoverB = null; curveChart(); });
+  svg.addEventListener('keydown', e => {
+    let h = hoverB == null ? n - 1 : hoverB;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') h--; else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') h++;
+    else if (e.key === 'Home') h = 0; else if (e.key === 'End') h = n - 1;
+    else if (e.key === 'Escape') { hoverB = null; curveChart(); return; } else return;
+    e.preventDefault(); hoverB = Math.max(0, Math.min(n - 1, h)); curveChart();
+  });
+}
+
+// where the time went: new changes, the why, rework and open time
+let hoverBar = null, lastTime = '';
+function timeChart(force) {
+  const fig = $('#ch-time'), svg = $('svg', fig), tip = $('.tip', fig), cols = columns();
+  const W = svg.clientWidth || 600, side = W >= 640, rowH = side ? 40 : 54;
+  const sig = JSON.stringify(cols.map(c => [c[0], norm(c[2].set), c[3]])) + W + ':' + hoverBar;
+  if (!force && sig === lastTime) return; lastTime = sig;
+  const lw = side ? 170 : 0, m = { l: lw + 8, r: side ? 120 : 16, t: 8, b: 30 }, H = m.t + cols.length * rowH + m.b, pw = W - m.l - m.r;
+  const x = v => m.l + v * pw;
+  let g = '';
+  for (let t = 0; t <= 1.0001; t += 0.25) g += '<line class="grid-l" x1="' + x(t).toFixed(1) + '" x2="' + x(t).toFixed(1) + '" y1="' + m.t + '" y2="' + (H - m.b) + '"/><text class="tick" x="' + x(t).toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle">' + pc(t) + '%</text>';
+  const seg = (xa, xb, y, h, cls, first, lastSeg) => {
+    if (xb - xa < 0.5) return '';
+    const r = Math.min(4, (xb - xa) / 2), rl = first ? r : 0, rr = lastSeg ? r : 0;
+    return '<path class="' + cls + '" d="M' + (xa + rl).toFixed(1) + ' ' + y + 'H' + (xb - rr).toFixed(1) + (rr ? 'Q' + xb.toFixed(1) + ' ' + y + ' ' + xb.toFixed(1) + ' ' + (y + rr) : '') + 'V' + (y + h - rr) + (rr ? 'Q' + xb.toFixed(1) + ' ' + (y + h) + ' ' + (xb - rr).toFixed(1) + ' ' + (y + h) : '') + 'H' + (xa + rl).toFixed(1) + (rl ? 'Q' + xa.toFixed(1) + ' ' + (y + h) + ' ' + xa.toFixed(1) + ' ' + (y + h - rl) : '') + 'V' + (y + rl) + (rl ? 'Q' + xa.toFixed(1) + ' ' + y + ' ' + (xa + rl).toFixed(1) + ' ' + y : '') + 'Z"/>';
+  };
+  cols.forEach((c, i) => {
+    const y = m.t + i * rowH, by = side ? y + 11 : y + 24, bh = 16, t = c[2].time, tot = t.all;
+    g += '<text class="barl" x="' + (side ? lw : 0) + '" y="' + (side ? by + 13 : y + 16) + '"' + (side ? ' text-anchor="end"' : '') + (c[3] ? ' style="font-weight:900"' : '') + '>' + esc(c[0]) + '</text>';
+    const parts = [['snew', t.work], ['swhy', t.why], ['sback', t.rework], ['sopen', t.open]].filter(p => p[1] / tot * pw >= 0.5);
+    let a = 0;
+    parts.forEach((p, k) => {
+      const xa = x(a / tot) + (k ? 1 : 0), xb = x((a + p[1]) / tot) - (k < parts.length - 1 ? 1 : 0);
+      g += seg(xa, xb, by, bh, p[0], k === 0, k === parts.length - 1);
+      a += p[1];
+    });
+    g += side ? '<text class="barv" x="' + (W - m.r + 8) + '" y="' + (by + 13) + '">' + pc(t.rework / tot) + '% rework</text>'
+      : '<text class="barv" x="' + (m.l + pw) + '" y="' + (y + 16) + '" text-anchor="end">' + pc(t.rework / tot) + '% rework</text>';
+    if (hoverBar === i || c[3]) g += '<rect x="' + (m.l - 4) + '" y="' + (by - 4) + '" width="' + (pw + 8) + '" height="' + (bh + 8) + '" rx="6" fill="none" stroke="' + (c[3] ? 'var(--brand)' : 'var(--ink2)') + '" stroke-width="1.5"/>';
+  });
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.style.height = H + 'px'; svg.innerHTML = g;
+  const sh = t => pc(t.work / t.all) + '% new changes, ' + pc(t.why / t.all) + '% asking why, ' + pc(t.rework / t.all) + '% rework, ' + pc(t.open / t.all) + '% open time';
+  svg.setAttribute('aria-label', 'Where the team’s working year went. ' + cols.map(c => c[0] + ': ' + sh(c[2].time)).join('. ') + '. Use the arrow keys to read each row.');
+  if (hoverBar != null && cols[hoverBar]) {
+    const c = cols[hoverBar], t = c[2].time, d = v => r0(v) + ' person-days (' + pc(v / t.all) + '%)';
+    tip.hidden = false;
+    tip.innerHTML = '<div><b>' + esc(c[0]) + '</b></div><div><i class="nw"></i>New changes: ' + d(t.work) + '</div><div><i class="wy"></i>Asking why: ' + d(t.why) + '</div><div><i class="bk"></i>Rework: ' + d(t.rework) + '</div><div><i class="op"></i>Open time: ' + d(t.open) + '</div>';
+    tip.style.left = Math.max(0, Math.min(W - tip.offsetWidth, x(0.5) - tip.offsetWidth / 2)) + 'px';
+    tip.style.top = (m.t + hoverBar * rowH + (side ? 34 : 46)) + 'px';
+  } else tip.hidden = true;
+  svg._m = { m, rowH, n: cols.length };
+}
+{
+  const svg = $('#ch-time svg');
+  const at = e => { const r = svg.getBoundingClientRect(), k = svg._m; if (!k) return null; const i = Math.floor((e.clientY - r.top - k.m.t) / k.rowH); return i >= 0 && i < k.n ? i : null; };
+  svg.addEventListener('pointermove', e => { const i = at(e); if (i !== hoverBar) { hoverBar = i; timeChart(); } });
+  svg.addEventListener('pointerleave', () => { hoverBar = null; timeChart(); });
+  svg.addEventListener('focus', () => { hoverBar = 0; timeChart(); });
+  svg.addEventListener('blur', () => { hoverBar = null; timeChart(); });
+  svg.addEventListener('keydown', e => {
+    const n = svg._m ? svg._m.n : 0; let h = hoverBar == null ? 0 : hoverBar;
+    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') h--; else if (e.key === 'ArrowDown' || e.key === 'ArrowRight') h++;
+    else if (e.key === 'Home') h = 0; else if (e.key === 'End') h = n - 1;
+    else if (e.key === 'Escape') { hoverBar = null; timeChart(); return; } else return;
+    e.preventDefault(); hoverBar = Math.max(0, Math.min(n - 1, h)); timeChart();
+  });
+}
+function table() {
+  const rows = [];
+  for (let w = 4; w <= WEEKS; w += 4) { const p = R.days[w * 5 - 1], c = p.cum; rows.push('<tr><td>' + w + '</td><td>' + c.asked + '</td><td>' + c.finished + '</td><td>' + c.within + '</td><td>' + p.waiting + '</td><td>' + c.skips + '</td><td>' + c.back + '</td></tr>'); }
+  $('#table tbody').innerHTML = rows.join('');
+}
+$('#tablewrap').addEventListener('toggle', () => { if ($('#tablewrap').open) table(); });
+
+// ---------- resize and start ----------
+let lastW = '';
+new ResizeObserver(() => { const w = $('#yearsvg').clientWidth + ':' + innerWidth; if (w === lastW) return; lastW = w; lastBoard = ''; renderBoard(view()); renderYear(view()); }).observe($('#sim'));
+new ResizeObserver(() => { curveChart(true); timeChart(true); }).observe($('#charts'));
+RM.addEventListener('change', renderButtons);
+goto(0, false);
+[S.before, S.ai90, S.keep].forEach(s => curveOf(s));
+if (RM.matches) toEnd();
+else if (!narrow()) setTimeout(() => { if (!playing && cur === 0 && !finished && bi < 0 && inView($('#year'), 0.5)) play(); }, 900);
+}
+
+</script>
+</body>
+</html>

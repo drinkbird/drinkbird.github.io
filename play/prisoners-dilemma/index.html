@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help or hoard, a playable essay on trust between teams</title>
+<meta name="claude:search" content="A playable essay about the prisoner&#39;s dilemma between engineering teams. Eight teams ask each other for help for two years while a quarterly review ranks them. You choose what the review counts, whether teams remember how they were treated (tit for tat), whether every answer is visible (reputation), how often a reorg makes everyone strangers, and whether your team always helps. Charts show asks helped, time lost waiting and your team&#39;s rank.">
+<meta name="description" content="Eight teams ask each other for help for two years. Change what the review counts, how long teams stay together and who can see the answers, and watch what the teams learn.">
+<link rel="canonical" href="https://blog.drinkbird.com/play/prisoners-dilemma/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DrinkBird">
+<meta property="og:title" content="Help or hoard, a playable essay">
+<meta property="og:description" content="Eight teams ask each other for help for two years. Change what the review counts, how long teams stay together and who can see the answers, and watch what the teams learn.">
+<meta property="og:url" content="https://blog.drinkbird.com/play/prisoners-dilemma/">
+<meta property="og:image" content="https://blog.drinkbird.com/play/prisoners-dilemma/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Every team’s last answer to every other team after two years, twice. When the review counts only each team’s own roadmap, most answers are no. When every answer is visible, most are yes.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;800;900&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16120e);--paper:light-dark(#fbf6ee,#1f1a14);--line:light-dark(#e6dccd,#3a3027);
+--ink:light-dark(#2b2118,#f3ece2);--ink2:light-dark(#6b5d50,#b9ab9b);--head:light-dark(#3f2808,#ffe3c7);
+--blue:light-dark(#0078d7,#3d8fe0);--orange:light-dark(#c8640f,#e88a3c);--brand:light-dark(#e67e22,#f0954a);
+--green:light-dark(#2f8a4c,#3fa865);--red:light-dark(#d6342c,#e5534b);--bar:light-dark(#0078d7,#0f3157);
+--btn:light-dark(#d9711c,#e67e22);--btnh:light-dark(#8b5220,#f0954a);--chip:light-dark(#f4ece0,#2a231b);--focus:light-dark(#0078d7,#7cc0ff);
+--road:light-dark(#257de0,#338ced);--help:light-dark(#00b894,#00a888);--no:light-dark(#f47230,#e76624);--full:light-dark(#9b8c7c,#7d6f61)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Nunito Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+h1,h2,h3{color:var(--head);line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5.2vw,50px);font-weight:900;line-height:1.05;letter-spacing:-.01em}
+h2{font-size:clamp(23px,2.6vw,30px);font-weight:900}
+h3{font-size:19px;font-weight:800}
+p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.band{padding-block:clamp(26px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-60px;background:var(--head);color:var(--bg);padding:10px 14px;z-index:9;font-weight:800}
+.skip:focus{top:8px}
+.top{background:var(--bar);color:#fff;padding:12px max(5vw,16px)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.top a{color:#fff;text-decoration:none;font-weight:800}
+.top a:hover{text-decoration:underline}
+.brand{font-size:20px;font-weight:900!important}
+.hero{padding-bottom:12px}
+.hero .wrap{display:grid;gap:10px}
+.kick{color:var(--orange);font-weight:800}
+.lede{font-size:clamp(18px,2vw,21px);max-width:62ch}
+.by{color:var(--ink2);font-size:15px}
+.stage{padding-top:14px}
+.grid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);grid-template-areas:"story" "left"}
+@media(min-width:980px){.grid{grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"left story";align-items:start}.story{position:sticky;top:12px}}
+.left{grid-area:left;display:grid;gap:18px}
+@media(max-width:979px){#tiles{order:3}.nav2{order:4}}
+.panel{background:var(--paper);border-radius:14px;padding:14px;display:grid;gap:12px;align-content:start}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:4px 12px;flex-wrap:wrap;font-weight:800;color:var(--ink2);font-size:14.5px}
+.phead b{color:var(--ink);font-size:16px}
+.wk{font-variant-numeric:tabular-nums}
+/* the org */
+.orgrow{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));align-items:start}
+.ringwrap{background:var(--bg);border-radius:10px;padding:6px;position:relative}
+#ring{display:block;width:100%;height:auto;overflow:visible}
+.chord{fill:none;stroke-linecap:round}
+.chord.y{stroke:var(--help);stroke-width:2.5}
+.chord.n{stroke:var(--no);stroke-width:2.5;stroke-dasharray:6 4}
+.chord.f{stroke:var(--full);stroke-width:1.75;stroke-dasharray:1.5 4}
+.pill{fill:var(--paper);stroke:var(--line);stroke-width:1.5}
+.pill.you{stroke:var(--head);stroke-width:3}
+.pill.hov{stroke:var(--focus);stroke-width:3}
+.pname{fill:var(--ink);font-size:13px;font-weight:900}
+.psub{fill:var(--ink2);font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.rk{fill:var(--head)}.rkt{fill:var(--bg);font-size:11px;font-weight:900}
+.rk.last{fill:var(--red)}
+.ringtip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.12);border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.45;width:max-content;max-width:min(330px,calc(100% - 4px));z-index:3}
+.ringtip b{font-size:15px}
+.who{background:var(--bg);border-radius:10px;padding:10px 10px 12px;display:grid;gap:8px;position:relative}
+.whohead{display:flex;justify-content:space-between;align-items:baseline;gap:2px 10px;flex-wrap:wrap;font-size:13.5px;color:var(--ink2);font-weight:700}
+.whohead b{color:var(--ink);font-size:15px;font-weight:900}
+.mx{display:grid;grid-template-columns:72px repeat(8,minmax(0,1fr));gap:3px;align-items:center}
+.mx.rec{grid-template-columns:72px repeat(8,minmax(0,1fr)) 62px}
+.mx span{font-size:12px;font-weight:800;color:var(--ink2);text-align:center;line-height:1.1}
+.mx .rn{text-align:left;color:var(--ink);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mx .rn.you{color:var(--head);font-weight:900}
+.mx .ch.you{color:var(--head);text-decoration:underline;text-underline-offset:3px}
+.mx i{height:22px;border-radius:4px;background:var(--paper);display:grid;place-items:center;font-style:normal;font-weight:900;font-size:13px;line-height:1;color:var(--bg)}
+.mx i.me{background:none}
+.mx i.y{background:var(--help)}.mx i.y::after{content:'✓'}
+.mx i.n{background:var(--no)}.mx i.n::after{content:'×';font-size:16px}
+.mx i.hov{outline:3px solid var(--focus);outline-offset:1px}
+.mx .recs{display:flex;gap:1.5px;justify-content:flex-end;align-items:center}
+.mx .recs em{width:5px;height:14px;border-radius:1.5px;background:var(--help)}
+.mx .recs em.u{background:var(--no)}
+.mx .recs em.e{background:var(--line)}
+.mx .recs.poor{outline:2px solid var(--no);outline-offset:2px;border-radius:2px}
+.whonote{font-size:12.5px;color:var(--ink2);line-height:1.4}
+.split{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13.5px;color:var(--ink2);font-weight:700}
+.split b{color:var(--ink)}
+.bkey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--ink2);font-weight:700;align-items:center}
+.bkey i{display:inline-grid;place-items:center;vertical-align:-2px;margin-right:6px;width:14px;height:14px;border-radius:3px;font-style:normal;font-size:11px;font-weight:900;color:var(--bg)}
+.bkey .k-ly{width:18px;height:0;border-radius:0;border-top:2.5px solid var(--help);vertical-align:3px}
+.bkey .k-ln{width:18px;height:0;border-radius:0;border-top:2.5px dashed var(--no);vertical-align:3px}
+.bkey .k-lf{width:18px;height:0;border-radius:0;border-top:2px dotted var(--full);vertical-align:3px}
+.bkey .k-you{width:18px;height:12px;border-radius:6px;border:3px solid var(--head);vertical-align:-1px}
+.bkey .k-y{background:var(--help)}.bkey .k-y::after{content:'✓'}
+.bkey .k-n{background:var(--no)}.bkey .k-n::after{content:'×';font-size:13px}
+.bkey .k-rk{border-radius:50%;background:var(--head)}
+.bkey .k-pct{color:var(--ink);font-size:12px;margin-right:4px}
+/* the two years */
+.plot{position:relative}
+.plot svg{display:block;width:100%;overflow:visible}
+.plot svg:focus-visible{outline-offset:4px}
+#yearsvg{height:340px}
+.grid-l{stroke:var(--line);stroke-width:1}
+.qline{stroke:var(--line);stroke-width:1;stroke-dasharray:2 4}
+.yline{stroke:var(--ink2);stroke-width:1;stroke-dasharray:3 3}
+.rline{stroke:var(--orange);stroke-width:1.5;stroke-dasharray:2 3}
+.rlab{fill:var(--orange);font-size:11.5px;font-weight:800}
+.tick{fill:var(--ink2);font-size:12.5px;font-variant-numeric:tabular-nums}
+.qlab{fill:var(--ink2);font-size:12.5px;font-weight:800}
+.ghost{fill:none;stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:6 4}
+.by-y{fill:var(--help)}.by-y.part{opacity:.5}.by-n{fill:var(--no)}.sr2{fill:var(--road)}
+.lostl{fill:none;stroke:var(--no);stroke-width:2.5;stroke-linejoin:round}.losta{fill:var(--no);opacity:.16}
+.rankl{fill:none;stroke:var(--head);stroke-width:2;stroke-linejoin:round}
+.rankd{fill:var(--head);stroke:var(--paper);stroke-width:2}
+.sep{stroke:var(--ink2);stroke-width:1}
+.lab{fill:var(--ink);font-size:13px;font-weight:800}
+.lab2{fill:var(--ink2);font-size:12.5px;font-weight:800}
+.halo{paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.chart .halo{stroke:var(--bg)}
+.dot{fill:var(--help);stroke:var(--paper);stroke-width:2}.dot.n{fill:var(--no)}
+.xh{stroke:var(--ink2);stroke-width:1}
+.hl{fill:var(--ink);opacity:.07}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--bg);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.12);border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.45;white-space:nowrap;z-index:2}
+.tip b{font-size:15px}
+.tip i,.ringtip i,.mxtip i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tip i.y,.ringtip i.y,.mxtip i.y{background:var(--help)}.tip i.n,.ringtip i.n,.mxtip i.n{background:var(--no)}.tip i.r{background:var(--road)}.tip i.k{background:var(--head);border-radius:50%}
+.tip i.dash{height:0;width:14px;border-radius:0;border-top:2px dashed var(--ink2);vertical-align:3px}
+.tip i.hl1{height:0;width:14px;border-radius:0;border-top:3px solid var(--ink);vertical-align:3px}
+.tip i.hl2{height:0;width:14px;border-radius:0;border-top:3px solid var(--ink2);vertical-align:3px}
+.mxtip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.12);border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.45;width:max-content;max-width:min(330px,calc(100% - 4px));z-index:3}
+.mxtip b{font-size:15px}
+.ckey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--ink2);font-weight:700}
+.ckey i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;border-radius:3px}
+.ckey .k-y{background:var(--help)}.ckey .k-n{background:var(--no)}.ckey .k-r{background:var(--road)}.ckey .k-rk{background:var(--head);border-radius:50%}
+.ckey .k-gh{width:16px;height:0;border-radius:0;border-top:2px dashed var(--ink2);vertical-align:3px}
+.ckey .k-l1{width:16px;height:0;border-radius:0;border-top:3px solid var(--ink);vertical-align:3px}
+.ckey .k-l2{width:16px;height:0;border-radius:0;border-top:3px solid var(--ink2);vertical-align:3px}
+.ckey .k-band{width:16px;background:var(--ink2);opacity:.3;border-radius:2px}
+.ckey .k-ro{width:0;height:12px;border-radius:0;border-left:2px dashed var(--orange);vertical-align:-1px}
+.ckey .pt{color:var(--orange);font-weight:800}
+.ticker{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;min-height:28px;align-items:center}
+.ticker li{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.ticker li b{color:var(--orange);margin-right:4px}
+.ticker li.good b{color:var(--green)}
+.ticker .quiet{background:none;border:0;padding:0;color:var(--ink2)}
+/* tiles and story */
+.story{grid-area:story;background:var(--paper);border-radius:14px;padding:18px;display:grid;gap:12px;align-content:start}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media(max-width:700px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.tile{border-top:3px solid var(--line);padding-top:8px;display:grid;gap:2px;grid-template-rows:1fr auto auto}
+.tile span{align-self:start}
+.tile span{font-size:14px;color:var(--ink2);font-weight:700;line-height:1.3}
+.tile b{font-size:clamp(26px,2.6vw,34px);font-weight:900;line-height:1.05;color:var(--ink)}
+.tile b small{font-size:.5em;color:var(--ink2);font-weight:800}
+.tile small{font-size:13px;color:var(--ink2)}
+.tile small.up{color:var(--green)}.tile small.down{color:var(--red)}
+.count{font-weight:800;color:var(--orange);font-size:15px;display:flex;justify-content:space-between;gap:8px}
+.count span:last-child{color:var(--ink2);font-weight:700}
+.step{display:grid;gap:10px}
+.step p{font-size:16.5px}
+.watch{color:var(--ink2)}
+.watch b{color:var(--ink)}
+.result{background:var(--bg);border-radius:10px;padding:12px 14px;font-weight:700;border-left:4px solid var(--brand)}
+.nav{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-weight:800;cursor:pointer;font-size:15px;line-height:1.25}
+.btn:hover{border-color:var(--ink2)}
+.btn.primary{background:var(--btn);border-color:var(--btn);color:#fff}
+.btn.primary:hover{background:var(--btnh);border-color:var(--btnh)}
+.btn[disabled]{opacity:.45;cursor:default}
+.btn.glow{box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 35%,transparent)}
+.prog{height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--brand)}
+.dots{display:flex;gap:6px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.dots button{min-width:44px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-weight:800;cursor:pointer;font-size:15px}
+.dots button[aria-current=step]{background:var(--head);color:var(--bg);border-color:var(--head)}
+.dots button.done{border-color:var(--brand)}
+.nav2{display:flex;justify-content:flex-end}
+@media(min-width:980px){.nav2{display:none}}
+.speed{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--ink2);font-weight:700}
+.seg{display:flex;flex-wrap:nowrap;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.speed .seg{display:inline-flex}
+.speed .seg button{min-height:36px;min-width:44px}
+.seg button{flex:1 1 auto;border:0;background:transparent;min-height:44px;min-width:44px;padding:6px 6px;font-weight:800;cursor:pointer;font-size:14.5px;color:var(--ink);line-height:1.2}
+.seg button+button{border-left:2px solid var(--line)}
+.seg button[aria-checked=true]{background:var(--head);color:var(--bg)}
+.seg button[disabled]{cursor:default}
+.settings{border-top:3px solid var(--line);padding-top:16px;margin-top:24px;display:grid;gap:14px}
+.sethead{display:flex;justify-content:space-between;align-items:baseline;gap:10px 20px;flex-wrap:wrap}
+.sethead p{color:var(--ink2);font-size:15px}
+.linkbtn{background:none;border:0;padding:0;color:var(--blue);text-decoration:underline;cursor:pointer;font-weight:700;min-height:24px}
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
+.set{background:var(--paper);border-radius:12px;padding:12px 14px;display:grid;gap:8px;align-content:start}
+.set .nm2{font-weight:800;font-size:16px}
+.set p{font-size:14px;color:var(--ink2);line-height:1.45}
+.set .btn{justify-self:start}
+.locked .set button{opacity:.75}
+/* charts */
+.charts{background:var(--paper)}
+.charts .wrap{display:grid;gap:16px}
+.phases{color:var(--ink2);font-size:15px;max-width:75ch}
+.chart{margin:0;background:var(--bg);border-radius:12px;padding:14px 14px 8px;display:grid;gap:8px}
+.chart figcaption{display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;align-items:baseline}
+.chart figcaption b{font-size:17px;color:var(--ink)}
+.chart figcaption span{color:var(--ink2);font-size:14px}
+.barl{fill:var(--ink);font-size:13.5px;font-weight:700}
+.barv{fill:var(--ink);font-size:13.5px;font-weight:800}
+.c1{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.c2{fill:none;stroke:var(--ink2);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.band1{fill:var(--ink);opacity:.1}.band2{fill:var(--ink2);opacity:.16}
+.cmark{stroke:var(--bg);stroke-width:2}
+.cmark.m1{fill:var(--ink)}.cmark.m2{fill:var(--ink2)}
+.cur-l{stroke:var(--brand);stroke-width:1.5;stroke-dasharray:4 3}
+.cur-t{fill:var(--head);font-size:12px;font-weight:900}
+.busyt{fill:var(--ink2);font-size:13px;font-weight:700}
+.matrix td,.matrix th{text-align:center;white-space:normal}
+.matrix thead th{min-width:104px;vertical-align:bottom;line-height:1.3}
+.matrix th:first-child,.matrix td:first-child{text-align:left}
+.matrix tbody th,.matrix thead th:first-child{position:sticky;left:0;background:var(--bg);z-index:1;min-width:170px}
+.matrix td{font-weight:700}
+.matrix .k{display:block;font-size:12.5px;color:var(--ink2);font-weight:700}
+.matrix th.cur,.matrix td.cur{background:color-mix(in srgb,var(--brand) 12%,var(--bg))}
+details{background:var(--bg);border-radius:12px;padding:4px 14px}
+summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;width:100%;font-variant-numeric:tabular-nums;margin-bottom:10px}
+th,td{padding:6px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:800}
+.lessons .wrap,.evidence .wrap,.model .wrap,.next .wrap{display:grid;gap:18px}
+.three{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.three article{display:grid;gap:8px;align-content:start;border-top:3px solid var(--brand);padding-top:12px}
+.three article p{font-size:16.5px}
+.three article p.big{font-size:clamp(28px,3.2vw,40px);font-weight:900;color:var(--ink);line-height:1.08}
+.evidence{background:var(--paper)}
+.evidence .three article{border-top-color:var(--line)}
+.src{font-size:14px;color:var(--ink2)}
+.model ul{margin:0;padding-left:20px;display:grid;gap:6px;max-width:75ch}
+.model li{font-size:16px}
+.note{color:var(--ink2);font-size:15px;max-width:75ch}
+.next .three article{border-top-color:var(--blue)}
+.cta{display:inline-flex;align-items:center;min-height:44px;font-weight:800}
+.foot{border-top:1px solid var(--line);color:var(--ink2);font-size:14px}
+.foot .wrap{display:grid;gap:6px}
+.foot em{font-size:13px}
+.nojs{background:var(--paper);border-radius:12px;padding:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{.stage,.top{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#sim">Skip to the game</a>
+<header class="top"><div class="wrap"><a class="brand" href="https://blog.drinkbird.com/">DrinkBird</a><a href="https://blog.drinkbird.com/the-prisoners-dilemma/">Read the essay</a></div></header>
+<main>
+<section class="hero band"><div class="wrap">
+<p class="kick">A playable essay</p>
+<h1>Help or hoard</h1>
+<p class="lede">Eight teams build their own roadmaps for two years. Every week some of them get stuck on something another team owns, and ask for help. Change what the review counts, how long teams stay together and who can see the answers, and watch what the teams learn. Six short steps, about five minutes.</p>
+<p class="by">By <a href="https://blog.drinkbird.com/about/">Tasos Piotopoulos</a>. A companion to the essay <a href="https://blog.drinkbird.com/the-prisoners-dilemma/">The Prisoner’s Dilemma</a>.</p>
+</div></section>
+
+<section id="sim" class="stage band" aria-label="The game"><div class="wrap grid">
+<div class="left">
+<div class="tiles" id="tiles">
+<div class="tile"><span>Asks helped</span><b id="t-help">–</b><small id="d-help">&nbsp;</small></div>
+<div class="tile"><span>Yes to strangers</span><b id="t-will">–</b><small id="d-will">&nbsp;</small></div>
+<div class="tile"><span>Team-weeks lost waiting</span><b id="t-lost">–</b><small id="d-lost">&nbsp;</small></div>
+<div class="tile"><span>Roadmap delivered</span><b id="t-road">–</b><small id="d-road">&nbsp;</small></div>
+<div class="tile"><span>Your team</span><b id="t-you">–</b><small id="d-you">&nbsp;</small></div>
+</div>
+<div class="panel" id="board">
+<div class="phead"><b>The org</b><span class="wk" id="wk">Week 0 of 104</span></div>
+<div class="orgrow">
+<div class="ringwrap"><svg id="ring" tabindex="0" role="img" aria-label="The eight teams"></svg><div class="ringtip" hidden></div></div>
+<div class="who" id="who">
+<div class="whohead"><b>Last answers</b><span id="whosub">since the start</span></div>
+<div class="mx" id="mx" tabindex="0" role="img" aria-label="Each team’s last answer to each other team"></div>
+<div class="mxtip" hidden></div>
+<p class="whonote" id="whonote"></p>
+</div>
+</div>
+<p class="split" id="split"></p>
+<p class="bkey" aria-hidden="true"><span><i class="k-ly"></i>helped</span><span><i class="k-ln"></i>turned down</span><span><i class="k-lf"></i>no room this week</span><span><i class="k-you"></i>your team</span><span><i class="k-rk"></i>rank at the last review</span><span><b class="k-pct">yes 80%</b> how often a team helps one it doesn’t know</span></p>
+</div>
+<div class="panel" id="year">
+<div class="phead"><b>Two years</b><span id="yearsub">Asks helped, time lost waiting and your team’s rank</span></div>
+<div class="plot"><svg id="yearsvg" tabindex="0" role="img" aria-label="Asks helped, time lost waiting and your team’s rank"></svg><div class="tip" hidden></div></div>
+<p class="ckey" aria-hidden="true"><span><i class="k-y"></i>asks helped</span><span><i class="k-n"></i>lost waiting</span><span><i class="k-rk"></i>your team’s rank</span><span id="reorgkey"><i class="k-ro"></i>reorg</span><span id="ghostkey"><i class="k-gh"></i><span id="ghostname">Own roadmap only</span></span><span class="pt">Point at a quarter to see the org</span></p>
+<ol class="ticker" id="events" aria-label="What happened during the two years"></ol>
+</div>
+<div class="nav2"><button class="btn" id="next2" type="button">Next step</button></div>
+</div>
+
+<aside class="story" id="story">
+<p class="count" id="count"><span>Step 1 of 6</span><span id="phase">Week 0</span></p>
+<div class="prog" aria-hidden="true"><i id="prog"></i></div>
+<article class="step" data-step="0">
+<h2>Own roadmap first</h2>
+<p>Eight teams build their own roadmaps. Every week a few get stuck on something another team owns and ask that team for help. Helping costs the owner 2 person-days. A no costs the asker 6, waiting or building a workaround.</p>
+<p>Every quarter, a review ranks the teams by their own roadmap. Time spent on another team’s ask is roadmap you didn’t deliver, so after each review, teams say yes a little less often. Your team, Platform, helps whenever it has room.</p>
+<p class="watch"><b>Watch the lines:</b> green is help, orange is a no.</p>
+<p class="result" hidden>In the first quarter, teams helped with 84% of asks. In the last, 26%. Every team did what its review rewarded, and the org lost 98 team-weeks waiting on each other. Your team kept helping and was ranked last at 3 of 8 reviews.</p>
+</article>
+<article class="step" data-step="1" hidden>
+<h2>Count the help</h2>
+<p>Same teams, same asks. This time the review counts time spent unblocking another team as delivered work. Helping no longer looks like slipping.</p>
+<p>In the essay’s terms, this is mechanism design: someone who can change the rules of the game changes them.</p>
+<p class="watch"><b>Watch the yes-rate</b> in the second tile.</p>
+<p class="result" hidden>Help held: 78% of asks in the last quarter, against 26% when only the roadmap counted. The org lost 43 team-weeks waiting instead of 98.</p>
+</article>
+<article class="step" data-step="2" hidden>
+<h2>Remember who helped</h2>
+<p>Back to a review that counts only your own roadmap. But now teams remember how each team treated them, and answer the same way: help the teams that helped you, turn down the teams that turned you down. Strangers still get the usual answer.</p>
+<p>That’s tit for tat, the simplest entry in <a href="https://en.wikipedia.org/wiki/The_Evolution_of_Cooperation">Robert Axelrod’s tournaments</a>, and the winner.</p>
+<p class="watch"><b>Watch the grid:</b> once two teams turn each other down, they stay that way.</p>
+<p class="result" hidden>The reviews still taught teams to say no to strangers, but after the first quarter almost every ask went to a team that knew the asker. 79% of asks got help in the last quarter. Your team helped whenever it had room, so nobody held a grudge against it, and it ranked in the top three at 6 of 8 reviews.</p>
+</article>
+<article class="step" data-step="3" hidden>
+<h2>Reorg every quarter</h2>
+<p>Teams still remember, but every quarter a reorg moves people and ownership around. Everyone starts again as strangers, and strangers get the usual answer, which the reviews keep pushing toward no.</p>
+<p class="watch"><b>Watch the grid</b> empty at every reorg.</p>
+<p class="result" hidden>Each reorg wiped what the teams knew about each other. Help fell from 74% of asks in the first quarter to 30% in the last, close to where it ended when nobody remembered, and the org lost 95 team-weeks waiting.</p>
+</article>
+<article class="step" data-step="4" hidden>
+<h2>Make help visible</h2>
+<p>Still a reorg every quarter. Now every ask and every answer goes through one shared channel, so anyone can see a team’s last 8 answers. Teams help a team if at least half its answers were fair, and turn down the rest. Turning down a team with a poor record isn’t held against you.</p>
+<p class="watch"><b>Watch the records</b> next to the grid.</p>
+<p class="result" hidden>Records outlived the reorgs. 91% of asks got help in the last quarter, the most of any step, even though every review still pushed teams toward no. The org lost 19 team-weeks waiting.</p>
+</article>
+<article class="step" data-step="5" hidden>
+<h2>Your turn</h2>
+<p>Choose what the review counts, whether teams remember, whether answers are visible, how often the org reorganizes, and what your team does.</p>
+<p>Then run another two years with the same settings, and see how much is luck.</p>
+<p class="watch"><b>Each change</b> reruns the two years.</p>
+<p class="result" id="mine" hidden></p>
+</article>
+<div class="nav">
+<button class="btn primary" id="play" type="button">Play</button>
+<button class="btn" id="skip" type="button">Skip ahead</button>
+<button class="btn" id="next" type="button">Next step</button>
+</div>
+<div class="speed"><span id="speedlbl">Speed</span><div class="seg" role="radiogroup" aria-labelledby="speedlbl" id="speed"><button type="button" role="radio" data-v="1">1×</button><button type="button" role="radio" data-v="2">2×</button><button type="button" role="radio" data-v="4">4×</button></div></div>
+<ol class="dots" id="dots" aria-label="Steps"></ol>
+<p class="sr" id="said" aria-live="polite"></p>
+</aside>
+</div>
+
+<div class="wrap settings locked" id="settings">
+<div class="sethead"><h2>Run your own two years</h2><p id="setnote">Steps 1 to 5 use fixed settings. In step 6 these are yours. <button class="linkbtn" id="tofree" type="button">Skip to your turn</button></p></div>
+<div class="sets" id="sets"></div>
+<p id="resetrow" hidden><button class="linkbtn" id="reset" type="button">Start again from the org in step 1</button></p>
+</div>
+</section>
+
+<section class="charts band" id="charts" aria-label="Same teams, different rules"><div class="wrap">
+<h2>Same teams, different rules</h2>
+<p class="phases">Every column is the same eight teams for two years, with the same asks. Only the rules around them change.</p>
+<figure class="chart" id="ch-matrix"><figcaption><b>Five ways to run two years, and yours</b><span>The highlighted column is the run above</span></figcaption>
+<div class="scroll"><table class="matrix" id="matrix"></table></div></figure>
+<figure class="chart" id="ch-curve"><figcaption><b>How much of the help the review counts</b><span id="curvecap">Each point averages ten runs. The band runs from the best run to the worst.</span></figcaption>
+<p class="ckey" aria-hidden="true"><span><i class="k-l1"></i>answers visible</span><span><i class="k-l2"></i>answers not visible</span><span><i class="k-band"></i>best to worst run</span></p>
+<div class="plot"><svg tabindex="0" role="img" aria-label="Asks helped in year two, by how much of the help the review counts"></svg><div class="tip" hidden></div></div></figure>
+<figure class="chart" id="ch-time"><figcaption><b>Where the teams’ two years went</b><span>Share of eight teams’ working time</span></figcaption>
+<p class="ckey" aria-hidden="true"><span><i class="k-r"></i>own roadmap</span><span><i class="k-y"></i>helping other teams</span><span><i class="k-n"></i>waiting on other teams</span></p>
+<div class="plot"><svg tabindex="0" role="img" aria-label="Where the teams’ two years went"></svg><div class="tip" hidden></div></div></figure>
+<details id="tablewrap"><summary>Show the numbers, every quarter</summary><div class="scroll"><table id="table"><thead><tr><th>Quarter</th><th>Asks</th><th>Helped</th><th>Turned down</th><th>No room</th><th>Yes to strangers</th><th>Lost waiting, team-weeks</th><th>Roadmap delivered</th><th>Your team’s rank</th></tr></thead><tbody></tbody></table></div></details>
+</div></section>
+
+<section class="lessons band"><div class="wrap">
+<h2>Three things to take back to work</h2>
+<div class="three">
+<article><h3>Check what your review rewards</h3><p class="big">84% of asks helped in the first quarter, 26% in the last</p><p>When the review counts only a team’s own roadmap, saying no is the rational move, and every team learns it. Counting the help kept 78% of asks helped and cut the time lost waiting from 98 team-weeks to 43.</p></article>
+<article><h3>Keep teams together long enough to owe each other</h3><p class="big">79% with stable teams, 30% with a reorg every quarter</p><p>Remembering who helped beat the scorecard, as long as the same teams kept dealing with each other. A reorg every quarter made everyone strangers again, and strangers got the answer the reviews had taught.</p></article>
+<article><h3>Make help visible, and go first</h3><p class="big">91% of asks helped, reorgs and all</p><p>A visible record follows a team across reorgs. Going first pays only where people keep track: your team, which always helped, ranked last at 3 of 8 reviews when nobody did, and in the top three at 6 when teams remembered.</p></article>
+</div>
+</div></section>
+
+<section class="evidence band"><div class="wrap">
+<h2>It’s a game. The research behind it isn’t</h2>
+<div class="three">
+<article><p class="big">Less help</p><p>Robert Drago and Gerald Garvey studied helping in Australian workplaces. Where promotion incentives were strong, people put more effort into their own work and helped their colleagues less.</p><p class="src">Drago and Garvey, <a href="https://doi.org/10.1086/209880">Incentives for Helping on the Job: Theory and Evidence</a>, Journal of Labor Economics, 1998.</p></article>
+<article><p class="big">Tit for tat</p><p>Robert Axelrod ran tournaments in which computer programs played a repeated prisoner’s dilemma against each other. The simplest program, Anatol Rapoport’s tit for tat, won: cooperate first, then do what the other player did last time. It won a second, bigger tournament too. It works only while the players are likely to meet again.</p><p class="src">Axelrod and Hamilton, <a href="https://doi.org/10.1126/science.7466396">The Evolution of Cooperation</a>, Science, 1981.</p></article>
+<article><p class="big">Reputation</p><p>In a lab experiment, people kept paying into a shared pot when their reputation would decide whether others helped them later. When nobody expected that, contributions soon dropped to zero.</p><p class="src">Milinski, Semmann and Krambeck, <a href="https://doi.org/10.1038/415424a">Reputation helps solve the ‘tragedy of the commons’</a>, Nature, 2002.</p></article>
+</div>
+</div></section>
+
+<section class="model band"><div class="wrap">
+<h2>How the game works</h2>
+<ul>
+<li>Eight teams of 6 build their own roadmaps for 104 weeks. Each team makes about one ask a week, of a random other team: a review, a change to an API, an answer only the owner has.</li>
+<li>Helping costs the owner 2 person-days. A no costs the asker 6, waiting or building a workaround. A team makes room for 2 asks a week, and any more that week get a no that nobody holds against it.</li>
+<li>Each team says yes to a team it doesn’t know with its own probability, between 70% and 90% at the start. Your team, Platform, helps whenever it has room, unless you change that in step 6.</li>
+<li>Every 13 weeks a review ranks the teams. If it counts only a team’s own roadmap, the team cuts its yes-rate by 4 times the share of the quarter it spent on other teams’ asks: a team that spent 5% of its time helping says yes 20 points less often. Counting half the help halves the cut, and counting all of it removes it.</li>
+<li>Teams that remember answer a team they know the way it last answered them. A reorg wipes what they know.</li>
+<li>With every answer visible, teams look at the asker’s last 8 answers. A yes is fair, and so is a no to a team that had a poor record or had turned you down. Once a team has three answers on record, others help it if at least half were fair and turn it down if not. Records survive reorgs.</li>
+<li>The story follows one typical run, the first of the ten behind the curve. We also ran 30 runs at each step’s settings. Help fell to less than half its first-quarter level when only the roadmap counted in 30 of 30, and when reorgs came every quarter in 30. It stayed at 85% or more of its first-quarter level when the help counted in 30 and when teams remembered in 28, and visible answers helped the most in 30. Your team ranked lower on average when only the roadmap counted than when teams remembered in 30 of 30.</li>
+</ul>
+<p class="note">These are rules of thumb picked to make the essay’s argument visible, not measurements. Helping costs a third of what a no costs, so every yes is good for the org, but never for the helper alone unless the help comes back. Martin Nowak’s rule of thumb says that reciprocity can sustain cooperation only when the chance of dealing with the same partner again is higher than that cost-to-benefit ratio, here a third (<a href="https://doi.org/10.1126/science.1133755">Five Rules for the Evolution of Cooperation</a>, Science, 2006). Real teams also weigh deadlines, friendships and who’s asking. What holds up is the shape: teams do what the review rewards, help lasts where it’s remembered or seen, and a reorg resets the memory.</p>
+</div></section>
+
+<section class="next band"><div class="wrap">
+<h2>Keep going</h2>
+<div class="three">
+<article><h3>Read the essays</h3><p>The essay behind this game, why the org chart shapes the system, and why fear makes engineering teams worse.</p><a class="cta" href="https://blog.drinkbird.com/the-prisoners-dilemma/">The Prisoner’s Dilemma</a><a class="cta" href="https://blog.drinkbird.com/conways-law/">Your org chart might be your biggest architectural constraint</a><a class="cta" href="https://blog.drinkbird.com/psychological-safety/">You can’t threaten your way to effective engineering</a></article>
+<article><h3>Play another one</h3><p>Draw the teams that build an online store, run a team on fear for a year, or decide how much of the week goes to cleaning up.</p><a class="cta" href="https://blog.drinkbird.com/play/conways-law/">Where conversations stop</a><a class="cta" href="https://blog.drinkbird.com/play/psychological-safety/">Fear works for a quarter</a><a class="cta" href="https://blog.drinkbird.com/play/twenty-percent-rule/">Twenty percent off the top</a></article>
+<article><h3>Get the next essay by email</h3><p>One email a month, on the second Wednesday: a new essay on engineering and leadership, plus any new free course or book.</p><a class="cta" href="https://blog.drinkbird.com/#mc_embed_signup">Become a DrinkBird Insider</a></article>
+</div>
+</div></section>
+</main>
+<footer class="foot band"><div class="wrap">
+<p>A playable essay by <a href="https://blog.drinkbird.com/about/">Tasos Piotopoulos</a> for <a href="https://blog.drinkbird.com/">DrinkBird</a>. No tracking and no cookies: the game runs in your browser.</p>
+<p><em>Built with Claude from the essay and a specification by the author, who directed, reviewed and tested it.</em></p>
+</div></footer>
+<noscript><div class="band"><p class="nojs">The game needs JavaScript. The steps above describe each run, and the sections below explain the rules.</p></div></noscript>
+<script>
+{
+/* Help or hoard: a playable essay on trust between teams.
+   The model: eight teams of six build their own roadmaps for two years. Every week some of them get blocked
+   on something another team owns and ask that team for help. Helping costs the owner two person-days; a no costs
+   the asker six, waiting or working around it. Each team says yes to a stranger with some probability, its habit.
+   Every quarter a review puts the roadmaps side by side, and if the review only counts a team's own roadmap,
+   the time it spent helping looks like slipping, so it says yes less often. You choose what the review counts,
+   whether teams remember how they were treated, whether every answer is visible, how often a reorg wipes
+   what teams know about each other, and what your own team does.
+   Randomness is seeded, so the same settings always give the same two years. */
+(function (root) {
+  'use strict';
+
+  var K = {
+    teams: 8,
+    people: 6,
+    days: 5,          // 30 person-days a week per team
+    weeks: 104,       // two years
+    review: 13,       // a review every quarter
+    asks: 1,          // asks a team makes in an average week, each of a random other team
+    help: 2,          // person-days it costs the owner to help
+    blocked: 6,       // person-days a no costs the asker: waiting, or building a workaround
+    room: 2,          // a team makes room for two asks a week; any more that week get a no nobody holds against it
+    start: 0.8,       // how often an average team says yes to a stranger at the start
+    spread: 0.1,      // teams start between 70% and 90%
+    cut: 4,           // at each review, a team measured on its own roadmap cuts its yes-rate by four times the share of the quarter it spent helping
+    recLen: 8,        // the visible record shows each team's last eight answers
+    recMin: 3,        // a record needs three answers before anyone goes by it
+    good: 0.5         // a record is good if at least half of those answers were fair
+  };
+  var DEF = { credit: 0, memory: false, record: false, reorg: 0, you: 'always', seed: 4 };
+  var NAMES = ['Platform', 'Billing', 'Search', 'Mobile', 'Data', 'Identity', 'Growth', 'Web'];
+  var YOU = 0;
+
+  function rng(seed) { // mulberry32
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function clamp(x) { return Math.max(0, Math.min(1, x)); }
+  function r3(x) { return Math.round(x * 1000) / 1000; }
+
+  function run(set) {
+    var s = Object.assign({}, DEF, set || {});
+    // two streams: one draws the teams and their asks, the other the answers, so every rule sees the same asks
+    var R = rng(s.seed * 7919 + 13), D = rng(s.seed * 104729 + 7), N = K.teams, cap = K.people * K.days, i, j, k;
+    var pois = function (l) { var L = Math.exp(-l), n = 0, p = 1; do { n++; p *= R(); } while (p > L); return n - 1; };
+    var always = function (t) { return t === YOU && s.you === 'always'; };
+    var w = [];
+    for (i = 0; i < N; i++) { var x0 = clamp(K.start + (R() * 2 - 1) * K.spread); w.push(always(i) ? 1 : x0); }
+    // ans[a][b]: the last answer team a gave to an ask from team b, since the last reorg
+    var ans = [], rec = [];
+    var forget = function () { ans = []; for (var a = 0; a < N; a++) { ans.push([]); for (var b = 0; b < N; b++) ans[a].push(null); } };
+    forget();
+    for (i = 0; i < N; i++) rec.push([]);
+    var goodRec = function (t) { var r = rec[t]; if (r.length < K.recMin) return null; var g = 0; r.forEach(function (x) { if (x) g++; }); return g / r.length >= K.good; };
+    var blank = function () { var o = []; for (var a = 0; a < N; a++) o.push({ own: 0, gave: 0, lost: 0, asked: 0, got: 0, no: 0, full: 0, answered: 0, helped: 0 }); return o; };
+    var weeks = [], reviews = [], reorgs = [], Q = blank(), QS = [];
+    for (var wk = 1; wk <= K.weeks; wk++) {
+      if (s.reorg && wk > 1 && (wk - 1) % s.reorg === 0) { forget(); reorgs.push(wk); }
+      var will = w.map(r3);
+      // this week's asks, in random order
+      var list = [];
+      for (i = 0; i < N; i++) { var n = pois(K.asks); for (k = 0; k < n; k++) { j = Math.floor(R() * (N - 1)); if (j >= i) j++; list.push([i, j]); } }
+      for (k = list.length - 1; k > 0; k--) { var x = Math.floor(R() * (k + 1)), t = list[k]; list[k] = list[x]; list[x] = t; }
+      var gave = [], lost = [], room = [], ev = [];
+      for (i = 0; i < N; i++) { gave.push(0); lost.push(0); room.push(K.room); }
+      list.forEach(function (a) {
+        var from = a[0], to = a[1], yes, why, fair = true;
+        Q[from].asked++; Q[to].answered++;
+        if (room[to] <= 0) { // no room this week: a no that nobody holds against anyone
+          lost[from] += K.blocked; Q[from].no++; Q[to].full++;
+          ev.push([from, to, 0, 'full', null]); return;
+        }
+        if (always(to)) { yes = true; why = 'always'; }
+        else if (s.record && goodRec(from) !== null) { yes = goodRec(from); why = 'record'; }
+        else if (s.memory && ans[from][to] !== null) { yes = ans[from][to]; why = 'memory'; }
+        else { yes = D() < w[to]; why = 'habit'; fair = yes; }
+        ans[to][from] = yes;
+        rec[to].push(fair); if (rec[to].length > K.recLen) rec[to].shift();
+        if (yes) { gave[to] += K.help; room[to]--; Q[to].helped++; Q[from].got++; }
+        else { lost[from] += K.blocked; Q[from].no++; }
+        ev.push([from, to, yes ? 1 : 0, why, fair ? 1 : 0]);
+      });
+      var own = [];
+      for (i = 0; i < N; i++) { lost[i] = Math.min(lost[i], cap - gave[i]); own.push(cap - gave[i] - lost[i]); Q[i].own += own[i]; Q[i].gave += gave[i]; Q[i].lost += lost[i]; }
+      weeks.push({ w: wk, asks: ev.length, helped: ev.filter(function (e) { return e[2]; }).length, full: ev.filter(function (e) { return e[3] === 'full'; }).length, ev: ev, own: own, gave: gave, lost: lost, will: will });
+      if (wk % K.review === 0) {
+        // the review: what counts, and what it teaches
+        var credit = s.credit, score = Q.map(function (q) { return q.own + credit * q.gave; });
+        var order = score.map(function (v, t) { return t; }).sort(function (a, b) { return score[b] - score[a] || a - b; });
+        var rank = []; order.forEach(function (t, r) { rank[t] = r + 1; });
+        var before = w.slice();
+        if (wk < K.weeks && credit < 1) {
+          for (i = 0; i < N; i++) {
+            if (always(i)) continue;
+            w[i] = clamp(before[i] - K.cut * (1 - credit) * Q[i].gave / (cap * K.review));
+          }
+        }
+        reviews.push({ w: wk, score: score.map(r3), rank: rank, best: order[0], before: before.map(r3), after: w.map(r3) });
+        QS.push(Q); Q = blank();
+      }
+    }
+    var tot = function (a, b, f) { var t = 0; for (var x = a; x < b; x++) t += f(weeks[x]); return t; };
+    var sumA = function (arr) { return arr.reduce(function (p, v) { return p + v; }, 0); };
+    var quarters = [];
+    for (var q = 0; q < K.weeks / K.review; q++) {
+      var a0 = q * K.review, a1 = a0 + K.review, asks = tot(a0, a1, function (x) { return x.asks; }), hp = tot(a0, a1, function (x) { return x.helped; });
+      quarters.push({ asks: asks, helped: hp, full: tot(a0, a1, function (x) { return x.full; }), rate: asks ? hp / asks : 0,
+        own: tot(a0, a1, function (x) { return sumA(x.own); }), gave: tot(a0, a1, function (x) { return sumA(x.gave); }), lost: tot(a0, a1, function (x) { return sumA(x.lost); }),
+        will: weeks[a0].will, rank: reviews[q].rank[YOU] });
+    }
+    var full = N * cap * K.weeks, own = tot(0, K.weeks, function (x) { return sumA(x.own); }), gaveT = tot(0, K.weeks, function (x) { return sumA(x.gave); }), lostT = tot(0, K.weeks, function (x) { return sumA(x.lost); });
+    var asksT = tot(0, K.weeks, function (x) { return x.asks; }), helpedT = tot(0, K.weeks, function (x) { return x.helped; });
+    return {
+      set: s, weeks: weeks, reviews: reviews, reorgs: reorgs, quarters: quarters, teams: QS,
+      asks: asksT, helped: helpedT, rate: quarters.map(function (x) { return x.rate; }),
+      own: own, gave: gaveT, lost: lostT, delivered: own / full,
+      time: { own: own / full, help: gaveT / full, lost: lostT / full },
+      ranks: reviews.map(function (r) { return r.rank[YOU]; }),
+      willEnd: w.map(r3)
+    };
+  }
+
+  // share of asks helped in year two, for a curve
+  function yearTwo(r) { var a = 0, h = 0; r.quarters.slice(4).forEach(function (q) { a += q.asks; h += q.helped; }); return a ? h / a : 0; }
+
+  var CREDITS = [0, 0.25, 0.5, 0.75, 1];
+  var SEEDS = [4, 1, 2, 3, 5, 6, 7, 8, 9, 10];   // the story run first, then nine more
+
+  var X = { K: K, DEF: DEF, NAMES: NAMES, YOU: YOU, run: run, yearTwo: yearTwo, CREDITS: CREDITS, SEEDS: SEEDS };
+  if (typeof module !== 'undefined' && module.exports) module.exports = X; else root.XSIM = X;
+})(this);
+
+}
+</script>
+<script>
+{
+const X = window.XSIM, K = X.K;
+const $ = (s, el) => (el || document).querySelector(s);
+const $$ = (s, el) => [...(el || document).querySelectorAll(s)];
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const pc = v => Math.round(v * 100);
+const fmt = v => Math.round(v).toLocaleString('en-US');
+const sum = a => a.reduce((p, v) => p + v, 0);
+const N = K.teams, WEEKS = K.weeks, CAP = K.people * K.days, Q = K.review, NQ = WEEKS / Q;
+const TEAMS = X.NAMES, YOU = X.YOU, SEEDS = X.SEEDS, INIT = TEAMS.map(t => t.charAt(0));
+const ORD = ['0th', '1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th'], ord = n => ORD[n] || n + 'th';
+const tws = v => { const r = Math.round(v); return r === 1 ? '1 team-week' : fmt(r) + ' team-weeks'; };
+const times = n => n === 1 ? 'once' : n === 2 ? 'twice' : n + ' times';
+const creditTxt = c => c === 0 ? 'own roadmap only' : c === 1 ? 'all the help' : c === 0.5 ? 'half the help' : pc(c) + '% of the help';
+const reorgTxt = r => !r ? 'never' : r === 13 ? 'every quarter' : r === 52 ? 'every year' : 'every ' + r + ' weeks';
+const yn = v => v ? 'yes' : 'no';
+
+const STEPN = ['Own roadmap first', 'Count the help', 'Remember who helped', 'Reorg every quarter', 'Make help visible', 'Your turn'];
+const S = {
+  own: { credit: 0 },
+  help: { credit: 1 },
+  mem: { credit: 0, memory: true },
+  reorg: { credit: 0, memory: true, reorg: 13 },
+  record: { credit: 0, memory: true, reorg: 13, record: true }
+};
+// each step: its settings, and the run drawn as a dashed line behind it [settings, legend name, short label]
+const STEPS = [
+  { set: S.own, ghost: null },
+  { set: S.help, ghost: ['own', 'Own roadmap only', 'Own roadmap'] },
+  { set: S.mem, ghost: ['own', 'Nobody remembers', 'Nobody remembers'] },
+  { set: S.reorg, ghost: ['mem', 'Stable teams', 'Stable teams'] },
+  { set: S.record, ghost: ['reorg', 'Answers not visible', 'Not visible'] },
+  { set: null, ghost: ['own', 'Step 1’s rules', 'Step 1'] }
+];
+const LAST = STEPS.length - 1;
+const COLS = [
+  ['Own roadmap only', 'step 1', S.own],
+  ['Count the help', 'step 2', S.help],
+  ['Remember', 'step 3', S.mem],
+  ['Reorg every quarter', 'step 4', S.reorg],
+  ['Make help visible', 'step 5', S.record]
+];
+
+function full(s) { return Object.assign({}, X.DEF, s); }
+function norm(s) { const o = full(s); return JSON.stringify([o.credit, !!o.memory, !!o.record, o.reorg || 0, o.you, o.seed]); }
+const cache = new Map();
+function runOf(s) {
+  const k = norm(s);
+  if (!cache.has(k)) { if (cache.size > 60) cache.clear(); cache.set(k, X.run(full(s))); }
+  return cache.get(k);
+}
+// totals over weeks a+1 to b
+function span(run, a, b) {
+  const o = { asks: 0, helped: 0, full: 0, lost: 0, own: 0, gave: 0 };
+  for (let i = Math.max(0, a); i < Math.min(b, WEEKS); i++) { const k = run.weeks[i]; o.asks += k.asks; o.helped += k.helped; o.full += k.full; o.lost += sum(k.lost); o.own += sum(k.own); o.gave += sum(k.gave); }
+  o.no = o.asks - o.helped - o.full; o.share = o.asks ? o.helped / o.asks : 0;
+  return o;
+}
+const learns = (run, t) => !(t === YOU && run.set.you === 'always');
+// how often each team says yes to a team it doesn't know, after week w and its review
+const willAt = (run, w) => w < WEEKS ? run.weeks[w].will : run.willEnd;
+function strangers(run, w) { const wl = willAt(run, w), ts = TEAMS.map((_, t) => t).filter(t => learns(run, t)); return sum(ts.map(t => wl[t])) / ts.length; }
+function reviewAt(run, w) { let r = null; run.reviews.forEach(v => { if (v.w <= w) r = v; }); return r; }
+const avgRank = run => sum(run.ranks) / run.ranks.length;
+const lostSoFar = (run, w) => span(run, 0, w).lost / CAP;
+
+// who last answered whom, week by week: rows answer, columns ask
+const WHY = { habit: 0, memory: 1, record: 2, always: 3 };
+function replay(run) {
+  if (run._rp) return run._rp;
+  const A = new Int8Array(N * N).fill(-1), WK = new Int16Array(N * N), WY = new Int8Array(N * N), rec = TEAMS.map(() => []), ro = new Set(run.reorgs);
+  let since = 0;
+  const snaps = [{ A: A.slice(), WK: WK.slice(), WY: WY.slice(), rec: rec.map(q => q.slice()), since }];
+  run.weeks.forEach((k, i) => {
+    const w = i + 1;
+    if (ro.has(w)) { A.fill(-1); since = w; }
+    k.ev.forEach(e => {
+      if (e[3] === 'full') return;
+      const c = e[1] * N + e[0];
+      A[c] = e[2]; WK[c] = w; WY[c] = WHY[e[3]];
+      const q = rec[e[1]]; q.push(e[4]); if (q.length > K.recLen) q.shift();
+    });
+    snaps.push({ A: A.slice(), WK: WK.slice(), WY: WY.slice(), rec: rec.map(q => q.slice()), since });
+  });
+  run._rp = snaps;
+  return snaps;
+}
+function feuds(sn) { const f = []; for (let a = 0; a < N; a++) for (let b = a + 1; b < N; b++) if (sn.A[a * N + b] === 0 && sn.A[b * N + a] === 0) f.push([a, b]); return f; }
+const poor = q => q.length >= K.recMin && sum(q) / q.length < K.good;
+function teamStats(run, w, t) {
+  const o = { asked: 0, got: 0, answered: 0, helped: 0, no: 0, full: 0, gave: 0, lost: 0 };
+  for (let i = 0; i < Math.min(w, WEEKS); i++) {
+    const k = run.weeks[i]; o.gave += k.gave[t]; o.lost += k.lost[t];
+    k.ev.forEach(e => { if (e[0] === t) { o.asked++; if (e[2]) o.got++; } if (e[1] === t) { o.answered++; if (e[3] === 'full') o.full++; else if (e[2]) o.helped++; else o.no++; } });
+  }
+  return o;
+}
+
+// what happened, in words
+function evList(run) {
+  const out = [], add = (w, k, t) => out.push({ w, k, t }), s = run.set, rp = replay(run);
+  let half = false, qtr = false;
+  for (let w = 8; w <= WEEKS; w++) {
+    const sh = span(run, w - 8, w).share;
+    if (!half && sh < 0.5) { half = true; add(w, 'bad', 'fewer than half of asks get help'); }
+    if (!qtr && sh < 0.25) { qtr = true; add(w, 'bad', 'fewer than a quarter of asks get help'); }
+  }
+  for (let w = 1; w <= WEEKS; w++) if (strangers(run, w) < 0.5) { if (strangers(run, w - 1) >= 0.5) add(w, 'bad', 'teams say yes to strangers less than half the time'); break; }
+  if (s.memory) for (let w = 1; w <= WEEKS; w++) { const f = feuds(rp[w]); if (f.length) { add(w, 'bad', 'the first feud: ' + TEAMS[f[0][0]] + ' and ' + TEAMS[f[0][1]] + ' turn each other down'); break; } }
+  if (run.reorgs.length) add(run.reorgs[0], 'reorg', (run.reorgs.length > 1 ? 'the first reorg' : 'a reorg') + ': everyone starts again as strangers');
+  if (s.record) for (let w = 1; w <= WEEKS; w++) { const t = rp[w].rec.findIndex(poor); if (t >= 0) { add(w, 'bad', TEAMS[t] + ' is the first team with a poor record'); break; } }
+  const li = run.ranks.indexOf(N), fi = run.ranks.indexOf(1);
+  if (li >= 0) add(run.reviews[li].w, 'bad', 'your team is ranked last');
+  if (fi >= 0) add(run.reviews[fi].w, 'good', 'your team is ranked first');
+  return out.sort((a, b) => a.w - b.w);
+}
+
+// ---------- playback: two years become a list of beats, one a week ----------
+const BEAT = { week: 85, event: 750, review: 250 };
+function beatsOf() {
+  const b = [];
+  for (let w = 1; w <= WEEKS; w++) b.push({ k: 'week', w, dur: BEAT.week + (EV.some(e => e.w === w) ? BEAT.event : 0) + (w % Q === 0 ? BEAT.review : 0) });
+  b.push({ k: 'end', w: WEEKS, dur: 0 });
+  return b;
+}
+
+let cur = 0, asm = full({}), R = null, G = null, EV = [], B = [], bi = -1, acc = 0;
+let playing = false, finished = false, speed = 1;
+const doneSteps = new Set();
+const seedNow = () => cur === LAST ? asm.seed : X.DEF.seed;
+const setNow = () => cur === LAST ? full(asm) : full(STEPS[cur].set);
+const ghostOf = () => STEPS[cur].ghost;
+const ghostName = () => { const g = ghostOf(); return g ? g[1] : ''; };
+const runNo = () => SEEDS.indexOf(seedNow()) + 1;
+function load() {
+  R = runOf(setNow());
+  const g = ghostOf();
+  G = g ? runOf(Object.assign({}, S[g[0]], { seed: seedNow() })) : null;
+  if (G && norm(G.set) === norm(R.set)) G = null;
+  EV = evList(R);
+  B = beatsOf();
+}
+function goto(i, auto) {
+  cur = i; finished = false; playing = false; acc = 0; bi = -1;
+  load();
+  hoverP = null; hoverTeam = null; hoverCell = null; lastBoard = ''; lastEv = '';
+  renderStory(); renderSettings(); resetView();
+  if (i === LAST) { if (norm(asm) !== norm(X.DEF)) toEnd(); else renderButtons(); return; }
+  if (auto) play(); else renderButtons();
+}
+function resetView() { $$('.result').forEach(r => { r.hidden = true; }); render(); }
+function play() {
+  if (finished) { finished = false; bi = -1; acc = 0; resetView(); }
+  if (RM.matches) { toEnd(); return; }
+  playing = true;
+  if (bi < 0) { bi = 0; acc = 0; onBeat(); render(); }
+  renderButtons(); kick();
+}
+function pause() { playing = false; renderButtons(); render(); }
+function toEnd() {
+  bi = B.length - 1; acc = 0; playing = false; finished = true;
+  render(); stepDone();
+}
+function stepDone() {
+  playing = false; finished = true; doneSteps.add(cur);
+  if (cur === LAST) renderMine();
+  const r = $('.step[data-step="' + cur + '"] .result');
+  if (r) { r.hidden = false; if (cur !== LAST) say(r.textContent); }
+  renderButtons(); renderDots();
+}
+const narrow = () => innerWidth < 980;
+function inView(el, frac) { const r = el.getBoundingClientRect(); const vis = Math.min(innerHeight, r.bottom) - Math.max(0, r.top); return vis >= Math.min(r.height, innerHeight) * (frac || 0.5); }
+function next() {
+  goto(cur >= LAST ? 0 : cur + 1, !RM.matches);
+  if (RM.matches && cur < LAST) toEnd();
+}
+function say(t) { $('#said').textContent = t; }
+
+let lastT = 0, running = false;
+function kick() { if (!running) { running = true; lastT = 0; requestAnimationFrame(frame); } }
+function frame(ts) {
+  const dt = lastT ? Math.min(0.1, (ts - lastT) / 1000) : 0.016; lastT = ts;
+  if (playing) {
+    acc += dt * 1000 * speed;
+    let moved = false;
+    while (bi < B.length - 1 && acc >= B[bi].dur) { acc -= B[bi].dur; bi++; moved = true; onBeat(); }
+    if (B[bi].k === 'end') { acc = 0; playing = false; finished = true; render(); stepDone(); }
+    else if (moved) render();
+  }
+  if (playing) requestAnimationFrame(frame); else running = false;
+}
+function onBeat() {
+  const b = B[bi];
+  if (!b || b.k !== 'week') return;
+  const ev = EV.filter(e => e.w === b.w);
+  if (ev.length) say(ev.map(e => 'Week ' + e.w + ': ' + e.t + '.').join(' '));
+}
+
+// ---------- the story panel ----------
+function renderStory() {
+  $$('.step').forEach(a => { a.hidden = +a.dataset.step !== cur; });
+  $('#count span').textContent = 'Step ' + (cur + 1) + ' of ' + STEPS.length;
+  renderDots(); renderButtons();
+}
+function renderDots() {
+  const a = document.activeElement, had = a && $('#dots').contains(a) ? a.dataset.i : null;
+  $('#dots').innerHTML = STEPN.map((n, i) => '<li><button type="button" data-i="' + i + '" aria-label="Step ' + (i + 1) + ': ' + esc(n) + '"' +
+    (i === cur ? ' aria-current="step"' : '') + (doneSteps.has(i) && i !== cur ? ' class="done"' : '') + '>' + (i + 1) + '</button></li>').join('');
+  if (had != null) $('#dots button[data-i="' + had + '"]').focus({ preventScroll: true });
+}
+function renderButtons() {
+  const pb = $('#play');
+  pb.textContent = playing ? 'Pause' : finished ? 'Replay' : RM.matches ? 'Run two years' : bi >= 0 ? 'Resume' : 'Play';
+  $('#skip').disabled = finished;
+  const nb = $('#next'), glow = finished && cur < LAST;
+  nb.textContent = cur === LAST ? 'Back to step 1' : 'Next step';
+  nb.classList.toggle('glow', glow); nb.classList.toggle('primary', glow); pb.classList.toggle('primary', !glow);
+  $('#next2').textContent = cur === LAST ? 'Back to step 1' : 'Next step';
+  $$('#speed button').forEach(b => b.setAttribute('aria-checked', String(+b.dataset.v === speed)));
+  $('#resetrow').hidden = cur !== LAST || norm(asm) === norm(X.DEF);
+}
+$('#play').addEventListener('click', () => { playing ? pause() : play(); });
+$('#skip').addEventListener('click', () => { toEnd(); const a = document.activeElement; if (a === document.body || a === $('#skip')) $('#next').focus({ preventScroll: true }); });
+$('#next').addEventListener('click', next);
+$('#next2').addEventListener('click', () => { next(); $('#story').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' }); });
+$('#speed').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; speed = +b.dataset.v; renderButtons(); });
+$('#dots').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (!b) return; const i = +b.dataset.i; goto(i, !RM.matches); if (RM.matches && i < LAST) toEnd(); });
+$('#tofree').addEventListener('click', () => { goto(LAST, false); $('#story').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' }); });
+$('#reset').addEventListener('click', () => { asm = full({}); goto(LAST, false); $('#story').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' }); $('#play').focus({ preventScroll: true }); say('Back to the rules of step 1.'); });
+
+// ---------- your two years ----------
+const SETS = [
+  { k: 'credit', name: 'The review counts', opts: [[0, 'Own roadmap only'], [0.5, 'Half the help'], [1, 'All the help']],
+    hint: 'Help counts as delivered work. The less it counts, the more each review teaches teams to say no.' },
+  { k: 'memory', name: 'Teams remember', opts: [[false, 'No'], [true, 'Yes']],
+    hint: 'Teams that remember answer a team they know the way it last answered them.' },
+  { k: 'record', name: 'Every answer is visible', opts: [[false, 'No'], [true, 'Yes']],
+    hint: 'Teams go by the asker’s last ' + K.recLen + ' answers. Records survive reorgs.' },
+  { k: 'reorg', name: 'Reorg', opts: [[0, 'Never'], [52, 'Every year'], [13, 'Every quarter']],
+    hint: 'A reorg wipes what teams remember about each other.' },
+  { k: 'you', name: 'Your team, Platform', opts: [['always', 'Helps when it has room'], ['org', 'Learns like the others']],
+    hint: 'Helping costs your team time now. It comes back only where other teams keep track.' }
+];
+const enc = v => typeof v === 'boolean' ? (v ? 'yes' : 'no') : String(v);
+function renderSettings() {
+  const lock = cur < LAST, s = setNow();
+  $('#settings').classList.toggle('locked', lock);
+  $('#setnote').hidden = !lock;
+  $('#sets').innerHTML = SETS.map(x => '<div class="set"><div class="nm2" id="sn-' + x.k + '">' + esc(x.name) + '</div><div class="seg" role="radiogroup" aria-labelledby="sn-' + x.k + '">' + x.opts.map(([v, l]) =>
+    '<button type="button" role="radio" data-k="' + x.k + '" data-v="' + enc(v) + '" aria-checked="' + (enc(x.k === 'reorg' ? s.reorg || 0 : x.k === 'memory' || x.k === 'record' ? !!s[x.k] : s[x.k]) === enc(v)) + '"' + (lock ? ' disabled' : '') + '>' + esc(l) + '</button>').join('') + '</div><p>' + esc(x.hint) + '</p></div>').join('') +
+    '<div class="set"><div class="nm2">Luck</div><button class="btn" type="button" id="another"' + (lock ? ' disabled' : '') + '>Run another two years</button><p id="yearnote">Run ' + runNo() + ' of ' + SEEDS.length + '. Same rules, different luck: other teams get stuck, at other times, and teams that don’t know each other answer differently.</p></div>';
+  $('#resetrow').hidden = cur !== LAST || norm(asm) === norm(X.DEF);
+}
+function rerun(focusSel) {
+  load(); lastBoard = ''; lastEv = ''; hoverP = null;
+  renderSettings(); toEnd();
+  if (focusSel) { const again = $(focusSel); if (again) again.focus({ preventScroll: true }); }
+}
+const brief = () => pc(R.rate[NQ - 1]) + '% of asks helped in the last quarter, ' + tws(R.lost / CAP) + ' lost waiting, your team ranked ' + ord(R.ranks[R.ranks.length - 1]) + ' at the last review.';
+$('#settings').addEventListener('click', e => {
+  if (cur < LAST) return;
+  if (e.target.closest('#another')) {
+    asm = Object.assign({}, asm, { seed: SEEDS[(SEEDS.indexOf(asm.seed) + 1) % SEEDS.length] });
+    rerun('#another');
+    say('Run ' + runNo() + ': ' + brief());
+    return;
+  }
+  const b = e.target.closest('button[data-k]'); if (!b || b.disabled) return;
+  const k = b.dataset.k, v = b.dataset.v;
+  asm = Object.assign({}, asm, { [k]: k === 'memory' || k === 'record' ? v === 'yes' : k === 'you' ? v : +v });
+  rerun('#settings [data-k="' + k + '"][data-v="' + v + '"]');
+  say(brief());
+});
+function renderMine() {
+  const r = R, last = r.ranks.filter(x => x === N).length, top = r.ranks.filter(x => x <= 3).length;
+  let t = 'Your two years: ' + pc(r.rate[NQ - 1]) + '% of asks helped in the last quarter' + (G ? ' (' + ghostName().toLowerCase() + ': ' + pc(G.rate[NQ - 1]) + '%)' : '') + ', against ' + pc(r.rate[0]) + '% in the first. ';
+  t += 'The org lost ' + tws(r.lost / CAP) + ' waiting on each other and delivered ' + pc(r.delivered) + '% of its roadmap. ';
+  const nr = r.ranks.length;
+  t += last && top ? 'Your team was ranked last at ' + last + ' of ' + nr + ' reviews and in the top three at ' + top + '.' :
+    last ? 'Your team was ranked last at ' + last + ' of ' + nr + ' reviews and never made the top three.' :
+    top ? 'Your team was never ranked last, and made the top three at ' + top + ' of ' + nr + ' reviews.' : 'Your team was never ranked last, and never made the top three.';
+  $('#mine').textContent = t; $('#mine').hidden = false;
+  say(t);
+}
+
+// ---------- what is visible at the current beat ----------
+function view() { return { w: bi < 0 ? 0 : B[bi].w }; }
+
+// ---------- render ----------
+function render() {
+  const v = view();
+  renderTiles(v); renderBoard(v); renderYear(v); renderEvents(v);
+  const y = Math.max(1, Math.ceil(v.w / 52)), q = Math.max(1, Math.ceil((v.w - (y - 1) * 52) / 13));
+  $('#phase').textContent = v.w ? 'Year ' + y + ', Q' + q : 'Week 0';
+  $('#wk').textContent = 'Week ' + v.w + ' of ' + WEEKS + (v.w ? ' · Year ' + y : '');
+  $('#prog').style.width = Math.min(100, v.w / WEEKS * 100) + '%';
+  $('#ghostkey').hidden = !G;
+  if (G) $('#ghostname').textContent = ghostName();
+  $('#reorgkey').hidden = !R.reorgs.length;
+  if ($('#tablewrap').open) table();
+  matrix(); curveChart(); timeChart();
+}
+
+// tiles
+function tile(id, html, small, cls) { $('#t-' + id).innerHTML = html; const d = $('#d-' + id); d.innerHTML = small ? esc(small) : '&nbsp;'; d.className = cls || ''; }
+function renderTiles(v) {
+  if (bi < 0) {
+    ['help', 'lost', 'road', 'you'].forEach(id => tile(id, '–'));
+    tile('will', pc(strangers(R, 0)) + '<small>%</small>', 'at the start');
+    return;
+  }
+  const w = v.w, end = finished && G, gl = G ? ghostOf()[2] : '';
+  const better = (a, b, lowIsGood) => a === b ? '' : (lowIsGood ? a < b : a > b) ? 'up' : 'down';
+  const hs = pc(span(R, w - Q, w).share), gh = G ? pc(span(G, w - Q, w).share) : 0;
+  tile('help', hs + '<small>%</small>', end ? gl + ': ' + gh + '%' : 'in the last 13 weeks', end ? better(hs, gh) : '');
+  const sw = pc(strangers(R, w)), gw = G ? pc(strangers(G, w)) : 0;
+  tile('will', sw + '<small>%</small>', end ? gl + ': ' + gw + '%' : 'started at ' + pc(strangers(R, 0)) + '%', end ? better(sw, gw) : '');
+  const lo = Math.round(lostSoFar(R, w)), glo = G ? Math.round(lostSoFar(G, w)) : 0;
+  tile('lost', fmt(lo), end ? gl + ': ' + fmt(glo) : 'so far', end ? better(lo, glo, true) : '');
+  const rd = pc(span(R, 0, w).own / (N * CAP * w)), grd = G ? pc(span(G, 0, w).own / (N * CAP * w)) : 0;
+  tile('road', rd + '<small>%</small>', end ? gl + ': ' + grd + '%' : 'of all the teams’ time', end ? better(rd, grd) : '');
+  const rv = reviewAt(R, w);
+  if (!rv) tile('you', '–', 'first review in week ' + Q);
+  else {
+    const rk = rv.rank[YOU], grv = G ? reviewAt(G, w) : null, grk = grv ? grv.rank[YOU] : 0;
+    tile('you', rk + '<small>' + ord(rk).slice(String(rk).length) + ' of ' + N + '</small>', end && grv ? gl + ': ' + ord(grk) : 'at the week ' + rv.w + ' review', end && grv ? better(rk, grk, true) : '');
+  }
+}
+
+// ---------- the org: who asked whom this week, and every team's last answers ----------
+let lastBoard = '', hoverTeam = null, hoverCell = null;
+function renderBoard(v, scrubbed) {
+  const w = v.w, sig = JSON.stringify([norm(R.set), w, hoverTeam, hoverCell, !!scrubbed, $('#ring').clientWidth, bi < 0]);
+  if (sig === lastBoard) return;
+  lastBoard = sig;
+  renderRing(w); renderGrid(w, scrubbed); renderSplit(w, scrubbed);
+}
+function ringGeo() {
+  const W = Math.max(260, Math.round($('#ring').clientWidth || 400)), nar = W < 360, pw = nar ? 76 : 90, ph = 40;
+  const H = Math.round(Math.max(280, Math.min(W * 0.8, 380))), cx = W / 2, cy = H / 2, rx = W / 2 - pw / 2 - 4, ry = H / 2 - ph / 2 - 12;
+  return { W, H, cx, cy, pw, ph, pos: TEAMS.map((_, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / N; return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)]; }) };
+}
+// an ask from team a to team b: a curve bent toward the middle, nudged to one side so that b's ask of a runs beside it
+function chordPath(g, a, b) {
+  const [x1, y1] = g.pos[a], [x2, y2] = g.pos[b], len = Math.hypot(x2 - x1, y2 - y1) || 1, nx = -(y2 - y1) / len * 3.5, ny = (x2 - x1) / len * 3.5;
+  const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, qx = mx + (g.cx - mx) * 0.45 + nx, qy = my + (g.cy - my) * 0.45 + ny;
+  return 'M' + (x1 + nx).toFixed(1) + ' ' + (y1 + ny).toFixed(1) + 'Q' + qx.toFixed(1) + ' ' + qy.toFixed(1) + ' ' + (x2 + nx).toFixed(1) + ' ' + (y2 + ny).toFixed(1);
+}
+function renderRing(w) {
+  const svg = $('#ring'), g = ringGeo(), k = w > 0 ? R.weeks[w - 1] : null, pk = w > 1 ? R.weeks[w - 2] : null;
+  let s = '';
+  const ch = (e, op) => {
+    const c = e[3] === 'full' ? 'f' : e[2] ? 'y' : 'n', on = hoverTeam == null || e[0] === hoverTeam || e[1] === hoverTeam, o = on ? op : op * 0.2;
+    return '<path class="chord ' + c + '" d="' + chordPath(g, e[0], e[1]) + '"' + (o < 1 ? ' opacity="' + o.toFixed(2) + '"' : '') + '/>';
+  };
+  if (pk) pk.ev.forEach(e => { s += ch(e, 0.22); });
+  if (k) k.ev.forEach(e => { s += ch(e, 1); });
+  const wl = willAt(R, w), rv = reviewAt(R, w);
+  g.pos.forEach(([x, y], i) => {
+    s += '<rect class="pill' + (i === YOU ? ' you' : '') + (hoverTeam === i ? ' hov' : '') + '" x="' + (x - g.pw / 2).toFixed(1) + '" y="' + (y - g.ph / 2).toFixed(1) + '" width="' + g.pw + '" height="' + g.ph + '" rx="' + (g.ph / 2) + '"/>';
+    s += '<text class="pname" x="' + x.toFixed(1) + '" y="' + (y - 2).toFixed(1) + '" text-anchor="middle">' + esc(TEAMS[i]) + '</text>';
+    s += '<text class="psub" x="' + x.toFixed(1) + '" y="' + (y + 13).toFixed(1) + '" text-anchor="middle">yes ' + pc(wl[i]) + '%</text>';
+    if (rv) {
+      const r = rv.rank[i], bx = x + g.pw / 2 - 5, by = y - g.ph / 2 + 1;
+      s += '<circle class="rk' + (r === N ? ' last' : '') + '" cx="' + bx.toFixed(1) + '" cy="' + by.toFixed(1) + '" r="9.5"/><text class="rkt" x="' + bx.toFixed(1) + '" y="' + (by + 4).toFixed(1) + '" text-anchor="middle">' + r + '</text>';
+    }
+  });
+  svg.setAttribute('viewBox', '0 0 ' + g.W + ' ' + g.H); svg.innerHTML = s; svg._g = g;
+  if (k) {
+    const no = k.asks - k.helped - k.full;
+    svg.setAttribute('aria-label', 'The eight teams in week ' + w + ': ' + k.asks + ' asks, ' + k.helped + ' helped, ' + no + ' turned down' + (k.full ? ', ' + k.full + ' with no room' : '') + '. ' + (rv ? 'Your team was ranked ' + ord(rv.rank[YOU]) + ' of ' + N + ' at the week ' + rv.w + ' review. ' : '') + 'Use the arrow keys to read each team.');
+  } else svg.setAttribute('aria-label', 'The eight teams. Nothing has happened yet. Use the arrow keys to read each team.');
+  ringTip(w);
+}
+function ringTip(w) {
+  const tip = $('.ringtip'), svg = $('#ring'), g = svg._g;
+  if (hoverTeam == null || !g) { tip.hidden = true; return; }
+  const i = hoverTeam, st = teamStats(R, w, i), rv = reviewAt(R, w), wl = willAt(R, w)[i];
+  let h = '<div><b>' + esc(TEAMS[i]) + '</b>' + (i === YOU ? ' · your team' : '') + '</div>';
+  h += '<div>' + (rv ? 'Ranked ' + ord(rv.rank[i]) + ' of ' + N + ' at the week ' + rv.w + ' review' : 'No review yet') + '</div>';
+  h += '<div>' + (learns(R, i) ? 'Says yes to a team it doesn’t know ' + pc(wl) + '% of the time' : 'Helps whenever it has room') + '</div>';
+  h += '<div>Asked for help ' + times(st.asked) + ', got it ' + times(st.got) + '</div>';
+  h += '<div>Was asked ' + times(st.answered) + ': helped ' + st.helped + ', turned down ' + st.no + (st.full ? ', no room ' + st.full : '') + '</div>';
+  h += '<div>Spent ' + fmt(st.gave) + ' person-days helping, lost ' + fmt(st.lost) + ' waiting</div>';
+  if (R.set.record) { const q = replay(R)[w].rec[i]; h += '<div>Record: ' + (q.length ? sum(q) + ' of its last ' + q.length + ' answers fair' + (poor(q) ? ', a poor record' : '') : 'no answers yet') + '</div>'; }
+  tip.innerHTML = h; tip.hidden = false;
+  const wrap = svg.parentElement.getBoundingClientRect(), sr = svg.getBoundingClientRect(), sc = sr.width / g.W, [px, py] = g.pos[i];
+  const tw = tip.offsetWidth, th = tip.offsetHeight, cx = sr.left - wrap.left + px * sc;
+  const left = Math.max(0, Math.min(wrap.width - tw, cx - tw / 2));
+  const top = py > g.cy ? sr.top - wrap.top + (py - g.ph / 2) * sc - th - 6 : sr.top - wrap.top + (py + g.ph / 2) * sc + 6;
+  tip.style.left = left + 'px'; tip.style.top = Math.max(0, top) + 'px';
+  svg.setAttribute('aria-label', [...tip.children].map(d => d.textContent).join('. ') + '.');
+}
+{
+  const svg = $('#ring');
+  const upd = () => { lastBoard = ''; const w = showW(); renderBoard({ w }, w !== view().w); };
+  const at = e => {
+    const g = svg._g; if (!g) return null;
+    const r = svg.getBoundingClientRect(), sc = r.width / g.W, x = (e.clientX - r.left) / sc, y = (e.clientY - r.top) / sc;
+    let best = null, bd = Infinity;
+    g.pos.forEach(([px, py], i) => { const d = Math.max(Math.abs(x - px) - g.pw / 2, Math.abs(y - py) - g.ph / 2); if (d < bd) { bd = d; best = i; } });
+    return bd <= 6 ? best : null;
+  };
+  svg.addEventListener('pointermove', e => { const i = at(e); if (i !== hoverTeam) { hoverTeam = i; upd(); } });
+  svg.addEventListener('pointerleave', () => { if (hoverTeam != null) { hoverTeam = null; upd(); } });
+  svg.addEventListener('focus', () => { if (hoverTeam == null) { hoverTeam = YOU; upd(); } });
+  svg.addEventListener('blur', () => { hoverTeam = null; upd(); });
+  svg.addEventListener('keydown', e => {
+    let h = hoverTeam == null ? YOU : hoverTeam;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') h = (h + 1) % N; else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') h = (h + N - 1) % N;
+    else if (e.key === 'Home') h = 0; else if (e.key === 'End') h = N - 1;
+    else if (e.key === 'Escape') { hoverTeam = null; upd(); return; } else return;
+    e.preventDefault(); hoverTeam = h; upd();
+  });
+}
+function renderGrid(w, scrubbed) {
+  const sn = replay(R)[w], rec = !!R.set.record, mx = $('#mx');
+  mx.classList.toggle('rec', rec);
+  let h = '<span></span>' + INIT.map((c, i) => '<span class="ch' + (i === YOU ? ' you' : '') + '">' + c + '</span>').join('') + (rec ? '<span>Record</span>' : '');
+  for (let r = 0; r < N; r++) {
+    h += '<span class="rn' + (r === YOU ? ' you' : '') + '">' + esc(TEAMS[r]) + '</span>';
+    for (let c = 0; c < N; c++) {
+      if (r === c) { h += '<i class="me"></i>'; continue; }
+      const a = sn.A[r * N + c], hv = hoverCell && hoverCell[0] === r && hoverCell[1] === c, cls = (a === 1 ? 'y' : a === 0 ? 'n' : '') + (hv ? ' hov' : '');
+      h += '<i data-r="' + r + '" data-c="' + c + '"' + (cls ? ' class="' + cls.trim() + '"' : '') + '></i>';
+    }
+    if (rec) {
+      const q = sn.rec[r], pad = K.recLen - q.length;
+      h += '<span class="recs' + (poor(q) ? ' poor' : '') + '">' + Array.from({ length: K.recLen }, (_, j) => j < pad ? '<em class="e"></em>' : '<em' + (q[j - pad] ? '' : ' class="u"') + '></em>').join('') + '</span>';
+    }
+  }
+  mx.innerHTML = h;
+  $('#whosub').textContent = (sn.since ? 'since the reorg in week ' + sn.since : 'since the start') + (scrubbed ? ', at week ' + w : '');
+  const f = R.set.memory ? feuds(sn).length : 0;
+  let note = 'Each row is one team’s last answer to each team that asked it.';
+  if (rec) note += ' Records show each team’s last ' + K.recLen + ' answers, green when fair. A poor record is outlined, and teams turn that team down.';
+  else if (R.set.memory) note += ' Teams answer a team they know the way it last answered them' + (f ? ': ' + f + (f === 1 ? ' pair turns' : ' pairs turn') + ' each other down.' : '.');
+  else note += ' Nobody remembers, so every ask gets the team’s usual answer.';
+  $('#whonote').textContent = note;
+  let yes = 0, no = 0; for (let j = 0; j < N * N; j++) { if (sn.A[j] === 1) yes++; else if (sn.A[j] === 0) no++; }
+  mx.setAttribute('aria-label', 'Each team’s last answer to each other team, ' + (sn.since ? 'since the reorg in week ' + sn.since : 'since the start') + ': ' + yes + ' helped, ' + no + ' turned down' + (f ? ', ' + f + (f === 1 ? ' pair turns' : ' pairs turn') + ' each other down' : '') + '. Use the arrow keys to read each answer.');
+  cellTip(w);
+}
+const whyTxt = (y, r, c, a) => y === 3 ? 'Your team helps whenever it has room' :
+  y === 2 ? 'It went by ' + TEAMS[c] + '’s record, which was ' + (a ? 'fair' : 'poor') :
+  y === 1 ? TEAMS[c] + ' had ' + (a ? 'helped' : 'turned down') + ' ' + TEAMS[r] + ' last time' :
+  R.set.memory ? 'Its usual answer to a team it didn’t know' : 'Its usual answer, since nobody remembers';
+function cellTip(w) {
+  const tip = $('.mxtip'), mx = $('#mx');
+  if (!hoverCell) { tip.hidden = true; return; }
+  const [r, c] = hoverCell, sn = replay(R)[w], k = r * N + c, a = sn.A[k], b = sn.A[c * N + r];
+  let h = '<div><b>' + esc(TEAMS[r]) + '’s last answer to ' + esc(TEAMS[c]) + '</b></div>';
+  if (a < 0) h += '<div>' + esc(TEAMS[c]) + ' hasn’t asked ' + esc(TEAMS[r]) + (sn.since ? ' since the reorg in week ' + sn.since : ' yet') + '</div>';
+  else h += '<div><i class="' + (a ? 'y' : 'n') + '"></i>' + (a ? 'Helped' : 'Turned down') + ', week ' + sn.WK[k] + '</div><div>' + esc(whyTxt(sn.WY[k], r, c, a)) + '</div>';
+  if (b >= 0) h += '<div>' + esc(TEAMS[c]) + '’s last answer to ' + esc(TEAMS[r]) + ': ' + (b ? 'helped' : 'turned down') + '</div>';
+  tip.innerHTML = h; tip.hidden = false;
+  const cell = $('i[data-r="' + r + '"][data-c="' + c + '"]', mx), wrap = mx.parentElement.getBoundingClientRect(), cr = cell.getBoundingClientRect();
+  const tw = tip.offsetWidth, th = tip.offsetHeight;
+  const left = Math.max(0, Math.min(wrap.width - tw, cr.left - wrap.left + cr.width / 2 - tw / 2));
+  let top = cr.top - wrap.top - th - 6; if (top < 0) top = cr.bottom - wrap.top + 6;
+  tip.style.left = left + 'px'; tip.style.top = top + 'px';
+  mx.setAttribute('aria-label', [...tip.children].map(d => d.textContent).join('. ') + '.');
+}
+{
+  const mx = $('#mx');
+  const upd = () => { lastBoard = ''; const w = showW(); renderBoard({ w }, w !== view().w); };
+  mx.addEventListener('pointerover', e => { const c = e.target.closest('i[data-r]'); const v = c ? [+c.dataset.r, +c.dataset.c] : null; if (JSON.stringify(v) !== JSON.stringify(hoverCell)) { hoverCell = v; upd(); } });
+  mx.addEventListener('pointerleave', () => { if (hoverCell) { hoverCell = null; upd(); } });
+  mx.addEventListener('focus', () => { if (!hoverCell) { hoverCell = [1, 0]; upd(); } });
+  mx.addEventListener('blur', () => { hoverCell = null; upd(); });
+  mx.addEventListener('keydown', e => {
+    let [r, c] = hoverCell || [1, 0], dr = 0, dc = 0;
+    if (e.key === 'ArrowRight') dc = 1; else if (e.key === 'ArrowLeft') dc = -1; else if (e.key === 'ArrowDown') dr = 1; else if (e.key === 'ArrowUp') dr = -1;
+    else if (e.key === 'Home') { c = r === 0 ? 1 : 0; } else if (e.key === 'End') { c = r === N - 1 ? N - 2 : N - 1; }
+    else if (e.key === 'Escape') { hoverCell = null; upd(); return; } else return;
+    e.preventDefault();
+    if (dr || dc) {
+      let nr = Math.max(0, Math.min(N - 1, r + dr)), nc = Math.max(0, Math.min(N - 1, c + dc));
+      if (nr === nc) { const jr = nr + dr, jc = nc + dc; if (jr >= 0 && jr < N && jc >= 0 && jc < N) { nr = jr; nc = jc; } else { nr = r; nc = c; } }
+      r = nr; c = nc;
+    }
+    hoverCell = [r, c]; upd();
+  });
+}
+function rulesHtml(s) {
+  return '<span>Review counts: <b>' + creditTxt(s.credit) + '</b></span><span>Teams remember: <b>' + yn(s.memory) + '</b></span><span>Answers visible: <b>' + yn(s.record) + '</b></span><span>Reorg: <b>' + reorgTxt(s.reorg) + '</b></span>' + (s.you === 'org' ? '<span>Your team: <b>learns like the others</b></span>' : '');
+}
+function renderSplit(w, scrubbed) {
+  const k = w > 0 ? R.weeks[w - 1] : null;
+  if (!k) { $('#split').innerHTML = (bi < 0 && !scrubbed ? '<span>Press Play to start two years.</span>' : '') + rulesHtml(R.set); return; }
+  const no = k.asks - k.helped - k.full, rv = w % Q === 0 ? reviewAt(R, w) : null;
+  $('#split').innerHTML = '<span>Week ' + w + ':</span><span><b>' + k.asks + '</b> ' + (k.asks === 1 ? 'ask' : 'asks') + '</span><span><b>' + k.helped + '</b> helped</span><span><b>' + no + '</b> turned down</span>' +
+    (k.full ? '<span><b>' + k.full + '</b> no room</span>' : '') + (R.reorgs.includes(w) ? '<span><b>Reorg</b> this week</span>' : '') + (rv ? '<span>Review: your team <b>' + ord(rv.rank[YOU]) + '</b></span>' : '');
+}
+
+// two years: asks helped each quarter, time lost waiting, and your team's rank at each review
+let hoverP = null;
+const showW = () => hoverP != null && hoverP <= Math.floor(view().w / Q) ? hoverP * Q : view().w;
+function niceMax(v, steps) { const s = steps.find(x => 2 * x >= v) || steps[steps.length - 1]; return { max: 2 * s, step: s }; }
+function renderYear(v) {
+  const fig = $('#year'), svg = $('#yearsvg'), tip = $('.tip', fig), W = svg.clientWidth || 600, nar = W < 520, H = nar ? 330 : 350;
+  svg.style.height = H + 'px';
+  const m = { l: 40, r: nar ? 62 : 150, t: 26, b: 24 }, pw = W - m.l - m.r;
+  const inner = H - m.t - m.b, gap = 26;
+  const p1 = [m.t, m.t + inner * 0.34], p2 = [p1[1] + gap, p1[1] + gap + inner * 0.27], p3 = [p2[1] + gap, H - m.b];
+  const nq = Math.floor(v.w / Q), shown = Math.ceil(v.w / Q);
+  const lm = niceMax(Math.max(R.lost, G ? G.lost : 0) / CAP, [5, 10, 20, 25, 50, 75, 100, 150, 200]);
+  const x = w => m.l + w / WEEKS * pw, y1 = val => p1[1] - val * (p1[1] - p1[0]), y2 = val => p2[1] - val / lm.max * (p2[1] - p2[0]), y3 = r => p3[0] + (r - 1) / (N - 1) * (p3[1] - p3[0]);
+  const gl = G ? ghostOf()[2] : '';
+  let s = '';
+  [0.5, 1].forEach(t => { s += '<line class="grid-l" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y1(t).toFixed(1) + '" y2="' + y1(t).toFixed(1) + '"/><text class="tick" x="' + (m.l - 6) + '" y="' + (y1(t) + 4).toFixed(1) + '" text-anchor="end">' + pc(t) + '%</text>'; });
+  for (let t = lm.step; t <= lm.max; t += lm.step) s += '<line class="grid-l" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y2(t).toFixed(1) + '" y2="' + y2(t).toFixed(1) + '"/><text class="tick" x="' + (m.l - 6) + '" y="' + (y2(t) + 4).toFixed(1) + '" text-anchor="end">' + fmt(t) + '</text>';
+  [1, N].forEach(r => { s += '<line class="grid-l" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y3(r).toFixed(1) + '" y2="' + y3(r).toFixed(1) + '"/><text class="tick" x="' + (m.l - 6) + '" y="' + (y3(r) + 4).toFixed(1) + '" text-anchor="end">' + ord(r) + '</text>'; });
+  const ro = new Set(R.reorgs.map(w => w - 1));
+  for (let q = 1; q < NQ; q++) { const wq = q * Q; s += '<line class="' + (ro.has(wq) ? 'rline' : wq === 52 ? 'yline' : 'qline') + '" x1="' + x(wq).toFixed(1) + '" x2="' + x(wq).toFixed(1) + '" y1="' + m.t + '" y2="' + p3[1] + '"/>'; }
+  for (let y = 0; y < 2; y++) s += '<text class="qlab" x="' + x(y * 52 + 26).toFixed(1) + '" y="' + (H - 5) + '" text-anchor="middle">Year ' + (y + 1) + '</text>';
+  // asks helped, each quarter; the quarter under way is lighter
+  const bw = Math.max(4, pw / NQ - 10), qs = [];
+  for (let q = 1; q <= shown; q++) {
+    const sp = span(R, (q - 1) * Q, Math.min(q * Q, v.w)), bx = x((q - 1) * Q) + (pw / NQ - bw) / 2, hgt = sp.share * (p1[1] - p1[0]);
+    qs.push(sp);
+    if (hgt > 0) s += '<rect class="by-y' + (q > nq ? ' part' : '') + '" x="' + bx.toFixed(1) + '" y="' + (p1[1] - hgt).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hgt.toFixed(1) + '" rx="' + Math.min(4, bw / 2).toFixed(1) + '"/>';
+  }
+  if (G) s += '<path class="ghost" d="' + G.rate.map((r, i) => (i ? 'L' : 'M') + x(i * Q).toFixed(1) + ' ' + y1(r).toFixed(1) + 'H' + x((i + 1) * Q).toFixed(1)).join('') + '"/>';
+  // time lost waiting, so far
+  const lpath = (run, n) => { let a = 0; const pts = [[0, 0]]; for (let i = 0; i < n; i++) { a += sum(run.weeks[i].lost) / CAP; pts.push([i + 1, a]); } return pts; };
+  const path = pts => pts.map((p, i) => (i ? 'L' : 'M') + x(p[0]).toFixed(1) + ' ' + y2(p[1]).toFixed(1)).join('');
+  if (G) s += '<path class="ghost" d="' + path(lpath(G, WEEKS)) + '"/>';
+  const n = Math.min(v.w, WEEKS), lp = lpath(R, n);
+  if (lp.length > 1) { const line = path(lp); s += '<path class="losta" d="' + line + 'L' + x(n).toFixed(1) + ' ' + p2[1] + 'L' + x(0) + ' ' + p2[1] + 'Z"/><path class="lostl" d="' + line + '"/>'; }
+  // your team's rank
+  const rpath = (run, upto) => run.reviews.filter(r => r.w <= upto).map((r, i) => (i ? 'L' : 'M') + x(r.w).toFixed(1) + ' ' + y3(r.rank[YOU]).toFixed(1)).join('');
+  if (G) s += '<path class="ghost" d="' + rpath(G, WEEKS) + '"/>';
+  const rs = R.reviews.filter(r => r.w <= v.w);
+  if (rs.length > 1) s += '<path class="rankl" d="' + rpath(R, v.w) + '"/>';
+  rs.forEach(r => { s += '<circle class="rankd" cx="' + x(r.w).toFixed(1) + '" cy="' + y3(r.rank[YOU]).toFixed(1) + '" r="4.5"/>'; });
+  [p1, p2, p3].forEach(p => { s += '<line class="sep" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + p[1].toFixed(1) + '" y2="' + p[1].toFixed(1) + '"/>'; });
+  s += '<text class="lab2 halo" x="' + (m.l + 6) + '" y="' + (p1[0] - 8) + '">Asks helped, each quarter</text>';
+  s += '<text class="lab2 halo" x="' + (m.l + 6) + '" y="' + (p2[0] - 7).toFixed(1) + '">Team-weeks lost waiting, so far</text>';
+  s += '<text class="lab2 halo" x="' + (m.l + 6) + '" y="' + (p3[0] - 7).toFixed(1) + '">Your team’s rank at each review</text>';
+  // labels at the right edge
+  const lx = W - m.r + 6;
+  const place = (labs, lo, hi) => { labs.sort((a, b) => a.y - b.y); for (let i = 1; i < labs.length; i++) if (labs[i].y - labs[i - 1].y < 15) labs[i].y = labs[i - 1].y + 15; const over = labs.length ? labs[labs.length - 1].y - hi : 0; if (over > 0) labs.forEach(l => { l.y -= over; }); labs.forEach(l => { s += '<text class="' + l.c + '" x="' + lx + '" y="' + (Math.max(lo, l.y) + 4).toFixed(1) + '">' + esc(l.t) + '</text>'; }); };
+  const l1 = [];
+  if (qs.length) { const k = qs[qs.length - 1]; l1.push({ y: y1(k.share), t: pc(k.share) + '%' + (nar ? '' : shown > nq ? ' so far' : ' helped'), c: 'lab' }); }
+  if (G) l1.push({ y: y1(G.rate[NQ - 1]), t: (nar ? '' : gl + ' ') + pc(G.rate[NQ - 1]) + '%', c: 'lab2' });
+  place(l1, p1[0] + 4, p1[1] - 4);
+  const l2 = [];
+  if (G) l2.push({ y: y2(G.lost / CAP), t: (nar ? '' : gl + ' ') + fmt(G.lost / CAP), c: 'lab2' });
+  if (lp.length > 1) {
+    const p = lp[lp.length - 1];
+    if (n >= WEEKS) l2.push({ y: y2(p[1]), t: fmt(p[1]) + (nar ? '' : ' in all'), c: 'lab' });
+    else s += '<circle class="dot n" cx="' + x(p[0]).toFixed(1) + '" cy="' + y2(p[1]).toFixed(1) + '" r="4.5"/>';
+  }
+  place(l2, p2[0] + 4, p2[1] - 4);
+  const l3 = [];
+  if (rs.length) l3.push({ y: y3(rs[rs.length - 1].rank[YOU]), t: ord(rs[rs.length - 1].rank[YOU]), c: 'lab' });
+  if (G) l3.push({ y: y3(G.ranks[NQ - 1]), t: (nar ? '' : gl + ' ') + ord(G.ranks[NQ - 1]), c: 'lab2' });
+  place(l3, p3[0] + 4, p3[1] + 4);
+  if (hoverP != null && hoverP <= nq) s += '<rect class="hl" x="' + x((hoverP - 1) * Q).toFixed(1) + '" y="' + m.t + '" width="' + (pw / NQ).toFixed(1) + '" height="' + (p3[1] - m.t).toFixed(1) + '"/>';
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.innerHTML = s;
+  svg._m = { m, pw };
+  const lq = qs.length ? qs[qs.length - 1] : null, rv = rs.length ? rs[rs.length - 1] : null;
+  svg.setAttribute('aria-label', 'Asks helped each quarter, team-weeks lost waiting and your team’s rank at each review, for two years. ' + (lq ? (shown > nq ? 'This quarter so far: ' : 'Quarter ' + shown + ': ') + pc(lq.share) + '% of asks helped. ' + tws(lostSoFar(R, n)) + ' lost so far. ' : 'Nothing has happened yet. ') + (rv ? 'Your team was ranked ' + ord(rv.rank[YOU]) + ' at the week ' + rv.w + ' review. ' : '') + (G ? 'The dashed lines are ' + ghostName().toLowerCase() + '. ' : '') + 'Use the arrow keys to read each quarter. The org above follows the quarter you read.');
+  if (hoverP != null && hoverP <= nq && hoverP >= 1) {
+    const q = hoverP - 1, a = q * Q, b = a + Q, k = span(R, a, b), rv2 = R.reviews[q], ro2 = R.reorgs.find(w => w > a && w <= b);
+    let h = '<div><b>Year ' + (Math.floor(q / 4) + 1) + ', Q' + (q % 4 + 1) + '</b> · weeks ' + (a + 1) + ' to ' + b + '</div>';
+    if (ro2) h += '<div>Started with a reorg in week ' + ro2 + '</div>';
+    h += '<div><i class="y"></i>' + k.helped + ' of ' + k.asks + ' asks helped (' + pc(k.share) + '%)</div>';
+    h += '<div><i class="n"></i>' + (k.lost / CAP).toFixed(1) + ' team-weeks lost waiting, ' + fmt(lostSoFar(R, b)) + ' so far</div>';
+    h += '<div>Yes to strangers: ' + pc(strangers(R, a)) + '%' + (q < NQ - 1 && R.set.credit < 1 ? ', ' + pc(strangers(R, b)) + '% after the review' : '') + '</div>';
+    h += '<div><i class="k"></i>Week ' + rv2.w + ' review: your team ranked ' + ord(rv2.rank[YOU]) + '</div>';
+    if (G) h += '<div><i class="dash"></i>' + esc(gl) + ': ' + pc(G.rate[q]) + '% helped, your team ranked ' + ord(G.ranks[q]) + '</div>';
+    EV.filter(e => e.w > a && e.w <= b).forEach(e => { h += '<div>Week ' + e.w + ': ' + esc(e.t) + '</div>'; });
+    tip.hidden = false; tip.innerHTML = h;
+    const tw = tip.offsetWidth, px = x(a + Q / 2);
+    tip.style.left = Math.max(0, Math.min(W - tw, px + (px > W / 2 ? -tw - pw / NQ / 2 - 6 : pw / NQ / 2 + 6))) + 'px';
+    tip.style.top = (m.t + 4) + 'px';
+  } else tip.hidden = true;
+}
+// pointing at a quarter shows the org as it was at its review
+function scrub() {
+  if (playing) return;
+  const v = view(), w = showW();
+  lastBoard = '';
+  renderBoard({ w }, w !== v.w);
+  $('#wk').textContent = 'Week ' + w + ' of ' + WEEKS + (w ? ' · Year ' + Math.ceil(w / 52) : '');
+}
+{
+  const svg = $('#yearsvg');
+  const vp = () => Math.floor(view().w / Q);
+  const show = () => { renderYear(view()); scrub(); };
+  const at = e => { const r = svg.getBoundingClientRect(), k = svg._m; if (!k) return null; const p = Math.floor((e.clientX - r.left - k.m.l) / k.pw * NQ) + 1; return p >= 1 && p <= vp() ? p : null; };
+  svg.addEventListener('pointermove', e => { const p = at(e); if (p !== hoverP) { hoverP = p; show(); } });
+  svg.addEventListener('pointerleave', () => { hoverP = null; show(); });
+  svg.addEventListener('focus', () => { const n = vp(); hoverP = n ? n : null; show(); });
+  svg.addEventListener('blur', () => { hoverP = null; show(); });
+  svg.addEventListener('keydown', e => {
+    const n = vp(); if (!n) return;
+    let h = hoverP == null ? n : hoverP;
+    if (e.key === 'ArrowLeft') h--; else if (e.key === 'ArrowRight') h++; else if (e.key === 'PageDown') h += 4; else if (e.key === 'PageUp') h -= 4;
+    else if (e.key === 'Home') h = 1; else if (e.key === 'End') h = n;
+    else if (e.key === 'Escape') { hoverP = null; show(); return; } else return;
+    e.preventDefault(); hoverP = Math.max(1, Math.min(n, h)); show();
+  });
+}
+let lastEv = '';
+function renderEvents(v) {
+  const ev = EV.filter(e => e.w <= v.w);
+  const h = ev.map(e => '<li' + (e.k === 'good' ? ' class="good"' : '') + '><b>Week ' + e.w + ':</b>' + esc(e.t) + '</li>').join('') ||
+    '<li class="quiet">' + (bi < 0 ? 'Press Play to start two years.' : finished ? 'Nothing unusual in two years.' : 'Nothing unusual yet.') + '</li>';
+  if (h === lastEv) return;
+  lastEv = h;
+  $('#events').innerHTML = h;
+}
+
+// ---------- charts below ----------
+function columns() {
+  const cn = norm(R.set), seed = seedNow();
+  const cols = COLS.map(([n, k, s]) => { const r = runOf(Object.assign({}, s, { seed })); return [n, k, r, norm(r.set) === cn]; });
+  if (!cols.some(c => c[3])) cols.push(['Your run', 'your settings', R, true]);
+  return cols;
+}
+let lastMatrix = '';
+function matrix() {
+  const cols = columns(), sig = JSON.stringify(cols.map(c => [c[0], norm(c[2].set), c[3]]));
+  if (sig === lastMatrix) return; lastMatrix = sig;
+  let h = '<thead><tr><th scope="col">Two years</th>' + cols.map(c => '<th scope="col"' + (c[3] ? ' class="cur"' : '') + '>' + esc(c[0]) + '<span class="k">' + esc(c[1]) + '</span></th>').join('') + '</tr></thead><tbody>';
+  const row = (name, k, f) => '<tr><th scope="row">' + name + (k ? '<span class="k">' + k + '</span>' : '') + '</th>' + cols.map(c => '<td' + (c[3] ? ' class="cur"' : '') + '>' + f(c[2]) + '</td>').join('') + '</tr>';
+  h += row('The review counts', '', r => creditTxt(r.set.credit));
+  h += row('Teams remember', '', r => yn(r.set.memory));
+  h += row('Answers visible', '', r => yn(r.set.record));
+  h += row('Reorg', '', r => reorgTxt(r.set.reorg));
+  h += row('Your team', '', r => r.set.you === 'always' ? 'helps when it has room' : 'learns like the others');
+  h += row('Asks helped', 'first quarter', r => pc(r.rate[0]) + '%');
+  h += row('Asks helped', 'last quarter', r => pc(r.rate[NQ - 1]) + '%');
+  h += row('Lost waiting', 'team-weeks in two years', r => fmt(r.lost / CAP));
+  h += row('Roadmap delivered', 'share of all the time', r => pc(r.delivered) + '%');
+  h += row('Your team’s rank', 'average of ' + NQ + ' reviews', r => avgRank(r).toFixed(1));
+  $('#matrix').innerHTML = h + '</tbody>';
+}
+
+// the curves: ten runs at every share of the help counted, with answers visible and not, worked out a little at a time so the page stays smooth
+const curves = new Map(), jobs = [];
+let jobsOn = false;
+const ckey = (s, rec) => { const o = full(s); return JSON.stringify([!!o.memory, o.reorg || 0, o.you, !!rec]); };
+function curveOf(s, rec) {
+  const k = ckey(s, rec);
+  if (curves.has(k)) return curves.get(k);
+  if (!jobs.some(j => j.k === k)) {
+    const o = full(s);
+    jobs.push({ k, base: { memory: !!o.memory, reorg: o.reorg || 0, you: o.you, record: !!rec }, i: 0, acc: [] });
+    if (!jobsOn) { jobsOn = true; setTimeout(work, 30); }
+  }
+  return null;
+}
+function work() {
+  const t0 = performance.now(), n = SEEDS.length;
+  while (jobs.length && performance.now() - t0 < 6) {
+    const j = jobs[0], cr = X.CREDITS[Math.floor(j.i / n)], seed = SEEDS[j.i % n];
+    j.acc.push(X.yearTwo(X.run(Object.assign({}, X.DEF, j.base, { credit: cr, seed })))); j.i++;
+    if (j.i === X.CREDITS.length * n) {
+      curves.set(j.k, X.CREDITS.map((c, k) => { const a = j.acc.slice(k * n, (k + 1) * n).sort((p, q) => p - q); return { credit: c, v: sum(a) / n, lo: a[0], hi: a[n - 1] }; }));
+      jobs.shift(); lastCurve = ''; curveChart();
+    }
+  }
+  if (jobs.length) setTimeout(work, playing ? 40 : 16); else jobsOn = false;
+}
+function curveCap(s) {
+  const parts = [s.memory ? 'teams that remember' : 'teams that don’t remember', !s.reorg ? 'no reorgs' : 'a reorg ' + reorgTxt(s.reorg), s.you === 'org' ? 'your team learning like the others' : 'your team helping when it has room'];
+  return 'Each point averages ten runs, with ' + parts[0] + ', ' + parts[1] + ' and ' + parts[2] + '. The band runs from the best run to the worst.';
+}
+let hoverS = null, lastCurve = '';
+function curveChart(force) {
+  const fig = $('#ch-curve'), svg = $('svg', fig), tip = $('.tip', fig);
+  const W = svg.clientWidth || 600, nar = W < 560, H = nar ? 300 : 320;
+  const s = setNow();
+  $('#curvecap').textContent = curveCap(s);
+  const C1 = curveOf(s, true), C2 = curveOf(s, false);
+  const sig = JSON.stringify([ckey(s, true), s.credit, !!s.record, !!C1, !!C2, W, hoverS]);
+  if (!force && sig === lastCurve) return; lastCurve = sig;
+  svg.style.height = H + 'px';
+  if (!C1 || !C2) { svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.innerHTML = '<text class="busyt" x="' + (W / 2) + '" y="' + (H / 2) + '" text-anchor="middle">Running ten runs at every setting…</text>'; tip.hidden = true; svg._m = null; return; }
+  const m = { l: 44, r: nar ? 92 : 150, t: 46, b: 40 }, pw = W - m.l - m.r, CR = X.CREDITS;
+  const bx = c => m.l + c * pw, y = v => (H - m.b) - v * (H - m.b - m.t);
+  const line = pts => pts.map((p, i) => (i ? 'L' : 'M') + bx(p.credit).toFixed(1) + ' ' + y(p.v).toFixed(1)).join('');
+  const band = pts => pts.map((p, i) => (i ? 'L' : 'M') + bx(p.credit).toFixed(1) + ' ' + y(p.hi).toFixed(1)).join('') + pts.slice().reverse().map(p => 'L' + bx(p.credit).toFixed(1) + ' ' + y(p.lo).toFixed(1)).join('') + 'Z';
+  let h = '';
+  for (let t = 0; t <= 1.0001; t += 0.25) h += '<line class="grid-l" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(t).toFixed(1) + '" y2="' + y(t).toFixed(1) + '"/><text class="tick" x="' + (m.l - 6) + '" y="' + (y(t) + 4).toFixed(1) + '" text-anchor="end">' + pc(t) + '%</text>';
+  CR.forEach(c => { h += '<text class="tick" x="' + bx(c).toFixed(1) + '" y="' + (H - 20) + '" text-anchor="middle">' + pc(c) + '%</text>'; });
+  h += '<text class="tick" x="' + (W - m.r) + '" y="' + (H - 2) + '" text-anchor="end">of the help the review counts</text>';
+  h += '<text class="lab2 halo" x="' + (m.l + 6) + '" y="' + (m.t - 8) + '">Asks helped in year two</text>';
+  h += '<path class="band1" d="' + band(C1) + '"/><path class="band2" d="' + band(C2) + '"/>';
+  h += '<path class="c1" d="' + line(C1) + '"/><path class="c2" d="' + line(C2) + '"/>';
+  // the current settings
+  const ci = CR.findIndex(c => Math.abs(c - s.credit) < 1e-6);
+  if (ci >= 0) {
+    const cp = (s.record ? C1 : C2)[ci], cx = bx(s.credit).toFixed(1);
+    h += '<line class="cur-l" x1="' + cx + '" x2="' + cx + '" y1="18" y2="' + (H - m.b) + '"/><text class="cur-t halo" x="' + cx + '" y="13" text-anchor="' + (s.credit >= 0.75 ? 'end' : s.credit <= 0.1 ? 'start' : 'middle') + '">' + (nar ? 'Counts ' + pc(s.credit) + '%' : 'Counts ' + pc(s.credit) + '% of the help') + '</text>';
+    h += '<circle class="cmark ' + (s.record ? 'm1' : 'm2') + '" cx="' + cx + '" cy="' + y(cp.v).toFixed(1) + '" r="5.5"/>';
+  }
+  // names at the right end
+  const lx = W - m.r + 8, a = { y: y(C1[CR.length - 1].v), t: nar ? 'Visible' : 'Answers visible', c: 'lab' }, b = { y: y(C2[CR.length - 1].v), t: 'Not visible', c: 'lab2' };
+  const labs = [a, b].sort((p, q) => p.y - q.y); if (labs[1].y - labs[0].y < 15) labs[1].y = labs[0].y + 15;
+  labs.forEach(l => { h += '<text class="' + l.c + '" x="' + lx + '" y="' + (Math.max(m.t + 4, Math.min(H - m.b, l.y)) + 4).toFixed(1) + '">' + esc(l.t) + '</text>'; });
+  if (hoverS != null) h += '<line class="xh" x1="' + bx(CR[hoverS]).toFixed(1) + '" x2="' + bx(CR[hoverS]).toFixed(1) + '" y1="' + m.t + '" y2="' + (H - m.b) + '"/>';
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.innerHTML = h;
+  svg._m = { m, pw };
+  svg.setAttribute('aria-label', 'Asks helped in year two, by how much of the help the review counts, from none to all of it, averaged over ten runs. With answers visible: ' + pc(C1[0].v) + '% when it counts none, ' + pc(C1[CR.length - 1].v) + '% when it counts all. Without: ' + pc(C2[0].v) + '% and ' + pc(C2[CR.length - 1].v) + '%. Use the arrow keys to read each point.');
+  if (hoverS != null) {
+    const p = C1[hoverS], q = C2[hoverS];
+    tip.hidden = false;
+    tip.innerHTML = '<div><b>The review counts ' + pc(CR[hoverS]) + '% of the help</b> · ten runs each</div><div><i class="hl1"></i>Answers visible: ' + pc(p.v) + '% of asks helped (' + pc(p.lo) + '% to ' + pc(p.hi) + '%)</div><div><i class="hl2"></i>Not visible: ' + pc(q.v) + '% (' + pc(q.lo) + '% to ' + pc(q.hi) + '%)</div>';
+    const tw = tip.offsetWidth, px = bx(CR[hoverS]);
+    tip.style.left = Math.max(0, Math.min(W - tw, px + (px > W / 2 ? -tw - 14 : 14))) + 'px';
+    tip.style.top = (m.t + 6) + 'px';
+  } else tip.hidden = true;
+}
+{
+  const svg = $('#ch-curve svg'), n = X.CREDITS.length;
+  const at = e => { const r = svg.getBoundingClientRect(), k = svg._m; if (!k) return null; const f = (e.clientX - r.left - k.m.l) / k.pw; const i = Math.round(f * (n - 1)); return i >= 0 && i < n && f > -0.08 && f < 1.08 ? i : null; };
+  svg.addEventListener('pointermove', e => { const i = at(e); if (i !== hoverS) { hoverS = i; curveChart(); } });
+  svg.addEventListener('pointerleave', () => { hoverS = null; curveChart(); });
+  svg.addEventListener('focus', () => { const s = setNow(); hoverS = X.CREDITS.findIndex(c => Math.abs(c - s.credit) < 1e-6); if (hoverS < 0) hoverS = 0; curveChart(); });
+  svg.addEventListener('blur', () => { hoverS = null; curveChart(); });
+  svg.addEventListener('keydown', e => {
+    let h = hoverS == null ? 0 : hoverS;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') h--; else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') h++;
+    else if (e.key === 'Home') h = 0; else if (e.key === 'End') h = n - 1;
+    else if (e.key === 'Escape') { hoverS = null; curveChart(); return; } else return;
+    e.preventDefault(); hoverS = Math.max(0, Math.min(n - 1, h)); curveChart();
+  });
+}
+
+// where the time went: own roadmap, helping, waiting
+let hoverBar = null, lastTime = '';
+function timeChart(force) {
+  const fig = $('#ch-time'), svg = $('svg', fig), tip = $('.tip', fig), cols = columns();
+  const W = svg.clientWidth || 600, side = W >= 640, rowH = side ? 40 : 54;
+  const sig = JSON.stringify(cols.map(c => [c[0], norm(c[2].set), c[3]])) + W + ':' + hoverBar;
+  if (!force && sig === lastTime) return; lastTime = sig;
+  const lw = side ? 170 : 0, m = { l: lw + 8, r: side ? 130 : 16, t: 8, b: 30 }, H = m.t + cols.length * rowH + m.b, pw = W - m.l - m.r;
+  const x = v => m.l + v * pw;
+  let g = '';
+  for (let t = 0; t <= 1.0001; t += 0.25) g += '<line class="grid-l" x1="' + x(t).toFixed(1) + '" x2="' + x(t).toFixed(1) + '" y1="' + m.t + '" y2="' + (H - m.b) + '"/><text class="tick" x="' + x(t).toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle">' + pc(t) + '%</text>';
+  const seg = (xa, xb, y, h, cls, first, lastSeg) => {
+    if (xb - xa < 0.5) return '';
+    const r = Math.min(4, (xb - xa) / 2), rl = first ? r : 0, rr = lastSeg ? r : 0;
+    return '<path class="' + cls + '" d="M' + (xa + rl).toFixed(1) + ' ' + y + 'H' + (xb - rr).toFixed(1) + (rr ? 'Q' + xb.toFixed(1) + ' ' + y + ' ' + xb.toFixed(1) + ' ' + (y + rr) : '') + 'V' + (y + h - rr) + (rr ? 'Q' + xb.toFixed(1) + ' ' + (y + h) + ' ' + (xb - rr).toFixed(1) + ' ' + (y + h) : '') + 'H' + (xa + rl).toFixed(1) + (rl ? 'Q' + xa.toFixed(1) + ' ' + (y + h) + ' ' + xa.toFixed(1) + ' ' + (y + h - rl) : '') + 'V' + (y + rl) + (rl ? 'Q' + xa.toFixed(1) + ' ' + y + ' ' + (xa + rl).toFixed(1) + ' ' + y : '') + 'Z"/>';
+  };
+  cols.forEach((c, i) => {
+    const y = m.t + i * rowH, by = side ? y + 11 : y + 24, bh = 16, t = c[2].time;
+    g += '<text class="barl" x="' + (side ? lw : 0) + '" y="' + (side ? by + 13 : y + 16) + '"' + (side ? ' text-anchor="end"' : '') + (c[3] ? ' style="font-weight:900"' : '') + '>' + esc(c[0]) + '</text>';
+    const parts = [['sr2', t.own], ['by-y', t.help], ['by-n', t.lost]].filter(p => p[1] * pw >= 0.5);
+    let a = 0;
+    parts.forEach((p, k) => {
+      const xa = x(a) + (k ? 1 : 0), xb = x(a + p[1]) - (k < parts.length - 1 ? 1 : 0);
+      g += seg(xa, xb, by, bh, p[0], k === 0, k === parts.length - 1);
+      a += p[1];
+    });
+    const it = pc(t.lost) + '% waiting';
+    g += side ? '<text class="barv" x="' + (W - m.r + 8) + '" y="' + (by + 13) + '">' + it + '</text>'
+      : '<text class="barv" x="' + (m.l + pw) + '" y="' + (y + 16) + '" text-anchor="end">' + it + '</text>';
+    if (hoverBar === i || c[3]) g += '<rect x="' + (m.l - 4) + '" y="' + (by - 4) + '" width="' + (pw + 8) + '" height="' + (bh + 8) + '" rx="6" fill="none" stroke="' + (c[3] ? 'var(--brand)' : 'var(--ink2)') + '" stroke-width="1.5"/>';
+  });
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.style.height = H + 'px'; svg.innerHTML = g;
+  const sh = t => pc(t.own) + '% on their own roadmaps, ' + pc(t.help) + '% helping other teams, ' + pc(t.lost) + '% waiting on other teams';
+  svg.setAttribute('aria-label', 'Where the teams’ two years went. ' + cols.map(c => c[0] + ': ' + sh(c[2].time)).join('. ') + '. Use the arrow keys to read each row.');
+  if (hoverBar != null && cols[hoverBar]) {
+    const c = cols[hoverBar], t = c[2].time, all = N * CAP * WEEKS, d = v => fmt(v * all) + ' person-days (' + pc(v) + '%)';
+    tip.hidden = false;
+    tip.innerHTML = '<div><b>' + esc(c[0]) + '</b></div><div><i class="r"></i>Own roadmaps: ' + d(t.own) + '</div><div><i class="y"></i>Helping other teams: ' + d(t.help) + '</div><div><i class="n"></i>Waiting on other teams: ' + d(t.lost) + '</div>';
+    tip.style.left = Math.max(0, Math.min(W - tip.offsetWidth, x(0.5) - tip.offsetWidth / 2)) + 'px';
+    tip.style.top = (m.t + hoverBar * rowH + (side ? 34 : 46)) + 'px';
+  } else tip.hidden = true;
+  svg._m = { m, rowH, n: cols.length };
+}
+{
+  const svg = $('#ch-time svg');
+  const at = e => { const r = svg.getBoundingClientRect(), k = svg._m; if (!k) return null; const i = Math.floor((e.clientY - r.top - k.m.t) / k.rowH); return i >= 0 && i < k.n ? i : null; };
+  svg.addEventListener('pointermove', e => { const i = at(e); if (i !== hoverBar) { hoverBar = i; timeChart(); } });
+  svg.addEventListener('pointerleave', () => { hoverBar = null; timeChart(); });
+  svg.addEventListener('focus', () => { hoverBar = 0; timeChart(); });
+  svg.addEventListener('blur', () => { hoverBar = null; timeChart(); });
+  svg.addEventListener('keydown', e => {
+    const n = svg._m ? svg._m.n : 0; let h = hoverBar == null ? 0 : hoverBar;
+    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') h--; else if (e.key === 'ArrowDown' || e.key === 'ArrowRight') h++;
+    else if (e.key === 'Home') h = 0; else if (e.key === 'End') h = n - 1;
+    else if (e.key === 'Escape') { hoverBar = null; timeChart(); return; } else return;
+    e.preventDefault(); hoverBar = Math.max(0, Math.min(n - 1, h)); timeChart();
+  });
+}
+function table() {
+  const rows = [];
+  for (let q = 0; q < NQ; q++) {
+    const a = q * Q, sp = span(R, a, a + Q);
+    rows.push('<tr><td>Year ' + (Math.floor(q / 4) + 1) + ', Q' + (q % 4 + 1) + '</td><td>' + sp.asks + '</td><td>' + sp.helped + '</td><td>' + sp.no + '</td><td>' + sp.full + '</td><td>' + pc(strangers(R, a)) + '%</td><td>' + (sp.lost / CAP).toFixed(1) + '</td><td>' + pc(sp.own / (N * CAP * Q)) + '%</td><td>' + ord(R.reviews[q].rank[YOU]) + '</td></tr>');
+  }
+  $('#table tbody').innerHTML = rows.join('');
+}
+$('#tablewrap').addEventListener('toggle', () => { if ($('#tablewrap').open) table(); });
+
+// ---------- resize and start ----------
+let lastW = '';
+new ResizeObserver(() => { const w = $('#yearsvg').clientWidth + ':' + $('#ring').clientWidth + ':' + innerWidth; if (w === lastW) return; lastW = w; lastBoard = ''; renderBoard({ w: showW() }, showW() !== view().w); renderYear(view()); }).observe($('#sim'));
+new ResizeObserver(() => { curveChart(true); timeChart(true); }).observe($('#charts'));
+RM.addEventListener('change', renderButtons);
+goto(0, false);
+if (RM.matches) toEnd();
+else if (!narrow()) setTimeout(() => { if (!playing && cur === 0 && !finished && bi < 0 && inView($('#year'), 0.5)) play(); }, 900);
+}
+
+</script>
+</body>
+</html>

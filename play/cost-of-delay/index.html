@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who waits, a playable essay on the cost of delay</title>
+<meta name="claude:search" content="A playable essay about the cost of delay and how to prioritize. One engineering team has five projects (single sign-on, usage-based pricing, self-serve onboarding, faster search and a billing migration) and a year. You put them in order, then compare biggest first, quick wins first, value per week of work (CD3, weighted shortest job first), doing everything at once, and checking the numbers before starting. Charts show what is still waiting each week, every possible order, and when checking pays.">
+<meta name="description" content="One team, five projects, a year. Put them in order and see what biggest first, quick wins, doing everything at once and waiting for better numbers cost.">
+<link rel="canonical" href="https://blog.drinkbird.com/play/cost-of-delay/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DrinkBird">
+<meta property="og:title" content="Who waits, a playable essay">
+<meta property="og:description" content="One team, five projects, a year. Put them in order and see what biggest first, quick wins, doing everything at once and waiting for better numbers cost.">
+<meta property="og:url" content="https://blog.drinkbird.com/play/cost-of-delay/">
+<meta property="og:image" content="https://blog.drinkbird.com/play/cost-of-delay/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The same five projects after a year, built biggest first and by value per week of work. Biggest first lost $1.37M to waiting, value per week of work $1.04M.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;800;900&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16120e);--paper:light-dark(#fbf6ee,#1f1a14);--line:light-dark(#e6dccd,#3a3027);
+--ink:light-dark(#2b2118,#f3ece2);--ink2:light-dark(#6b5d50,#b9ab9b);--head:light-dark(#3f2808,#ffe3c7);
+--blue:light-dark(#0078d7,#3d8fe0);--orange:light-dark(#c8640f,#e88a3c);--brand:light-dark(#e67e22,#f0954a);
+--green:light-dark(#2f8a4c,#3fa865);--red:light-dark(#d6342c,#e5534b);--bar:light-dark(#0078d7,#0f3157);
+--btn:light-dark(#d9711c,#e67e22);--btnh:light-dark(#8b5220,#f0954a);--focus:light-dark(#0078d7,#7cc0ff);
+--build:light-dark(#257de0,#338ced);--ship:light-dark(#00b894,#00a888);--wait:light-dark(#f47230,#e76624);--chk:light-dark(#9b8c7c,#7d6f61)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Nunito Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+h1,h2,h3{color:var(--head);line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5.2vw,50px);font-weight:900;line-height:1.05;letter-spacing:-.01em}
+h2{font-size:clamp(23px,2.6vw,30px);font-weight:900}
+h3{font-size:19px;font-weight:800}
+p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.band{padding-block:clamp(26px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-60px;background:var(--head);color:var(--bg);padding:10px 14px;z-index:9;font-weight:800}
+.skip:focus{top:8px}
+.top{background:var(--bar);color:#fff;padding:12px max(5vw,16px)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.top a{color:#fff;text-decoration:none;font-weight:800}
+.top a:hover{text-decoration:underline}
+.brand{font-size:20px;font-weight:900!important}
+.hero{padding-bottom:12px}
+.hero .wrap{display:grid;gap:10px}
+.kick{color:var(--orange);font-weight:800}
+.lede{font-size:clamp(18px,2vw,21px);max-width:62ch}
+.by{color:var(--ink2);font-size:15px}
+.stage{padding-top:14px}
+.grid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);grid-template-areas:"story" "left"}
+@media(min-width:980px){.grid{grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"left story";align-items:start}.story{position:sticky;top:12px}}
+.left{grid-area:left;display:grid;gap:18px}
+@media(max-width:979px){#tiles{order:3}.nav2{order:4}}
+.panel{background:var(--paper);border-radius:14px;padding:14px;display:grid;gap:12px;align-content:start}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:4px 12px;flex-wrap:wrap;font-weight:800;color:var(--ink2);font-size:14.5px}
+.phead b{color:var(--ink);font-size:16px}
+.wk{font-variant-numeric:tabular-nums}
+/* the queue */
+.axisrow,.proj{display:grid;grid-template-columns:292px minmax(0,1fr);gap:12px;align-items:center}
+.axisrow{padding:0 10px;margin-bottom:-6px}
+#axis{display:block;width:100%;height:22px;overflow:visible}
+.queue{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.proj{background:var(--bg);border-radius:10px;padding:8px 10px;position:relative;border:2px solid transparent;transition:transform .25s ease}
+.proj.now{border-color:color-mix(in srgb,var(--build) 55%,transparent)}
+.proj.drag{z-index:4;box-shadow:0 10px 28px rgba(0,0,0,.18);transition:none;border-color:var(--focus)}
+.proj.hov{border-color:var(--ink2)}
+@media(max-width:719px){.axisrow,.proj{grid-template-columns:minmax(0,1fr);gap:6px}.axisrow>span{display:none}}
+.card{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;align-items:center}
+.locked .card{grid-template-columns:minmax(0,1fr)}
+.ctl{display:grid;gap:3px;justify-items:center}
+.locked .ctl{display:none}
+.ctl .up,.ctl .dn{width:34px;height:32px;border-radius:8px;border:2px solid var(--line);background:var(--paper);font-weight:900;cursor:pointer;font-size:15px;line-height:1;padding:0}
+.ctl .up:hover,.ctl .dn:hover{border-color:var(--ink2)}
+.ctl button[disabled]{opacity:.35;cursor:default}
+.grip{width:34px;height:26px;display:grid;place-items:center;cursor:grab;touch-action:none;color:var(--ink2);border:0;background:none;padding:0;border-radius:6px;font-size:18px;line-height:1}
+.grip:active{cursor:grabbing}
+.cbody{display:grid;gap:2px}
+.ctop{display:flex;align-items:center;gap:8px;min-height:26px}
+.pos{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--head);color:var(--bg);font-weight:900;font-size:13px;flex:none;font-variant-numeric:tabular-nums}
+.nm{font-size:16px;font-weight:900;flex:1;line-height:1.2}
+.why{font-size:13.5px;color:var(--ink2);line-height:1.35}
+.nums{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:3px 0 1px;font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.3}
+.nums .lbl{font-size:12.5px;color:var(--ink2);margin-right:2px}
+.chip{white-space:nowrap;padding:1px 7px;border-radius:6px;background:var(--paper);border:1px solid var(--line)}
+.chip.ratio{color:var(--orange);border-color:color-mix(in srgb,var(--orange) 45%,var(--line))}
+.was{font-size:12.5px;font-weight:700;color:var(--ink2);font-variant-numeric:tabular-nums}
+.was s{text-decoration-thickness:1.5px}
+.st{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;font-size:13px;font-weight:700;color:var(--ink2);font-variant-numeric:tabular-nums;line-height:1.4}
+.st b{color:var(--ink);font-weight:900}
+.st.ok .sv{color:var(--green)}
+.lost{margin-left:auto}
+.edit{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:13.5px;font-weight:800}
+.step2{display:inline-flex;align-items:center;gap:4px}
+.step2 button{min-width:32px;min-height:32px;border-radius:8px;border:2px solid var(--line);background:var(--paper);font-weight:900;cursor:pointer;padding:0;line-height:1}
+.step2 output{min-width:62px;text-align:center;font-variant-numeric:tabular-nums}
+.row{display:block;width:100%;height:50px;overflow:visible}
+.wbar{fill:var(--wait)}.bbar{fill:var(--build)}.sline{stroke:var(--ship);stroke-width:3;stroke-linecap:round}
+.chkz{fill:var(--chk);opacity:.22}
+.plan{opacity:.3}
+.today{stroke:var(--ink);stroke-width:1.5}
+.qline{stroke:var(--line);stroke-width:1;stroke-dasharray:2 4}
+.gtick{stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:3 3}
+.rowl{fill:var(--ink);font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.rowl2{fill:var(--ink2);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.shipd{fill:var(--ship);stroke:var(--bg);stroke-width:2}
+.qhint{font-size:13.5px;color:var(--ink2);font-weight:700}
+.bkey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--ink2);font-weight:700;align-items:center}
+.bkey i{display:inline-block;vertical-align:-2px;margin-right:6px;width:14px;height:12px;border-radius:3px}
+.bkey .k-wait{background:var(--wait)}.bkey .k-build{background:var(--build)}
+.bkey .k-ship{width:18px;height:0;border-radius:0;border-top:3px solid var(--ship);vertical-align:3px}
+.bkey .k-chk{background:var(--chk);opacity:.45}
+.bkey .k-gh{width:0;height:14px;border-radius:0;border-left:2px dashed var(--ink2);vertical-align:-2px}
+/* the year */
+.plot{position:relative}
+.plot svg{display:block;width:100%;overflow:visible}
+.plot svg:focus-visible{outline-offset:4px}
+#yearsvg{height:330px}
+.grid-l{stroke:var(--line);stroke-width:1}
+.tick{fill:var(--ink2);font-size:12.5px;font-variant-numeric:tabular-nums}
+.ghost{fill:none;stroke:var(--ink2);stroke-width:1.75;stroke-dasharray:6 4}
+.ratea{fill:var(--wait);opacity:.28}.ratel{fill:none;stroke:var(--wait);stroke-width:2.5;stroke-linejoin:round}
+.cuml{fill:none;stroke:var(--wait);stroke-width:2.5;stroke-linejoin:round}.cuma{fill:var(--wait);opacity:.12}
+.chkb{fill:var(--chk);opacity:.18}
+.sep{stroke:var(--ink2);stroke-width:1}
+.lab{fill:var(--ink);font-size:13px;font-weight:800}
+.lab2{fill:var(--ink2);font-size:12.5px;font-weight:800}
+.halo{paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.chart .halo,.row .halo{stroke:var(--bg)}
+.dot{fill:var(--wait);stroke:var(--paper);stroke-width:2}
+.xh{stroke:var(--ink2);stroke-width:1}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--bg);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.12);border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.45;width:max-content;max-width:min(340px,calc(100% - 4px));z-index:3}
+.tip b{font-size:15px}
+.tip i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tip i.w{background:var(--wait)}.tip i.b{background:var(--build)}.tip i.s{background:var(--ship)}
+.tip i.dash{height:0;width:14px;border-radius:0;border-top:2px dashed var(--ink2);vertical-align:3px}
+.tip i.l1{height:0;width:14px;border-radius:0;border-top:3px solid var(--ink);vertical-align:3px}
+.tip i.l2{height:0;width:14px;border-radius:0;border-top:3px solid var(--ink2);vertical-align:3px}
+.tip i.l3{height:0;width:14px;border-radius:0;border-top:3px dashed var(--ink2);vertical-align:3px}
+.ckey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--ink2);font-weight:700}
+.ckey i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;border-radius:3px}
+.ckey .k-w{background:var(--wait)}
+.ckey .k-gh{width:16px;height:0;border-radius:0;border-top:2px dashed var(--ink2);vertical-align:3px}
+.ckey .k-chk{background:var(--chk);opacity:.45}
+.ckey .k-l1{width:16px;height:0;border-radius:0;border-top:3px solid var(--ink);vertical-align:3px}
+.ckey .k-l2{width:16px;height:0;border-radius:0;border-top:3px solid var(--ink2);vertical-align:3px}
+.ckey .k-l3{width:16px;height:0;border-radius:0;border-top:3px dashed var(--ink2);vertical-align:3px}
+.ckey .k-dot{border-radius:50%;background:var(--ink2)}
+.ckey .k-best{border-radius:50%;background:var(--ship)}
+.ckey .pt{color:var(--orange);font-weight:800}
+/* tiles and story */
+.story{grid-area:story;background:var(--paper);border-radius:14px;padding:18px;display:grid;gap:12px;align-content:start}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:700px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.tile{border-top:3px solid var(--line);padding-top:8px;display:grid;gap:2px;grid-template-rows:1fr auto auto}
+.tile span{align-self:start;font-size:14px;color:var(--ink2);font-weight:700;line-height:1.3}
+.tile b{font-size:clamp(26px,2.6vw,34px);font-weight:900;line-height:1.05;color:var(--ink);font-variant-numeric:tabular-nums}
+.tile b small{font-size:.5em;color:var(--ink2);font-weight:800}
+.tile small{font-size:13px;color:var(--ink2)}
+.tile small.up{color:var(--green)}.tile small.down{color:var(--red)}
+.count{font-weight:800;color:var(--orange);font-size:15px;display:flex;justify-content:space-between;gap:8px}
+.count span:last-child{color:var(--ink2);font-weight:700}
+.step{display:grid;gap:10px}
+.step p{font-size:16.5px}
+.watch{color:var(--ink2)}
+.watch b{color:var(--ink)}
+.result{background:var(--bg);border-radius:10px;padding:12px 14px;font-weight:700;border-left:4px solid var(--brand)}
+.nav{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-weight:800;cursor:pointer;font-size:15px;line-height:1.25}
+.btn:hover{border-color:var(--ink2)}
+.btn.primary{background:var(--btn);border-color:var(--btn);color:#fff}
+.btn.primary:hover{background:var(--btnh);border-color:var(--btnh)}
+.btn[disabled]{opacity:.45;cursor:default}
+.btn.glow{box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 35%,transparent)}
+.prog{height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--brand)}
+.dots{display:flex;gap:6px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.dots button{min-width:44px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-weight:800;cursor:pointer;font-size:15px}
+.dots button[aria-current=step]{background:var(--head);color:var(--bg);border-color:var(--head)}
+.dots button.done{border-color:var(--brand)}
+.nav2{display:flex;justify-content:flex-end}
+@media(min-width:980px){.nav2{display:none}}
+.speed{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--ink2);font-weight:700}
+.seg{display:flex;flex-wrap:nowrap;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.speed .seg{display:inline-flex}
+.speed .seg button{min-height:36px;min-width:44px}
+.seg button{flex:1 1 auto;border:0;background:transparent;min-height:44px;min-width:44px;padding:6px 6px;font-weight:800;cursor:pointer;font-size:14.5px;color:var(--ink);line-height:1.2}
+.seg button+button{border-left:2px solid var(--line)}
+.seg button[aria-checked=true]{background:var(--head);color:var(--bg)}
+.seg button[disabled]{cursor:default}
+.seg.two{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line)}
+.seg.two button{background:var(--bg);border:0}
+.seg.two button[aria-checked=true]{background:var(--head)}
+.settings{border-top:3px solid var(--line);padding-top:16px;margin-top:24px;display:grid;gap:14px}
+.sethead{display:flex;justify-content:space-between;align-items:baseline;gap:10px 20px;flex-wrap:wrap}
+.sethead p{color:var(--ink2);font-size:15px}
+.linkbtn{background:none;border:0;padding:0;color:var(--blue);text-decoration:underline;cursor:pointer;font-weight:700;min-height:24px}
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
+.set{background:var(--paper);border-radius:12px;padding:12px 14px;display:grid;gap:8px;align-content:start}
+.set .nm2{font-weight:800;font-size:16px}
+.set p{font-size:14px;color:var(--ink2);line-height:1.45}
+.set .btn{justify-self:start}
+.locked .set button{opacity:.75}
+/* charts */
+.charts{background:var(--paper)}
+.charts .wrap{display:grid;gap:16px}
+.phases{color:var(--ink2);font-size:15px;max-width:75ch}
+.chart{margin:0;background:var(--bg);border-radius:12px;padding:14px 14px 8px;display:grid;gap:8px}
+.chart figcaption{display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;align-items:baseline}
+.chart figcaption b{font-size:17px;color:var(--ink)}
+.chart figcaption span{color:var(--ink2);font-size:14px}
+.barl{fill:var(--ink);font-size:13.5px;font-weight:700}
+.barv{fill:var(--ink);font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.rbar{fill:var(--wait)}.rbar.cur{fill:var(--wait)}
+.odot{fill:var(--ink2);opacity:.5}
+.odot.on{fill:var(--wait);opacity:1}
+.odot.best{fill:var(--ship);opacity:1}
+.odot.hov{fill:var(--ink);opacity:1}
+.omark{stroke:var(--ink);stroke-width:1.5}
+.omark2{stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:4 3}
+.c1{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.c2{fill:none;stroke:var(--ink2);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.c3{fill:none;stroke:var(--ink2);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:6 4}
+.cmark{stroke:var(--bg);stroke-width:2;fill:var(--ink)}
+.cur-l{stroke:var(--brand);stroke-width:1.5;stroke-dasharray:4 3}
+.cur-t{fill:var(--head);font-size:12px;font-weight:900}
+details{background:var(--bg);border-radius:12px;padding:4px 14px}
+summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;width:100%;font-variant-numeric:tabular-nums;margin-bottom:10px}
+th,td{padding:6px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:800}
+caption{text-align:left;font-weight:800;padding:8px 0 4px;color:var(--ink)}
+.lessons .wrap,.evidence .wrap,.model .wrap,.next .wrap{display:grid;gap:18px}
+.three{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.three article{display:grid;gap:8px;align-content:start;border-top:3px solid var(--brand);padding-top:12px}
+.three article p{font-size:16.5px}
+.three article p.big{font-size:clamp(28px,3.2vw,40px);font-weight:900;color:var(--ink);line-height:1.08}
+.evidence{background:var(--paper)}
+.evidence .three article{border-top-color:var(--line)}
+.src{font-size:14px;color:var(--ink2)}
+.model ul{margin:0;padding-left:20px;display:grid;gap:6px;max-width:75ch}
+.model li{font-size:16px}
+.note{color:var(--ink2);font-size:15px;max-width:75ch}
+.next .three article{border-top-color:var(--blue)}
+.cta{display:inline-flex;align-items:center;min-height:44px;font-weight:800}
+.foot{border-top:1px solid var(--line);color:var(--ink2);font-size:14px}
+.foot .wrap{display:grid;gap:6px}
+.foot em{font-size:13px}
+.nojs{background:var(--paper);border-radius:12px;padding:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{.stage,.top{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#sim">Skip to the game</a>
+<header class="top"><div class="wrap"><a class="brand" href="https://blog.drinkbird.com/">DrinkBird</a><a href="https://blog.drinkbird.com/courses/engineers-mba/05-capital-risk-decisions/05-time-optionality-cost-of-delay/">Read the chapter</a></div></header>
+<main>
+<section class="hero band"><div class="wrap">
+<p class="kick">A playable essay</p>
+<h1>Who waits</h1>
+<p class="lede">One team has five projects and a year. A project is worth nothing until it ships, so every week it waits costs money. Put the five in order, then see what biggest first, quick wins, doing everything at once and waiting for better numbers cost. Seven short steps, about five minutes.</p>
+<p class="by">By <a href="https://blog.drinkbird.com/about/">Tasos Piotopoulos</a>. A companion to <a href="https://blog.drinkbird.com/courses/engineers-mba/05-capital-risk-decisions/05-time-optionality-cost-of-delay/">Time, optionality, and the cost of delay</a>, a chapter of <a href="https://blog.drinkbird.com/courses/engineers-mba/">The Engineer’s MBA</a>.</p>
+</div></section>
+
+<section id="sim" class="stage band" aria-label="The game"><div class="wrap grid">
+<div class="left">
+<div class="tiles" id="tiles">
+<div class="tile"><span>Lost to waiting</span><b id="t-lost">–</b><small id="d-lost">&nbsp;</small></div>
+<div class="tile"><span>Still waiting</span><b id="t-rate">–</b><small id="d-rate">&nbsp;</small></div>
+<div class="tile"><span>Shipped</span><b id="t-ship">–</b><small id="d-ship">&nbsp;</small></div>
+<div class="tile"><span>This order</span><b id="t-rank">–</b><small id="d-rank">&nbsp;</small></div>
+</div>
+<div class="panel" id="board">
+<div class="phead"><b>The queue</b><span class="wk" id="wk">Week 0 of 52</span></div>
+<div class="axisrow" aria-hidden="true"><span></span><svg id="axis"></svg></div>
+<ol class="queue" id="queue" aria-label="The five projects, in the order the team builds them"></ol>
+<p class="bkey" aria-hidden="true"><span><i class="k-wait"></i>waiting</span><span><i class="k-build"></i>being built</span><span><i class="k-ship"></i>shipped and earning</span><span id="chkkey"><i class="k-chk"></i>checking the numbers</span><span id="gtkey"><i class="k-gh"></i><span id="gtname">shipped in the dashed run</span></span><span>A bar’s height is what a week of waiting costs</span></p>
+<p class="qhint" id="qhint"></p>
+</div>
+<div class="panel" id="year">
+<div class="phead"><b>The year</b><span id="yearsub">What’s still waiting, and what the waiting has cost</span></div>
+<div class="plot"><svg id="yearsvg" tabindex="0" role="img" aria-label="What is still waiting each week, and what the waiting has cost so far"></svg><div class="tip" hidden></div></div>
+<p class="ckey" aria-hidden="true"><span><i class="k-w"></i>waiting</span><span id="ychk"><i class="k-chk"></i>checking</span><span id="ghostkey"><i class="k-gh"></i><span id="ghostname">Biggest first</span></span><span class="pt">Point at a week to read it</span></p>
+</div>
+<div class="nav2"><button class="btn" id="next2" type="button">Next step</button></div>
+</div>
+
+<aside class="story" id="story">
+<p class="count" id="count"><span>Step 1 of 7</span><span id="phase">Week 0</span></p>
+<div class="prog" aria-hidden="true"><i id="prog"></i></div>
+<article class="step" data-step="0">
+<h2>Your call</h2>
+<p>Each card says how many weeks a project takes and what it’s worth every week once it ships. Until it ships, it’s worth nothing, so every week it waits costs a week of its value.</p>
+<p>Put the five in the order you’d build them: drag the cards, or use the arrows. Then press Play. For now, the numbers on the cards are right.</p>
+<p class="watch"><b>Watch the bars:</b> orange while a project waits, blue while it’s built. The taller the bar, the more a week of waiting costs.</p>
+<p class="result" id="yours" hidden></p>
+</article>
+<article class="step" data-step="1" hidden>
+<h2>Biggest first</h2>
+<p>Same team, same five projects. This time the most valuable project goes first, then the next most valuable. It’s how a lot of backlogs get ranked.</p>
+<p>Every order finishes all five in week 33. The order only decides who waits, and for how long.</p>
+<p class="watch"><b>Watch single sign-on</b> wait.</p>
+<p class="result" hidden>Biggest first lost $1.37M to waiting. Usage-based pricing is worth $1k a week more than single sign-on and takes four times as long. Going first, it kept single sign-on waiting until week 15, which cost $360k on its own.</p>
+</article>
+<article class="step" data-step="2" hidden>
+<h2>Quick wins first</h2>
+<p>Now the shortest project goes first, then the next shortest. Things ship early, and the queue gets shorter fast.</p>
+<p class="watch"><b>Watch usage-based pricing.</b></p>
+<p class="result" hidden>Quick wins lost $1.30M, a little less than biggest first. Faster search, worth $3k a week, went first. Usage-based pricing, the most valuable project, went last and waited until week 33, which cost $825k on its own.</p>
+</article>
+<article class="step" data-step="3" hidden>
+<h2>Value per week of work</h2>
+<p>Divide each project’s value a week by the weeks it takes, and start with the highest. Single sign-on: $24k a week for 3 weeks of work, so $8k per week of work. The billing migration: $6k a week for 10 weeks, so $0.6k.</p>
+<p>Teams that work this way call it CD3, for cost of delay divided by duration.</p>
+<p class="watch"><b>Watch the cards:</b> each now shows its value per week of work.</p>
+<p class="result" hidden>Value per week of work lost $1.04M: $253k less than quick wins and $321k less than biggest first. No other order of these five projects costs less. All 120 are below the game.</p>
+</article>
+<article class="step" data-step="4" hidden>
+<h2>Everything at once</h2>
+<p>Start everything now. The team splits its time across all five projects, and moves people onto the rest as each one ships. Switching between projects costs nothing here, which is generous.</p>
+<p class="watch"><b>Watch the bars</b> turn blue together.</p>
+<p class="result" hidden>Nothing shipped until week 10. Single sign-on, done in week 3 a step ago, shipped in week 14. The year lost $1.84M to waiting, $793k more than value per week of work, and 101 of the 120 one-at-a-time orders cost less.</p>
+</article>
+<article class="step" data-step="5" hidden>
+<h2>Check the numbers first</h2>
+<p>Real numbers are rough. Now each one could be anywhere from half to double the guess on its card, and nobody knows which way.</p>
+<p>The team spends two weeks checking every number before building anything, then builds by value per week of work on the real numbers. The dashed line started at once, on the guesses.</p>
+<p class="watch"><b>Watch the cards</b> in week 2, when the real numbers come in.</p>
+<p class="result" hidden>The guesses were off. Usage-based pricing really takes 15 weeks and is worth $13k a week, not 12 weeks and $25k, so the guesses put it third instead of last. That mistake would have cost $33k. The two weeks of checking cost $176k, because everything waited for them. Checking first lost $1.02M in all, against $872k for starting at once.</p>
+</article>
+<article class="step" data-step="6" hidden>
+<h2>Your turn</h2>
+<p>Choose the order, how rough the numbers are and how long to check first. Drag the cards to try an order of your own, or change their numbers to try your own five projects.</p>
+<p>Then draw other real numbers for the same guesses, and see how much is luck.</p>
+<p class="watch"><b>Each change</b> reruns the year.</p>
+<p class="result" id="mine" hidden></p>
+</article>
+<div class="nav">
+<button class="btn primary" id="play" type="button">Play</button>
+<button class="btn" id="skip" type="button">Skip ahead</button>
+<button class="btn" id="next" type="button">Next step</button>
+</div>
+<div class="speed"><span id="speedlbl">Speed</span><div class="seg" role="radiogroup" aria-labelledby="speedlbl" id="speed"><button type="button" role="radio" data-v="1">1×</button><button type="button" role="radio" data-v="2">2×</button><button type="button" role="radio" data-v="4">4×</button></div></div>
+<ol class="dots" id="dots" aria-label="Steps"></ol>
+<p class="sr" id="said" aria-live="polite"></p>
+</aside>
+</div>
+
+<div class="wrap settings locked" id="settings">
+<div class="sethead"><h2>Run your own year</h2><p id="setnote">Steps 1 to 6 use fixed settings. In step 7 these are yours. <button class="linkbtn" id="tofree" type="button">Skip to your turn</button></p></div>
+<div class="sets" id="sets"></div>
+<p id="resetrow" hidden><button class="linkbtn" id="reset" type="button">Reset the cards and settings</button></p>
+</div>
+</section>
+
+<section class="charts band" id="charts" aria-label="Same five projects, every order"><div class="wrap">
+<h2>Same five projects, every order</h2>
+<p class="phases">Every chart here uses the numbers of the year above. Only the order, or the checking, changes.</p>
+<figure class="chart" id="ch-rules"><figcaption><b>What each way of ordering cost</b><span id="rulescap">Same numbers and checking as the year above</span></figcaption>
+<div class="plot"><svg tabindex="0" role="img" aria-label="What each way of ordering cost"></svg><div class="tip" hidden></div></div></figure>
+<figure class="chart" id="ch-orders"><figcaption><b>All 120 orders, one project at a time</b><span>Each dot is one order of the five, built from week 0</span></figcaption>
+<p class="ckey" aria-hidden="true"><span><i class="k-dot"></i>an order</span><span><i class="k-best"></i>the cheapest</span><span><i class="k-l1"></i>the year above</span><span><i class="k-l3"></i>not one at a time, or checked first</span></p>
+<div class="plot"><svg tabindex="0" role="img" aria-label="All 120 orders, by what the waiting cost"></svg><div class="tip" hidden></div></div></figure>
+<figure class="chart" id="ch-check"><figcaption><b>When checking first pays</b><span id="checkcap">Each point averages 30 draws of real numbers for the same guesses</span></figcaption>
+<p class="ckey" aria-hidden="true"><span><i class="k-l1"></i>start at once, on the guesses</span><span><i class="k-l2"></i>check for a week first</span><span><i class="k-l3"></i>check for two weeks first</span></p>
+<div class="plot"><svg tabindex="0" role="img" aria-label="What starting at once and checking first cost above the best order, by how far off the guesses can be"></svg><div class="tip" hidden></div></div></figure>
+<details id="tablewrap"><summary>Show the numbers for every project</summary><div class="scroll"><table id="table"><thead><tr><th>Project</th><th>Guess, weeks</th><th>Guess, value a week</th><th>Real weeks</th><th>Real value a week</th><th>Building from week</th><th>Shipped in week</th><th>Cost of the wait</th></tr></thead><tbody></tbody></table></div></details>
+</div></section>
+
+<section class="lessons band"><div class="wrap">
+<h2>Three things to take back to work</h2>
+<div class="three">
+<article><h3>Divide value by weeks</h3><p class="big">$1.04M, against $1.30M and $1.37M</p><p>Ranking by value alone or by size alone gets the order wrong: quick wins and biggest first lost $253k and $321k more than value per week of work, the cheapest of all 120 orders. Operations research has known this rule since 1956.</p></article>
+<article><h3>Finish one before you start the next</h3><p class="big">Nothing shipped until week 10</p><p>With all five in progress, every project waited for all the others. The year lost $1.84M, more than a random order costs on average ($1.57M), and that’s with switching for free.</p></article>
+<article><h3>Order on rough numbers, then go</h3><p class="big">$176k to check, $33k saved</p><p>Every week of checking costs the value of everything still waiting, $78k a week here. With guesses anywhere from half to double, two weeks of checking cost more than they saved in 27 of 30 draws. A week of checking paid on average only once a guess could be off by about two and a half times.</p></article>
+</div>
+</div></section>
+
+<section class="evidence band"><div class="wrap">
+<h2>It’s a game. The research behind it isn’t</h2>
+<div class="three">
+<article><p class="big">1956</p><p>Wayne Smith showed that when jobs take turns on one machine and each week of waiting has its own price, ordering them by that price divided by their length gives the lowest total. Here the machine is the team, and the price is the cost of delay.</p><p class="src">Wayne E. Smith, <a href="https://doi.org/10.1002/nav.3800030106">Various optimizers for single-stage production</a>, Naval Research Logistics Quarterly, 1956.</p></article>
+<article><p class="big">Quantify it</p><p>Joshua Arnold quotes Don Reinertsen: “If you only quantify one thing, quantify the Cost of Delay.” Arnold orders work by CD3, and Black Swan Farming, which writes the method up, says CD3 “works perfectly well enough with noisy inputs on the denominator”, the durations.</p><p class="src">Ben Linders, <a href="https://www.infoq.com/news/2015/02/cost-of-delay">Using Cost of Delay to Quantify Value and Urgency</a>, InfoQ, 2015. Black Swan Farming, <a href="https://blackswanfarming.com/cost-of-delay-divided-by-duration">Cost of Delay Divided by Duration</a>.</p></article>
+<article><p class="big">70%</p><p>Jeff Bezos told shareholders that most decisions should probably be made with somewhere around 70% of the information you wish you had: “If you wait for 90%, in most cases, you’re probably being slow.”</p><p class="src">Jeff Bezos, <a href="https://www.aboutamazon.com/news/company-news/2016-letter-to-shareholders">2016 Letter to Shareholders</a>, Amazon.</p></article>
+</div>
+</div></section>
+
+<section class="model band"><div class="wrap">
+<h2>How the game works</h2>
+<ul>
+<li>One team builds one project at a time, unless you split it. A project takes the weeks on its card, is worth nothing until it ships, and from then on is worth its value every week, for good.</li>
+<li>So each week a project waits, from the start of the year until it ships, costs one week of its value. That’s its cost of delay, and the game adds it up for all five. Being built counts as waiting: nobody gets the value until it ships.</li>
+<li>One at a time, every order finishes all five in week 33, so the order changes only who waits. While all five wait, a week costs $78k.</li>
+<li>Biggest first sorts by value a week, quick wins first by weeks, and value per week of work by value divided by weeks, also called CD3. Ties go to the shorter project. As asked means oldest request first.</li>
+<li>Everything at once splits the team’s time evenly across every unfinished project and moves people on when one ships. Switching costs nothing, which flatters it.</li>
+<li>Rough numbers: each real number is the guess times a random factor, anywhere from half to double, spread evenly on a log scale, and rounded to whole weeks and thousands. The rules sort by the guesses. Checking makes every number exact, and nothing gets built while the team checks.</li>
+<li>Step 6 follows one typical draw, the first of the ten behind “Draw other real numbers”. We also ran 30 draws. Ordering by value per week of work on the guesses beat biggest first in 27 of them, quick wins first in 29, and both the order they were asked in and everything at once in all 30. The guesses got the order wrong in 20, yet starting at once cost only $51k more than the best order on average, less than one week of checking ($88k). Two weeks of checking cost more than they saved in 27 of 30, and one week in 23.</li>
+</ul>
+<p class="note">The projects and their numbers are made up to show the mechanics, not measured. Real cost of delay isn’t always flat. A deadline, a season or a competitor can make a late week cost far more than an early one, and then the order has to account for when each week of waiting falls. The chapter’s formula adds idle people, competitive risk and lost position to the lost revenue; the game counts only the value each week.</p>
+</div></section>
+
+<section class="next band"><div class="wrap">
+<h2>Keep going</h2>
+<div class="three">
+<article><h3>Take the course</h3><p>The chapter this game belongs to, on two-way doors, real options and the cost of delay, and the course it’s part of: business fluency for technical leaders.</p><a class="cta" href="https://blog.drinkbird.com/courses/engineers-mba/05-capital-risk-decisions/05-time-optionality-cost-of-delay/">Time, optionality, and the cost of delay</a><a class="cta" href="https://blog.drinkbird.com/courses/engineers-mba/">The Engineer’s MBA</a></article>
+<article><h3>Play another one</h3><p>Watch where AI moves the bottleneck, book every hour of a team’s week, or decide how much of it goes to cleaning up.</p><a class="cta" href="https://blog.drinkbird.com/play/bottleneck/">The bottleneck AI just moved</a><a class="cta" href="https://blog.drinkbird.com/play/busy-trap/">No time to ask why</a><a class="cta" href="https://blog.drinkbird.com/play/twenty-percent-rule/">Twenty percent off the top</a></article>
+<article><h3>Get the next essay by email</h3><p>One email a month, on the second Wednesday: a new essay on engineering and leadership, plus any new free course or book.</p><a class="cta" href="https://blog.drinkbird.com/#mc_embed_signup">Become a DrinkBird Insider</a></article>
+</div>
+</div></section>
+</main>
+<footer class="foot band"><div class="wrap">
+<p>A playable essay by <a href="https://blog.drinkbird.com/about/">Tasos Piotopoulos</a> for <a href="https://blog.drinkbird.com/">DrinkBird</a>. No tracking and no cookies: the game runs in your browser.</p>
+<p><em>Built with Claude from the chapter and a specification by the author, who directed, reviewed and tested it.</em></p>
+</div></footer>
+<noscript><div class="band"><p class="nojs">The game needs JavaScript. The steps above describe each run, and the sections below explain the rules.</p></div></noscript>
+<script>
+{
+/* Who waits: a playable essay on the cost of delay.
+   The model: one team, five projects, one year. A project is worth nothing until it ships, and from then on it is
+   worth its value every week, for good. So every week a project waits, from the start of the year until it ships,
+   costs one week of its value: its cost of delay. The order the team builds them in decides who waits.
+   The cards show the team's guesses. In the first steps the guesses are right; later they are rough, and each real
+   number is the guess times a random factor. Checking first makes every number exact, but nothing gets built meanwhile.
+   Randomness is seeded, so the same settings always give the same year. */
+(function (root) {
+  'use strict';
+
+  var K = {
+    weeks: 52,     // the year on the charts
+    rough: 2,      // in step 6, each real number is anywhere from half to double the guess
+    check: 2       // in step 6, the team spends two weeks checking before anyone builds anything
+  };
+  // the five projects, with the team's guesses: weeks to build, and value a week once shipped, in $k
+  var P = [
+    { key: 'sso', name: 'Single sign-on', short: 'SSO', why: 'Three enterprise deals are waiting on it.', d: 3, c: 24 },
+    { key: 'pricing', name: 'Usage-based pricing', short: 'Pricing', why: 'Finance expects the heaviest users to pay more.', d: 12, c: 25 },
+    { key: 'onboarding', name: 'Self-serve onboarding', short: 'Onboarding', why: 'Trials keep stalling at setup.', d: 6, c: 20 },
+    { key: 'search', name: 'Faster search', short: 'Search', why: 'Support’s most common complaint.', d: 2, c: 3 },
+    { key: 'billing', name: 'Billing migration', short: 'Billing', why: 'The old billing system costs money every week it runs.', d: 10, c: 6 }
+  ];
+  var ASKED = [4, 2, 3, 1, 0];   // the order they were asked for, oldest first
+  var ERRS = [1, 1.25, 2, 4];     // exact, within 25%, half to double, a quarter to four times
+  var CHECKS = [0, 1, 2, 4];      // weeks spent checking before building
+  var SEEDS = [7, 1, 2, 3, 4, 5, 6, 8, 9, 10];   // the story’s draw first, then nine more
+  var DEF = { order: 'mine', mine: ASKED, err: 1, check: 0, seed: SEEDS[0], nums: null };
+
+  function rng(seed) { // mulberry32
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // the guesses: the cards' numbers, or the ones changed in the last step
+  function guesses(s) { return P.map(function (p, i) { var n = s.nums && s.nums[i]; return { d: n ? n[0] : p.d, c: n ? n[1] : p.c }; }); }
+  // the real numbers: each guess times a factor between 1/err and err, spread evenly on a log scale
+  function truth(g, err, seed) {
+    if (!(err > 1)) return g.map(function (x) { return { d: x.d, c: x.c }; });
+    var R = rng(seed * 7919 + 11), L = Math.log(err);
+    return g.map(function (x) {
+      var fd = Math.exp((R() * 2 - 1) * L), fc = Math.exp((R() * 2 - 1) * L);
+      return { d: Math.max(1, Math.round(x.d * fd)), c: Math.max(1, Math.round(x.c * fc)) };
+    });
+  }
+  // the rules, applied to whatever numbers the team has
+  function sortBy(n, rule) {
+    var idx = n.map(function (_, i) { return i; });
+    if (rule === 'big') return idx.sort(function (a, b) { return n[b].c - n[a].c || n[a].d - n[b].d || a - b; });
+    if (rule === 'quick') return idx.sort(function (a, b) { return n[a].d - n[b].d || n[b].c - n[a].c || a - b; });
+    if (rule === 'cd3') return idx.sort(function (a, b) { return n[b].c / n[b].d - n[a].c / n[a].d || n[a].d - n[b].d || a - b; });
+    return idx;
+  }
+  // one at a time, in order, starting after the checking
+  function sequence(order, n, start) {
+    var t = start || 0, out = [];
+    order.forEach(function (i) { out[i] = { t0: t, t1: t + n[i].d }; t += n[i].d; });
+    return out;
+  }
+  // all at once: the team splits its time evenly across every unfinished project, and moves people on when one ships
+  function together(n, start) {
+    var rem = n.map(function (x) { return x.d; }), act = n.map(function (_, i) { return i; }), t = start || 0, out = [], phases = [];
+    n.forEach(function (_, i) { out[i] = { t0: t, t1: 0 }; });
+    while (act.length) {
+      var k = act.length, m = Infinity;
+      act.forEach(function (i) { m = Math.min(m, rem[i]); });
+      var dt = m * k;
+      phases.push({ t0: t, t1: t + dt, act: act.slice() });
+      t += dt;
+      var left = [];
+      act.forEach(function (i) { rem[i] -= m; if (rem[i] <= 1e-9) out[i].t1 = t; else left.push(i); });
+      act = left;
+    }
+    return { proj: out, phases: phases };
+  }
+  function costOf(proj, n) { var s = 0; proj.forEach(function (p, i) { s += n[i].c * p.t1; }); return s; }
+  function perms(a) {
+    if (a.length <= 1) return [a.slice()];
+    var o = [];
+    a.forEach(function (x, i) { perms(a.slice(0, i).concat(a.slice(i + 1))).forEach(function (p) { o.push([x].concat(p)); }); });
+    return o;
+  }
+  var ORDERS = perms([0, 1, 2, 3, 4]);
+
+  function run(set) {
+    var s = Object.assign({}, DEF, set || {});
+    var g = guesses(s), real = truth(g, s.err, s.seed), start = s.check || 0;
+    // the rules sort by what the team knows when it decides: the guesses, or after checking, the real numbers
+    var know = start > 0 ? real : g, order = null, proj, phases = null;
+    if (s.order === 'all') { var tg = together(real, start); proj = tg.proj; phases = tg.phases; }
+    else if (s.order === 'best') { start = 0; order = sortBy(real, 'cd3'); proj = sequence(order, real, 0); }
+    else {
+      order = s.order === 'mine' ? s.mine.slice() : s.order === 'asked' ? ASKED.slice() : sortBy(know, s.order);
+      proj = sequence(order, real, start);
+    }
+    var cost = costOf(proj, real);
+    // every order there is, run on the real numbers from week 0
+    var all = ORDERS.map(function (o) { return { o: o, cost: costOf(sequence(o, real, 0), real) }; }).sort(function (a, b) { return a.cost - b.cost; });
+    var cheaper = all.filter(function (x) { return x.cost < cost - 1e-9; }).length;
+    var end = 0; proj.forEach(function (p) { end = Math.max(end, p.t1); });
+    return {
+      set: s, guess: g, real: real, know: know, order: order, start: start, proj: proj, phases: phases,
+      cost: cost, end: end, all: all, best: all[0].cost, cheaper: cheaper,
+      rank: order && start === 0 ? cheaper + 1 : null,
+      rate: real.reduce(function (p, x) { return p + x.c; }, 0)
+    };
+  }
+
+  var X = { K: K, P: P, ASKED: ASKED, ERRS: ERRS, CHECKS: CHECKS, SEEDS: SEEDS, DEF: DEF, ORDERS: ORDERS, run: run, sortBy: sortBy, truth: truth, guesses: guesses };
+  if (typeof module !== 'undefined' && module.exports) module.exports = X; else root.XSIM = X;
+})(this);
+
+}
+</script>
+<script>
+{
+const X = window.XSIM, K = X.K, P = X.P, NP = P.length;
+const $ = (s, el) => (el || document).querySelector(s);
+const $$ = (s, el) => [...(el || document).querySelectorAll(s)];
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const sum = a => a.reduce((p, v) => p + v, 0);
+const money = v => v < 0.5 ? '$0' : v >= 999.5 ? '$' + (Math.round(v / 10) / 100).toFixed(2) + 'M' : '$' + Math.round(v) + 'k';
+const kw = v => '$' + (Math.round(v * 10) / 10) + 'k';
+const wks = n => n === 1 ? '1 week' : n + ' weeks';
+const num = n => Number.isInteger(n) ? String(n) : n.toFixed(1);
+const lc = s => s.charAt(0).toLowerCase() + s.slice(1);
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const NAME = P.map(p => p.name), SHORT = P.map(p => p.short);
+const ORDN = { mine: 'Your order', asked: 'As asked', big: 'Biggest first', quick: 'Quick wins first', cd3: 'Value per week of work', all: 'Everything at once', best: 'The best order in hindsight' };
+const VSTEPS = [1, 2, 3, 4, 5, 6, 8, 10, 12, 14, 15, 16, 18, 20, 22, 24, 25, 28, 30, 32, 35, 40, 45, 50, 60, 70, 80, 90, 100];
+const DSTEPS = []; for (let i = 1; i <= 26; i++) DSTEPS.push(i);
+
+// ---------- steps ----------
+const STEPN = ['Your call', 'Biggest first', 'Quick wins first', 'Value per week of work', 'Everything at once', 'Check the numbers first', 'Your turn'];
+const S = {
+  big: { order: 'big' }, quick: { order: 'quick' }, cd3: { order: 'cd3' }, all: { order: 'all' },
+  check: { order: 'cd3', err: K.rough, check: K.check }, rough: { order: 'cd3', err: K.rough, check: 0 }
+};
+// each step: its settings, and the run drawn dashed behind it [settings, legend name, short label]
+const STEPS = [
+  { set: 'mine', ghost: null },
+  { set: 'big', ghost: ['mine', 'Your order', 'Yours'] },
+  { set: 'quick', ghost: ['big', 'Biggest first', 'Biggest first'] },
+  { set: 'cd3', ghost: ['quick', 'Quick wins first', 'Quick wins'] },
+  { set: 'all', ghost: ['cd3', 'Value per week of work', 'Value per week'] },
+  { set: 'check', ghost: ['rough', 'Starting at once, on the guesses', 'At once'] },
+  { set: null, ghost: ['best', 'The best order in hindsight', 'Best order'] }
+];
+const LAST = STEPS.length - 1;
+
+let mine = X.ASKED.slice(), asm = { order: 'mine', err: 1, check: 0, seed: X.SEEDS[0], nums: null }, editing = false;
+function full(s) { return Object.assign({}, X.DEF, s, { mine: mine.slice() }); }
+function norm(s) { const o = full(s); return JSON.stringify([o.order, o.order === 'mine' ? o.mine : 0, o.err, o.check || 0, o.err > 1 ? o.seed : 0, o.nums]); }
+const cache = new Map();
+function runOf(s) {
+  const k = norm(s);
+  if (!cache.has(k)) { if (cache.size > 80) cache.clear(); cache.set(k, X.run(full(s))); }
+  return cache.get(k);
+}
+const freeBase = () => ({ err: asm.err, seed: asm.seed, nums: asm.nums });
+function setOf(key) {
+  if (key === 'mine') return { order: 'mine' };
+  if (key === 'best') return Object.assign(freeBase(), { order: 'best', check: 0 });
+  return S[key];
+}
+const setNow = () => cur === LAST ? full(asm) : full(setOf(STEPS[cur].set));
+const ghostOf = () => STEPS[cur].ghost;
+const ghostName = () => { const g = ghostOf(); return g ? g[1] : ''; };
+const canOrder = () => cur === 0 || cur === LAST;
+const showRatio = () => cur >= 3;
+
+// ---------- what a run looks like at time t (in weeks) ----------
+const costAt = (r, t) => sum(r.proj.map((p, i) => r.real[i].c * Math.min(t, p.t1)));
+const rateAt = (r, t) => sum(r.proj.map((p, i) => p.t1 > t ? r.real[i].c : 0));
+const shippedBy = (r, t) => r.proj.filter(p => p.t1 <= t + 1e-9).length;
+function doneAt(r, i, t) { // weeks of work done on project i by time t
+  const p = r.proj[i];
+  if (!r.phases) return Math.max(0, Math.min(t, p.t1) - p.t0);
+  let w = 0;
+  r.phases.forEach(f => { if (f.act.includes(i)) w += Math.max(0, Math.min(t, f.t1) - f.t0) / f.act.length; });
+  return w;
+}
+function shareAt(r, i, t) { if (!r.phases) return 1; const f = r.phases.find(f => t >= f.t0 && t < f.t1 && f.act.includes(i)); return f ? f.act.length : 0; }
+function dispOrder(r, t) {
+  if (!r.order) return P.map((_, i) => i);
+  if (r.start > 0 && t < r.start && ['big', 'quick', 'cd3'].includes(r.set.order)) return X.sortBy(r.guess, r.set.order);
+  return r.order;
+}
+const rough = r => r.set.err > 1;
+const revealed = (r, i, t) => !rough(r) || (r.start > 0 && t >= r.start) || t >= r.proj[i].t1 - 1e-9;
+const xmax = () => Math.max(52, Math.ceil(Math.max(R.end, G ? G.end : 0) / 13) * 13);
+
+// ---------- playback: the year becomes a list of beats, one a week ----------
+const BEAT = { week: 120, event: 650, check: 900 };
+function evList(r) {
+  const out = [];
+  if (r.start > 0) out.push({ w: r.start, k: 'check', t: 'the checking is done and the real numbers are in' + (r.order && dispOrder(r, 0).join() !== r.order.join() ? ', so the order changes' : '') });
+  r.proj.forEach((p, i) => out.push({ w: Math.round(p.t1), k: 'ship', i, t: NAME[i] + ' shipped, after waiting ' + wks(Math.round(p.t1)) + ' that cost ' + money(r.real[i].c * p.t1) }));
+  return out.sort((a, b) => a.w - b.w || (a.k === 'check' ? -1 : 1));
+}
+function beatsOf() {
+  const b = [], end = Math.ceil(R.end - 1e-9);
+  for (let w = 1; w <= end; w++) b.push({ k: 'week', w, dur: BEAT.week + (EV.some(e => e.w === w && e.k === 'ship') ? BEAT.event : 0) + (EV.some(e => e.w === w && e.k === 'check') ? BEAT.check : 0) });
+  b.push({ k: 'end', w: end, dur: 0 });
+  return b;
+}
+
+let cur = 0, R = null, G = null, EV = [], B = [], bi = -1, acc = 0;
+let playing = false, finished = false, speed = 1;
+const doneSteps = new Set();
+const runNo = () => X.SEEDS.indexOf(asm.seed) + 1;
+function load() {
+  R = runOf(setNow());
+  const g = ghostOf();
+  G = g ? runOf(setOf(g[0])) : null;
+  if (G && (norm(G.set) === norm(R.set) || (G.order && R.order && G.order.join() === R.order.join() && G.start === R.start && Math.abs(G.cost - R.cost) < 1e-9))) G = null;
+  EV = evList(R);
+  B = beatsOf();
+}
+function goto(i, auto) {
+  const prev = cur;
+  cur = i; finished = false; playing = false; acc = 0; bi = -1;
+  if (i !== LAST) editing = false;
+  load();
+  hoverW = null; hoverRule = null; hoverDot = null; hoverE = null;
+  renderStory(); renderSettings(); resetView(prev !== i);
+  if (i === LAST) { toEnd(); return; }
+  if (auto) play(); else renderButtons();
+}
+function resetView(anim) { $$('.result').forEach(r => { r.hidden = true; }); render(anim); }
+function play() {
+  if (finished) { finished = false; bi = -1; acc = 0; resetView(); }
+  if (RM.matches) { toEnd(); return; }
+  playing = true;
+  if (bi < 0) { bi = 0; acc = 0; onBeat(); render(); }
+  renderButtons(); kick();
+}
+function pause() { playing = false; renderButtons(); render(); }
+function toEnd() {
+  bi = B.length - 1; acc = 0; playing = false; finished = true;
+  render(); stepDone();
+}
+function stepDone() {
+  playing = false; finished = true; doneSteps.add(cur);
+  if (cur === LAST) renderMine();
+  else if (cur === 0) renderYours();
+  const r = $('.step[data-step="' + cur + '"] .result');
+  if (r && cur !== LAST && cur !== 0) { r.hidden = false; say(r.textContent); }
+  renderButtons(); renderDots();
+}
+const narrow = () => innerWidth < 980;
+function next() {
+  goto(cur >= LAST ? 0 : cur + 1, !RM.matches);
+  if (RM.matches && cur < LAST) toEnd();
+}
+function say(t) { $('#said').textContent = t; }
+
+let lastT = 0, running = false;
+function kick() { if (!running) { running = true; lastT = 0; requestAnimationFrame(frame); } }
+function frame(ts) {
+  const dt = lastT ? Math.min(0.1, (ts - lastT) / 1000) : 0.016; lastT = ts;
+  if (playing) {
+    acc += dt * 1000 * speed;
+    let moved = false;
+    while (bi < B.length - 1 && acc >= B[bi].dur) { acc -= B[bi].dur; bi++; moved = true; onBeat(); }
+    if (B[bi].k === 'end') { acc = 0; playing = false; finished = true; render(); stepDone(); }
+    else if (moved) render(true);
+  }
+  if (playing) requestAnimationFrame(frame); else running = false;
+}
+function onBeat() {
+  const b = B[bi];
+  if (!b || b.k !== 'week') return;
+  const ev = EV.filter(e => e.w === b.w);
+  if (ev.length) say(ev.map(e => 'Week ' + e.w + ': ' + e.t + '.').join(' '));
+}
+
+// ---------- the story panel ----------
+function renderStory() {
+  $$('.step').forEach(a => { a.hidden = +a.dataset.step !== cur; });
+  $('#count span').textContent = 'Step ' + (cur + 1) + ' of ' + STEPS.length;
+  renderDots(); renderButtons();
+}
+function renderDots() {
+  const a = document.activeElement, had = a && $('#dots').contains(a) ? a.dataset.i : null;
+  $('#dots').innerHTML = STEPN.map((n, i) => '<li><button type="button" data-i="' + i + '" aria-label="Step ' + (i + 1) + ': ' + esc(n) + '"' +
+    (i === cur ? ' aria-current="step"' : '') + (doneSteps.has(i) && i !== cur ? ' class="done"' : '') + '>' + (i + 1) + '</button></li>').join('');
+  if (had != null) $('#dots button[data-i="' + had + '"]').focus({ preventScroll: true });
+}
+function renderButtons() {
+  const pb = $('#play');
+  pb.textContent = playing ? 'Pause' : finished ? 'Replay' : RM.matches ? 'Run the year' : bi >= 0 ? 'Resume' : 'Play';
+  $('#skip').disabled = finished;
+  const nb = $('#next'), glow = finished && cur < LAST;
+  nb.textContent = cur === LAST ? 'Back to step 1' : 'Next step';
+  nb.classList.toggle('glow', glow); nb.classList.toggle('primary', glow); pb.classList.toggle('primary', !glow);
+  $('#next2').textContent = cur === LAST ? 'Back to step 1' : 'Next step';
+  $$('#speed button').forEach(b => b.setAttribute('aria-checked', String(+b.dataset.v === speed)));
+  $('#resetrow').hidden = cur !== LAST || (JSON.stringify(asm) === JSON.stringify({ order: 'mine', err: 1, check: 0, seed: X.SEEDS[0], nums: null }) && mine.join() === X.ASKED.join());
+}
+$('#play').addEventListener('click', () => { playing ? pause() : play(); });
+$('#skip').addEventListener('click', () => { toEnd(); const a = document.activeElement; if (a === document.body || a === $('#skip')) $('#next').focus({ preventScroll: true }); });
+$('#next').addEventListener('click', next);
+$('#next2').addEventListener('click', () => { next(); $('#story').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' }); });
+$('#speed').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; speed = +b.dataset.v; renderButtons(); });
+$('#dots').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (!b) return; const i = +b.dataset.i; goto(i, !RM.matches && i > 0); if (RM.matches && i > 0 && i < LAST) toEnd(); });
+$('#tofree').addEventListener('click', () => { goto(LAST, false); $('#story').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' }); });
+$('#reset').addEventListener('click', () => {
+  asm = { order: 'mine', err: 1, check: 0, seed: X.SEEDS[0], nums: null }; mine = X.ASKED.slice(); editing = false;
+  goto(LAST, false); $('#story').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' }); $('#play').focus({ preventScroll: true });
+  say('Back to the original cards, order and settings.');
+});
+
+// ---------- the order: dragging, arrows, rules ----------
+function reorder(order, how) {
+  mine = order.slice();
+  if (cur === LAST) { asm = Object.assign({}, asm, { order: 'mine' }); rerun(); }
+  else if (cur === 0) {
+    const was = finished;
+    load(); finished = false; playing = false; bi = -1; acc = 0;
+    if (was) toEnd(); else { render(true); renderButtons(); }
+  }
+  if (how) say(how);
+}
+function moveBy(i, d) {
+  const o = dispOrder(R, view().t).slice(), at = o.indexOf(i), to = at + d;
+  if (to < 0 || to >= NP) return;
+  o.splice(at, 1); o.splice(to, 0, i);
+  reorder(o, NAME[i] + ' moved to position ' + (to + 1) + ' of 5.');
+  const li = $('#queue .proj[data-i="' + i + '"]');
+  if (li) { const b = $(d < 0 ? '.up' : '.dn', li); (b && !b.disabled ? b : $(d < 0 ? '.dn' : '.up', li)).focus({ preventScroll: true }); }
+}
+$('#queue').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const li = b.closest('.proj'); if (!li) return;
+  const i = +li.dataset.i;
+  if (b.classList.contains('up') && canOrder()) moveBy(i, -1);
+  else if (b.classList.contains('dn') && canOrder()) moveBy(i, 1);
+  else if (b.dataset.e && cur === LAST && editing) editNum(i, b.dataset.e);
+});
+$('#queue').addEventListener('keydown', e => {
+  const g = e.target.closest('.grip'); if (!g || !canOrder()) return;
+  const i = +g.closest('.proj').dataset.i;
+  if (e.key === 'ArrowUp') { e.preventDefault(); moveBy(i, -1); $('#queue .proj[data-i="' + i + '"] .grip').focus({ preventScroll: true }); }
+  else if (e.key === 'ArrowDown') { e.preventDefault(); moveBy(i, 1); $('#queue .proj[data-i="' + i + '"] .grip').focus({ preventScroll: true }); }
+});
+{
+  let drag = null;
+  $('#queue').addEventListener('pointerdown', e => {
+    const g = e.target.closest('.grip'); if (!g || !canOrder() || e.button > 0) return;
+    e.preventDefault();
+    const li = g.closest('.proj'), items = $$('#queue .proj');
+    drag = { li, i: +li.dataset.i, y0: e.clientY, items, rects: items.map(x => x.getBoundingClientRect()), from: items.indexOf(li), to: items.indexOf(li), id: e.pointerId };
+    g.setPointerCapture(e.pointerId);
+    li.classList.add('drag');
+  });
+  $('#queue').addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dy = e.clientY - drag.y0, r = drag.rects[drag.from], mid = r.top + r.height / 2 + dy, gap = 8;
+    let to = 0;
+    drag.rects.forEach((q, k) => { if (k !== drag.from && q.top + q.height / 2 < mid) to++; });
+    drag.to = to;
+    drag.li.style.transform = 'translateY(' + dy + 'px)';
+    drag.items.forEach((x, k) => {
+      if (k === drag.from) return;
+      let s = 0;
+      if (drag.from < to && k > drag.from && k <= to) s = -(r.height + gap);
+      if (drag.from > to && k < drag.from && k >= to) s = r.height + gap;
+      x.style.transform = s ? 'translateY(' + s + 'px)' : '';
+    });
+  });
+  const end = e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const d = drag; drag = null;
+    d.items.forEach(x => { x.style.transition = 'none'; x.style.transform = ''; });
+    d.li.classList.remove('drag');
+    requestAnimationFrame(() => d.items.forEach(x => { x.style.transition = ''; }));
+    if (d.to === d.from) return;
+    const o = d.items.map(x => +x.dataset.i);
+    o.splice(d.from, 1); o.splice(d.to, 0, d.i);
+    reorder(o, NAME[d.i] + ' moved to position ' + (d.to + 1) + ' of 5.');
+    lastQueue = ''; renderQueue(view(), false);
+  };
+  $('#queue').addEventListener('pointerup', end);
+  $('#queue').addEventListener('pointercancel', end);
+}
+function editNum(i, what) {
+  const g = X.guesses(asm), n = g.map(x => [x.d, x.c]);
+  const stepIn = (list, v, d) => { let k = list.indexOf(v); if (k < 0) k = list.findIndex(x => x >= v); k = Math.max(0, Math.min(list.length - 1, k + d)); return list[k]; };
+  if (what === 'd-') n[i][0] = stepIn(DSTEPS, n[i][0], -1); else if (what === 'd+') n[i][0] = stepIn(DSTEPS, n[i][0], 1);
+  else if (what === 'c-') n[i][1] = stepIn(VSTEPS, n[i][1], -1); else if (what === 'c+') n[i][1] = stepIn(VSTEPS, n[i][1], 1);
+  const same = n.every((x, k) => x[0] === P[k].d && x[1] === P[k].c);
+  asm = Object.assign({}, asm, { nums: same ? null : n });
+  rerun('#queue .proj[data-i="' + i + '"] [data-e="' + what + '"]');
+  say(NAME[i] + ': ' + wks(n[i][0]) + ', $' + n[i][1] + 'k a week. ' + brief());
+}
+
+// ---------- your year ----------
+const SETS = [
+  { k: 'order', name: 'Order', two: true, opts: [['mine', 'Yours'], ['asked', 'As asked'], ['big', 'Biggest first'], ['quick', 'Quick wins first'], ['cd3', 'Value per week of work'], ['all', 'Everything at once']],
+    hint: 'Yours is the order of the cards. Drag a card or use its arrows to change it.' },
+  { k: 'err', name: 'How far off the guesses can be', two: true, opts: [[1, 'Not at all'], [1.25, 'Up to 25%'], [2, 'Half to double'], [4, 'A quarter to 4×']],
+    hint: 'Each real number is the guess times a random factor in that range.' },
+  { k: 'check', name: 'Check the numbers first', opts: [[0, 'No'], [1, '1 week'], [2, '2 weeks'], [4, '4 weeks']],
+    hint: 'Checking makes every number exact. Nothing gets built meanwhile.' }
+];
+function renderSettings() {
+  const lock = cur < LAST, s = setNow();
+  $('#settings').classList.toggle('locked', lock);
+  $('#setnote').hidden = !lock;
+  $('#sets').innerHTML = SETS.map(x => '<div class="set"><div class="nm2" id="sn-' + x.k + '">' + esc(x.name) + '</div><div class="seg' + (x.two ? ' two' : '') + '" role="radiogroup" aria-labelledby="sn-' + x.k + '">' + x.opts.map(([v, l]) =>
+    '<button type="button" role="radio" data-k="' + x.k + '" data-v="' + v + '" aria-checked="' + (String(s[x.k] || 0) === String(v)) + '"' + (lock ? ' disabled' : '') + '>' + esc(l) + '</button>').join('') + '</div><p>' + esc(x.hint) + '</p></div>').join('') +
+    '<div class="set"><div class="nm2">Luck</div><button class="btn" type="button" id="another"' + (lock || !(s.err > 1) ? ' disabled' : '') + '>Draw other real numbers</button><p id="yearnote">' + (s.err > 1 ? 'Draw ' + runNo() + ' of ' + X.SEEDS.length + '. Same guesses, different real numbers.' : 'With exact guesses there’s no luck involved. Make the guesses rough to draw real numbers.') + '</p></div>' +
+    '<div class="set"><div class="nm2">Your own five projects</div><button class="btn" type="button" id="edit" aria-pressed="' + editing + '"' + (lock ? ' disabled' : '') + '>' + (editing ? 'Done changing numbers' : 'Change the numbers on the cards') + '</button>' +
+    (s.nums ? '<button class="linkbtn" type="button" id="orig"' + (lock ? ' disabled' : '') + '>Back to the original numbers</button>' : '') + '<p>Weeks to build and value a week, as your team would guess them.</p></div>';
+  renderButtons();
+}
+function rerun(focusSel) {
+  load(); hoverW = null; hoverDot = null;
+  renderSettings(); toEnd();
+  if (focusSel) { const again = $(focusSel); if (again) again.focus({ preventScroll: true }); }
+}
+const brief = () => ORDN[R.set.order] + ' lost ' + money(R.cost) + ' to waiting' + (R.rank ? ', ' + (R.cheaper ? R.cheaper + ' of the 120 orders cost less' : 'the cheapest of the 120 orders') : '') + '.';
+$('#settings').addEventListener('click', e => {
+  if (cur < LAST) return;
+  if (e.target.closest('#another')) { asm = Object.assign({}, asm, { seed: X.SEEDS[(X.SEEDS.indexOf(asm.seed) + 1) % X.SEEDS.length] }); rerun('#another'); say('Draw ' + runNo() + ': ' + brief()); return; }
+  if (e.target.closest('#edit')) { editing = !editing; lastQueue = ''; renderSettings(); render(); $('#edit').focus({ preventScroll: true }); say(editing ? 'Each card now has buttons to change its weeks and its value a week.' : 'Done changing numbers.'); return; }
+  if (e.target.closest('#orig')) { asm = Object.assign({}, asm, { nums: null }); rerun('#edit'); say('Back to the original numbers. ' + brief()); return; }
+  const b = e.target.closest('button[data-k]'); if (!b || b.disabled) return;
+  const k = b.dataset.k, v = b.dataset.v;
+  if (k === 'order' && v === 'mine' && asm.order !== 'mine') mine = dispOrder(R, R.end).slice();
+  asm = Object.assign({}, asm, { [k]: k === 'order' ? v : +v });
+  rerun('#settings [data-k="' + k + '"][data-v="' + v + '"]');
+  say(brief());
+});
+function renderYours() {
+  const asked = mine.join() === X.ASKED.join();
+  let t = asked ? 'You kept the order they were asked in, oldest first. It lost ' + money(R.cost) + ' to waiting. ' : 'Your order lost ' + money(R.cost) + ' to waiting. ';
+  t += R.cheaper ? R.cheaper + ' of the 120 possible orders cost less' + (R.cheaper > 100 ? ', so it’s near the bottom.' : R.cheaper < 10 ? ', so it’s close to the best.' : '.') : 'No other order of these five costs less: you found the best one.';
+  t += ' Drag the cards to try another order, or go on to the next step.';
+  $('#yours').textContent = t; $('#yours').hidden = false;
+  say(t);
+}
+function renderMine() {
+  const r = R, s = r.set;
+  let t = ORDN[s.order] + (s.err > 1 && ['big', 'quick', 'cd3'].includes(s.order) && !s.check ? ', on the guesses,' : '') + ' lost ' + money(r.cost) + ' to waiting';
+  if (s.check) t += ', including ' + wks(s.check) + ' of checking that cost ' + money(s.check * r.rate);
+  t += '. ';
+  if (r.rank) t += r.cheaper ? r.cheaper + ' of the 120 orders cost less' + (s.err > 1 ? ' with the real numbers' : '') + '. ' : 'No order of these five costs less' + (s.err > 1 ? ' with the real numbers' : '') + '. ';
+  else t += r.cheaper + ' of the 120 one-at-a-time orders, started at once, cost less. ';
+  if (s.err > 1) t += 'The best order in hindsight lost ' + money(r.best) + '.';
+  $('#mine').textContent = t.trim(); $('#mine').hidden = false;
+  say(t);
+}
+
+// ---------- what is visible at the current beat ----------
+function view() { return { t: bi < 0 ? 0 : B[bi].w, end: finished }; }
+
+// ---------- render ----------
+function render(anim) {
+  const v = view();
+  renderTiles(v); renderQueue(v, anim); renderAxis(); renderYear(v);
+  $('#phase').textContent = 'Week ' + v.t;
+  $('#wk').textContent = 'Week ' + v.t + ' of ' + xmax();
+  $('#prog').style.width = Math.min(100, R.end ? v.t / Math.ceil(R.end) * 100 : 0) + '%';
+  $('#ghostkey').hidden = !G; $('#gtkey').hidden = !G;
+  if (G) { $('#ghostname').textContent = ghostName(); $('#gtname').textContent = 'where ' + lc(ghostOf()[2]) + ' shipped it'; }
+  $('#chkkey').hidden = !R.start; $('#ychk').hidden = !R.start;
+  $('#board').classList.toggle('locked', !canOrder());
+  $('#qhint').textContent = (bi < 0 && !finished ? (rough(R) ? 'The faint bars are the plan, on the guesses. ' : 'The faint bars are the plan. ') : '') + (cur === 0 ? 'Drag a card by its handle, or use its arrows, to change the order.' : cur === LAST ? 'Drag a card, or use its arrows, to try your own order.' + (editing ? ' Use − and + to change a card’s numbers.' : '') : R.order ? 'The rule in this step sets the order.' : 'In this step, all five start at once.');
+  if ($('#tablewrap').open) table();
+  rulesChart(); ordersChart(); checkChart();
+}
+
+// tiles
+function tile(id, html, small, cls) { $('#t-' + id).innerHTML = html; const d = $('#d-' + id); d.innerHTML = small ? esc(small) : '&nbsp;'; d.className = cls || ''; }
+function renderTiles(v) {
+  const t = v.t, gl = G ? ghostOf()[2] : '';
+  const lost = costAt(R, t);
+  tile('lost', money(lost), finished && G ? gl + ': ' + money(G.cost) : bi < 0 ? 'nothing yet' : finished ? 'in all' : 'so far', finished && G ? (R.cost < G.cost - 1e-9 ? 'up' : R.cost > G.cost + 1e-9 ? 'down' : '') : '');
+  const rt = rateAt(R, t), n = NP - shippedBy(R, t);
+  tile('rate', money(rt) + '<small> a week</small>', n ? n + (n === 1 ? ' project' : ' projects') + ' waiting' : 'nothing left waiting');
+  const sh = shippedBy(R, t), nx = R.proj.map((p, i) => [p.t1, i]).filter(p => p[0] > t + 1e-9).sort((a, b) => a[0] - b[0])[0];
+  tile('ship', sh + '<small> of 5</small>', nx ? 'next: ' + SHORT[nx[1]] + ', week ' + Math.round(nx[0]) : 'all five by week ' + Math.round(R.end));
+  if (!finished) tile('rank', '–', 'shown at the end of the year');
+  else if (R.rank) tile('rank', R.rank + '<small> of 120</small>', R.cheaper ? R.cheaper + (R.cheaper === 1 ? ' order costs' : ' orders cost') + ' less' : 'the cheapest order there is', R.cheaper ? '' : 'up');
+  else tile('rank', '–', R.order ? R.cheaper + ' orders, started at once, cost less' : R.cheaper + ' one-at-a-time orders cost less');
+}
+
+// the queue: one card and one row per project
+let lastQueue = '';
+function queueSig(v) { return JSON.stringify([norm(R.set), G ? norm(G.set) : 0, v.t, finished, bi < 0, cur, editing, canOrder(), $('#queue').clientWidth]); }
+function renderQueue(v, anim) {
+  const sig = queueSig(v);
+  if (sig === lastQueue) return;
+  lastQueue = sig;
+  const q = $('#queue'), t = v.t, order = dispOrder(R, t), all = !R.order;
+  // one li per project, kept across renders so the cards can slide when the order changes
+  if (!q.children.length) q.innerHTML = P.map((p, i) => '<li class="proj" data-i="' + i + '"><div class="card"></div><svg class="row" aria-hidden="true"></svg></li>').join('');
+  const was = [...q.children].map(li => li.dataset.i).join(), before = new Map();
+  if (anim && !RM.matches && was !== order.join()) $$('.proj', q).forEach(li => before.set(li.dataset.i, li.getBoundingClientRect().top));
+  order.forEach(i => q.appendChild($('.proj[data-i="' + i + '"]', q)));
+  order.forEach((i, k) => { const li = $('.proj[data-i="' + i + '"]', q); $('.card', li).innerHTML = cardHtml(i, k, t, all); li.classList.toggle('now', !finished && bi >= 0 && t > R.proj[i].t0 - 1e-9 && t < R.proj[i].t1 - 1e-9 && t >= R.start); });
+  order.forEach(i => drawRow(i, t));
+  if (before.size) $$('.proj', q).forEach(li => {
+    const d = before.get(li.dataset.i) - li.getBoundingClientRect().top;
+    if (Math.abs(d) > 1) { li.style.transition = 'none'; li.style.transform = 'translateY(' + d + 'px)'; requestAnimationFrame(() => { li.style.transition = ''; li.style.transform = ''; }); }
+  });
+}
+function cardHtml(i, k, t, all) {
+  const p = P[i], r = R, pr = r.proj[i], g = r.guess[i], re = r.real[i], rv = revealed(r, i, t) && rough(r);
+  const known = rv ? re : g, nm = esc(p.name);
+  let h = '<div class="ctl"><button class="up" type="button" aria-label="Move ' + nm + ' up"' + (k === 0 ? ' disabled' : '') + '>↑</button>' +
+    '<button class="grip" type="button" aria-label="Reorder ' + nm + ': use the up and down arrow keys" title="Drag to reorder">⠿</button>' +
+    '<button class="dn" type="button" aria-label="Move ' + nm + ' down"' + (k === NP - 1 ? ' disabled' : '') + '>↓</button></div><div class="cbody">';
+  h += '<div class="ctop">' + (all ? '' : '<span class="pos" aria-hidden="true">' + (k + 1) + '</span>') + '<b class="nm">' + nm + '</b></div>';
+  h += '<p class="why">' + esc(p.why) + '</p>';
+  if (cur === LAST && editing) {
+    h += '<div class="edit"><span class="step2">Weeks <button type="button" data-e="d-" aria-label="Fewer weeks for ' + nm + '">−</button><output>' + g.d + '</output><button type="button" data-e="d+" aria-label="More weeks for ' + nm + '">+</button></span>' +
+      '<span class="step2">Value a week <button type="button" data-e="c-" aria-label="Less value a week for ' + nm + '">−</button><output>$' + g.c + 'k</output><button type="button" data-e="c+" aria-label="More value a week for ' + nm + '">+</button></span></div>';
+  } else {
+    h += '<p class="nums">' + (rough(r) ? '<span class="lbl">' + (rv ? 'Real' : 'Guess') + '</span>' : '') + '<span class="chip">' + wks(known.d) + '</span><span class="chip">$' + known.c + 'k a week</span>' +
+      (showRatio() ? '<span class="chip ratio">' + kw(known.c / known.d) + ' per week of work</span>' : '') + '</p>';
+    if (rv) h += '<p class="was">Guessed <s>' + wks(g.d) + ', $' + g.c + 'k a week</s></p>';
+  }
+  // what it's doing, and what its waiting has lost so far
+  const on = bi >= 0 || finished, done = on && t >= pr.t1 - 1e-9;
+  let st;
+  if (!on) st = cur === 0 ? 'Not started' : 'Waiting';
+  else if (done) st = 'Shipped in week ' + num(pr.t1);
+  else if (t < r.start) st = 'Waiting for the checking';
+  else if (t < pr.t0 - 1e-9) st = 'Waiting';
+  else st = all ? (shareAt(r, i, t) > 1 ? '1/' + shareAt(r, i, t) + ' of the team on it' : 'The whole team on it') : 'Being built, week ' + Math.min(re.d, Math.floor(t - pr.t0) + 1) + ' of ' + re.d;
+  const lost = on && t > 0 ? '<span class="lost"><span class="sr">. Waiting </span>lost <b>' + money(re.c * Math.min(t, pr.t1)) + '</b></span>' : '';
+  h += '<p class="st' + (done ? ' ok' : '') + '"><span class="sv">' + st + '</span>' + lost + '</p></div>';
+  return h;
+}
+// what the team expects before it starts: its order, on its guesses
+function planOf(r) {
+  const s = r.set, p = runOf({ order: s.order === 'best' ? 'cd3' : s.order, err: 1, check: 0, nums: r.guess.map(q => [q.d, q.c]) });
+  return p.proj.map(q => ({ t0: q.t0 + r.start, t1: q.t1 + r.start }));
+}
+function geoRow(svg) { const W = Math.max(200, svg.clientWidth || 400), XM = xmax(); return { W, XM, x: t => 2 + t / XM * (W - 70) }; }
+function drawRow(i, t) {
+  const li = $('#queue .proj[data-i="' + i + '"]'), svg = $('.row', li), g = geoRow(svg), x = g.x, H = 50, cy = H / 2;
+  const r = R, pr = r.proj[i], c = r.real[i].c, scale = Math.max(30, ...r.real.map(q => q.c), ...r.guess.map(q => q.c)), th = Math.max(3, c / scale * 40);
+  const started = bi >= 0 || finished, tt = started ? t : 0;
+  let s = '';
+  for (let w = 13; w < g.XM; w += 13) s += '<line class="qline" x1="' + x(w).toFixed(1) + '" x2="' + x(w).toFixed(1) + '" y1="2" y2="' + (H - 2) + '"/>';
+  if (r.start) s += '<rect class="chkz" x="' + x(0).toFixed(1) + '" y="0" width="' + (x(r.start) - x(0)).toFixed(1) + '" height="' + H + '"/>';
+  const y0 = (cy - th / 2).toFixed(1), seg = (a, b, cls) => b - a > 0.02 ? '<rect class="' + cls + '" x="' + x(a).toFixed(1) + '" y="' + y0 + '" width="' + Math.max(1, x(b) - x(a)).toFixed(1) + '" height="' + th.toFixed(1) + '" rx="' + Math.min(3, th / 2).toFixed(1) + '"/>' : '';
+  const wEnd = Math.min(tt, pr.t0), bEnd = Math.min(tt, pr.t1);
+  let lab = '';
+  if (started) {
+    s += seg(0, wEnd, 'wbar');
+    if (bEnd > pr.t0) s += seg(pr.t0 + (wEnd > 0.02 ? 0.12 : 0), bEnd, 'bbar');
+    if (tt >= pr.t1 - 1e-9) {
+      const xe = finished ? g.XM : tt;
+      if (xe > pr.t1) s += '<line class="sline" x1="' + (x(pr.t1) + 4).toFixed(1) + '" x2="' + x(xe).toFixed(1) + '" y1="' + cy + '" y2="' + cy + '"/>';
+      lab = '<text class="rowl halo" x="' + (x(pr.t1) + 6).toFixed(1) + '" y="' + (cy - 6) + '">' + money(c * pr.t1) + '</text>';
+    } else if (tt > 0) lab = '<text class="rowl2 halo" x="' + (x(tt) + 6).toFixed(1) + '" y="' + (cy + 4) + '">' + money(c * tt) + '</text>';
+  }
+  if (!started) {
+    const pl = planOf(r)[i], gth = Math.max(3, r.guess[i].c / scale * 40), gy = (cy - gth / 2).toFixed(1);
+    const pseg = (a, b, cls) => b - a > 0.02 ? '<rect class="' + cls + ' plan" x="' + x(a).toFixed(1) + '" y="' + gy + '" width="' + Math.max(1, x(b) - x(a)).toFixed(1) + '" height="' + gth.toFixed(1) + '" rx="' + Math.min(3, gth / 2).toFixed(1) + '"/>' : '';
+    s += pseg(0, pl.t0, 'wbar') + pseg(pl.t0 + (pl.t0 > 0.02 ? 0.12 : 0), pl.t1, 'bbar');
+  }
+  if (G) { const gx = x(G.proj[i].t1).toFixed(1); s += '<line class="gtick" x1="' + gx + '" x2="' + gx + '" y1="3" y2="' + (H - 3) + '"/>'; }
+  if (started && !finished && tt > 0) s += '<line class="today" x1="' + x(tt).toFixed(1) + '" x2="' + x(tt).toFixed(1) + '" y1="0" y2="' + H + '"/>';
+  svg.setAttribute('viewBox', '0 0 ' + g.W + ' ' + H); svg.innerHTML = s + lab;
+}
+// week ticks: "Week 0" where it fits, else "0" and "52 weeks" at the end
+const wkLab = (w, XM, q) => q >= 66 ? (w ? w : 'Week 0') : w === 0 ? '0' : w === XM ? w + ' weeks' : w;
+function renderAxis() {
+  const svg = $('#axis'), g = geoRow(svg), x = g.x;
+  let s = '';
+  for (let w = 0; w <= g.XM; w += 13) s += '<text class="tick" x="' + x(w).toFixed(1) + '" y="15" text-anchor="' + (w ? 'middle' : 'start') + '">' + wkLab(w, g.XM, x(13) - x(0)) + '</text>';
+  svg.setAttribute('viewBox', '0 0 ' + g.W + ' 22'); svg.innerHTML = s;
+}
+
+// the year: what's still waiting each week, and what the waiting has cost so far
+let hoverW = null;
+function niceMax(v, steps) { for (const s of steps) if (v <= s * 4) return { max: s * Math.max(1, Math.ceil(v / s)), step: s }; const s = steps[steps.length - 1]; return { max: s * Math.ceil(v / s), step: s }; }
+function renderYear(v) {
+  const fig = $('#year'), svg = $('#yearsvg'), tip = $('.tip', fig), W = svg.clientWidth || 600, nar = W < 520, H = nar ? 300 : 320;
+  svg.style.height = H + 'px';
+  const m = { l: 52, r: nar ? 70 : 170, t: 24, b: 26 }, pw = W - m.l - m.r, XM = xmax(), started = bi >= 0 || finished, tt = started ? v.t : 0;
+  const inner = H - m.t - m.b, gap = 30, p1 = [m.t, m.t + inner * 0.42], p2 = [p1[1] + gap, H - m.b];
+  const rm = niceMax(Math.max(R.rate, G ? G.rate : 0), [10, 20, 25, 50, 100]), cm = niceMax(Math.max(R.cost, G ? G.cost : 0), [250, 500, 1000, 2000]);
+  const x = t => m.l + t / XM * pw, y1 = val => p1[1] - val / rm.max * (p1[1] - p1[0]), y2 = val => p2[1] - val / cm.max * (p2[1] - p2[0]);
+  const gl = G ? ghostOf()[2] : '';
+  let s = '';
+  for (let t = 0; t <= rm.max; t += rm.step) s += '<line class="grid-l" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y1(t).toFixed(1) + '" y2="' + y1(t).toFixed(1) + '"/><text class="tick" x="' + (m.l - 6) + '" y="' + (y1(t) + 4).toFixed(1) + '" text-anchor="end">' + (t ? '$' + t + 'k' : '$0') + '</text>';
+  for (let t = cm.step; t <= cm.max; t += cm.step) s += '<line class="grid-l" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y2(t).toFixed(1) + '" y2="' + y2(t).toFixed(1) + '"/><text class="tick" x="' + (m.l - 6) + '" y="' + (y2(t) + 4).toFixed(1) + '" text-anchor="end">' + money(t) + '</text>';
+  for (let w = 0; w <= XM; w += 13) s += '<text class="tick" x="' + x(w).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="' + (w ? 'middle' : 'start') + '">' + wkLab(w, XM, x(13) - x(0)) + '</text>';
+  if (R.start) [p1, p2].forEach(p => { s += '<rect class="chkb" x="' + x(0).toFixed(1) + '" y="' + p[0] + '" width="' + (x(R.start) - x(0)).toFixed(1) + '" height="' + (p[1] - p[0]).toFixed(1) + '"/>'; });
+  // what's still waiting: a staircase that steps down as projects ship
+  const stairs = (r, upto) => { const ev = r.proj.map(p => p.t1).filter(t1 => t1 < upto).sort((a, b) => a - b); let d = 'M' + x(0).toFixed(1) + ' ' + y1(r.rate).toFixed(1), lv = r.rate; ev.forEach(t1 => { d += 'H' + x(t1).toFixed(1); lv = rateAt(r, t1); d += 'V' + y1(lv).toFixed(1); }); d += 'H' + x(upto).toFixed(1); return d; };
+  if (G) s += '<path class="ghost" d="' + stairs(G, Math.max(G.end, 0.01)) + 'V' + y1(0).toFixed(1) + '"/>';
+  if (tt > 0) { const d = stairs(R, tt); s += '<path class="ratea" d="' + d + 'V' + y1(0).toFixed(1) + 'H' + x(0).toFixed(1) + 'Z"/><path class="ratel" d="' + d + (tt >= R.end - 1e-9 ? 'V' + y1(0).toFixed(1) : '') + '"/>'; }
+  // what the waiting has cost so far
+  const cum = (r, upto) => { const pts = [0]; r.proj.forEach(p => { if (p.t1 < upto) pts.push(p.t1); }); if (r.start && r.start < upto) pts.push(r.start); pts.push(upto); const u = [...new Set(pts)].sort((a, b) => a - b); return u.map((t, k) => (k ? 'L' : 'M') + x(t).toFixed(1) + ' ' + y2(costAt(r, t)).toFixed(1)).join(''); };
+  if (G) s += '<path class="ghost" d="' + cum(G, XM) + '"/>';
+  if (tt > 0) { const d = cum(R, finished ? XM : tt); s += '<path class="cuma" d="' + d + 'L' + x(finished ? XM : tt).toFixed(1) + ' ' + y2(0).toFixed(1) + 'L' + x(0).toFixed(1) + ' ' + y2(0).toFixed(1) + 'Z"/><path class="cuml" d="' + d + '"/>'; }
+  [p1, p2].forEach(p => { s += '<line class="sep" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + p[1].toFixed(1) + '" y2="' + p[1].toFixed(1) + '"/>'; });
+  s += '<text class="lab2 halo" x="' + (m.l + 6) + '" y="' + (p1[0] - 8) + '">Still waiting, value a week</text>';
+  s += '<text class="lab2 halo" x="' + (m.l + 6) + '" y="' + (p2[0] - 8).toFixed(1) + '">Lost to waiting, so far</text>';
+  if (started && !finished && tt > 0) s += '<line class="xh" x1="' + x(tt).toFixed(1) + '" x2="' + x(tt).toFixed(1) + '" y1="' + p1[0] + '" y2="' + p2[1] + '"/>';
+  // labels at the right edge
+  const lx = W - m.r + 8;
+  const place = (labs, lo, hi) => { labs.sort((a, b) => a.y - b.y); for (let i = 1; i < labs.length; i++) if (labs[i].y - labs[i - 1].y < 15) labs[i].y = labs[i - 1].y + 15; const over = labs.length ? labs[labs.length - 1].y - hi : 0; if (over > 0) labs.forEach(l => { l.y -= over; }); labs.forEach(l => { s += '<text class="' + l.c + '" x="' + lx + '" y="' + (Math.max(lo, l.y) + 4).toFixed(1) + '">' + esc(l.t) + '</text>'; }); };
+  const l2 = [];
+  if (G) l2.push({ y: y2(G.cost), t: (nar ? '' : gl + ' ') + money(G.cost), c: 'lab2' });
+  if (tt > 0) { const cv = costAt(R, tt); if (finished) l2.push({ y: y2(cv), t: money(cv) + (nar ? '' : ' in all'), c: 'lab' }); else s += '<circle class="dot" cx="' + x(tt).toFixed(1) + '" cy="' + y2(cv).toFixed(1) + '" r="4.5"/>'; }
+  place(l2, p2[0] + 4, p2[1] - 2);
+  if (tt > 0 && !nar) { const lv = rateAt(R, tt); s += '<text class="lab" x="' + lx + '" y="' + (Math.max(p1[0] + 8, y1(lv) - 2)).toFixed(1) + '">' + money(lv) + ' a week' + '</text>'; }
+  const hw = hoverW;
+  if (hw != null) s += '<line class="xh" x1="' + x(hw).toFixed(1) + '" x2="' + x(hw).toFixed(1) + '" y1="' + p1[0] + '" y2="' + p2[1] + '"/>';
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.innerHTML = s;
+  svg._m = { m, pw, XM };
+  svg.setAttribute('aria-label', 'What is still waiting each week, and what the waiting has cost so far. ' + (tt > 0 ? 'Week ' + tt + ': ' + money(rateAt(R, tt)) + ' a week still waiting, ' + money(costAt(R, tt)) + ' lost so far. ' : 'Nothing has happened yet. ') + (G ? 'The dashed lines are ' + lc(ghostName()) + ', which lost ' + money(G.cost) + '. ' : '') + 'Use the arrow keys to read each week.');
+  if (hw != null) {
+    const sh = EV.filter(e => e.k === 'ship' && e.w === hw).map(e => NAME[e.i]);
+    let h = '<div><b>Week ' + hw + '</b></div>';
+    if (R.start && hw < R.start) h += '<div>Checking the numbers</div>';
+    h += '<div><i class="w"></i>Still waiting: ' + money(rateAt(R, hw)) + ' a week</div><div><i class="w"></i>Lost so far: ' + money(costAt(R, hw)) + '</div>';
+    if (sh.length) h += '<div><i class="s"></i>Shipped: ' + esc(sh.join(', ')) + '</div>';
+    if (G) h += '<div><i class="dash"></i>' + esc(gl) + ': ' + money(rateAt(G, hw)) + ' a week, ' + money(costAt(G, hw)) + ' so far</div>';
+    tip.hidden = false; tip.innerHTML = h;
+    const tw = tip.offsetWidth, px = x(hw);
+    tip.style.left = Math.max(0, Math.min(W - tw, px + (px > W / 2 ? -tw - 10 : 10))) + 'px';
+    tip.style.top = (m.t + 4) + 'px';
+  } else tip.hidden = true;
+}
+{
+  const svg = $('#yearsvg');
+  const vmax = () => finished ? Math.ceil(R.end) : view().t;
+  const at = e => { const r = svg.getBoundingClientRect(), k = svg._m; if (!k) return null; const w = Math.round((e.clientX - r.left - k.m.l) / k.pw * k.XM); return w >= 0 && w <= vmax() && vmax() > 0 ? w : null; };
+  svg.addEventListener('pointermove', e => { const w = at(e); if (w !== hoverW) { hoverW = w; renderYear(view()); } });
+  svg.addEventListener('pointerleave', () => { hoverW = null; renderYear(view()); });
+  svg.addEventListener('focus', () => { const n = vmax(); hoverW = n ? n : null; renderYear(view()); });
+  svg.addEventListener('blur', () => { hoverW = null; renderYear(view()); });
+  svg.addEventListener('keydown', e => {
+    const n = vmax(); if (!n) return;
+    let h = hoverW == null ? n : hoverW;
+    if (e.key === 'ArrowLeft') h--; else if (e.key === 'ArrowRight') h++; else if (e.key === 'PageDown') h += 4; else if (e.key === 'PageUp') h -= 4;
+    else if (e.key === 'Home') h = 0; else if (e.key === 'End') h = n;
+    else if (e.key === 'Escape') { hoverW = null; renderYear(view()); return; } else return;
+    e.preventDefault(); hoverW = Math.max(0, Math.min(n, h)); renderYear(view());
+  });
+}
+
+// ---------- charts below ----------
+const RULES = [['mine', 'Your order'], ['asked', 'As asked'], ['big', 'Biggest first'], ['quick', 'Quick wins first'], ['cd3', 'Value per week of work'], ['all', 'Everything at once']];
+function rulesRuns() {
+  const s = R.set, base = { err: s.err, seed: s.seed, nums: s.nums, check: s.check || 0 };
+  return RULES.map(([k, n]) => { const r = runOf(Object.assign({}, base, { order: k })); return [k, n, r, k === s.order]; });
+}
+let hoverRule = null, lastRules = '';
+function rulesChart(force) {
+  const fig = $('#ch-rules'), svg = $('svg', fig), tip = $('.tip', fig), rows = rulesRuns();
+  const W = svg.clientWidth || 600, side = W >= 640, rowH = side ? 36 : 50;
+  const sig = JSON.stringify(rows.map(c => [norm(c[2].set), c[3]])) + W + ':' + hoverRule;
+  if (!force && sig === lastRules) return; lastRules = sig;
+  const s = R.set;
+  $('#rulescap').textContent = (s.err > 1 ? 'Same guesses and real numbers' : 'Same numbers') + (s.check ? ', and ' + wks(s.check) + ' of checking first' : '') + ' as the year above';
+  const lw = side ? 190 : 0, m = { l: lw + 8, r: side ? 80 : 16, t: 6, b: 28 }, H = m.t + rows.length * rowH + m.b, pw = W - m.l - m.r;
+  const mx = niceMax(Math.max(...rows.map(c => c[2].cost)), [250, 500, 1000, 2000]), x = v => m.l + v / mx.max * pw;
+  let g = '';
+  for (let t = 0; t <= mx.max; t += mx.step) g += '<line class="grid-l" x1="' + x(t).toFixed(1) + '" x2="' + x(t).toFixed(1) + '" y1="' + m.t + '" y2="' + (H - m.b) + '"/><text class="tick" x="' + x(t).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle">' + (t ? money(t) : '$0') + '</text>';
+  const best = Math.min(...rows.map(c => c[2].cost));
+  rows.forEach((c, i) => {
+    const y = m.t + i * rowH, by = side ? y + 9 : y + 24, bh = 16, v = c[2].cost;
+    g += '<text class="barl" x="' + (side ? lw : 0) + '" y="' + (side ? by + 13 : y + 16) + '"' + (side ? ' text-anchor="end"' : '') + (c[3] ? ' style="font-weight:900"' : '') + '>' + esc(c[1]) + '</text>';
+    g += '<rect class="rbar" x="' + m.l + '" y="' + by + '" width="' + Math.max(2, x(v) - m.l).toFixed(1) + '" height="' + bh + '" rx="4"/>';
+    const lab = money(v) + (Math.abs(v - best) < 1e-9 ? ' · cheapest' : '');
+    g += '<text class="barv" x="' + (x(v) + 6).toFixed(1) + '" y="' + (by + 13) + '">' + lab + '</text>';
+    if (hoverRule === i || c[3]) g += '<rect x="' + (m.l - 4) + '" y="' + (by - 4) + '" width="' + (pw + 8) + '" height="' + (bh + 8) + '" rx="6" fill="none" stroke="' + (c[3] ? 'var(--brand)' : 'var(--ink2)') + '" stroke-width="1.5"/>';
+  });
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.style.height = H + 'px'; svg.innerHTML = g;
+  svg.setAttribute('aria-label', 'What each way of ordering cost. ' + rows.map(c => c[1] + ': ' + money(c[2].cost)).join('. ') + '. Use the arrow keys to read each row.');
+  if (hoverRule != null && rows[hoverRule]) {
+    const c = rows[hoverRule], r = c[2];
+    const seq = r.order ? r.order.map(i => SHORT[i] + ' (week ' + num(r.proj[i].t1) + ')').join(' → ') : 'All five at once: ' + P.map((p, i) => [r.proj[i].t1, i]).sort((a, b) => a[0] - b[0]).map(q => SHORT[q[1]] + ' (week ' + num(q[0]) + ')').join(', ');
+    tip.hidden = false;
+    tip.innerHTML = '<div><b>' + esc(c[1]) + '</b> · ' + money(r.cost) + '</div><div>' + esc(seq) + '</div>' + (r.start ? '<div>After ' + wks(r.start) + ' of checking</div>' : '') + (r.rank ? '<div>' + (r.cheaper ? r.cheaper + ' of 120 orders cost less' : 'The cheapest of the 120 orders') + '</div>' : '');
+    tip.style.left = Math.max(0, Math.min(W - tip.offsetWidth, x(mx.max / 2) - tip.offsetWidth / 2)) + 'px';
+    tip.style.top = (m.t + hoverRule * rowH + (side ? 32 : 46)) + 'px';
+  } else tip.hidden = true;
+  svg._m = { m, rowH, n: rows.length };
+}
+{
+  const svg = $('#ch-rules svg');
+  const at = e => { const r = svg.getBoundingClientRect(), k = svg._m; if (!k) return null; const i = Math.floor((e.clientY - r.top - k.m.t) / k.rowH); return i >= 0 && i < k.n ? i : null; };
+  svg.addEventListener('pointermove', e => { const i = at(e); if (i !== hoverRule) { hoverRule = i; rulesChart(); } });
+  svg.addEventListener('pointerleave', () => { hoverRule = null; rulesChart(); });
+  svg.addEventListener('focus', () => { hoverRule = 0; rulesChart(); });
+  svg.addEventListener('blur', () => { hoverRule = null; rulesChart(); });
+  svg.addEventListener('keydown', e => {
+    const n = svg._m ? svg._m.n : 0; let h = hoverRule == null ? 0 : hoverRule;
+    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') h--; else if (e.key === 'ArrowDown' || e.key === 'ArrowRight') h++;
+    else if (e.key === 'Home') h = 0; else if (e.key === 'End') h = n - 1;
+    else if (e.key === 'Escape') { hoverRule = null; rulesChart(); return; } else return;
+    e.preventDefault(); hoverRule = Math.max(0, Math.min(n - 1, h)); rulesChart();
+  });
+}
+
+// all 120 orders, as a dot plot
+let hoverDot = null, lastOrders = '';
+function ordersChart(force) {
+  const fig = $('#ch-orders'), svg = $('svg', fig), tip = $('.tip', fig), all = R.all;
+  const W = svg.clientWidth || 600, nar = W < 560;
+  const curO = R.order && !R.start ? R.order.join() : null;
+  const sig = JSON.stringify([norm(R.set), W, hoverDot, finished]);
+  if (!force && sig === lastOrders) return; lastOrders = sig;
+  const lo = all[0].cost, hi = Math.max(all[119].cost, R.cost), span = Math.max(1, hi - lo);
+  const m = { l: 16, r: 16, t: 34, b: 34 }, pw = W - m.l - m.r, rad = nar ? 3.6 : 4.2, step = rad * 2 + 1.2;
+  const x = v => m.l + (v - lo) / span * pw;
+  // stack dots that would overlap into columns
+  const cols = new Map(), pos = all.map(a => { const cx = Math.round(x(a.cost) / step) * step; const n = cols.get(cx) || 0; cols.set(cx, n + 1); return { cx, n }; });
+  const tall = Math.max(...cols.values()), H = m.t + m.b + tall * step + 10, base = H - m.b;
+  svg.style.height = H + 'px';
+  let s = '';
+  const ticks = niceMax(span, [100, 200, 250, 500, 1000]);
+  for (let t = Math.ceil(lo / ticks.step) * ticks.step; t <= hi; t += ticks.step) s += '<line class="grid-l" x1="' + x(t).toFixed(1) + '" x2="' + x(t).toFixed(1) + '" y1="' + m.t + '" y2="' + base + '"/><text class="tick" x="' + x(t).toFixed(1) + '" y="' + (H - 14) + '" text-anchor="middle">' + money(t) + '</text>';
+  s += '<text class="tick" x="' + (W - m.r) + '" y="' + (H - 1) + '" text-anchor="end">lost to waiting, cheaper to the left</text>';
+  all.forEach((a, k) => {
+    const p = pos[k], cls = k === 0 ? 'odot best' : a.o.join() === curO ? 'odot on' : 'odot';
+    s += '<circle class="' + cls + (hoverDot === k ? ' hov' : '') + '" cx="' + p.cx.toFixed(1) + '" cy="' + (base - rad - p.n * step).toFixed(1) + '" r="' + rad + '"/>';
+  });
+  // the year above, wherever it falls
+  const yx = x(R.cost), lab = R.rank ? 'The year above' : R.order ? 'The year above, checked first' : 'The year above, all at once';
+  s += '<line class="' + (R.rank ? 'omark' : 'omark2') + '" x1="' + yx.toFixed(1) + '" x2="' + yx.toFixed(1) + '" y1="' + (m.t - 6) + '" y2="' + base + '"/>';
+  s += '<text class="lab halo" x="' + yx.toFixed(1) + '" y="' + (m.t - 12) + '" text-anchor="' + (yx > W * 0.7 ? 'end' : yx < W * 0.3 ? 'start' : 'middle') + '">' + esc(lab) + ': ' + money(R.cost) + '</text>';
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.innerHTML = s;
+  svg._m = { pos, rad, step, base };
+  svg.setAttribute('aria-label', 'All 120 orders of the five projects, by what the waiting cost, from ' + money(lo) + ' for the cheapest to ' + money(all[119].cost) + ' for the dearest. The year above lost ' + money(R.cost) + (R.rank ? ' and ranks ' + R.rank + ' of 120' : ', and ' + R.cheaper + ' orders cost less') + '. Use the arrow keys to read each order, cheapest first.');
+  if (hoverDot != null) {
+    const a = all[hoverDot], p = pos[hoverDot];
+    tip.hidden = false;
+    tip.innerHTML = '<div><b>' + money(a.cost) + '</b> · ' + (hoverDot ? 'order ' + (hoverDot + 1) + ' of 120' : 'the cheapest of 120') + '</div><div>' + esc(a.o.map(i => SHORT[i]).join(' → ')) + '</div>' + (a.o.join() === curO ? '<div>The order of the year above</div>' : '');
+    const tw = tip.offsetWidth;
+    tip.style.left = Math.max(0, Math.min(W - tw, p.cx + (p.cx > W / 2 ? -tw - 10 : 10))) + 'px';
+    tip.style.top = Math.max(0, base - rad - p.n * step - 60) + 'px';
+  } else tip.hidden = true;
+}
+{
+  const svg = $('#ch-orders svg');
+  const at = e => { const r = svg.getBoundingClientRect(), k = svg._m; if (!k) return null; const px = e.clientX - r.left, py = e.clientY - r.top; let best = null, bd = 1e9; k.pos.forEach((p, i) => { const d = Math.hypot(p.cx - px, k.base - k.rad - p.n * k.step - py); if (d < bd) { bd = d; best = i; } }); return bd < k.step * 1.6 ? best : null; };
+  svg.addEventListener('pointermove', e => { const i = at(e); if (i !== hoverDot) { hoverDot = i; ordersChart(); } });
+  svg.addEventListener('pointerleave', () => { hoverDot = null; ordersChart(); });
+  svg.addEventListener('focus', () => { const c = R.order && !R.start ? R.all.findIndex(a => a.o.join() === R.order.join()) : 0; hoverDot = Math.max(0, c); ordersChart(); });
+  svg.addEventListener('blur', () => { hoverDot = null; ordersChart(); });
+  svg.addEventListener('keydown', e => {
+    let h = hoverDot == null ? 0 : hoverDot;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') h--; else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') h++;
+    else if (e.key === 'PageDown') h += 10; else if (e.key === 'PageUp') h -= 10; else if (e.key === 'Home') h = 0; else if (e.key === 'End') h = 119;
+    else if (e.key === 'Escape') { hoverDot = null; ordersChart(); return; } else return;
+    e.preventDefault(); hoverDot = Math.max(0, Math.min(119, h)); ordersChart();
+  });
+}
+
+// when checking first pays: extra cost above the best order, by how far off the guesses can be
+const ERRC = [1, 1.25, 1.5, 2, 2.5, 3, 4], DRAWS = 30, curves = new Map();
+function curveOf(nums) {
+  const k = JSON.stringify(nums);
+  if (curves.has(k)) return curves.get(k);
+  const pts = ERRC.map(err => {
+    const now = [], c1 = [], c2 = [];
+    for (let sd = 1; sd <= DRAWS; sd++) {
+      const a = X.run({ order: 'cd3', err, seed: sd, nums }), b = X.run({ order: 'cd3', err, seed: sd, nums, check: 1 }), c = X.run({ order: 'cd3', err, seed: sd, nums, check: 2 });
+      now.push(a.cost - a.best); c1.push(b.cost - a.best); c2.push(c.cost - a.best);
+    }
+    const avg = a => sum(a) / a.length;
+    return { err, now: avg(now), lo: Math.min(...now), hi: Math.max(...now), c1: avg(c1), c2: avg(c2), pays1: c1.filter((v, i) => v < now[i]).length, pays2: c2.filter((v, i) => v < now[i]).length };
+  });
+  if (curves.size > 20) curves.clear();
+  curves.set(k, pts);
+  return pts;
+}
+let hoverE = null, lastCheck = '';
+function checkChart(force) {
+  const fig = $('#ch-check'), svg = $('svg', fig), tip = $('.tip', fig);
+  const W = svg.clientWidth || 600, nar = W < 560, H = nar ? 300 : 320, s = R.set;
+  const sig = JSON.stringify([s.nums, s.err, W, hoverE]);
+  if (!force && sig === lastCheck) return; lastCheck = sig;
+  const C = curveOf(s.nums);
+  svg.style.height = H + 'px';
+  const m = { l: 56, r: nar ? 92 : 170, t: 40, b: 44 }, pw = W - m.l - m.r;
+  const L = v => Math.log(v), x = e => m.l + (L(e) - L(1)) / (L(4) - L(1)) * pw;
+  const top = niceMax(Math.max(...C.map(p => Math.max(p.c2, p.now))), [50, 100, 200, 250, 500]), y = v => (H - m.b) - Math.min(v, top.max) / top.max * (H - m.b - m.t);
+  const line = f => C.map((p, i) => (i ? 'L' : 'M') + x(p.err).toFixed(1) + ' ' + y(f(p)).toFixed(1)).join('');
+  let h = '';
+  for (let t = 0; t <= top.max; t += top.step) h += '<line class="grid-l" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(t).toFixed(1) + '" y2="' + y(t).toFixed(1) + '"/><text class="tick" x="' + (m.l - 6) + '" y="' + (y(t) + 4).toFixed(1) + '" text-anchor="end">' + (t ? money(t) : '$0') + '</text>';
+  ERRC.forEach(e => { if (nar && (e === 1.25 || e === 2.5)) return; h += '<text class="tick" x="' + x(e).toFixed(1) + '" y="' + (H - 24) + '" text-anchor="middle">' + (e === 1 ? 'exact' : e + '×') + '</text>'; });
+  h += '<text class="tick" x="' + (W - m.r) + '" y="' + (H - 4) + '" text-anchor="end">how far off a guess can be, either way</text>';
+  h += '<text class="lab2 halo" x="' + (m.l + 6) + '" y="' + (m.t - 10) + '">Lost above the best order, on average</text>';
+  h += '<path class="c3" d="' + line(p => p.c2) + '"/><path class="c2" d="' + line(p => p.c1) + '"/><path class="c1" d="' + line(p => p.now) + '"/>';
+  // the current guesses
+  if (s.err > 1 || s.err === 1) {
+    const cx = x(Math.max(1, s.err)).toFixed(1);
+    h += '<line class="cur-l" x1="' + cx + '" x2="' + cx + '" y1="16" y2="' + (H - m.b) + '"/><text class="cur-t halo" x="' + cx + '" y="12" text-anchor="' + (s.err >= 3 ? 'end' : s.err <= 1.25 ? 'start' : 'middle') + '">' + (s.err > 1 ? 'The year above' : 'The year above: exact') + '</text>';
+  }
+  const lx = W - m.r + 8, e = C[C.length - 1];
+  const labs = [{ y: y(e.now), t: nar ? 'At once' : 'Start at once', c: 'lab' }, { y: y(e.c1), t: nar ? '1 week' : 'Check a week', c: 'lab2' }, { y: y(e.c2), t: nar ? '2 weeks' : 'Check two weeks', c: 'lab2' }].sort((a, b) => a.y - b.y);
+  for (let i = 1; i < labs.length; i++) if (labs[i].y - labs[i - 1].y < 15) labs[i].y = labs[i - 1].y + 15;
+  labs.forEach(l => { h += '<text class="' + l.c + '" x="' + lx + '" y="' + (Math.max(m.t + 4, Math.min(H - m.b + 10, l.y)) + 4).toFixed(1) + '">' + esc(l.t) + '</text>'; });
+  if (hoverE != null) h += '<line class="xh" x1="' + x(ERRC[hoverE]).toFixed(1) + '" x2="' + x(ERRC[hoverE]).toFixed(1) + '" y1="' + m.t + '" y2="' + (H - m.b) + '"/>';
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.innerHTML = h;
+  svg._m = { m, pw, x };
+  const p2 = C[ERRC.indexOf(2)];
+  svg.setAttribute('aria-label', 'What starting at once on the guesses, and checking first for one or two weeks, lost above the best order, averaged over ' + DRAWS + ' draws, by how far off a guess can be. With guesses from half to double, starting at once lost ' + money(p2.now) + ' above the best order, a week of checking ' + money(p2.c1) + ' and two weeks ' + money(p2.c2) + '. Use the arrow keys to read each point.');
+  if (hoverE != null) {
+    const p = C[hoverE];
+    tip.hidden = false;
+    tip.innerHTML = '<div><b>' + (p.err === 1 ? 'Exact guesses' : 'Guesses off by up to ' + p.err + '× either way') + '</b> · ' + DRAWS + ' draws</div><div><i class="l1"></i>Start at once: ' + money(p.now) + ' above the best order, ' + money(p.lo) + ' to ' + money(p.hi) + ' across the draws</div><div><i class="l2"></i>Check a week first: ' + money(p.c1) + ', cheaper in ' + p.pays1 + ' of ' + DRAWS + '</div><div><i class="l3"></i>Check two weeks first: ' + money(p.c2) + ', cheaper in ' + p.pays2 + ' of ' + DRAWS + '</div>';
+    const tw = tip.offsetWidth, px = x(p.err);
+    tip.style.left = Math.max(0, Math.min(W - tw, px + (px > W / 2 ? -tw - 14 : 14))) + 'px';
+    tip.style.top = (m.t + 6) + 'px';
+  } else tip.hidden = true;
+}
+{
+  const svg = $('#ch-check svg'), n = ERRC.length;
+  const at = e => { const r = svg.getBoundingClientRect(), k = svg._m; if (!k) return null; const px = e.clientX - r.left; let best = null, bd = 1e9; ERRC.forEach((v, i) => { const d = Math.abs(k.x(v) - px); if (d < bd) { bd = d; best = i; } }); return bd < 40 ? best : null; };
+  svg.addEventListener('pointermove', e => { const i = at(e); if (i !== hoverE) { hoverE = i; checkChart(); } });
+  svg.addEventListener('pointerleave', () => { hoverE = null; checkChart(); });
+  svg.addEventListener('focus', () => { const i = ERRC.indexOf(R.set.err); hoverE = i >= 0 ? i : 0; checkChart(); });
+  svg.addEventListener('blur', () => { hoverE = null; checkChart(); });
+  svg.addEventListener('keydown', e => {
+    let h = hoverE == null ? 0 : hoverE;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') h--; else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') h++;
+    else if (e.key === 'Home') h = 0; else if (e.key === 'End') h = n - 1;
+    else if (e.key === 'Escape') { hoverE = null; checkChart(); return; } else return;
+    e.preventDefault(); hoverE = Math.max(0, Math.min(n - 1, h)); checkChart();
+  });
+}
+function table() {
+  const r = R, rows = P.map((p, i) => [r.proj[i].t1, i]).sort((a, b) => a[0] - b[0]).map(q => {
+    const i = q[1], pr = r.proj[i];
+    return '<tr><td>' + esc(P[i].name) + '</td><td>' + r.guess[i].d + '</td><td>$' + r.guess[i].c + 'k</td><td>' + r.real[i].d + '</td><td>$' + r.real[i].c + 'k</td><td>' + num(pr.t0) + '</td><td>' + num(pr.t1) + '</td><td>' + money(r.real[i].c * pr.t1) + '</td></tr>';
+  });
+  rows.push('<tr><th>All five</th><td>' + sum(r.guess.map(g => g.d)) + '</td><td>$' + sum(r.guess.map(g => g.c)) + 'k</td><td>' + sum(r.real.map(g => g.d)) + '</td><td>$' + r.rate + 'k</td><td></td><td>' + num(r.end) + '</td><td>' + money(r.cost) + '</td></tr>');
+  $('#table tbody').innerHTML = rows.join('');
+}
+$('#tablewrap').addEventListener('toggle', () => { if ($('#tablewrap').open) table(); });
+
+// ---------- resize and start ----------
+let lastW = '';
+new ResizeObserver(() => { const w = $('#yearsvg').clientWidth + ':' + $('#queue').clientWidth + ':' + innerWidth; if (w === lastW) return; lastW = w; lastQueue = ''; renderQueue(view(), false); renderAxis(); renderYear(view()); }).observe($('#sim'));
+new ResizeObserver(() => { rulesChart(true); ordersChart(true); checkChart(true); }).observe($('#charts'));
+RM.addEventListener('change', renderButtons);
+goto(0, false);
+}
+
+</script>
+</body>
+</html>

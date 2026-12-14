@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where conversations stop, a playable essay on Conway’s law</title>
+<meta name="claude:search" content="A playable essay about Conway's law. Fifteen engineers build an online store with checkout, search and accounts for a year. You choose how the teams are drawn: by layer (frontend, backend, QA), by product, or by product with a platform team, and whether to reorganize halfway. The map shows the system they build, colored by the team that owns each piece, with seams where teams hand work to each other. It counts features shipped, lead time, time spent waiting on other teams, components built twice and incidents in pieces nobody owns.">
+<meta name="description" content="Fifteen engineers, one online store, a year of features. Draw the teams by layer, by product or with a platform team, and watch the system take the shape of the org chart.">
+<link rel="canonical" href="https://blog.drinkbird.com/play/conways-law/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DrinkBird">
+<meta property="og:title" content="Where conversations stop, a playable essay">
+<meta property="og:description" content="Fifteen engineers build an online store for a year. Draw the teams by layer, by product or with a platform team, and watch the system take the shape of the org chart.">
+<meta property="og:url" content="https://blog.drinkbird.com/play/conways-law/">
+<meta property="og:image" content="https://blog.drinkbird.com/play/conways-law/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@thedrinkbird">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;800;900&display=swap">
+<style>
+
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16120e);--paper:light-dark(#fbf6ee,#1f1a14);--line:light-dark(#e6dccd,#3a3027);
+--ink:light-dark(#2b2118,#f3ece2);--ink2:light-dark(#6b5d50,#b9ab9b);--head:light-dark(#3f2808,#ffe3c7);
+--blue:light-dark(#0078d7,#3d8fe0);--orange:light-dark(#c8640f,#e88a3c);--brand:light-dark(#e67e22,#f0954a);
+--green:light-dark(#2f8a4c,#3fa865);--red:light-dark(#d6342c,#e5534b);--bar:light-dark(#0078d7,#0f3157);
+--btn:light-dark(#d9711c,#e67e22);--btnh:light-dark(#8b5220,#f0954a);--chip:light-dark(#f4ece0,#2a231b);--focus:light-dark(#0078d7,#7cc0ff);
+--t0:light-dark(#257de0,#338ced);--t1:light-dark(#f47230,#e76624);--t2:light-dark(#00b894,#00a888);--t3:light-dark(#5d6b78,#c2c6cc);--wait:light-dark(#8a7c6e,#8c8073)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Nunito Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+h1,h2,h3{color:var(--head);line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5.2vw,50px);font-weight:900;line-height:1.05;letter-spacing:-.01em}
+h2{font-size:clamp(23px,2.6vw,30px);font-weight:900}
+h3{font-size:19px;font-weight:800}
+p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.band{padding-block:clamp(26px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-60px;background:var(--head);color:var(--bg);padding:10px 14px;z-index:9;font-weight:800}
+.skip:focus{top:8px}
+.top{background:var(--bar);color:#fff;padding:12px max(5vw,16px)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.top a{color:#fff;text-decoration:none;font-weight:800}
+.top a:hover{text-decoration:underline}
+.brand{font-size:20px;font-weight:900!important}
+.hero{padding-bottom:12px}
+.hero .wrap{display:grid;gap:10px}
+.kick{color:var(--orange);font-weight:800}
+.lede{font-size:clamp(18px,2vw,21px);max-width:62ch}
+.by{color:var(--ink2);font-size:15px}
+.stage{padding-top:14px}
+.grid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);grid-template-areas:"story" "left"}
+@media(min-width:980px){.grid{grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"left story";align-items:start}.story{position:sticky;top:12px}}
+.left{grid-area:left;display:grid;gap:18px}
+@media(max-width:979px){#tiles{order:3}.nav2{order:4}}
+.duo{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:start}
+.panel{background:var(--paper);border-radius:14px;padding:14px;display:grid;gap:12px;align-content:start}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:4px 12px;flex-wrap:wrap;font-weight:800;color:var(--ink2);font-size:14.5px}
+.phead b{color:var(--ink);font-size:16px}
+.wk{font-variant-numeric:tabular-nums}
+/* the org chart and the map */
+.orgmap{gap:14px}
+.teams{list-style:none;margin:0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.teams li{background:var(--bg);border-radius:10px;padding:8px 10px 9px;border-top:6px solid var(--tc);display:grid;gap:5px;align-content:start}
+.tn{font-weight:900;font-size:15.5px;line-height:1.2;display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+.tn span{font-size:12.5px;color:var(--ink2);font-weight:800;white-space:nowrap}
+.pp{display:flex;flex-wrap:wrap;gap:3px;list-style:none;margin:0;padding:0}
+.pp span{width:25px;height:25px;border-radius:50%;background:color-mix(in srgb,var(--tc) 22%,var(--bg));border:2px solid var(--tc);display:grid;place-items:center;font-size:11px;font-weight:900;color:var(--ink)}
+.tmeta{font-size:12.5px;color:var(--ink2);font-weight:700;line-height:1.35}
+.tmeta b{color:var(--ink)}
+.busy{height:5px;border-radius:3px;background:var(--line);overflow:hidden}
+.busy i{display:block;height:100%;background:var(--ink2);border-radius:3px}
+.orgnote{font-size:13.5px;color:var(--ink2);font-weight:700;display:flex;flex-wrap:wrap;gap:2px 14px}
+.orgnote b{color:var(--ink)}
+.mapwrap{display:grid;gap:8px}
+.maptitle{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;align-items:baseline}
+.maptitle b{font-size:16px}
+.maptitle span{font-size:13.5px;color:var(--ink2);font-weight:700}
+.map{display:grid;grid-template-columns:70px repeat(3,minmax(0,1fr)) minmax(0,1.1fr);gap:9px;align-items:stretch}
+.mh{font-size:13.5px;font-weight:900;color:var(--ink);text-align:center;align-self:end;line-height:1.2}
+.mh.sh{color:var(--ink2)}
+.mr{font-size:13px;font-weight:800;color:var(--ink2);align-self:center;line-height:1.2}
+.cell{position:relative;min-height:88px;border-radius:10px;padding:6px 8px;background:color-mix(in srgb,var(--tc) 15%,var(--bg));border:2px solid color-mix(in srgb,var(--tc) 60%,var(--bg));display:grid;align-content:start;gap:5px;text-align:left;font:inherit;color:var(--ink);width:100%}
+button.cell,button.sub{cursor:pointer}
+button.cell:hover,button.sub:hover{border-color:var(--tc)}
+.own{font-size:12.5px;font-weight:800;line-height:1.2;display:flex;align-items:center;gap:5px}
+.own::before{content:"";width:9px;height:9px;border-radius:3px;background:var(--tc);flex:none}
+.cell.nobody,.sub.nobody{background:repeating-linear-gradient(135deg,var(--bg) 0 6px,color-mix(in srgb,var(--ink2) 14%,var(--bg)) 6px 12px);border:2px dashed var(--ink2)}
+.nobody .own::before{background:none;border:2px dashed var(--ink2);width:5px;height:5px}
+.fd{display:flex;flex-wrap:wrap;gap:3px;align-items:center}
+.fd i{width:9px;height:9px;border-radius:50%;background:var(--ink);flex:none}
+.fd i.q{background:transparent;border:2px solid var(--ink)}
+.fd small{font-size:11.5px;font-weight:800;color:var(--ink);margin-left:2px}
+.copy{font-size:11.5px;font-weight:800;line-height:1.25;border:1.5px solid var(--ink);border-radius:6px;padding:1px 5px;background:var(--bg);justify-self:start}
+.cell[data-st]::before{content:"";position:absolute;left:-6px;right:-6px;top:-8px;height:5px;border-radius:3px;background:var(--ink)}
+.cell[data-sl]::after{content:"";position:absolute;top:-6px;bottom:-6px;left:-8px;width:5px;border-radius:3px;background:var(--ink)}
+.cell[data-st=old]::before{background:repeating-linear-gradient(90deg,var(--ink) 0 7px,transparent 7px 12px)}
+.cell[data-sl=old]::after{background:repeating-linear-gradient(180deg,var(--ink) 0 7px,transparent 7px 12px)}
+.shc{display:grid;gap:6px;align-content:stretch;grid-column:5;grid-row:2/span 3}
+.sub{position:relative;border-radius:9px;padding:4px 7px;background:color-mix(in srgb,var(--tc) 15%,var(--bg));border:2px solid color-mix(in srgb,var(--tc) 60%,var(--bg));display:grid;gap:1px;text-align:left;font:inherit;color:var(--ink);width:100%;min-height:40px;align-content:center}
+.sub .pname{font-size:12.5px;font-weight:900;line-height:1.2}
+.sub .own{font-weight:700;font-size:12px}
+.rot{height:4px;border-radius:2px;background:var(--line);overflow:hidden;margin-top:2px}
+.rot i{display:block;height:100%;background:var(--red)}
+@media(max-width:620px){.map{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.mr{grid-column:1/-1;margin-top:2px}.mr.corner{display:none}.mh.sh{display:none}.shc{grid-column:1/-1;grid-row:auto;grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}.shc::before{content:"Shared";font-size:12.5px;font-weight:800;color:var(--ink2);grid-column:1/-1}.cell{min-height:70px}}
+.mkey{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--ink2);font-weight:700;align-items:center}
+.mkey i{display:inline-block;vertical-align:-1px;margin-right:6px}
+.mkey .k-w{width:9px;height:9px;border-radius:50%;background:var(--ink)}
+.mkey .k-q{width:9px;height:9px;border-radius:50%;border:2px solid var(--ink)}
+.mkey .k-s{width:22px;height:5px;border-radius:3px;background:var(--ink);vertical-align:2px}
+.mkey .k-o{width:22px;height:5px;border-radius:3px;background:repeating-linear-gradient(90deg,var(--ink) 0 7px,transparent 7px 12px);vertical-align:2px}
+.mkey .k-n{width:14px;height:12px;border-radius:3px;border:2px dashed var(--ink2)}
+.hint{font-size:14px;font-weight:800;color:var(--orange)}
+/* the year */
+.plot{position:relative}
+.plot svg{display:block;width:100%;overflow:visible}
+.plot svg:focus-visible{outline-offset:4px}
+#yearsvg{height:320px}
+.grid-l{stroke:var(--line);stroke-width:1}
+.qline{stroke:var(--line);stroke-width:1;stroke-dasharray:2 4}
+.tick{fill:var(--ink2);font-size:12.5px;font-variant-numeric:tabular-nums}
+.qlab{fill:var(--ink2);font-size:12.5px;font-weight:800}
+.ship{fill:none;stroke:var(--blue);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.ghost{fill:none;stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:6 4}
+.waita{fill:var(--wait);opacity:.45}
+.waitl{fill:none;stroke:var(--wait);stroke-width:2;stroke-linejoin:round}
+.sep{stroke:var(--ink2);stroke-width:1}
+.lab{fill:var(--ink);font-size:13px;font-weight:800}
+.lab2{fill:var(--ink2);font-size:12.5px;font-weight:800}
+.halo{paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.inc{fill:var(--red);stroke:var(--paper);stroke-width:2}
+.cpm{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+.rl{stroke:var(--head);stroke-width:1.5;stroke-dasharray:4 3}
+.rlt{fill:var(--head);font-size:12px;font-weight:900}
+.dot{fill:var(--blue);stroke:var(--paper);stroke-width:2}
+.xh{stroke:var(--ink2);stroke-width:1}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--bg);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.12);border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.45;white-space:nowrap;z-index:2}
+.tip b{font-size:15px}
+.tip i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tip i.line{height:0;width:14px;border-radius:0;border-top:3px solid var(--blue);vertical-align:3px}
+.tip i.dash{height:0;width:14px;border-radius:0;border-top:2px dashed var(--ink2);vertical-align:3px}
+.tip i.wt{background:var(--wait)}
+.tip i.red{background:var(--red);border-radius:50%}
+.tip i.dia{width:9px;height:9px;border:2px solid var(--ink);border-radius:1px;transform:rotate(45deg);background:var(--paper)}
+.ckey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--ink2);font-weight:700}
+.ckey i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;border-radius:50%}
+.ckey .k-inc{background:var(--red)}
+.ckey .k-cp{border:2px solid var(--ink);border-radius:1px;transform:rotate(45deg);width:8px;height:8px}
+.ckey .k-gh{width:16px;height:0;border-radius:0;border-top:2px dashed var(--ink2);vertical-align:3px}
+.ckey .pt{color:var(--orange);font-weight:800}
+.ckey .k-in{background:var(--blue);border-radius:3px}
+.ckey .k-wt{background:var(--wait);border-radius:3px}
+.ticker{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;min-height:28px;align-items:center}
+.ticker li{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.ticker li b{color:var(--orange);margin-right:4px}
+.ticker li.red b{color:var(--red)}
+.ticker li.good b{color:var(--green)}
+.ticker .quiet{background:none;border:0;padding:0;color:var(--ink2)}
+/* tiles and story */
+.story{grid-area:story;background:var(--paper);border-radius:14px;padding:18px;display:grid;gap:12px;align-content:start}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:620px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{border-top:3px solid var(--line);padding-top:8px;display:grid;gap:2px;align-content:start}
+.tile span{font-size:14px;color:var(--ink2);font-weight:700;line-height:1.3}
+.tile b{font-size:clamp(26px,3vw,36px);font-weight:900;line-height:1.05;color:var(--ink)}
+.tile b small{font-size:.5em;color:var(--ink2);font-weight:800}
+.tile small{font-size:13px;color:var(--ink2)}
+.tile small.up{color:var(--green)}.tile small.down{color:var(--red)}
+.count{font-weight:800;color:var(--orange);font-size:15px;display:flex;justify-content:space-between;gap:8px}
+.count span:last-child{color:var(--ink2);font-weight:700}
+.step{display:grid;gap:10px}
+.step p{font-size:16.5px}
+.watch{color:var(--ink2)}
+.watch b{color:var(--ink)}
+.result{background:var(--bg);border-radius:10px;padding:12px 14px;font-weight:700;border-left:4px solid var(--brand)}
+.nav{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-weight:800;cursor:pointer;font-size:15px;line-height:1.25}
+.btn:hover{border-color:var(--ink2)}
+.btn.primary{background:var(--btn);border-color:var(--btn);color:#fff}
+.btn.primary:hover{background:var(--btnh);border-color:var(--btnh)}
+.btn[disabled]{opacity:.45;cursor:default}
+.btn.glow{box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 35%,transparent)}
+.prog{height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--brand)}
+.dots{display:flex;gap:6px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.dots button{min-width:44px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-weight:800;cursor:pointer;font-size:15px}
+.dots button[aria-current=step]{background:var(--head);color:var(--bg);border-color:var(--head)}
+.dots button.done{border-color:var(--brand)}
+.nav2{display:flex;justify-content:flex-end}
+@media(min-width:980px){.nav2{display:none}}
+.speed{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--ink2);font-weight:700}
+.seg{display:flex;flex-wrap:nowrap;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.speed .seg{display:inline-flex}
+.speed .seg button{min-height:36px;min-width:44px}
+.seg button{flex:1 1 auto;border:0;background:transparent;min-height:44px;min-width:44px;padding:6px 6px;font-weight:800;cursor:pointer;font-size:14.5px;color:var(--ink)}
+.seg button+button{border-left:2px solid var(--line)}
+.seg button[aria-checked=true]{background:var(--head);color:var(--bg)}
+.seg button[disabled]{cursor:default}
+.settings{border-top:3px solid var(--line);padding-top:16px;margin-top:24px;display:grid;gap:14px}
+.sethead{display:flex;justify-content:space-between;align-items:baseline;gap:10px 20px;flex-wrap:wrap}
+.sethead p{color:var(--ink2);font-size:15px}
+.linkbtn{background:none;border:0;padding:0;color:var(--blue);text-decoration:underline;cursor:pointer;font-weight:700;min-height:24px}
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
+.set{background:var(--paper);border-radius:12px;padding:12px 14px;display:grid;gap:8px;align-content:start}
+.set .nm2{font-weight:800;font-size:16px}
+@media(min-width:700px){.set.wide{grid-column:span 2}}
+.set p{font-size:14px;color:var(--ink2);line-height:1.45}
+.locked .set button{opacity:.75}
+/* charts */
+.charts{background:var(--paper)}
+.charts .wrap{display:grid;gap:16px}
+.phases{color:var(--ink2);font-size:15px;max-width:75ch}
+.chart{margin:0;background:var(--bg);border-radius:12px;padding:14px 14px 8px;display:grid;gap:8px}
+.chart figcaption{display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;align-items:baseline}
+.chart figcaption b{font-size:17px;color:var(--ink)}
+.chart figcaption span{color:var(--ink2);font-size:14px}
+.barl{fill:var(--ink);font-size:13.5px;font-weight:700}
+.barv{fill:var(--ink);font-size:13.5px;font-weight:800}
+.bin{fill:var(--blue)}
+.bwait{fill:var(--wait)}
+.zero{stroke:var(--ink2);stroke-width:1.5}
+.matrix td,.matrix th{text-align:center;white-space:normal}
+.matrix thead th{min-width:104px;vertical-align:bottom;line-height:1.3}
+.matrix th:first-child,.matrix td:first-child{text-align:left}
+.matrix tbody th,.matrix thead th:first-child{position:sticky;left:0;background:var(--bg);z-index:1;min-width:170px}
+.matrix td{font-weight:700}
+.matrix .k{display:block;font-size:12.5px;color:var(--ink2);font-weight:700}
+.matrix th.cur,.matrix td.cur{background:color-mix(in srgb,var(--brand) 12%,var(--bg))}
+.matrix tr.sum th,.matrix tr.sum td{font-weight:900;color:var(--ink)}
+.matrix tr.first th,.matrix tr.first td{border-top:2px solid var(--line)}
+details{background:var(--bg);border-radius:12px;padding:4px 14px}
+summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;width:100%;font-variant-numeric:tabular-nums;margin-bottom:10px}
+th,td{padding:6px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:800}
+td.wide{white-space:normal;text-align:left;min-width:220px}
+.lessons .wrap,.evidence .wrap,.model .wrap,.next .wrap{display:grid;gap:18px}
+.three{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.three article{display:grid;gap:8px;align-content:start;border-top:3px solid var(--brand);padding-top:12px}
+.three article p{font-size:16.5px}
+.three article p.big{font-size:clamp(28px,3.2vw,40px);font-weight:900;color:var(--ink);line-height:1.08}
+.evidence{background:var(--paper)}
+.evidence .three article{border-top-color:var(--line)}
+.src{font-size:14px;color:var(--ink2)}
+.model ul{margin:0;padding-left:20px;display:grid;gap:6px;max-width:75ch}
+.model li{font-size:16px}
+.note{color:var(--ink2);font-size:15px;max-width:75ch}
+.next .three article{border-top-color:var(--blue)}
+.cta{display:inline-flex;align-items:center;min-height:44px;font-weight:800}
+.foot{border-top:1px solid var(--line);color:var(--ink2);font-size:14px}
+.foot .wrap{display:grid;gap:6px}
+.foot em{font-size:13px}
+.nojs{background:var(--paper);border-radius:12px;padding:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{.stage,.top{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#sim">Skip to the game</a>
+<header class="top"><div class="wrap"><a class="brand" href="https://blog.drinkbird.com/">DrinkBird</a><a href="https://blog.drinkbird.com/conways-law/">Read the essay</a></div></header>
+<main>
+<section class="hero band"><div class="wrap">
+<p class="kick">A playable essay</p>
+<h1>Where conversations stop</h1>
+<p class="lede">Fifteen engineers build an online store for a year. You decide how the teams are drawn. Then look at the system they build: its seams fall exactly where the teams stop talking. Six short steps, about five minutes.</p>
+<p class="by">By <a href="https://blog.drinkbird.com/about/">Tasos Piotopoulos</a>. A companion to the essay <a href="https://blog.drinkbird.com/conways-law/">Your org chart might be your biggest architectural constraint</a>.</p>
+</div></section>
+
+<section id="sim" class="stage band" aria-label="The game"><div class="wrap grid">
+<div class="left">
+<div class="tiles" id="tiles">
+<div class="tile"><span>Features shipped</span><b id="t-ship">–</b><small id="d-ship">&nbsp;</small></div>
+<div class="tile"><span>Lead time, start to ship</span><b id="t-lead">–</b><small id="d-lead">&nbsp;</small></div>
+<div class="tile"><span>Built twice</span><b id="t-copy">–</b><small id="d-copy">&nbsp;</small></div>
+<div class="tile"><span>Incidents</span><b id="t-inc">–</b><small id="d-inc">&nbsp;</small></div>
+</div>
+<div class="panel orgmap" id="orgmap">
+<div class="phead"><b>The org chart</b><span class="wk" id="wk">Week 0 of 52</span></div>
+<ul class="teams" id="teams" aria-label="The teams"></ul>
+<p class="orgnote" id="orgnote"></p>
+<div class="mapwrap">
+<div class="maptitle"><b id="maplbl">The system they built</b><span id="mapsub">Each piece is colored by the team that owns it</span></div>
+<p class="hint" id="painthint" hidden>Click any piece to hand it to another team. People follow the work.</p>
+<div class="map" id="map" role="group" aria-labelledby="maplbl"></div>
+<p class="mkey" aria-hidden="true"><span><i class="k-w"></i>a feature being worked on</span><span><i class="k-q"></i>a feature waiting</span><span><i class="k-s"></i>a seam between teams</span><span><i class="k-o"></i>an old seam inside a team</span><span><i class="k-n"></i>nobody owns it</span></p>
+</div>
+</div>
+<div class="panel" id="year">
+<div class="phead"><b>The year</b><span id="yearsub">Features shipped, and features waiting on another team</span></div>
+<div class="plot"><svg id="yearsvg" tabindex="0" role="img" aria-label="Features shipped by week"></svg><div class="tip" hidden></div></div>
+<p class="ckey" aria-hidden="true"><span><i class="k-cp"></i>a team builds its own copy</span><span><i class="k-inc"></i>an incident in a piece nobody owns</span><span id="ghostkey"><i class="k-gh"></i><span id="ghostname">By layer</span></span><span class="pt">Point at a week to see its map</span></p>
+<ol class="ticker" id="events" aria-label="What happened during the year"></ol>
+</div>
+<div class="nav2"><button class="btn" id="next2" type="button">Next step</button></div>
+</div>
+
+<aside class="story" id="story">
+<p class="count" id="count"><span>Step 1 of 6</span><span id="phase">Week 0</span></p>
+<div class="prog" aria-hidden="true"><i id="prog"></i></div>
+<article class="step" data-step="0">
+<h2>Three teams, three layers</h2>
+<p>Fifteen engineers build an online store: checkout, search and accounts. Here they sit in three teams of five, a common setup. Frontend owns every screen. Backend owns every service, including login and email. QA owns every test and the release pipeline.</p>
+<p>Every feature needs all three, so every feature crosses two team boundaries.</p>
+<p class="watch"><b>Watch</b> the dots that wait: each one is a feature sitting in another team’s queue.</p>
+<p class="result" hidden>A feature took 11 weeks from start to ship and spent about 6 of them waiting on another team. In a typical week, 20 features sat in another team’s queue, and about one handoff in four came back for another round. Nobody built anything twice, because one team owns every service. Now look at the map: three layers, with a seam wherever one team hands work to the next.</p>
+</article>
+<article class="step" data-step="1">
+<h2>Three teams, three products</h2>
+<p>Same fifteen people, now in Checkout, Search and Accounts teams of five. Each owns its own screens, services and tests. Accounts keeps login and Checkout keeps email, because they built them first. Nobody lists the release pipeline, monitoring or the API docs.</p>
+<p>Each team is still measured on its own features.</p>
+<p class="watch"><b>Watch</b> the services row of the map.</p>
+<p class="result" hidden>Lead time fell from 11 weeks to 6, and 200 features shipped instead of 164. But asking another team for login or email meant waiting behind its own features. In week 8, Accounts gave up waiting for Checkout and built its own email sender. By week 16, the store had three logins and three ways to send an email. The pipeline nobody owned made every test slower: 53 features shipped in the first quarter, 47 in the last.</p>
+</article>
+<article class="step" data-step="2">
+<h2>Add a platform team</h2>
+<p>Two people move to a platform team that owns login, email and the release pipeline, and offers them as self-service. Checkout keeps five people, Search and Accounts four each.</p>
+<p>Most of the time a product team uses login or email without asking anyone. When it does need the platform team, that request is the platform team’s main job, not a favor.</p>
+<p class="watch"><b>Watch</b> the services row again, and the last quarter.</p>
+<p class="result" hidden>Nobody built a copy. With two fewer people on features, the teams shipped 219, more than the 200 without a platform team, and more each quarter as the platform team improved the pipeline: 53 in the first quarter, 57 in the last. Monitoring and the API docs were still on nobody’s list, and monitoring missed an outage four times.</p>
+</article>
+<article class="step" data-step="3">
+<h2>Who owns the glue?</h2>
+<p>The teams wrote their own lists of what they own, and monitoring and the API docs didn’t make any of them. Every outage that unowned monitoring missed started with the same question: whose is this?</p>
+<p>Same teams as the last step. This time every piece has a named owner, with half a day a week to look after it.</p>
+<p class="watch"><b>Watch</b> the dashed pieces on the map.</p>
+<p class="result" hidden>Monitoring didn’t miss a single outage, against four times when nobody owned it, and 225 features shipped instead of 219. Looking after monitoring and the docs cost the platform team about a day a week. Leaving them to nobody cost more, and everyone paid.</p>
+</article>
+<article class="step" data-step="4">
+<h2>Redraw the teams halfway</h2>
+<p>Back to three layers, where many companies start. In week 27 you reorganize into product teams with a platform team, the move the essay calls the Reverse Conway Maneuver.</p>
+<p>You change three more things with it: teams are measured on what ships together, every piece gets a named owner, and everyone agrees on one word for a customer.</p>
+<p class="watch"><b>Watch</b> the queue between teams after week 27, and the dashed lines on the map: old seams, still in the code.</p>
+<p class="result" hidden>By week 30, almost no work was waiting on another team, and by week 36 the old seams were gone. The year ended with 190 features. The dashed line on the chart is the same reorganization with nothing else changed. It shipped 177, monitoring missed an outage four times, and all six old seams were still in the code in December.</p>
+</article>
+<article class="step" data-step="5">
+<h2>Your org</h2>
+<p>Now you draw it. Start from any of the three org charts, reorganize halfway or not, and choose what teams are measured on, who owns the glue and whether they share one word for a customer.</p>
+<p>Or click any piece of the map to hand it to another team.</p>
+<p class="watch"><b>Each change</b> reruns the year.</p>
+<p class="result" id="mine" hidden></p>
+</article>
+<div class="nav">
+<button class="btn primary" id="play" type="button">Play</button>
+<button class="btn" id="skip" type="button">Skip ahead</button>
+<button class="btn" id="next" type="button">Next step</button>
+</div>
+<div class="speed"><span id="speedlbl">Speed</span><div class="seg" role="radiogroup" aria-labelledby="speedlbl" id="speed"><button type="button" role="radio" data-v="1">1×</button><button type="button" role="radio" data-v="2">2×</button><button type="button" role="radio" data-v="4">4×</button></div></div>
+<ol class="dots" id="dots" aria-label="Steps"></ol>
+<p class="sr" id="said" aria-live="polite"></p>
+</aside>
+</div>
+
+<div class="wrap settings locked" id="settings">
+<div class="sethead"><h2>Draw your own org</h2><p id="setnote">Steps 1 to 5 use fixed org charts. In step 6 these are yours. <button class="linkbtn" id="tofree" type="button">Skip to your org</button></p></div>
+<div class="sets" id="sets"></div>
+<p id="resetrow" hidden><button class="linkbtn" id="reset" type="button">Start again from three layers</button></p>
+</div>
+</section>
+
+<section class="charts band" id="charts" aria-label="Same people, different org charts"><div class="wrap">
+<h2>Same fifteen people, different org charts</h2>
+<p class="phases">Every column is the same fifteen people building the same store for a year. Only the teams, and what they’re measured on, change.</p>
+<figure class="chart" id="ch-matrix"><figcaption><b>Six ways to draw the teams</b><span>The highlighted column is the year above</span></figcaption>
+<div class="scroll"><table class="matrix" id="matrix"></table></div></figure>
+<figure class="chart" id="ch-lead"><figcaption><b>Where a feature’s weeks went</b><span>Average weeks from start to ship</span></figcaption>
+<p class="ckey" aria-hidden="true"><span><i class="k-in"></i>inside the team</span><span><i class="k-wt"></i>waiting on another team</span></p>
+<div class="plot"><svg tabindex="0" role="img"></svg><div class="tip" hidden></div></div></figure>
+<details id="tablewrap"><summary>Show the numbers, every four weeks</summary><div class="scroll"><table id="table"><thead><tr><th>Week</th><th>Shipped so far</th><th>Waiting on another team</th><th>Copies</th><th>Incidents so far</th><th>Old seams</th></tr></thead><tbody></tbody></table></div></details>
+</div></section>
+
+<section class="lessons band"><div class="wrap">
+<h2>Three things to take back to work</h2>
+<div class="three">
+<article><h3>Look where teams stop talking</h3><p class="big">6 of 11 weeks spent waiting</p><p>In three layers, a feature spent about 6 of its 11 weeks waiting at a team boundary. Draw a line wherever two teams stop talking and you have drawn the system’s seams. Start there.</p></article>
+<article><h3>Give the glue an owner</h3><p class="big">4 outages nobody owned</p><p>Monitoring and the API docs were on nobody’s list, so they rotted until monitoring missed an outage. Each one started with the same question: whose is this? Half a day a week of someone’s time fixed it.</p></article>
+<article><h3>Change the scoreboard with the org chart</h3><p class="big">190 features against 177</p><p>The same reorganization shipped more when what teams were measured on, who owned what and what they called things changed with it. Moving the boxes alone left the old seams in the code.</p></article>
+</div>
+</div></section>
+
+<section class="evidence band"><div class="wrap">
+<h2>It’s a game. The research behind it isn’t</h2>
+<div class="three">
+<article><p class="big">A copy of the org chart</p><p>Melvin Conway argued that organizations which design systems “are constrained to produce designs which are copies of the communication structures of these organizations.” The less flexible an organization’s communication, he wrote, the more it stamps its own image on everything it designs.</p><p class="src">Melvin Conway, <a href="https://www.melconway.com/Home/Committees_Paper.html">How Do Committees Invent?</a>, Datamation, April 1968.</p></article>
+<article><p class="big">Up to eight times</p><p>Alan MacCormack, Carliss Baldwin and John Rusnak compared five pairs of products that do the same job, one built by a tightly knit company team and one by a loosely coupled open source community. In every pair, the open source product was more modular, by up to a factor of eight in how far one change could spread.</p><p class="src">MacCormack, Baldwin and Rusnak, <a href="https://dash.harvard.edu/handle/1/34403525">Exploring the Duality between Product and Organizational Architectures</a>, Research Policy, 2012.</p></article>
+<article><p class="big">86% precision</p><p>Researchers measured the organization behind each of Windows Vista’s 3,404 binaries: how many engineers touched it, how many had left, how many different groups edited it. Those measures picked out the binaries likely to fail with 86% precision and 84% recall, better than code churn, complexity, coverage, dependencies or pre-release bugs.</p><p class="src">Nagappan, Murphy and Basili, <a href="https://www.cs.umd.edu/users/basili/publications/proceedings/P125.pdf">The Influence of Organizational Structure on Software Quality</a>, ICSE 2008.</p></article>
+</div>
+</div></section>
+
+<section class="model band"><div class="wrap">
+<h2>How the game works</h2>
+<ul>
+<li>Fifteen engineers build three parts of an online store: Checkout, Search and Accounts. Each feature needs work on its screens, its services and its tests, about a person-week each, and some also need half a week on login or email. The year starts with work already in flight.</li>
+<li>Inside a team, work moves on the next week. Across teams it waits for the other team’s next planning, every two weeks, and then its queue. A handoff costs the receiving team a quarter of a week, and about one in seven comes back for another round, losing two weeks. More come back when the two teams use different words for a customer, or when nobody looks after the API docs.</li>
+<li>A team measured on its own features keeps starting new ones while the next team has fewer than four per person waiting, and gives other teams’ requests a tenth of its week. A team measured on what ships together starts new work only while the next team has fewer than two per person waiting, and handles everyone’s requests in order.</li>
+<li>A team that waits three weeks for another team to start its login or email work builds its own copy: two person-weeks, then a fifth of a week, every week, to keep it in step. A platform team offers login and email as self-service, so only about a third of needs reach the team itself, and it spends its spare time improving the pipeline (up to 40% less test work) and the self-service.</li>
+<li>Pieces nobody owns rot. An unowned pipeline makes tests up to 40% slower, unowned monitoring misses outages, and unowned API docs make more handoffs come back and self-service slower. An outage takes a person-week to fix and another person-week, across teams, to find out whose it is. Looking after a piece of glue costs its owner half a day a week.</li>
+<li>Where two pieces have different owners, the code between them becomes a formal interface. After a reorganization, an old interface inside one team costs up to half a week every time work crosses it, until someone takes it out. Teams measured on what ships together take them out one at a time, spending a day a week on each for five weeks. Otherwise they fade by 2% a week.</li>
+<li>A reorganization costs everyone 30% of their week for four weeks. Past five people, each extra person in a team costs everyone in it 3% of their week. On your own map, people follow the work: each team gets people in proportion to the pieces it owns, with half weight for glue.</li>
+</ul>
+<p class="note">These are rules of thumb picked to make the essay’s argument visible, not measurements. Real teams are messier: people talk across team lines, and some seams are worth having. What holds up is the pattern Conway saw: the system takes the shape of the conversations.</p>
+</div></section>
+
+<section class="next band"><div class="wrap">
+<h2>Keep going</h2>
+<div class="three">
+<article><h3>Read the essays</h3><p>The essay behind this game, the organizational behavior series it belongs to, and what fear does to a team.</p><a class="cta" href="https://blog.drinkbird.com/conways-law/">Your org chart might be your biggest architectural constraint</a><a class="cta" href="https://blog.drinkbird.com/organizational-behavior/">The $2M bug that wasn’t in the code</a><a class="cta" href="https://blog.drinkbird.com/psychological-safety/">You can’t threaten your way to effective engineering</a></article>
+<article><h3>Play another one</h3><p>Answer six moments as a manager under pressure, watch seven people approve a plan most of them doubt, or pile AI-generated work in front of two reviewers.</p><a class="cta" href="https://blog.drinkbird.com/play/psychological-safety/">Fear works for a quarter</a><a class="cta" href="https://blog.drinkbird.com/play/false-consensus/">The meeting where everyone agreed</a><a class="cta" href="https://blog.drinkbird.com/play/bottleneck/">The bottleneck AI just moved</a></article>
+<article><h3>Get the next essay by email</h3><p>One email a month, on the second Wednesday: a new essay on engineering and leadership, plus any new free course or book.</p><a class="cta" href="https://blog.drinkbird.com/#mc_embed_signup">Become a DrinkBird Insider</a></article>
+</div>
+</div></section>
+</main>
+<footer class="foot band"><div class="wrap">
+<p>A playable essay by <a href="https://blog.drinkbird.com/about/">Tasos Piotopoulos</a> for <a href="https://blog.drinkbird.com/">DrinkBird</a>. No tracking and no cookies: the game runs in your browser.</p>
+<p><em>Built with Claude from the essay and a specification by the author, who directed, reviewed and tested it.</em></p>
+</div></footer>
+<noscript><div class="band"><p class="nojs">The game needs JavaScript. The steps above describe each year, and the sections below explain the rules.</p></div></noscript>
+<script>
+{
+/* Where conversations stop: a playable essay on Conway's law.
+   The model: fifteen people in teams own the pieces of one system.
+   Features flow through each product area's screens, services and tests.
+   Work that crosses a team boundary waits, costs a conversation and sometimes bounces.
+   Everything is deterministic: "chances" are accumulators that fire when they reach 1. */
+(function (root) {
+  'use strict';
+
+  var AREAS = ['checkout', 'search', 'accounts'];
+  var AREA_NAMES = { checkout: 'Checkout', search: 'Search', accounts: 'Accounts' };
+  var STAGES = ['screens', 'services', 'tests'];
+  var STAGE_NAMES = { screens: 'Screens', services: 'Services', tests: 'Tests' };
+  var CAPS = ['login', 'email'];
+  var GLUE = ['pipeline', 'monitoring', 'docs'];
+  var PIECE_NAMES = {
+    login: 'Login', email: 'Email', pipeline: 'Release pipeline', monitoring: 'Monitoring', docs: 'API docs'
+  };
+  var PIECES = [];
+  AREAS.forEach(function (a) { STAGES.forEach(function (s) { PIECES.push(a + '.' + s); }); });
+  CAPS.forEach(function (c) { PIECES.push(c); });
+  GLUE.forEach(function (g) { PIECES.push(g); });
+
+  function pieceName(p) {
+    if (PIECE_NAMES[p]) return PIECE_NAMES[p];
+    var x = p.split('.');
+    return AREA_NAMES[x[0]] + ' ' + STAGE_NAMES[x[1]].toLowerCase();
+  }
+
+  var K = {
+    weeks: 52,
+    people: 15,
+    stage: 1,            // person-weeks of work per stage of a feature
+    coord: 0.25,         // extra work for the receiving team when work crosses a team boundary
+    sprint: 2,           // other teams pick up work at their next planning, every two weeks
+    rework: 0.15,        // share of cross-team handoffs that bounce back
+    reworkWords: 0.05,   // more when the two teams use different words for a customer
+    reworkDocs: 0.1,     // more at full API docs rot
+    bounce: 2,           // weeks a bounced handoff loses
+    bounceWork: 0.3,     // person-weeks for the sending team to fix a bounce
+    capWork: 0.5,        // person-weeks of login or email work for a feature that needs it
+    selfServe: 0.2,      // person-weeks when a platform team offers it as self-service
+    selfServeReq: 0.35,  // share of those needs that still need the platform team itself
+    patience: 3,         // weeks a team waits on another team before building its own copy
+    copyWork: 2,         // person-weeks to build a copy
+    copyUpkeep: 0.2,     // person-weeks a week to keep a copy in step with the original
+    goodwill: 0.1,       // share of its week a team measured on its own features gives to others
+    queueOwn: 4,         // a team measured on its own output keeps starting work until the next team has 4 items per person waiting
+    queueShared: 2,      // with a shared scoreboard, 2 per person
+    glueUpkeep: 0.1,     // person-weeks a week to look after an owned piece of glue
+    rotRate: 0.04,       // unowned glue rots a little every week
+    rotPipeline: 0.4,    // extra test work at full pipeline rot
+    incMonitoring: 0.12, // incidents a week at full monitoring rot
+    incPipeline: 0.05,   // and at full pipeline rot
+    incCost: 1,          // person-weeks to put out an incident
+    incWhose: 1,         // person-weeks lost across teams finding out whose it is, when nobody owns it
+    seamCost: 0.5,       // extra work crossing an old seam inside one team
+    refactorOwn: 0.02,   // old seams fade this fast when nobody is paid to remove them
+    refactorShared: 0.2, // with a shared scoreboard, each team removes its old seams one at a time, five weeks each
+    refactorCost: 0.2,   // person-weeks a week while a team removes one
+    reorgDip: 0.3,       // a reorganization costs 30% of the week for 4 weeks
+    reorgWeeks: 4,
+    improve: 0.015,      // pipeline improvement per spare person-week
+    improveMax: 0.4,     // test work saved by a fully improved pipeline
+    selfImprove: 0.015,  // a platform team's spare time also makes self-service better
+    selfMax: 0.5,        // up to half less self-service work and half as many requests
+    bigTeam: 5,          // past five people, every extra person costs everyone in the team
+    bigCost: 0.03,       // 3% of their week in extra conversations
+    warm: 12,            // the year starts with work already in flight: 12 weeks of warm-up
+    merge: 0.1,          // copies merged back a week, once a platform team owns the original
+    mergeCost: 0.1,
+    needs: {
+      checkout: { login: 0.3, email: 0.5 },
+      search: { login: 0.1, email: 0.3 },
+      accounts: { login: 0.6, email: 0.3 }
+    }
+  };
+
+  // features differ in size; this fixed cycle averages 1
+  var SIZES = [1, 0.8, 1.2, 0.9, 1.1, 0.7, 1.3, 1];
+  var SLOT_COLORS = ['blue', 'orange', 'green', 'gray'];
+  var SLOT_WORDS = ['customer', 'shopper', 'user', 'account'];
+
+  function areaMap(fn) {
+    var m = {};
+    AREAS.forEach(function (a, ai) { STAGES.forEach(function (s, si) { m[a + '.' + s] = fn(ai, si); }); });
+    return m;
+  }
+
+  var PRESETS = {
+    layer: {
+      label: 'By layer',
+      names: ['Frontend', 'Backend', 'QA'],
+      people: [5, 5, 5],
+      words: ['user', 'account', 'customer'],
+      map: Object.assign(areaMap(function (ai, si) { return si; }), { login: 1, email: 1, pipeline: 2, monitoring: -1, docs: -1 }),
+      named: { monitoring: 2, docs: 1 }
+    },
+    product: {
+      label: 'By product',
+      names: ['Checkout', 'Search', 'Accounts'],
+      people: [5, 5, 5],
+      words: ['customer', 'shopper', 'user'],
+      map: Object.assign(areaMap(function (ai) { return ai; }), { login: 2, email: 0, pipeline: -1, monitoring: -1, docs: -1 }),
+      named: { pipeline: 1, monitoring: 0, docs: 2 }
+    },
+    platform: {
+      label: 'By product, plus a platform team',
+      names: ['Checkout', 'Search', 'Accounts', 'Platform'],
+      people: [5, 4, 4, 2],
+      words: ['customer', 'shopper', 'user', 'account'],
+      map: Object.assign(areaMap(function (ai) { return ai; }), { login: 3, email: 3, pipeline: 3, monitoring: -1, docs: -1 }),
+      named: { monitoring: 3, docs: 3 }
+    }
+  };
+
+  var DEF = { org: 'layer', reorg: 'none', score: 'own', owners: 'rosters', conv: 'own', map: null };
+
+  function r3(x) { return Math.round(x * 1000) / 1000; }
+
+  // ---- org setup -------------------------------------------------------
+  function presetMap(key, owners) {
+    var p = PRESETS[key];
+    var m = Object.assign({}, p.map);
+    if (owners === 'named') Object.keys(p.named).forEach(function (k) { m[k] = p.named[k]; });
+    return m;
+  }
+
+  function isAreaPiece(p) { return p.indexOf('.') > 0; }
+
+  function deriveNames(map) {
+    var names = [];
+    for (var t = 0; t < 4; t++) {
+      var own = PIECES.filter(function (p) { return map[p] === t; });
+      if (!own.length) { names.push(null); continue; }
+      var area = own.filter(isAreaPiece);
+      if (!area.length) { names.push('Platform'); continue; }
+      var rows = {}, cols = {};
+      area.forEach(function (p) { var x = p.split('.'); rows[x[1]] = 1; cols[x[0]] = 1; });
+      var rk = Object.keys(rows), ck = Object.keys(cols);
+      if (ck.length === 1) names.push(AREA_NAMES[ck[0]]);
+      else if (rk.length === 1) names.push({ screens: 'Frontend', services: 'Backend', tests: 'QA' }[rk[0]]);
+      else names.push(SLOT_COLORS[t].charAt(0).toUpperCase() + SLOT_COLORS[t].slice(1) + ' team');
+    }
+    // two teams with the same derived name get their color added
+    names.forEach(function (n, i) {
+      if (!n) return;
+      names.forEach(function (m, j) {
+        if (j !== i && m === n) names[j] = n + ' (' + SLOT_COLORS[j] + ')';
+      });
+    });
+    return names;
+  }
+
+  // People follow the work in a custom org: each piece counts 1, glue counts half.
+  function autoPeople(map) {
+    var w = [0, 0, 0, 0];
+    PIECES.forEach(function (p) {
+      var t = map[p];
+      if (t < 0 || t === undefined) return;
+      w[t] += GLUE.indexOf(p) >= 0 ? 0.5 : 1;
+    });
+    var tot = w.reduce(function (a, b) { return a + b; }, 0);
+    var raw = w.map(function (x) { return x / tot * K.people; });
+    var n = raw.map(function (x, i) { return w[i] > 0 ? Math.max(1, Math.floor(x)) : 0; });
+    var left = K.people - n.reduce(function (a, b) { return a + b; }, 0);
+    var order = raw.map(function (x, i) { return [x - Math.floor(x), i]; })
+      .filter(function (o) { return w[o[1]] > 0; })
+      .sort(function (a, b) { return b[0] - a[0] || a[1] - b[1]; });
+    var k = 0;
+    while (left > 0 && order.length) { n[order[k % order.length][1]]++; left--; k++; }
+    while (left < 0) { // only if the minimum of one pushed us over
+      var big = n.indexOf(Math.max.apply(null, n)); n[big]--; left++;
+    }
+    return n;
+  }
+
+  function orgOf(key, owners, conv, customMap) {
+    var map, names, people, words;
+    if (key === 'custom') {
+      map = Object.assign({}, customMap);
+      names = deriveNames(map);
+      people = autoPeople(map);
+      words = SLOT_WORDS.slice();
+    } else {
+      var p = PRESETS[key];
+      map = presetMap(key, owners);
+      names = p.names.slice(); while (names.length < 4) names.push(null);
+      people = p.people.slice(); while (people.length < 4) people.push(0);
+      words = p.words.slice(); while (words.length < 4) words.push(SLOT_WORDS[words.length]);
+    }
+    if (conv === 'shared') words = words.map(function () { return 'customer'; });
+    var platformLike = [0, 1, 2, 3].map(function (t) {
+      var own = PIECES.filter(function (p) { return map[p] === t; });
+      return own.length > 0 && !own.some(isAreaPiece);
+    });
+    return { key: key, map: map, names: names, people: people, words: words, platformLike: platformLike };
+  }
+
+  // ---- seams -----------------------------------------------------------
+  // Flow seams: screens|services and services|tests in each area, and services|login, services|email.
+  // Picture seams: between neighbouring areas in the same row (no cost, just the picture).
+  function seamList() {
+    var s = [];
+    AREAS.forEach(function (a) {
+      s.push({ id: a + ':screens|services', a: a + '.screens', b: a + '.services', flow: true });
+      s.push({ id: a + ':services|tests', a: a + '.services', b: a + '.tests', flow: true });
+    });
+    STAGES.forEach(function (st) {
+      for (var i = 0; i < AREAS.length - 1; i++) {
+        s.push({ id: st + ':' + AREAS[i] + '|' + AREAS[i + 1], a: AREAS[i] + '.' + st, b: AREAS[i + 1] + '.' + st, flow: false });
+      }
+    });
+    return s;
+  }
+  var SEAMS = seamList();
+
+  function nextSprint(w) { // first planning week strictly after w; plannings on weeks 1, 3, 5...
+    var x = w + 1;
+    var m = (((x - 1) % K.sprint) + K.sprint) % K.sprint;
+    return m === 0 ? x : x + (K.sprint - m);
+  }
+
+  // ---- run -------------------------------------------------------------
+  function run(settings) {
+    var set = Object.assign({}, DEF, settings || {});
+    var org = orgOf(set.org, set.owners, set.conv, set.map);
+    var reorgAt = set.reorg && set.reorg !== 'none' ? 27 : 0; // new teams start in week 27
+    var shared = set.score === 'shared';
+
+    var h = {}; // seam hardness: 1 is a formal interface between teams, 0 is code one team changes freely
+    SEAMS.forEach(function (s) { h[s.id] = org.map[s.a] === org.map[s.b] ? 0 : 1; });
+    var rot = { pipeline: 0, monitoring: 0, docs: 0 };
+    var imp = 0;            // pipeline improvement, 0 to 1
+    var selfImp = 0;        // self-service improvement, 0 to 1
+    var copies = {};        // 'area:cap' -> { week, merge }
+    var feats = [];
+    var tasks = [];
+    var nextId = 1;
+    var needAcc = {}; AREAS.forEach(function (a) { needAcc[a] = { login: 0, email: 0 }; });
+    var selfAcc = {}; AREAS.forEach(function (a) { selfAcc[a] = 0; });
+    var bounceAcc = [0, 0, 0, 0];
+    var incAcc = { pipeline: 0, monitoring: 0 };
+    var rr = [0, 0, 0, 0];
+    var pageRr = 0;
+    var weeks = [], events = [], incidents = [];
+    var cum = 0, screensDone = 0, bounces = 0, crossings = 0, inTeam = 0;
+    var dip = 0;
+    var started = 0;
+    var init = null;
+
+    function owner(p) { var t = org.map[p]; return t === undefined ? -1 : t; }
+    function teamName(t) { return t >= 0 ? org.names[t] : 'Nobody'; }
+    function areaTeams() { return [0, 1, 2, 3].filter(function (t) { return org.people[t] > 0 && PIECES.some(function (p) { return isAreaPiece(p) && org.map[p] === t; }); }); }
+
+    function addTask(o) { o.id = nextId++; o.done = 0; o.got = 0; tasks.push(o); return o; }
+
+    function stageWork(st, f) {
+      var size = SIZES[(f.n + STAGES.indexOf(st) * 3) % SIZES.length];
+      if (st === 'tests') return size * K.stage * (1 - K.improveMax * imp) + K.rotPipeline * rot.pipeline;
+      return size * K.stage;
+    }
+
+    function handoff(f, fromTeam, toPiece, w, baseWork, kind) {
+      var to = owner(toPiece);
+      var task = { kind: kind || 'stage', feat: f, piece: toPiece, team: to, work: baseWork, made: w };
+      var seam = SEAMS.filter(function (s) { return (s.a === f.piece && s.b === toPiece); })[0];
+      if (to !== fromTeam) {
+        crossings++;
+        task.cross = true;
+        task.work += K.coord;
+        task.ready = nextSprint(w);
+        if (seam) h[seam.id] = 1;
+        var p = K.rework + (org.words[fromTeam] !== org.words[to] ? K.reworkWords : 0) + K.reworkDocs * rot.docs;
+        bounceAcc[to] += p;
+        if (bounceAcc[to] >= 1) {
+          bounceAcc[to] -= 1;
+          bounces++;
+          task.ready += K.bounce;
+          task.bounced = true;
+          addTask({ kind: 'fix', feat: null, piece: f.piece, team: fromTeam, work: K.bounceWork, ready: w + 1, made: w });
+        }
+      } else {
+        inTeam++;
+        task.ready = w + 1;
+        if (seam && h[seam.id] > 0) task.work += K.seamCost * h[seam.id];
+      }
+      f.piece = toPiece;
+      f.task = addTask(task);
+      return f.task;
+    }
+
+    function startServices(f, task, w) {
+      // login and email needs land in the services stage
+      var a = f.area, T = task.team;
+      CAPS.forEach(function (c) {
+        if (!f.needs[c]) return;
+        var key = a + ':' + c;
+        if (copies[key]) { task.work += K.capWork; return; }
+        var O = owner(c);
+        if (O === T) { task.work += K.capWork; return; }
+        if (O < 0) { // nobody owns it: the team builds its own
+          copies[key] = { week: w, merge: 0, why: 'nobody' };
+          events.push({ w: w, kind: 'copy', area: a, cap: c, team: T, why: 'nobody' });
+          task.work += K.copyWork + K.capWork;
+          return;
+        }
+        if (org.platformLike[O]) {
+          selfAcc[a] += K.selfServeReq * (1 - K.selfMax * selfImp);
+          if (selfAcc[a] < 1) { task.work += K.selfServe * (1 - K.selfMax * selfImp) * (1 + rot.docs); return; }
+          selfAcc[a] -= 1;
+        }
+        f.blocked = (f.blocked || 0) + 1;
+        crossings++;
+        var req = { kind: 'req', feat: f, piece: c, cap: c, area: a, team: O, from: T, work: K.capWork + K.coord, ready: nextSprint(w), made: w, cross: true };
+        bounceAcc[O] += K.rework + (org.words[T] !== org.words[O] ? K.reworkWords : 0) + K.reworkDocs * rot.docs;
+        if (bounceAcc[O] >= 1) { bounceAcc[O] -= 1; bounces++; req.ready += K.bounce; req.work += K.bounceWork; req.bounced = true; }
+        addTask(req);
+      });
+    }
+
+    function newFeature(team, w) {
+      // a team that owns screens starts the next feature in one of its areas, round robin
+      var areas = AREAS.filter(function (a) { return owner(a + '.screens') === team; });
+      if (!areas.length) return null;
+      // with a shared scoreboard, or once the next team is swamped, don't start more
+      for (var k = 0; k < areas.length; k++) {
+        var a = areas[(rr[team] + k) % areas.length];
+        var nextT = owner(a + '.services');
+        var waiting = tasks.filter(function (t) { return !t.done && t.team === nextT && t.kind === 'stage' && !t.got && t.piece.split('.')[1] === 'services'; }).length;
+        var limit = (shared ? K.queueShared : K.queueOwn) * Math.max(1, org.people[nextT] || 1);
+        if (waiting >= limit) continue;
+        rr[team] = (rr[team] + k + 1) % areas.length;
+        var needs = {};
+        CAPS.forEach(function (c) {
+          needs[c] = false;
+          if (w < 1) return;
+          needAcc[a][c] += K.needs[a][c];
+          if (needAcc[a][c] >= 1) { needAcc[a][c] -= 1; needs[c] = true; }
+        });
+        var f = { id: nextId++, n: feats.length, area: a, start: w, needs: needs, piece: a + '.screens', stage: 0, work: 0, waitX: 0, waitIn: 0, blocked: 0 };
+        feats.push(f);
+        started++;
+        f.task = addTask({ kind: 'stage', feat: f, piece: a + '.screens', team: team, work: stageWork('screens', f), ready: w, made: w });
+        return f;
+      }
+      return null;
+    }
+
+    function priority(t, team) {
+      // in-progress work first, then by what the scoreboard rewards
+      var age = t.feat ? t.feat.start : t.made;
+      var p = t.got > 0 ? 0 : 1;
+      if (t.kind === 'incident') return [-1, t.made];
+      if (t.kind === 'fix') return [p, 0, t.made];
+      if (shared || org.platformLike[team]) return [p, 0, age];
+      return [p, t.kind === 'req' ? 1 : 0, age];
+    }
+    function cmp(a, b) { for (var i = 0; i < Math.max(a.length, b.length); i++) { var d = (a[i] || 0) - (b[i] || 0); if (d) return d; } return 0; }
+
+    function doReorg(w) {
+      var key = set.reorg;
+      var before = org;
+      org = orgOf(key, set.owners, set.conv, null);
+      dip = K.reorgWeeks;
+      events.push({ w: w, kind: 'reorg', to: key });
+      tasks.forEach(function (t) {
+        if (t.done) return;
+        if (t.kind === 'req') {
+          var O = owner(t.cap);
+          var from = owner(t.area + '.services');
+          t.team = O; t.from = from;
+          if (O === from) { t.cross = false; t.work = Math.max(0, t.work - K.coord); }
+        } else if (t.kind === 'incident') {
+          if (owner(t.piece) >= 0) t.team = owner(t.piece);
+          else if (org.people[t.team] <= 0) t.team = areaTeams()[0];
+        } else if (t.piece) {
+          t.team = owner(t.piece);
+        }
+      });
+      void before;
+    }
+
+    for (var w = 1 - K.warm; w <= K.weeks; w++) {
+      var rec = w >= 1;
+      if (w === 1) { cum = 0; screensDone = 0; bounces = 0; crossings = 0; inTeam = 0; started = 0; }
+      if (reorgAt && w === reorgAt) doReorg(w);
+      var teamsUp = [0, 1, 2, 3].filter(function (t) { return org.people[t] > 0; });
+
+      // capacity and overheads
+      var cap = [0, 0, 0, 0], over = [0, 0, 0, 0], used = [0, 0, 0, 0], idle = [0, 0, 0, 0];
+      teamsUp.forEach(function (t) {
+        var n = org.people[t];
+        cap[t] = n * (dip > 0 ? 1 - K.reorgDip : 1) * (1 - K.bigCost * Math.max(0, n - K.bigTeam));
+      });
+      GLUE.forEach(function (g) {
+        var o = owner(g);
+        if (o >= 0) { over[o] += K.glueUpkeep; rot[g] = Math.max(0, r3(rot[g] - 0.1)); }
+        else if (rec) rot[g] = Math.min(1, r3(rot[g] + K.rotRate));
+      });
+      Object.keys(copies).forEach(function (key) {
+        var a = key.split(':')[0], c = key.split(':')[1];
+        var t = owner(a + '.services');
+        if (t >= 0) over[t] += K.copyUpkeep;
+        var O = owner(c);
+        if (shared && O >= 0 && org.platformLike[O] && t >= 0) {
+          over[t] += K.mergeCost;
+          copies[key].merge = r3(copies[key].merge + K.merge);
+          if (copies[key].merge >= 1) {
+            delete copies[key];
+            events.push({ w: w, kind: 'merged', area: a, cap: c, team: t });
+          }
+        }
+      });
+      // old seams inside a team: removed on purpose with a shared scoreboard, slowly otherwise
+      var oldSeams = 0, busyRefactor = {};
+      if (rec) SEAMS.forEach(function (s) {
+        var same = owner(s.a) === owner(s.b);
+        if (!same) { if (!s.flow) h[s.id] = 1; return; }
+        if (h[s.id] <= 0) return;
+        var t = owner(s.a);
+        if (shared && s.flow && !busyRefactor[t]) {
+          busyRefactor[t] = true; over[t] += K.refactorCost;
+          h[s.id] = Math.max(0, r3(h[s.id] - K.refactorShared));
+        } else if (!shared || !s.flow) h[s.id] = Math.max(0, r3(h[s.id] - (shared && !s.flow ? K.refactorShared : K.refactorOwn)));
+        if (s.flow && h[s.id] > 0) oldSeams++;
+      });
+
+      // incidents in unowned glue
+      var incThis = [];
+      [['monitoring', K.incMonitoring], ['pipeline', K.incPipeline]].forEach(function (x) {
+        var g = x[0];
+        if (owner(g) >= 0 || !rec) return;
+        incAcc[g] += x[1] * rot[g];
+        if (incAcc[g] >= 1) {
+          incAcc[g] -= 1;
+          var at = areaTeams();
+          var paged = at.length ? at[pageRr++ % at.length] : teamsUp[0];
+          addTask({ kind: 'incident', feat: null, piece: g, team: paged, work: K.incCost, ready: w, made: w });
+          teamsUp.forEach(function (t) { over[t] += K.incWhose / teamsUp.length; });
+          rot[g] = Math.max(0, r3(rot[g] - 0.3));
+          var inc = { w: w, piece: g, team: paged };
+          incidents.push(inc); incThis.push(inc);
+        }
+      });
+
+      teamsUp.forEach(function (t) { cap[t] = Math.max(0, cap[t] - over[t]); });
+
+      // work
+      var gotWork = {};
+      teamsUp.forEach(function (t) {
+        var left = cap[t];
+        var mine = tasks.filter(function (x) { return !x.done && x.team === t && x.ready <= w; });
+        mine.sort(function (a, b) { return cmp(priority(a, t), priority(b, t)); });
+        var reqBudget = (shared || org.platformLike[t]) ? Infinity : Math.max(0.25, K.goodwill * org.people[t]);
+        mine.forEach(function (x) {
+          if (left <= 1e-9) return;
+          if (x.kind === 'req' && reqBudget <= 1e-9) return;
+          var give = Math.min(1, x.work - x.got, left);
+          if (x.kind === 'req') { give = Math.min(give, reqBudget); reqBudget -= give; }
+          if (give <= 1e-9) return;
+          x.got += give;
+          left -= give;
+          if (x.feat) gotWork[x.feat.id] = 1;
+        });
+        // start new features with what is left
+        var guard = 0;
+        while (left > 1e-9 && guard++ < 20) {
+          var f = newFeature(t, w);
+          if (!f) break;
+          var give = Math.min(1, f.task.work, left);
+          f.task.got = give;
+          left -= give;
+          gotWork[f.id] = 1;
+        }
+        // spare time: the pipeline's owner improves it, and a platform team improves its self-service
+        var doP = rec && left > 1e-9 && owner('pipeline') === t && imp < 1;
+        var doS = rec && left > 1e-9 && org.platformLike[t] && (owner('login') === t || owner('email') === t) && selfImp < 1;
+        var spare = Math.max(0, left);
+        if (doP) {
+          var useP = Math.min(doS ? spare / 2 : spare, (1 - imp) / K.improve);
+          imp = Math.min(1, imp + useP * K.improve); left -= useP;
+        }
+        if (doS) {
+          var useS = Math.min(Math.max(0, left), (1 - selfImp) / K.selfImprove);
+          selfImp = Math.min(1, selfImp + useS * K.selfImprove); left -= useS;
+        }
+        used[t] = r3(cap[t] - Math.max(0, left));
+        idle[t] = r3(Math.max(0, left));
+      });
+
+      // completions
+      var shipped = 0, leads = [];
+      tasks.forEach(function (x) {
+        if (x.done || x.got < x.work - 1e-6) return;
+        x.done = w;
+        var f = x.feat;
+        if (x.kind === 'req') {
+          f.blocked--;
+          return;
+        }
+        if (x.kind === 'copy') {
+          f.blocked--;
+          return;
+        }
+        if (x.kind !== 'stage') return;
+        var st = x.piece.split('.')[1];
+        if (st === 'screens') screensDone++;
+        x.finished = true;
+      });
+      // features whose current stage is finished and not blocked move on
+      feats.forEach(function (f) {
+        if (f.shipped || !f.task || !f.task.finished || f.blocked > 0) return;
+        var st = f.piece.split('.')[1];
+        var team = f.task.team;
+        f.task.finished = false;
+        if (st === 'screens') {
+          var t2 = handoff(f, team, f.area + '.services', w, stageWork('services', f));
+          startServices(f, t2, w);
+        } else if (st === 'services') {
+          handoff(f, team, f.area + '.tests', w, stageWork('tests', f));
+        } else {
+          f.ship = w; f.shipped = true;
+          f.task = null;
+          shipped++;
+          leads.push(w - f.start + 1);
+        }
+      });
+      // patience: a team that waited too long on another team builds its own copy
+      tasks.forEach(function (x) {
+        // a request nobody has started after three weeks (not counting a bounce) is given up on
+        if (x.done || x.kind !== 'req' || x.got > 0 || w - x.made < K.patience + (x.bounced ? K.bounce : 0)) return;
+        var key = x.area + ':' + x.cap;
+        var T = owner(x.area + '.services');
+        x.done = w; x.withdrawn = true;
+        if (!copies[key]) {
+          copies[key] = { week: w, merge: 0, why: 'waited' };
+          events.push({ w: w, kind: 'copy', area: x.area, cap: x.cap, team: T, from: x.team, why: 'waited' });
+          addTask({ kind: 'copy', feat: x.feat, piece: x.area + '.services', team: T, work: K.copyWork + K.capWork, ready: w + 1, made: w });
+        } else {
+          addTask({ kind: 'copy', feat: x.feat, piece: x.area + '.services', team: T, work: K.capWork, ready: w + 1, made: w });
+        }
+      });
+
+      // waiting accounting
+      var waitX = 0, waitIn = 0, wip = 0;
+      var cells = []; for (var ci = 0; ci < 9; ci++) cells.push([0, 0, 0]); // worked, waiting in the team, waiting on another team
+      feats.forEach(function (f) {
+        if (f.start > w || (f.shipped && f.ship < w)) return;
+        if (gotWork[f.id]) f.work++;
+        var cell = null;
+        if (!f.shipped) {
+          wip++;
+          cell = cells[AREAS.indexOf(f.area) * 3 + STAGES.indexOf(f.piece.split('.')[1])];
+        }
+        if (gotWork[f.id]) { if (cell) cell[0]++; return; }
+        var t = f.task;
+        var x = f.blocked > 0 || (t && t.cross && !t.got) || (t && t.bounced && !t.got);
+        if (x) { f.waitX++; waitX++; if (cell) cell[2]++; } else { f.waitIn++; waitIn++; if (cell) cell[1]++; }
+      });
+
+      if (!rec) {
+        // the state the year starts from, with work already in flight
+        if (w === 0) init = {
+          w: 0, shipped: 0, cum: 0, lead: null, waitX: waitX, waitIn: waitIn, wip: wip, copies: Object.keys(copies).length, inc: 0, incThis: 0,
+          rot: { pipeline: rot.pipeline, monitoring: rot.monitoring, docs: rot.docs }, imp: r3(imp), oldSeams: 0, h: Object.assign({}, h),
+          used: used.map(r3), cap: cap.map(r3), idle: idle.slice(), selfImp: r3(selfImp),
+          people: org.people.slice(), map: Object.assign({}, org.map), names: org.names.slice(), words: org.words.slice(),
+          copyKeys: Object.keys(copies), screensDone: 0, started: 0, cells: cells, bounces: 0, crossings: 0
+        };
+        continue;
+      }
+      cum += shipped;
+      if (dip > 0) dip--;
+      var copyCount = Object.keys(copies).length;
+      weeks.push({
+        w: w, shipped: shipped, cum: cum, lead: leads.length ? r3(leads.reduce(function (a, b) { return a + b; }, 0) / leads.length) : null,
+        waitX: waitX, waitIn: waitIn, wip: wip, copies: copyCount, inc: incidents.length, incThis: incThis.length,
+        rot: { pipeline: rot.pipeline, monitoring: rot.monitoring, docs: rot.docs }, imp: r3(imp),
+        oldSeams: oldSeams, h: Object.assign({}, h), used: used.map(r3), cap: cap.map(r3), idle: idle.slice(), selfImp: r3(selfImp),
+        people: org.people.slice(), map: Object.assign({}, org.map), names: org.names.slice(), words: org.words.slice(),
+        copyKeys: Object.keys(copies), screensDone: screensDone, started: started, cells: cells, bounces: bounces, crossings: crossings
+      });
+    }
+
+    var done = feats.filter(function (f) { return f.shipped && f.ship >= 1; });
+    function avg(arr, fn) { return arr.length ? r3(arr.reduce(function (s, x) { return s + fn(x); }, 0) / arr.length) : 0; }
+    var q = [0, 1, 2, 3].map(function (i) { return weeks.slice(i * 13, i * 13 + 13).reduce(function (s, x) { return s + x.shipped; }, 0); });
+    var lateDone = done.filter(function (f) { return f.ship > 39; });
+    return {
+      set: set, init: init, weeks: weeks, events: events, incidents: incidents, feats: feats,
+      shipped: cum, quarters: q,
+      lead: avg(done, function (f) { return f.ship - f.start + 1; }),
+      leadQ4: avg(lateDone, function (f) { return f.ship - f.start + 1; }),
+      waitX: avg(done, function (f) { return f.waitX; }),
+      waitIn: avg(done, function (f) { return f.waitIn; }),
+      waitXQ4: avg(lateDone, function (f) { return f.waitX; }),
+      work: avg(done, function (f) { return f.work; }),
+      copiesMade: events.filter(function (e) { return e.kind === 'copy'; }).length,
+      copiesEnd: Object.keys(copies).length,
+      incidentsN: incidents.length,
+      bounces: bounces, crossings: crossings, inTeam: inTeam,
+      screensDone: screensDone, started: started,
+      end: weeks[weeks.length - 1]
+    };
+  }
+
+  var api = {
+    K: K, AREAS: AREAS, AREA_NAMES: AREA_NAMES, STAGES: STAGES, STAGE_NAMES: STAGE_NAMES, CAPS: CAPS, GLUE: GLUE,
+    PIECES: PIECES, PIECE_NAMES: PIECE_NAMES, pieceName: pieceName, PRESETS: PRESETS, DEF: DEF, SEAMS: SEAMS,
+    SLOT_COLORS: SLOT_COLORS, orgOf: orgOf, presetMap: presetMap, deriveNames: deriveNames, autoPeople: autoPeople, run: run
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.XSIM = api;
+})(this);
+
+}
+</script>
+<script>
+{
+const X = window.XSIM;
+const $ = (s, el) => (el || document).querySelector(s);
+const $$ = (s, el) => [...(el || document).querySelectorAll(s)];
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const NUM = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+const num = n => n < 10 ? NUM[n] : String(n);
+const r0 = v => Math.round(v);
+const f1 = v => (Math.round(v * 10) / 10).toFixed(1);
+const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+const WEEKS = X.K.weeks, REORG = 27;
+const CAPN = { login: 'login', email: 'email sender' };
+
+const NAMES = ['Three layers', 'Three products', 'A platform team', 'Who owns the glue?', 'Redraw halfway', 'Your org'];
+const S = {
+  layer: { org: 'layer' },
+  product: { org: 'product' },
+  platform: { org: 'platform' },
+  named: { org: 'platform', owners: 'named' },
+  all: { org: 'layer', reorg: 'platform', score: 'shared', owners: 'named', conv: 'shared' },
+  only: { org: 'layer', reorg: 'platform' }
+};
+// each step: its settings, and the year drawn as a dashed line behind it [run, legend name, short label]
+const STEPS = [
+  { set: S.layer, ghost: null },
+  { set: S.product, ghost: ['layer', 'Three layers', 'Layers'] },
+  { set: S.platform, ghost: ['product', 'Three products', 'Products'] },
+  { set: S.named, ghost: ['platform', 'Same teams, glue left to nobody', 'Unowned glue'] },
+  { set: S.all, ghost: ['only', 'Redrawn, nothing else changed', 'Only redrawn'] },
+  { set: null, ghost: ['layer', 'Three layers', 'Layers'] }
+];
+const LAST = STEPS.length - 1;
+const COLS = [
+  ['Three layers', 'Frontend, Backend, QA', S.layer],
+  ['Three products', 'Checkout, Search, Accounts', S.product],
+  ['Plus a platform team', 'glue on nobody’s list', S.platform],
+  ['Every piece owned', 'with a platform team', S.named],
+  ['Redrawn halfway', 'new scoreboard, owners and words', S.all],
+  ['Only redrawn', 'nothing else changed', S.only]
+];
+
+function norm(s) {
+  const o = Object.assign({}, X.DEF, s);
+  const map = o.org === 'custom' && o.map ? X.PIECES.map(p => o.map[p]) : null;
+  if (o.org === 'custom' && o.reorg === 'none') o.owners = 'rosters';
+  return JSON.stringify([o.org, o.reorg, o.score, o.owners, o.conv, map]);
+}
+const cache = new Map();
+function runOf(s) {
+  const k = norm(s);
+  if (!cache.has(k)) { if (cache.size > 80) cache.clear(); cache.set(k, X.run(Object.assign({}, X.DEF, s))); }
+  return cache.get(k);
+}
+const wkOf = (run, w) => w <= 0 ? run.init : run.weeks[Math.min(w, WEEKS) - 1];
+
+// the fifteen people: in layers by skill, otherwise mixed
+const PEOPLE_LAYER = ['Maya', 'Leo', 'Iris', 'Omar', 'Yara', 'Zoe', 'Ravi', 'Nina', 'Theo', 'Hugo', 'Kim', 'Sam', 'Ada', 'Finn', 'June'];
+const PEOPLE_MIX = ['Maya', 'Zoe', 'Kim', 'Leo', 'Ravi', 'Sam', 'Iris', 'Nina', 'Ada', 'Omar', 'Theo', 'Finn', 'Yara', 'Hugo', 'June'];
+function peopleOf(s) {
+  const order = s.names[0] === 'Frontend' && s.names[1] === 'Backend' && s.names[2] === 'QA' ? PEOPLE_LAYER : PEOPLE_MIX;
+  let k = 0;
+  return s.people.map(n => { const a = order.slice(k, k + n); k += n; return a; });
+}
+
+// what happened, in words
+function evList(run) {
+  const out = [];
+  run.events.forEach(e => {
+    const s = wkOf(run, e.w), nm = t => t >= 0 && s.names[t] ? s.names[t] : 'Nobody';
+    const what = 'its own ' + CAPN[e.cap] + (e.area && nm(e.team) !== X.AREA_NAMES[e.area] ? ' for ' + X.AREA_NAMES[e.area] : '');
+    if (e.kind === 'copy') out.push({ w: e.w, k: 'copy', t: nm(e.team) + ' builds ' + what + (e.why === 'nobody' ? ', since nobody owns one' : ''),
+      long: e.why === 'waited' ? nm(e.team) + ' gave up waiting on ' + nm(e.from) + ' and built ' + what : nm(e.team) + ' built ' + what + ', since nobody owns one' });
+    else if (e.kind === 'merged') out.push({ w: e.w, k: 'merged', t: nm(e.team) + '’s own ' + CAPN[e.cap] + ' is merged back' });
+    else if (e.kind === 'reorg') out.push({ w: e.w, k: 'reorg', t: 'the teams are redrawn' });
+  });
+  run.incidents.forEach(i => {
+    const s = wkOf(run, i.w), who = i.team >= 0 && s.names[i.team] ? s.names[i.team] : 'someone';
+    const what = i.piece === 'monitoring' ? 'monitoring missed an outage' : 'a bad release got through the pipeline';
+    out.push({ w: i.w, k: 'inc', t: what, long: cap(what) + ', and ' + who + ' got the page' });
+  });
+  return out.sort((a, b) => a.w - b.w);
+}
+
+// ---------- playback: the year becomes a list of beats ----------
+const BEAT = { week: 190, event: 900, reorg: 1600 };
+function beatsOf(run) {
+  const b = [];
+  for (let w = 1; w <= WEEKS; w++) {
+    let d = BEAT.week;
+    if (run.events.some(e => e.w === w && e.kind !== 'reorg') || run.incidents.some(i => i.w === w)) d += BEAT.event;
+    if (run.events.some(e => e.w === w && e.kind === 'reorg')) d += BEAT.reorg;
+    b.push({ k: 'week', w, d });
+  }
+  b.push({ k: 'end', w: WEEKS, d: 0 });
+  return b;
+}
+
+let cur = 0, asm = Object.assign({}, X.DEF), R = null, G = null, EV = [], B = [], bi = -1, acc = 0;
+let playing = false, finished = false, speed = 1;
+const doneSteps = new Set();
+const setNow = () => Object.assign({}, X.DEF, cur === LAST ? asm : STEPS[cur].set);
+const ghostOf = () => STEPS[cur].ghost;
+const reorgOn = run => run.set.reorg && run.set.reorg !== 'none';
+function load() {
+  R = runOf(setNow());
+  const g = ghostOf();
+  G = g ? runOf(S[g[0]]) : null;
+  if (G && norm(G.set) === norm(R.set)) G = null;
+  EV = evList(R);
+  B = beatsOf(R);
+}
+const canPaint = () => cur === LAST && asm.reorg === 'none';
+function goto(i, auto) {
+  cur = i; finished = false; playing = false; acc = 0; bi = -1;
+  load();
+  hoverW = null; lastMap = ''; lastTeams = ''; lastEv = '';
+  renderStory(); renderSettings(); resetView();
+  if (i === LAST) { if (norm(asm) !== norm(X.DEF)) toEnd(); else renderButtons(); return; }
+  if (auto) play(); else renderButtons();
+}
+function resetView() { $$('.result').forEach(r => { r.hidden = true; }); render(); }
+function play() {
+  if (finished) { finished = false; bi = -1; acc = 0; resetView(); }
+  if (RM.matches) { toEnd(); return; }
+  playing = true;
+  if (bi < 0) { bi = 0; acc = 0; onBeat(); render(); }
+  renderButtons(); kick();
+}
+function pause() { playing = false; renderButtons(); render(); }
+function toEnd() {
+  bi = B.length - 1; acc = 0; playing = false; finished = true;
+  render(); stepDone();
+}
+function stepDone() {
+  playing = false; finished = true; doneSteps.add(cur);
+  if (cur === LAST) renderMine();
+  const r = $('.step[data-step="' + cur + '"] .result');
+  if (r) { r.hidden = false; if (cur !== LAST) say(r.textContent); }
+  renderButtons(); renderDots();
+}
+const narrow = () => innerWidth < 980;
+function inView(el, frac) { const r = el.getBoundingClientRect(); const vis = Math.min(innerHeight, r.bottom) - Math.max(0, r.top); return vis >= Math.min(r.height, innerHeight) * (frac || 0.5); }
+function next() {
+  goto(cur >= LAST ? 0 : cur + 1, !RM.matches);
+  if (RM.matches && cur < LAST) toEnd();
+}
+function say(t) { $('#said').textContent = t; }
+
+let lastT = 0, running = false;
+function kick() { if (!running) { running = true; lastT = 0; requestAnimationFrame(frame); } }
+function frame(ts) {
+  const dt = lastT ? Math.min(0.1, (ts - lastT) / 1000) : 0.016; lastT = ts;
+  if (playing) {
+    acc += dt * 1000 * speed;
+    let moved = false;
+    while (bi < B.length - 1 && acc >= B[bi].d) { acc -= B[bi].d; bi++; moved = true; onBeat(); }
+    const b = B[bi];
+    if (b.k === 'end') { acc = 0; playing = false; finished = true; render(); stepDone(); }
+    else if (moved) render(); else animate();
+  }
+  if (playing) requestAnimationFrame(frame); else running = false;
+}
+function onBeat() {
+  const b = B[bi];
+  if (!b || b.k !== 'week') return;
+  const ev = EV.filter(e => e.w === b.w);
+  if (ev.length) say(ev.map(e => 'Week ' + e.w + ': ' + e.t + '.').join(' '));
+}
+
+// ---------- the story panel ----------
+function renderStory() {
+  $$('.step').forEach(a => { a.hidden = +a.dataset.step !== cur; });
+  $('#count span').textContent = 'Step ' + (cur + 1) + ' of ' + STEPS.length;
+  renderDots(); renderButtons();
+}
+function renderDots() {
+  const a = document.activeElement, had = a && $('#dots').contains(a) ? a.dataset.i : null;
+  $('#dots').innerHTML = NAMES.map((n, i) => '<li><button type="button" data-i="' + i + '" aria-label="Step ' + (i + 1) + ': ' + esc(n) + '"' +
+    (i === cur ? ' aria-current="step"' : '') + (doneSteps.has(i) && i !== cur ? ' class="done"' : '') + '>' + (i + 1) + '</button></li>').join('');
+  if (had != null) $('#dots button[data-i="' + had + '"]').focus({ preventScroll: true });
+}
+function renderButtons() {
+  const pb = $('#play');
+  pb.textContent = playing ? 'Pause' : finished ? 'Replay' : RM.matches ? 'Run this year' : bi >= 0 ? 'Resume' : 'Play';
+  $('#skip').disabled = finished;
+  const nb = $('#next'), glow = finished && cur < LAST;
+  nb.textContent = cur === LAST ? 'Back to step 1' : 'Next step';
+  nb.classList.toggle('glow', glow); nb.classList.toggle('primary', glow); pb.classList.toggle('primary', !glow);
+  $('#next2').textContent = cur === LAST ? 'Back to step 1' : 'Next step';
+  $$('#speed button').forEach(b => b.setAttribute('aria-checked', String(+b.dataset.v === speed)));
+  $('#resetrow').hidden = cur !== LAST || norm(asm) === norm(X.DEF);
+}
+$('#play').addEventListener('click', () => { playing ? pause() : play(); });
+$('#skip').addEventListener('click', () => { toEnd(); const a = document.activeElement; if (a === document.body || a === $('#skip')) $('#next').focus({ preventScroll: true }); });
+$('#next').addEventListener('click', next);
+$('#next2').addEventListener('click', () => { next(); $('#story').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' }); });
+$('#speed').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; speed = +b.dataset.v; renderButtons(); });
+$('#dots').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (!b) return; const i = +b.dataset.i; goto(i, !RM.matches); if (RM.matches && i < LAST) toEnd(); });
+$('#tofree').addEventListener('click', () => { goto(LAST, false); $('#story').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' }); });
+$('#reset').addEventListener('click', () => { asm = Object.assign({}, X.DEF); goto(LAST, false); $('#story').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' }); $('#play').focus({ preventScroll: true }); say('Back to three layers.'); });
+
+// ---------- your org ----------
+const SETS = [
+  { k: 'org', name: 'Start the year with', opts: [['layer', 'Layers'], ['product', 'Products'], ['platform', 'Platform'], ['custom', 'Your map']],
+    hint: 'Layers: Frontend, Backend and QA. Products: Checkout, Search and Accounts. Platform: the product teams plus a platform team of two. Your map: click the pieces of the map.' },
+  { k: 'reorg', name: 'In week 27, redraw the teams as', opts: [['none', 'Don’t'], ['layer', 'Layers'], ['product', 'Products'], ['platform', 'Platform']],
+    hint: 'A reorganization costs everyone 30% of their week for four weeks.' },
+  { k: 'score', name: 'Teams are measured on', opts: [['own', 'Their own work'], ['shared', 'What ships']],
+    hint: 'Measured on their own work, teams start more of it and help each other last.' },
+  { k: 'owners', name: 'Monitoring, docs and other glue', opts: [['rosters', 'Their own lists'], ['named', 'Named owners']],
+    hint: 'On their own lists, some glue belongs to nobody. On your own map, you decide by clicking the shared pieces.' },
+  { k: 'conv', name: 'A word for a customer', opts: [['own', 'Each team’s own'], ['shared', 'One for all']],
+    hint: 'When two teams use different words, more handoffs come back.' }
+];
+function renderSettings() {
+  const lock = cur < LAST, s = setNow();
+  $('#settings').classList.toggle('locked', lock);
+  $('#setnote').hidden = !lock;
+  $('#sets').innerHTML = SETS.map(x => {
+    const off = lock || (x.k === 'owners' && s.org === 'custom' && s.reorg === 'none');
+    return '<div class="set' + (x.k === 'org' ? ' wide' : '') + '"><div class="nm2" id="sn-' + x.k + '">' + esc(x.name) + '</div><div class="seg" role="radiogroup" aria-labelledby="sn-' + x.k + '">' + x.opts.map(([v, l]) =>
+      '<button type="button" role="radio" data-k="' + x.k + '" data-v="' + v + '" aria-checked="' + (s[x.k] === v) + '"' + (off ? ' disabled' : '') + '>' + esc(l) + '</button>').join('') + '</div><p>' + esc(x.hint) + '</p></div>';
+  }).join('');
+  $('#resetrow').hidden = cur !== LAST || norm(asm) === norm(X.DEF);
+}
+function startMap() { return asm.map ? Object.assign({}, asm.map) : X.presetMap(asm.org === 'custom' ? 'layer' : asm.org, asm.owners); }
+function rerun(focusSel) {
+  load(); lastMap = ''; lastTeams = ''; lastEv = '';
+  renderSettings(); toEnd();
+  if (focusSel) { const again = $(focusSel); if (again) again.focus({ preventScroll: true }); }
+}
+$('#settings').addEventListener('click', e => {
+  if (cur < LAST) return;
+  const b = e.target.closest('button[data-k]'); if (!b || b.disabled) return;
+  const k = b.dataset.k, v = b.dataset.v, upd = { [k]: v };
+  if (k === 'org' && v === 'custom') upd.map = asm.org === 'custom' ? asm.map : (asm.map || X.presetMap(asm.org, asm.owners));
+  asm = Object.assign({}, asm, upd);
+  rerun('#settings [data-k="' + k + '"][data-v="' + v + '"]');
+  say(R.shipped + ' features shipped, ' + f1(R.lead) + ' weeks from start to ship.');
+});
+$('#map').addEventListener('click', e => {
+  const b = e.target.closest('button[data-p]'); if (!b || !canPaint()) return;
+  const p = b.dataset.p, map = asm.org === 'custom' && asm.map ? Object.assign({}, asm.map) : X.presetMap(asm.org === 'custom' ? 'layer' : asm.org, asm.owners);
+  const cyc = p.indexOf('.') > 0 ? [0, 1, 2, 3] : [0, 1, 2, 3, -1];
+  map[p] = cyc[(cyc.indexOf(map[p] === undefined ? -1 : map[p]) + 1) % cyc.length];
+  asm = Object.assign({}, asm, { org: 'custom', map });
+  rerun('#map [data-p="' + p + '"]');
+  const t = R.init.map[p];
+  say(X.pieceName(p) + ' now belongs to ' + (t >= 0 ? R.init.names[t] : 'nobody') + '. ' + R.shipped + ' features shipped.');
+});
+function renderMine() {
+  const r = R, inc = r.incidentsN, cp = r.copiesMade, old = r.end.oldSeams, g = ghostOf();
+  let t = 'Your org: ' + r.shipped + ' features shipped' + (G ? ' (' + g[1].toLowerCase() + ': ' + G.shipped + ')' : '') + '. A feature took ' + f1(r.lead) + ' weeks from start to ship, ' + (r.waitX < 0.05 ? 'almost none of it' : f1(r.waitX) + ' of them') + ' waiting on another team. ';
+  t += cp ? (cp === 1 ? 'One team built its own login or email sender. ' : 'Teams built ' + num(cp) + ' copies of login or email. ') : 'Nothing was built twice. ';
+  t += inc ? cap(num(inc)) + ' outage' + (inc === 1 ? '' : 's') + ' in pieces nobody owned.' : 'No outages in pieces nobody owned.';
+  if (old) t += ' ' + cap(num(old)) + ' old seam' + (old === 1 ? ' was' : 's were') + ' still in the code in December.';
+  $('#mine').textContent = t; $('#mine').hidden = false;
+  say(t);
+}
+
+// ---------- what is visible at the current beat ----------
+function view() {
+  const v = { w: 0, wf: 0 };
+  if (bi < 0) return v;
+  const b = B[bi];
+  if (b.k === 'week') { v.w = b.w; v.wf = b.w - 1 + (playing ? Math.min(1, acc / BEAT.week) : 1); }
+  else { v.w = b.w; v.wf = b.w; }
+  return v;
+}
+const wk = w => wkOf(R, w);
+function cumAt(run, wf) {
+  if (wf >= WEEKS) return wkOf(run, WEEKS).cum;
+  const a = Math.floor(wf), t = wf - a, A = wkOf(run, a).cum, Bv = wkOf(run, a + 1).cum;
+  return A + (Bv - A) * t;
+}
+
+// ---------- render ----------
+function render() {
+  const v = view();
+  renderTiles(v); renderTeams(v); renderMap(v); renderYear(v); renderEvents(v);
+  $('#phase').textContent = v.w ? 'Week ' + v.w + ', Q' + Math.min(4, Math.ceil(v.w / 13)) : 'Week 0';
+  $('#wk').textContent = 'Week ' + v.w + ' of ' + WEEKS;
+  $('#prog').style.width = Math.min(100, v.wf / WEEKS * 100) + '%';
+  const g = ghostOf();
+  $('#ghostkey').hidden = !G;
+  if (G) $('#ghostname').textContent = g[1];
+  if ($('#tablewrap').open) table();
+  matrix(); leadChart();
+}
+function animate() { const v = view(); renderTiles(v); renderYear(v); $('#prog').style.width = Math.min(100, v.wf / WEEKS * 100) + '%'; }
+
+// tiles
+function tile(id, html, small, cls) { $('#t-' + id).innerHTML = html; const d = $('#d-' + id); d.innerHTML = small ? esc(small) : '&nbsp;'; d.className = cls || ''; }
+function renderTiles(v) {
+  if (bi < 0) { ['ship', 'lead', 'copy', 'inc'].forEach(id => tile(id, '–')); return; }
+  const end = finished, g = ghostOf(), gl = G ? g[2] : '';
+  const better = (a, b, lowIsGood) => a === b ? '' : (lowIsGood ? a < b : a > b) ? 'up' : 'down';
+  const ship = r0(cumAt(R, v.wf));
+  if (G) { const gs = r0(cumAt(G, v.wf)); tile('ship', String(ship), gl + ': ' + gs, end ? better(ship, gs) : ''); }
+  else { const q = Math.max(1, Math.min(4, Math.ceil(v.w / 13))), qs = R.weeks.slice((q - 1) * 13, Math.min(v.w, q * 13)).reduce((a, x) => a + x.shipped, 0); tile('ship', String(ship), 'Q' + q + ': ' + qs, ''); }
+  const done = R.feats.filter(f => f.shipped && f.ship >= 1 && f.ship <= v.w);
+  if (!done.length) tile('lead', '–', 'nothing shipped yet');
+  else {
+    const lead = done.reduce((a, f) => a + f.ship - f.start + 1, 0) / done.length, wx = done.reduce((a, f) => a + f.waitX, 0) / done.length;
+    if (G && end) tile('lead', f1(lead) + '<small> weeks</small>', gl + ': ' + f1(G.lead), better(+f1(lead), +f1(G.lead), true));
+    else tile('lead', f1(lead) + '<small> weeks</small>', wx < 0.05 ? 'almost none of it waiting' : f1(wx) + ' of them waiting', '');
+  }
+  const cps = EV.filter(e => e.k === 'copy' && e.w <= v.w), incs = R.incidents.filter(i => i.w <= v.w);
+  if (G && end) tile('copy', String(cps.length), gl + ': ' + G.copiesMade, better(cps.length, G.copiesMade, true));
+  else tile('copy', String(cps.length), cps.length ? 'latest: week ' + cps[cps.length - 1].w : '');
+  const pieces = [...new Set(incs.map(i => i.piece === 'monitoring' ? 'monitoring' : 'the pipeline'))];
+  if (G && end) tile('inc', String(incs.length), gl + ': ' + G.incidentsN, better(incs.length, G.incidentsN, true));
+  else tile('inc', String(incs.length), pieces.length ? 'in ' + list(pieces) : '');
+}
+
+// the org chart
+let lastTeams = '';
+function busyOf(w, t) {
+  if (w <= 0) { const s = R.init; return s.cap[t] > 0 ? s.used[t] / s.cap[t] : 0; }
+  let u = 0, c = 0;
+  const from = Math.max(1, w - 3, reorgOn(R) && w >= REORG ? REORG : 1);
+  for (let i = from; i <= w; i++) { const s = wk(i); u += s.used[t]; c += s.cap[t]; }
+  return c > 0 ? Math.min(1, u / c) : 0;
+}
+function renderTeams(v) {
+  const s = wk(v.w), ppl = peopleOf(s), items = [];
+  [0, 1, 2, 3].forEach(t => {
+    if (!s.people[t]) return;
+    const b = r0(busyOf(v.w, t) * 100), n = s.people[t];
+    items.push('<li style="--tc:var(--t' + t + ')"><div class="tn">' + esc(s.names[t]) + '<span>' + n + (n === 1 ? ' person' : ' people') + '</span></div>' +
+      '<div class="pp" aria-hidden="true">' + ppl[t].map(p => '<span title="' + p + '">' + p.charAt(0) + '</span>').join('') + '</div><span class="sr">' + esc(list(ppl[t])) + '.</span>' +
+      '<div class="tmeta">Calls a customer ' + (/^[aeio]/.test(s.words[t]) ? 'an' : 'a') + ' <b>' + esc(s.words[t]) + '</b></div><div class="tmeta">Busy <b>' + b + '%</b></div><div class="busy" aria-hidden="true"><i style="width:' + b + '%"></i></div></li>');
+  });
+  const note = ['<span>Handoffs between teams so far: <b>' + s.crossings + '</b></span>', '<span>Came back for another round: <b>' + s.bounces + '</b></span>'];
+  if (reorgOn(R) && v.w >= REORG && v.w < REORG + X.K.reorgWeeks) note.push('<span><b>Weeks 27 to 30:</b> everyone loses 30% of the week to the reorganization</span>');
+  const sig = items.join('') + note.join('');
+  if (sig === lastTeams) return;
+  lastTeams = sig;
+  $('#teams').innerHTML = items.join('');
+  $('#orgnote').innerHTML = note.join('');
+}
+
+// the map of the system
+let lastMap = '';
+function seam(s, id, pa, pb, which) {
+  if (s.map[pa] !== s.map[pb]) return ' data-' + which;
+  return s.h[id] > 0 ? ' data-' + which + '="old"' : '';
+}
+function dots(c) {
+  const n = c[0] + c[1] + c[2];
+  if (!n) return '';
+  const show = n > 12 ? 11 : n;
+  let h = '', k = 0;
+  for (let i = 0; i < c[0] && k < show; i++, k++) h += '<i></i>';
+  for (let i = 0; i < c[1] + c[2] && k < show; i++, k++) h += '<i class="q"></i>';
+  if (n > show) h += '<small>+' + (n - show) + '</small>';
+  return '<span class="fd" aria-hidden="true">' + h + '</span>';
+}
+function renderMap(v) {
+  const s = wk(v.w), paint = canPaint();
+  const sig = JSON.stringify([norm(R.set), v.w, paint]);
+  if (sig === lastMap) return;
+  lastMap = sig;
+  const own = p => s.map[p] === undefined ? -1 : s.map[p];
+  const nm = t => t >= 0 && s.names[t] ? s.names[t] : 'Nobody';
+  const open = (p, cls, t, label) => paint
+    ? '<button type="button" data-p="' + p + '" class="' + cls + '"' + (t >= 0 ? ' style="--tc:var(--t' + t + ')"' : '') + ' aria-label="' + esc(label + ' Click to hand it to another team.') + '">'
+    : '<div class="' + cls + '"' + (t >= 0 ? ' style="--tc:var(--t' + t + ')"' : '') + '>';
+  const close = paint ? '</button>' : '</div>';
+  let h = '<div class="mr corner" aria-hidden="true"></div>' + X.AREAS.map(a => '<div class="mh" aria-hidden="true">' + X.AREA_NAMES[a] + '</div>').join('') + '<div class="mh sh" aria-hidden="true">Shared</div>';
+  X.STAGES.forEach((st, si) => {
+    h += '<div class="mr" aria-hidden="true">' + X.STAGE_NAMES[st] + '</div>';
+    X.AREAS.forEach((a, ai) => {
+      const p = a + '.' + st, t = own(p), c = s.cells[ai * 3 + si], wait = c[1] + c[2];
+      let at = '';
+      if (si > 0) at += seam(s, a + ':' + X.STAGES[si - 1] + '|' + st, a + '.' + X.STAGES[si - 1], p, 'st');
+      if (ai > 0) at += seam(s, st + ':' + X.AREAS[ai - 1] + '|' + a, X.AREAS[ai - 1] + '.' + st, p, 'sl');
+      const cps = st === 'services' ? s.copyKeys.filter(k => k.split(':')[0] === a).map(k => k.split(':')[1]) : [];
+      const label = X.pieceName(p) + ': ' + nm(t) + '. ' + (c[0] || wait ? c[0] + ' being worked on, ' + wait + ' waiting' : 'Nothing in progress') + (cps.length ? '. Its own ' + list(cps.map(x => CAPN[x])) : '') + '.';
+      h += open(p, 'cell', t, label).replace(/>$/, at + '>');
+      h += '<span class="own" aria-hidden="true">' + esc(nm(t)) + '</span>' + dots(c) + cps.map(x => '<span class="copy" aria-hidden="true">Own ' + x + '</span>').join('');
+      if (!paint) h += '<span class="sr">' + esc(label) + '</span>';
+      h += close;
+    });
+  });
+  h += '<div class="shc">' + X.CAPS.concat(X.GLUE).map(p => {
+    const t = own(p), rot = X.GLUE.includes(p) ? s.rot[p] : 0;
+    const label = X.PIECE_NAMES[p] + ': ' + nm(t) + (rot > 0.02 ? ', ' + r0(rot * 100) + '% rotten' : '') + '.';
+    return open(p, 'sub' + (t < 0 ? ' nobody' : ''), t, label) + '<span class="pname" aria-hidden="true">' + X.PIECE_NAMES[p] + '</span><span class="own" aria-hidden="true">' + esc(nm(t)) + '</span>' +
+      (rot > 0.02 ? '<span class="rot" aria-hidden="true"><i style="width:' + r0(rot * 100) + '%"></i></span>' : '') + (paint ? '' : '<span class="sr">' + esc(label) + '</span>') + close;
+  }).join('') + '</div>';
+  const map = $('#map'), had = document.activeElement && map.contains(document.activeElement) ? document.activeElement.dataset.p : null;
+  map.innerHTML = h;
+  if (had) { const b = $('[data-p="' + had + '"]', map); if (b) b.focus({ preventScroll: true }); }
+  $('#painthint').hidden = cur !== LAST;
+  $('#painthint').textContent = paint ? 'Click any piece to hand it to another team. Shared pieces can also belong to nobody. People follow the work.' : 'To paint your own map, set the week 27 redraw to Don’t.';
+  $('#mapsub').textContent = paint ? 'Click a piece to change its team' : 'Each piece is colored by the team that owns it';
+}
+
+// the year: features shipped, and features waiting on another team
+let hoverW = null;
+function renderYear(v) {
+  const fig = $('#year'), svg = $('#yearsvg'), tip = $('.tip', fig), W = svg.clientWidth || 600, nar = W < 520, H = nar ? 300 : 330;
+  svg.style.height = H + 'px';
+  const m = { l: 34, r: nar ? 74 : 122, t: 30, b: 22 }, pw = W - m.l - m.r;
+  const topB = m.t + (H - m.t - m.b) * 0.58, laneY = topB + 13, botT = topB + 27, botB = H - m.b;
+  const ymax = Math.max(50, Math.ceil(Math.max(R.shipped, G ? G.shipped : 0) / 50) * 50);
+  const wall = [R.init.waitX].concat(R.weeks.map(p => p.waitX), G ? [G.init.waitX].concat(G.weeks.map(p => p.waitX)) : []);
+  const wmax = Math.max(10, Math.ceil(Math.max(...wall) / 10) * 10);
+  const x = w => m.l + w / WEEKS * pw, yS = val => topB - val / ymax * (topB - m.t), yW = val => botB - val / wmax * (botB - botT);
+  const path = (pts, y) => pts.map((p, i) => (i ? 'L' : 'M') + x(p[0]).toFixed(1) + ' ' + y(p[1]).toFixed(1)).join('');
+  const g = ghostOf(), gl = G ? g[2] : '';
+  let s = '';
+  for (let t = 50; t <= ymax; t += 50) s += '<line class="grid-l" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + yS(t).toFixed(1) + '" y2="' + yS(t).toFixed(1) + '"/><text class="tick" x="' + (m.l - 6) + '" y="' + (yS(t) + 4).toFixed(1) + '" text-anchor="end">' + t + '</text>';
+  for (let t = wmax / 2; t <= wmax; t += wmax / 2) s += '<line class="grid-l" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + yW(t).toFixed(1) + '" y2="' + yW(t).toFixed(1) + '"/><text class="tick" x="' + (m.l - 6) + '" y="' + (yW(t) + 4).toFixed(1) + '" text-anchor="end">' + t + '</text>';
+  for (let q = 1; q < 4; q++) s += '<line class="qline" x1="' + x(q * 13).toFixed(1) + '" x2="' + x(q * 13).toFixed(1) + '" y1="' + m.t + '" y2="' + botB + '"/>';
+  for (let q = 0; q < 4; q++) s += '<text class="qlab" x="' + x(q * 13 + 6.5).toFixed(1) + '" y="' + (H - 5) + '" text-anchor="middle">Q' + (q + 1) + '</text>';
+  if (reorgOn(R)) s += '<line class="rl" x1="' + x(REORG - 1).toFixed(1) + '" x2="' + x(REORG - 1).toFixed(1) + '" y1="' + (m.t - 12) + '" y2="' + botB + '"/><text class="rlt halo" x="' + (x(REORG - 1) + 5).toFixed(1) + '" y="' + (m.t - 4) + '">' + (nar ? 'Redrawn' : 'Week 27: teams redrawn') + '</text>';
+  // the dashed year behind this one
+  if (G) {
+    s += '<path class="ghost" d="' + path([[0, 0]].concat(G.weeks.map(p => [p.w, p.cum])), yS) + '"/>';
+    s += '<path class="ghost" d="' + path([[0, G.init.waitX]].concat(G.weeks.map(p => [p.w, p.waitX])), yW) + '"/>';
+  }
+  // this year so far
+  const n = Math.floor(v.wf), sp = [[0, 0]], wp = [[0, R.init.waitX]];
+  for (let w = 1; w <= Math.min(n, WEEKS); w++) { sp.push([w, R.weeks[w - 1].cum]); wp.push([w, R.weeks[w - 1].waitX]); }
+  if (v.wf > n && n < WEEKS) {
+    const t = v.wf - n, a = wkOf(R, n), b = wkOf(R, n + 1);
+    sp.push([v.wf, a.cum + (b.cum - a.cum) * t]); wp.push([v.wf, a.waitX + (b.waitX - a.waitX) * t]);
+  }
+  if (wp.length > 1) {
+    const line = path(wp, yW);
+    s += '<path class="waita" d="' + line + 'L' + x(wp[wp.length - 1][0]).toFixed(1) + ' ' + botB + 'L' + x(0) + ' ' + botB + 'Z"/><path class="waitl" d="' + line + '"/>';
+  }
+  if (sp.length > 1) s += '<path class="ship" d="' + path(sp, yS) + '"/>';
+  s += '<line class="sep" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + topB.toFixed(1) + '" y2="' + topB.toFixed(1) + '"/><line class="sep" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + botB + '" y2="' + botB + '"/>';
+  s += '<text class="lab2 halo" x="' + (m.l + 6) + '" y="' + (m.t + 14) + '">Features shipped</text><text class="lab2 halo" x="' + (m.l + 6) + '" y="' + (botT + 13).toFixed(1) + '">Waiting on another team</text>';
+  // copies and incidents, in a lane between the two panels
+  const byW = {};
+  EV.filter(e => e.w <= v.w && (e.k === 'copy' || e.k === 'inc')).forEach(e => { (byW[e.w] = byW[e.w] || []).push(e); });
+  Object.keys(byW).forEach(w => {
+    const es = byW[w];
+    es.forEach((e, i) => {
+      const cx = x(+w - 0.5) + (i - (es.length - 1) / 2) * 12;
+      s += e.k === 'inc' ? '<circle class="inc" cx="' + cx.toFixed(1) + '" cy="' + laneY.toFixed(1) + '" r="5.5"/>'
+        : '<rect class="cpm" x="' + (cx - 4.5).toFixed(1) + '" y="' + (laneY - 4.5).toFixed(1) + '" width="9" height="9" transform="rotate(45 ' + cx.toFixed(1) + ' ' + laneY.toFixed(1) + ')"/>';
+    });
+  });
+  if (sp.length > 1) { const p = sp[sp.length - 1]; s += '<circle class="dot" cx="' + x(p[0]).toFixed(1) + '" cy="' + yS(p[1]).toFixed(1) + '" r="4.5"/>'; }
+  // labels at the right edge, nudged apart
+  const lx = W - m.r + 6;
+  const place = (labs, lo, hi) => {
+    labs.sort((a, b) => a.y - b.y);
+    for (let i = 1; i < labs.length; i++) if (labs[i].y - labs[i - 1].y < 15) labs[i].y = labs[i - 1].y + 15;
+    const over = labs.length ? labs[labs.length - 1].y - hi : 0;
+    if (over > 0) labs.forEach(l => { l.y -= over; });
+    labs.forEach(l => { if (l.y < lo) l.y = lo; });
+    labs.forEach(l => { s += '<text class="' + l.c + '" x="' + lx + '" y="' + (l.y + 4).toFixed(1) + '">' + esc(l.t) + '</text>'; });
+  };
+  const atEnd = v.wf >= WEEKS - 0.01, top = [], bot = [];
+  if (G) top.push({ y: yS(G.shipped), t: gl + ' ' + G.shipped, c: 'lab2' });
+  if (G) bot.push({ y: yW(G.weeks[WEEKS - 1].waitX), t: gl + ' ' + G.weeks[WEEKS - 1].waitX, c: 'lab2' });
+  if (sp.length > 1) {
+    const p = sp[sp.length - 1], q = wp[wp.length - 1];
+    if (atEnd) { top.push({ y: yS(p[1]), t: (nar ? '' : 'Shipped ') + r0(p[1]), c: 'lab' }); bot.push({ y: yW(q[1]), t: r0(q[1]) + (nar ? '' : ' waiting'), c: 'lab' }); }
+    else {
+      s += '<text class="lab halo" x="' + (x(p[0]) + 8).toFixed(1) + '" y="' + (yS(p[1]) - 8).toFixed(1) + '">' + r0(p[1]) + (nar ? '' : ' shipped') + '</text>';
+      s += '<text class="lab halo" x="' + (x(q[0]) + 6).toFixed(1) + '" y="' + Math.max(botT + 28, yW(q[1]) - 6).toFixed(1) + '">' + r0(q[1]) + (nar ? '' : ' waiting') + '</text>';
+    }
+  }
+  place(top, m.t, topB - 6);
+  place(bot, botT + 6, botB - 2);
+  if (hoverW != null && hoverW <= v.w) s += '<line class="xh" x1="' + x(hoverW - 0.5).toFixed(1) + '" x2="' + x(hoverW - 0.5).toFixed(1) + '" y1="' + m.t + '" y2="' + botB + '"/>';
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.innerHTML = s;
+  svg._m = { m, pw };
+  const lw = Math.min(v.w, WEEKS);
+  svg.setAttribute('aria-label', 'Features shipped, and features waiting on another team, by week. ' + (lw ? 'Week ' + lw + ': ' + wk(lw).cum + ' shipped, ' + wk(lw).waitX + ' waiting on another team.' : 'The year hasn’t started.') + (G ? ' The dashed lines are ' + g[1].toLowerCase() + ': ' + G.shipped + ' shipped in the year.' : '') + ' Use the arrow keys to read each week. The org chart and the map above follow the week you read.');
+  if (hoverW != null && hoverW <= v.w && hoverW >= 1) {
+    const p = wk(hoverW);
+    let h = '<div><b>Week ' + hoverW + '</b> · Q' + Math.ceil(hoverW / 13) + '</div><div><i class="line"></i>' + p.cum + ' features shipped</div><div><i class="wt"></i>' + p.waitX + ' waiting on another team</div>';
+    if (G) { const q = wkOf(G, hoverW); h += '<div><i class="dash"></i>' + esc(gl) + ': ' + q.cum + ' shipped, ' + q.waitX + ' waiting</div>'; }
+    EV.filter(e => e.w === hoverW).forEach(e => { h += '<div>' + (e.k === 'inc' ? '<i class="red"></i>' : e.k === 'copy' ? '<i class="dia"></i>' : '') + esc(cap(e.long || e.t)) + '</div>'; });
+    tip.hidden = false; tip.innerHTML = h;
+    const tw = tip.offsetWidth, px = x(hoverW - 0.5);
+    tip.style.left = Math.max(0, Math.min(W - tw, px + (px > W / 2 ? -tw - 14 : 14))) + 'px';
+    tip.style.top = (m.t + 4) + 'px';
+  } else tip.hidden = true;
+}
+// pointing at a week shows the org chart and the map as they were that week
+function scrub() {
+  if (playing) return;
+  const v = view(), w = hoverW != null && hoverW <= v.w ? hoverW : v.w, sv = { w, wf: w };
+  renderTeams(sv); renderMap(sv);
+  $('#wk').textContent = 'Week ' + w + ' of ' + WEEKS;
+}
+{
+  const svg = $('#yearsvg');
+  const vw = () => view().w;
+  const show = () => { renderYear(view()); scrub(); };
+  const at = e => { const r = svg.getBoundingClientRect(), k = svg._m; if (!k) return null; const w = Math.floor((e.clientX - r.left - k.m.l) / k.pw * WEEKS) + 1; return w >= 1 && w <= vw() ? w : null; };
+  svg.addEventListener('pointermove', e => { const w = at(e); if (w !== hoverW) { hoverW = w; show(); } });
+  svg.addEventListener('pointerleave', () => { hoverW = null; show(); });
+  svg.addEventListener('focus', () => { const n = vw(); hoverW = n ? n : null; show(); });
+  svg.addEventListener('blur', () => { hoverW = null; show(); });
+  svg.addEventListener('keydown', e => {
+    const n = vw(); if (!n) return;
+    let h = hoverW == null ? n : hoverW;
+    if (e.key === 'ArrowLeft') h--; else if (e.key === 'ArrowRight') h++; else if (e.key === 'PageDown') h += 4; else if (e.key === 'PageUp') h -= 4;
+    else if (e.key === 'Home') h = 1; else if (e.key === 'End') h = n;
+    else if (e.key === 'Escape') { hoverW = null; show(); return; } else return;
+    e.preventDefault(); hoverW = Math.max(1, Math.min(n, h)); show();
+  });
+}
+let lastEv = '';
+function renderEvents(v) {
+  const ev = EV.filter(e => e.w <= v.w);
+  const h = ev.map(e => '<li' + (e.k === 'inc' ? ' class="red"' : e.k === 'merged' ? ' class="good"' : '') + '><b>Week ' + e.w + ':</b>' + esc(e.t) + '</li>').join('') ||
+    '<li class="quiet">' + (bi < 0 ? 'Press Play to start the year.' : 'Nothing unusual yet.') + '</li>';
+  if (h === lastEv) return;
+  lastEv = h;
+  $('#events').innerHTML = h;
+}
+
+// ---------- charts below ----------
+function columns() {
+  const cn = norm(R.set);
+  const cols = COLS.map(([n, k, s]) => [n, k, runOf(s), norm(s) === cn]);
+  if (!cols.some(c => c[3])) cols.push(['Your org', 'your settings', R, true]);
+  return cols;
+}
+let lastMatrix = '';
+function matrix() {
+  const cols = columns(), sig = JSON.stringify(cols.map(c => [c[0], norm(c[2].set), c[3]]));
+  if (sig === lastMatrix) return; lastMatrix = sig;
+  let h = '<thead><tr><th scope="col">The year</th>' + cols.map(c => '<th scope="col"' + (c[3] ? ' class="cur"' : '') + '>' + esc(c[0]) + '<span class="k">' + esc(c[1]) + '</span></th>').join('') + '</tr></thead><tbody>';
+  const row = (name, k, f) => '<tr><th scope="row">' + name + (k ? '<span class="k">' + k + '</span>' : '') + '</th>' + cols.map(c => '<td' + (c[3] ? ' class="cur"' : '') + '>' + f(c[2]) + '</td>').join('') + '</tr>';
+  h += row('Features shipped', '', r => String(r.shipped));
+  h += row('Lead time', 'weeks from start to ship', r => f1(r.lead));
+  h += row('Waiting on another team', 'weeks of that lead time', r => f1(r.waitX));
+  h += row('Handoffs between teams', 'and how many came back', r => r.crossings + ' (' + r.bounces + ' back)');
+  h += row('Built twice', 'copies of login or email', r => String(r.copiesMade));
+  h += row('Outages nobody owned', 'from unowned monitoring or pipeline', r => String(r.incidentsN));
+  h += row('Old seams in December', 'interfaces left inside a team', r => String(r.end.oldSeams));
+  $('#matrix').innerHTML = h + '</tbody>';
+}
+let hoverBar = null, lastLead = '';
+function leadChart(force) {
+  const fig = $('#ch-lead'), svg = $('svg', fig), tip = $('.tip', fig), cols = columns();
+  const W = svg.clientWidth || 600, side = W >= 640, rowH = side ? 40 : 54;
+  const sig = JSON.stringify(cols.map(c => [c[0], norm(c[2].set), c[3]])) + W + ':' + hoverBar;
+  if (!force && sig === lastLead) return; lastLead = sig;
+  const lw = side ? 180 : 0, m = { l: lw + 8, r: side ? 96 : 52, t: 8, b: 30 }, H = m.t + cols.length * rowH + m.b;
+  const vmax = Math.max(4, Math.ceil(Math.max(...cols.map(c => c[2].lead)) / 2) * 2), pw = W - m.l - m.r;
+  const x = val => m.l + val / vmax * pw;
+  let g = '';
+  for (let t = 0; t <= vmax; t += 2) g += '<line class="grid-l" x1="' + x(t).toFixed(1) + '" x2="' + x(t).toFixed(1) + '" y1="' + m.t + '" y2="' + (H - m.b) + '"/><text class="tick" x="' + x(t).toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle">' + t + '</text>';
+  g += '<text class="tick" x="' + x(vmax).toFixed(1) + '" y="' + (H - 0) + '" text-anchor="end">weeks</text>';
+  const bar = (xa, xb, y, h, cls, round) => {
+    if (xb - xa < 0.5) return '';
+    if (!round) return '<rect class="' + cls + '" x="' + xa.toFixed(1) + '" y="' + y + '" width="' + (xb - xa).toFixed(1) + '" height="' + h + '"/>';
+    const r = Math.min(4, (xb - xa) / 2);
+    return '<path class="' + cls + '" d="M' + xa.toFixed(1) + ' ' + y + 'H' + (xb - r).toFixed(1) + 'Q' + xb.toFixed(1) + ' ' + y + ' ' + xb.toFixed(1) + ' ' + (y + r) + 'V' + (y + h - r) + 'Q' + xb.toFixed(1) + ' ' + (y + h) + ' ' + (xb - r).toFixed(1) + ' ' + (y + h) + 'H' + xa.toFixed(1) + 'Z"/>';
+  };
+  cols.forEach((c, i) => {
+    const y = m.t + i * rowH, by = side ? y + 11 : y + 24, bh = 16, r = c[2], inside = r.work + r.waitIn, lead = inside + r.waitX;
+    g += '<text class="barl" x="' + (side ? lw : 0) + '" y="' + (side ? by + 13 : y + 16) + '"' + (side ? ' text-anchor="end"' : '') + (c[3] ? ' style="font-weight:900"' : '') + '>' + esc(c[0]) + '</text>';
+    const split = x(inside), hasWait = x(lead) - split >= 3;
+    g += bar(x(0), hasWait ? split - 1 : x(lead), by, bh, 'bin', !hasWait);
+    if (hasWait) g += bar(split + 1, x(lead), by, bh, 'bwait', true);
+    g += '<text class="barv" x="' + (x(lead) + 8).toFixed(1) + '" y="' + (by + 13) + '">' + f1(lead) + (side ? ' weeks' : '') + '</text>';
+    if (hoverBar === i || c[3]) g += '<rect x="' + (m.l - 4) + '" y="' + (by - 4) + '" width="' + (pw + 8) + '" height="' + (bh + 8) + '" rx="6" fill="none" stroke="' + (c[3] ? 'var(--brand)' : 'var(--ink2)') + '" stroke-width="1.5"/>';
+  });
+  g += '<line class="zero" x1="' + x(0).toFixed(1) + '" x2="' + x(0).toFixed(1) + '" y1="' + m.t + '" y2="' + (H - m.b) + '"/>';
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.style.height = H + 'px'; svg.innerHTML = g;
+  svg.setAttribute('aria-label', 'Average weeks from start to ship, split into weeks inside the team and weeks waiting on another team. ' + cols.map(c => c[0] + ': ' + f1(c[2].lead) + ' weeks, ' + f1(c[2].waitX) + ' of them waiting').join('. ') + '. Use the arrow keys to read each row.');
+  if (hoverBar != null && cols[hoverBar]) {
+    const c = cols[hoverBar], r = c[2];
+    tip.hidden = false;
+    tip.innerHTML = '<div><b>' + esc(c[0]) + '</b></div><div><i style="background:var(--blue)"></i>' + f1(r.work + r.waitIn) + ' weeks inside the team</div><div><i class="wt"></i>' + f1(r.waitX) + ' weeks waiting on another team</div><div>' + f1(r.lead) + ' weeks in all, ' + r.shipped + ' features shipped</div>';
+    tip.style.left = Math.max(0, Math.min(W - tip.offsetWidth, x(r.lead / 2) - tip.offsetWidth / 2)) + 'px';
+    tip.style.top = (m.t + hoverBar * rowH + (side ? 34 : 46)) + 'px';
+  } else tip.hidden = true;
+  svg._m = { m, rowH, n: cols.length };
+}
+{
+  const svg = $('#ch-lead svg');
+  const at = e => { const r = svg.getBoundingClientRect(), k = svg._m; if (!k) return null; const i = Math.floor((e.clientY - r.top - k.m.t) / k.rowH); return i >= 0 && i < k.n ? i : null; };
+  svg.addEventListener('pointermove', e => { const i = at(e); if (i !== hoverBar) { hoverBar = i; leadChart(); } });
+  svg.addEventListener('pointerleave', () => { hoverBar = null; leadChart(); });
+  svg.addEventListener('focus', () => { hoverBar = 0; leadChart(); });
+  svg.addEventListener('blur', () => { hoverBar = null; leadChart(); });
+  svg.addEventListener('keydown', e => {
+    const n = svg._m ? svg._m.n : 0; let h = hoverBar == null ? 0 : hoverBar;
+    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') h--; else if (e.key === 'ArrowDown' || e.key === 'ArrowRight') h++;
+    else if (e.key === 'Home') h = 0; else if (e.key === 'End') h = n - 1;
+    else if (e.key === 'Escape') { hoverBar = null; leadChart(); return; } else return;
+    e.preventDefault(); hoverBar = Math.max(0, Math.min(n - 1, h)); leadChart();
+  });
+}
+function table() {
+  const rows = [];
+  for (let w = 4; w <= WEEKS; w += 4) { const p = wk(w); rows.push('<tr><td>' + w + '</td><td>' + p.cum + '</td><td>' + p.waitX + '</td><td>' + p.copies + '</td><td>' + p.inc + '</td><td>' + p.oldSeams + '</td></tr>'); }
+  $('#table tbody').innerHTML = rows.join('');
+}
+$('#tablewrap').addEventListener('toggle', () => { if ($('#tablewrap').open) table(); });
+
+// ---------- resize and start ----------
+let lastW = '';
+new ResizeObserver(() => { const w = $('#yearsvg').clientWidth + ':' + innerWidth; if (w === lastW) return; lastW = w; renderYear(view()); leadChart(true); }).observe($('#sim'));
+new ResizeObserver(() => leadChart(true)).observe($('#ch-lead svg'));
+RM.addEventListener('change', renderButtons);
+goto(0, false);
+if (RM.matches) toEnd();
+else if (!narrow()) setTimeout(() => { if (!playing && cur === 0 && !finished && bi < 0 && inView($('#year'), 0.5)) play(); }, 900);
+}
+
+</script>
+</body>
+</html>

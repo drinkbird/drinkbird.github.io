@@ -29,6 +29,8 @@ reads:
 
 A familiar pattern is playing out across the industry. Generative AI tools land in the IDE, leadership sets expectations that output should rise accordingly, and in many places the message goes further: ship faster with fewer engineers, or with no engineers at all. The intent is understandable. The execution, in most cases I have observed, optimizes the wrong part of the system.
 
+> **Play it:** [The bottleneck AI just moved, as a playable essay]({{ site.baseurl }}/play/bottleneck/). Give a team AI coding assistants and watch where the work goes. Six steps, about two minutes.
+
 In my [previous post]({{ site.baseurl }}/ai-speed/) I argued that AI accelerates code creation but engineering still depends on clarity and deliberate decisions, and that speed without judgment is not engineering. That post looked at the cultural and decision-making cost of the current moment. This one pulls a different thread from the same situation and looks at the *system* cost, what happens to throughput when a non-constraint suddenly runs faster and the constraint does not.
 
 ## A short detour through The Goal

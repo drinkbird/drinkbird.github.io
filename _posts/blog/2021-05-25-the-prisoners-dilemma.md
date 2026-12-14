@@ -33,6 +33,8 @@ reads:
 
 An optimal decision for an individual and an optimal decision for a group often look quite different. That is the conclusion of a famous cognitive experiment, part of Game Theory, known as The Prisoner's Dilemma.
 
+> **Play it:** [Help or hoard, a playable essay]({{ site.baseurl }}/play/prisoners-dilemma/). Eight teams ask each other for help for two years. Change what the review counts, how long teams stay together and who can see the answers. Six steps, about five minutes.
+
 > I'm an optimist in the sense that I believe humans are noble and honorable, and some of them are really smart. I have a somewhat more pessimistic view of people in groups. -- Steve Jobs
 
 Imagine you were a seasoned robber and had a partner in crime; let's call her Alice. One day, while robbing a bank, as usual, your escape plan goes south, and both of you get captured by the police. Although they don't have enough evidence to convict you for robbery, they put you in separate jail cells and make each of you the following offer, starting with Alice:

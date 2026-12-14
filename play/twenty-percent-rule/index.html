@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twenty percent off the top, a playable essay on technical debt</title>
+<meta name="claude:search" content="A playable essay about technical debt and the 20% rule. Six engineers build features for three years on a codebase of 40 parts. Every feature leaves a little mess behind, libraries age, debt slows the work and makes parts fragile, and the time spent working around it turns into more debt. You decide how much of the week goes to cleanup: nothing, 10%, 20%, 30%, 40%, or 40% for a year and then 20%. Start from a healthy codebase or five years of shortcuts, take the time for incidents from features or from cleanup, and skip cleanup before launches or not. It counts features shipped, the interest paid in workarounds and firefighting, incidents and the debt left to clean up.">
+<meta name="description" content="Every change leaves a little mess behind. Run a team of six for three years, decide how much of the week goes to cleaning up, and watch the interest compound.">
+<link rel="canonical" href="https://blog.drinkbird.com/play/twenty-percent-rule/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DrinkBird">
+<meta property="og:title" content="Twenty percent off the top, a playable essay">
+<meta property="og:description" content="Every change leaves a little mess behind. Run a team of six for three years, decide how much of the week goes to cleaning up, and watch the interest compound.">
+<meta property="og:url" content="https://blog.drinkbird.com/play/twenty-percent-rule/">
+<meta property="og:image" content="https://blog.drinkbird.com/play/twenty-percent-rule/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The same six-person team in year three, twice. With features only, the week goes mostly to workarounds and fires, and the code is dark with debt. With a day a week on cleanup, the week goes mostly to features, Fridays go to cleanup, and the code is clean.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;800;900&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16120e);--paper:light-dark(#fbf6ee,#1f1a14);--line:light-dark(#e6dccd,#3a3027);
+--ink:light-dark(#2b2118,#f3ece2);--ink2:light-dark(#6b5d50,#b9ab9b);--head:light-dark(#3f2808,#ffe3c7);
+--blue:light-dark(#0078d7,#3d8fe0);--orange:light-dark(#c8640f,#e88a3c);--brand:light-dark(#e67e22,#f0954a);
+--green:light-dark(#2f8a4c,#3fa865);--red:light-dark(#d6342c,#e5534b);--bar:light-dark(#0078d7,#0f3157);
+--btn:light-dark(#d9711c,#e67e22);--btnh:light-dark(#8b5220,#f0954a);--chip:light-dark(#f4ece0,#2a231b);--focus:light-dark(#0078d7,#7cc0ff);
+--feat:light-dark(#257de0,#338ced);--int:light-dark(#f47230,#e76624);--fire:light-dark(#6a4ce2,#9887ef);--clean:light-dark(#00b894,#00a888);
+--d1:light-dark(#f29760,#8a3510);--d2:light-dark(#e8702f,#ae4a17);--d3:light-dark(#b04814,#ee7a3c);--d4:light-dark(#78300e,#f7b892);
+--t1:light-dark(#2b2118,#f3ece2);--t2:light-dark(#2b2118,#f3ece2);--t3:light-dark(#ffffff,#1a120c);--t4:light-dark(#ffffff,#1a120c);--debt:light-dark(#b04814,#ee7a3c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Nunito Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+h1,h2,h3{color:var(--head);line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5.2vw,50px);font-weight:900;line-height:1.05;letter-spacing:-.01em}
+h2{font-size:clamp(23px,2.6vw,30px);font-weight:900}
+h3{font-size:19px;font-weight:800}
+p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.band{padding-block:clamp(26px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-60px;background:var(--head);color:var(--bg);padding:10px 14px;z-index:9;font-weight:800}
+.skip:focus{top:8px}
+.top{background:var(--bar);color:#fff;padding:12px max(5vw,16px)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.top a{color:#fff;text-decoration:none;font-weight:800}
+.top a:hover{text-decoration:underline}
+.brand{font-size:20px;font-weight:900!important}
+.hero{padding-bottom:12px}
+.hero .wrap{display:grid;gap:10px}
+.kick{color:var(--orange);font-weight:800}
+.lede{font-size:clamp(18px,2vw,21px);max-width:62ch}
+.by{color:var(--ink2);font-size:15px}
+.stage{padding-top:14px}
+.grid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);grid-template-areas:"story" "left"}
+@media(min-width:980px){.grid{grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"left story";align-items:start}.story{position:sticky;top:12px}}
+.left{grid-area:left;display:grid;gap:18px}
+@media(max-width:979px){#tiles{order:3}.nav2{order:4}}
+.panel{background:var(--paper);border-radius:14px;padding:14px;display:grid;gap:12px;align-content:start}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:4px 12px;flex-wrap:wrap;font-weight:800;color:var(--ink2);font-size:14.5px}
+.phead b{color:var(--ink);font-size:16px}
+.wk{font-variant-numeric:tabular-nums}
+/* the team's week */
+.cal{display:grid;gap:4px;background:var(--bg);border-radius:10px;padding:8px 10px 10px}
+.cal .row{display:grid;grid-template-columns:52px repeat(5,minmax(0,1fr));gap:2px 5px;align-items:center}
+.cal .day{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.cal .hd{font-size:12.5px;color:var(--ink2);font-weight:800;text-align:center}
+.cal .nm{font-size:13.5px;font-weight:800}
+.cal i{height:20px;border-radius:4px;background:var(--line);display:grid;place-items:center;font-style:normal;font-weight:900;font-size:12.5px;line-height:1;color:var(--bg)}
+.cal i.b{background:var(--feat)}.cal i.w{background:var(--int)}.cal i.f{background:var(--fire)}.cal i.c{background:var(--clean)}
+.cal i.f::after{content:'!'}
+.split{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13.5px;color:var(--ink2);font-weight:700}
+.split b{color:var(--ink)}
+.bkey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--ink2);font-weight:700;align-items:center}
+.bkey i{display:inline-grid;place-items:center;vertical-align:-2px;margin-right:6px;width:14px;height:14px;border-radius:3px;font-style:normal;font-size:10.5px;font-weight:900;color:var(--bg)}
+.bkey .k-b{background:var(--feat)}.bkey .k-w{background:var(--int)}.bkey .k-f{background:var(--fire)}.bkey .k-c{background:var(--clean)}
+.bkey .k-f::after{content:'!'}
+.bkey .k-d0{background:var(--bg);border:1px solid var(--ink2)}.bkey .k-d1{background:var(--d1)}.bkey .k-d2{background:var(--d2)}.bkey .k-d3{background:var(--d3)}.bkey .k-d4{background:var(--d4)}
+.bkey .k-x{border-radius:50%;background:var(--fire)}.bkey .k-x::after{content:'!'}
+.bkey .k-cl{height:4px;width:16px;border-radius:2px;background:var(--clean);vertical-align:3px}
+.bkey .ramp{display:inline-flex;gap:2px;margin-right:6px;vertical-align:-2px}.bkey .ramp i{margin:0;width:14px}
+/* the code */
+.mapwrap{display:grid;gap:8px;position:relative}
+.maphead{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap;font-size:14px;color:var(--ink2);font-weight:700}
+.maphead b{color:var(--ink);font-size:15.5px;font-weight:900}
+.map{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+@media(max-width:560px){.map{grid-template-columns:repeat(5,minmax(0,1fr))}.map li{font-size:11px;padding:0 2px}}
+.map li{position:relative;height:40px;border-radius:6px;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--ink);padding:0 3px;text-align:center;line-height:1.1;overflow:hidden;cursor:default}
+.map li.d1{background:var(--d1);border-color:var(--d1);color:var(--t1)}.map li.d2{background:var(--d2);border-color:var(--d2);color:var(--t2)}
+.map li.d3{background:var(--d3);border-color:var(--d3);color:var(--t3)}.map li.d4{background:var(--d4);border-color:var(--d4);color:var(--t4)}
+.map li.hov{outline:3px solid var(--focus);outline-offset:1px}
+.map li .x{position:absolute;top:2px;right:2px;width:15px;height:15px;border-radius:50%;background:var(--fire);color:var(--bg);font-size:10.5px;font-weight:900;display:grid;place-items:center;line-height:1;box-shadow:0 0 0 1.5px var(--bg)}
+.map li .cl{position:absolute;left:4px;right:4px;bottom:2px;height:4px;border-radius:2px;background:var(--clean);box-shadow:0 0 0 1.5px var(--bg)}
+.map.small li span{display:none}
+.maptip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.12);border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.45;white-space:nowrap;z-index:3}
+.maptip b{font-size:15px}
+/* the three years */
+.plot{position:relative}
+.plot svg{display:block;width:100%;overflow:visible}
+.plot svg:focus-visible{outline-offset:4px}
+#yearsvg{height:340px}
+.grid-l{stroke:var(--line);stroke-width:1}
+.qline{stroke:var(--line);stroke-width:1;stroke-dasharray:2 4}
+.yline{stroke:var(--ink2);stroke-width:1;stroke-dasharray:3 3}
+.tick{fill:var(--ink2);font-size:12.5px;font-variant-numeric:tabular-nums}
+.qlab{fill:var(--ink2);font-size:12.5px;font-weight:800}
+.ghost{fill:none;stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:6 4}
+.fb{fill:var(--feat)}.sb{fill:var(--feat)}.sw{fill:var(--int)}.sf{fill:var(--fire)}.sc{fill:var(--clean)}
+.debta{fill:var(--debt);opacity:.25}
+.debtl{fill:none;stroke:var(--debt);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.sep{stroke:var(--ink2);stroke-width:1}
+.lab{fill:var(--ink);font-size:13px;font-weight:800}
+.lab2{fill:var(--ink2);font-size:12.5px;font-weight:800}
+.halo{paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.chart .halo{stroke:var(--bg)}
+.dot{fill:var(--debt);stroke:var(--paper);stroke-width:2}
+.xh{stroke:var(--ink2);stroke-width:1}
+.hl{fill:var(--ink);opacity:.07}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--bg);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.12);border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.45;white-space:nowrap;z-index:2}
+.tip b{font-size:15px}
+.tip i,.maptip i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tip i.b{background:var(--feat)}.tip i.w{background:var(--int)}.tip i.f{background:var(--fire)}.tip i.c{background:var(--clean)}.tip i.d{background:var(--debt)}
+.tip i.dash{height:0;width:14px;border-radius:0;border-top:2px dashed var(--ink2);vertical-align:3px}
+.tip i.hl1{height:0;width:14px;border-radius:0;border-top:3px solid var(--ink);vertical-align:3px}
+.tip i.hl2{height:0;width:14px;border-radius:0;border-top:3px solid var(--ink2);vertical-align:3px}
+.ckey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--ink2);font-weight:700}
+.ckey i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;border-radius:3px}
+.ckey .k-b{background:var(--feat)}.ckey .k-w{background:var(--int)}.ckey .k-f{background:var(--fire)}.ckey .k-c{background:var(--clean)}.ckey .k-d{background:var(--debt)}
+.ckey .k-gh{width:16px;height:0;border-radius:0;border-top:2px dashed var(--ink2);vertical-align:3px}
+.ckey .k-l1{width:16px;height:0;border-radius:0;border-top:3px solid var(--ink);vertical-align:3px}
+.ckey .k-l2{width:16px;height:0;border-radius:0;border-top:3px solid var(--ink2);vertical-align:3px}
+.ckey .k-band{width:16px;background:var(--ink2);opacity:.3;border-radius:2px}
+.ckey .pt{color:var(--orange);font-weight:800}
+.ticker{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;min-height:28px;align-items:center}
+.ticker li{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.ticker li b{color:var(--orange);margin-right:4px}
+.ticker li.good b{color:var(--green)}
+.ticker .quiet{background:none;border:0;padding:0;color:var(--ink2)}
+/* tiles and story */
+.story{grid-area:story;background:var(--paper);border-radius:14px;padding:18px;display:grid;gap:12px;align-content:start}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media(max-width:700px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.tile{border-top:3px solid var(--line);padding-top:8px;display:grid;gap:2px;align-content:start}
+.tile span{font-size:14px;color:var(--ink2);font-weight:700;line-height:1.3}
+.tile b{font-size:clamp(26px,2.6vw,34px);font-weight:900;line-height:1.05;color:var(--ink)}
+.tile b small{font-size:.5em;color:var(--ink2);font-weight:800}
+.tile small{font-size:13px;color:var(--ink2)}
+.tile small.up{color:var(--green)}.tile small.down{color:var(--red)}
+.count{font-weight:800;color:var(--orange);font-size:15px;display:flex;justify-content:space-between;gap:8px}
+.count span:last-child{color:var(--ink2);font-weight:700}
+.step{display:grid;gap:10px}
+.step p{font-size:16.5px}
+.watch{color:var(--ink2)}
+.watch b{color:var(--ink)}
+.result{background:var(--bg);border-radius:10px;padding:12px 14px;font-weight:700;border-left:4px solid var(--brand)}
+.nav{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-weight:800;cursor:pointer;font-size:15px;line-height:1.25}
+.btn:hover{border-color:var(--ink2)}
+.btn.primary{background:var(--btn);border-color:var(--btn);color:#fff}
+.btn.primary:hover{background:var(--btnh);border-color:var(--btnh)}
+.btn[disabled]{opacity:.45;cursor:default}
+.btn.glow{box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 35%,transparent)}
+.prog{height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--brand)}
+.dots{display:flex;gap:6px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.dots button{min-width:44px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-weight:800;cursor:pointer;font-size:15px}
+.dots button[aria-current=step]{background:var(--head);color:var(--bg);border-color:var(--head)}
+.dots button.done{border-color:var(--brand)}
+.nav2{display:flex;justify-content:flex-end}
+@media(min-width:980px){.nav2{display:none}}
+.speed{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--ink2);font-weight:700}
+.seg{display:flex;flex-wrap:nowrap;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.speed .seg{display:inline-flex}
+.speed .seg button{min-height:36px;min-width:44px}
+.seg button{flex:1 1 auto;border:0;background:transparent;min-height:44px;min-width:44px;padding:6px 6px;font-weight:800;cursor:pointer;font-size:14.5px;color:var(--ink);line-height:1.2}
+.seg button+button{border-left:2px solid var(--line)}
+.seg button[aria-checked=true]{background:var(--head);color:var(--bg)}
+.seg button[disabled]{cursor:default}
+.settings{border-top:3px solid var(--line);padding-top:16px;margin-top:24px;display:grid;gap:14px}
+.sethead{display:flex;justify-content:space-between;align-items:baseline;gap:10px 20px;flex-wrap:wrap}
+.sethead p{color:var(--ink2);font-size:15px}
+.linkbtn{background:none;border:0;padding:0;color:var(--blue);text-decoration:underline;cursor:pointer;font-weight:700;min-height:24px}
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
+.set{background:var(--paper);border-radius:12px;padding:12px 14px;display:grid;gap:8px;align-content:start}
+.set .nm2{font-weight:800;font-size:16px}
+@media(min-width:700px){.set.wide{grid-column:span 2}}
+@media(max-width:699px){.set.wide .seg{flex-wrap:wrap}.set.wide .seg button{flex:1 1 30%;border-bottom:2px solid var(--line)}}
+.set p{font-size:14px;color:var(--ink2);line-height:1.45}
+.set .btn{justify-self:start}
+.locked .set button{opacity:.75}
+/* charts */
+.charts{background:var(--paper)}
+.charts .wrap{display:grid;gap:16px}
+.phases{color:var(--ink2);font-size:15px;max-width:75ch}
+.chart{margin:0;background:var(--bg);border-radius:12px;padding:14px 14px 8px;display:grid;gap:8px}
+.chart figcaption{display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;align-items:baseline}
+.chart figcaption b{font-size:17px;color:var(--ink)}
+.chart figcaption span{color:var(--ink2);font-size:14px}
+.barl{fill:var(--ink);font-size:13.5px;font-weight:700}
+.barv{fill:var(--ink);font-size:13.5px;font-weight:800}
+.c1{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.c2{fill:none;stroke:var(--ink2);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.band1{fill:var(--ink);opacity:.1}.band2{fill:var(--ink2);opacity:.16}
+.cmark{stroke:var(--bg);stroke-width:2}
+.cmark.m1{fill:var(--ink)}.cmark.m2{fill:var(--ink2)}
+.cur-l{stroke:var(--brand);stroke-width:1.5;stroke-dasharray:4 3}
+.cur-t{fill:var(--head);font-size:12px;font-weight:900}
+.busyt{fill:var(--ink2);font-size:13px;font-weight:700}
+.matrix td,.matrix th{text-align:center;white-space:normal}
+.matrix thead th{min-width:104px;vertical-align:bottom;line-height:1.3}
+.matrix th:first-child,.matrix td:first-child{text-align:left}
+.matrix tbody th,.matrix thead th:first-child{position:sticky;left:0;background:var(--bg);z-index:1;min-width:170px}
+.matrix td{font-weight:700}
+.matrix .k{display:block;font-size:12.5px;color:var(--ink2);font-weight:700}
+.matrix th.cur,.matrix td.cur{background:color-mix(in srgb,var(--brand) 12%,var(--bg))}
+details{background:var(--bg);border-radius:12px;padding:4px 14px}
+summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;width:100%;font-variant-numeric:tabular-nums;margin-bottom:10px}
+th,td{padding:6px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:800}
+.lessons .wrap,.evidence .wrap,.model .wrap,.next .wrap{display:grid;gap:18px}
+.three{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.three article{display:grid;gap:8px;align-content:start;border-top:3px solid var(--brand);padding-top:12px}
+.three article p{font-size:16.5px}
+.three article p.big{font-size:clamp(28px,3.2vw,40px);font-weight:900;color:var(--ink);line-height:1.08}
+.evidence{background:var(--paper)}
+.evidence .three article{border-top-color:var(--line)}
+.src{font-size:14px;color:var(--ink2)}
+.model ul{margin:0;padding-left:20px;display:grid;gap:6px;max-width:75ch}
+.model li{font-size:16px}
+.note{color:var(--ink2);font-size:15px;max-width:75ch}
+.next .three article{border-top-color:var(--blue)}
+.cta{display:inline-flex;align-items:center;min-height:44px;font-weight:800}
+.foot{border-top:1px solid var(--line);color:var(--ink2);font-size:14px}
+.foot .wrap{display:grid;gap:6px}
+.foot em{font-size:13px}
+.nojs{background:var(--paper);border-radius:12px;padding:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{.stage,.top{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#sim">Skip to the game</a>
+<header class="top"><div class="wrap"><a class="brand" href="https://blog.drinkbird.com/">DrinkBird</a><a href="https://blog.drinkbird.com/twenty-percent-rule/">Read the essay</a></div></header>
+<main>
+<section class="hero band"><div class="wrap">
+<p class="kick">A playable essay</p>
+<h1>Twenty percent off the top</h1>
+<p class="lede">Six engineers build features for three years. Every change leaves a little mess behind, and libraries age even when nobody touches them. Decide how much of the week goes to cleaning up, and watch the interest compound. Six short steps, about five minutes.</p>
+<p class="by">By <a href="https://blog.drinkbird.com/about/">Tasos Piotopoulos</a>. A companion to the essay <a href="https://blog.drinkbird.com/twenty-percent-rule/">The «20% Rule» of Thriving Technology Organizations</a>.</p>
+</div></section>
+
+<section id="sim" class="stage band" aria-label="The game"><div class="wrap grid">
+<div class="left">
+<div class="tiles" id="tiles">
+<div class="tile"><span>Features shipped</span><b id="t-ship">–</b><small id="d-ship">&nbsp;</small></div>
+<div class="tile"><span>Last 13 weeks</span><b id="t-pace">–</b><small id="d-pace">&nbsp;</small></div>
+<div class="tile"><span>Paying interest</span><b id="t-int">–</b><small id="d-int">&nbsp;</small></div>
+<div class="tile"><span>Incidents</span><b id="t-inc">–</b><small id="d-inc">&nbsp;</small></div>
+<div class="tile"><span>Debt</span><b id="t-debt">–</b><small id="d-debt">&nbsp;</small></div>
+</div>
+<div class="panel" id="board">
+<div class="phead"><b>The team’s week</b><span class="wk" id="wk">Week 0 of 156</span></div>
+<div class="cal" id="cal" role="img" aria-label="The team’s week"></div>
+<p class="split" id="split"></p>
+<p class="bkey" aria-hidden="true"><span><i class="k-b"></i>new features</span><span><i class="k-w"></i>working around old problems</span><span><i class="k-f"></i>firefighting</span><span><i class="k-c"></i>cleaning up</span></p>
+<div class="mapwrap">
+<div class="maphead"><b>The code</b><span id="mapsub">40 parts, from the busiest to the quietest</span></div>
+<ul class="map" id="map" aria-label="The code’s 40 parts, from the busiest to the quietest"></ul>
+<div class="maptip" hidden></div>
+<p class="bkey" aria-hidden="true"><span><span class="ramp"><i class="k-d0"></i><i class="k-d1"></i><i class="k-d2"></i><i class="k-d3"></i><i class="k-d4"></i></span>days of cleanup waiting: under 2, 2 to 10, 10 to 20, 20 to 40, over 40</span><span><i class="k-x"></i>incident this week</span><span><i class="k-cl"></i>cleaned up this week</span></p>
+</div>
+</div>
+<div class="panel" id="year">
+<div class="phead"><b>Three years</b><span id="yearsub">Features shipped, where the time went and the debt, every four weeks</span></div>
+<div class="plot"><svg id="yearsvg" tabindex="0" role="img" aria-label="Features, time and debt by four weeks"></svg><div class="tip" hidden></div></div>
+<p class="ckey" aria-hidden="true"><span><i class="k-b"></i>new features</span><span><i class="k-w"></i>working around</span><span><i class="k-f"></i>firefighting</span><span><i class="k-c"></i>cleaning up</span><span><i class="k-d"></i>debt</span><span id="ghostkey"><i class="k-gh"></i><span id="ghostname">Features only</span></span><span class="pt">Point at a month to see the team</span></p>
+<ol class="ticker" id="events" aria-label="What happened during the three years"></ol>
+</div>
+<div class="nav2"><button class="btn" id="next2" type="button">Next step</button></div>
+</div>
+
+<aside class="story" id="story">
+<p class="count" id="count"><span>Step 1 of 6</span><span id="phase">Week 0</span></p>
+<div class="prog" aria-hidden="true"><i id="prog"></i></div>
+<article class="step" data-step="0">
+<h2>Features only</h2>
+<p>Six engineers work through a backlog that never runs out. Every feature leaves a little mess in the parts of the code it touches, and every part gathers more as its libraries age and security advisories land.</p>
+<p>The product manager wants every hour on features, so nobody cleans up.</p>
+<p class="watch"><b>Watch the calendar:</b> orange is time spent working around old problems, and ! marks a fire.</p>
+<p class="result" hidden>The first quarter was the team’s best: 46 features. By the last quarter of year three, it shipped 11. In year three, working around old problems took 46% of the week and putting out fires another 24%. In all: 288 features and 202 incidents.</p>
+</article>
+<article class="step" data-step="1" hidden>
+<h2>Twenty percent off the top</h2>
+<p>Same team, same backlog. This time a fifth of every week goes to cleaning up: refactoring, upgrading libraries and automating, starting with whatever slows the team down most.</p>
+<p>That’s <a href="https://www.svpg.com/engineering-wants-to-rewrite/">Marty Cagan’s rule</a>: product management takes 20% of the capacity “right off the top” and gives it to engineering.</p>
+<p class="watch"><b>Watch the Fridays.</b></p>
+<p class="result" hidden>The first quarter brought 38 features, 8 fewer than features only. But the pace held: 147, 153 and 148 a year. By week 44 the team had shipped more in total, and after three years it had 448 features, 160 more, with 11 incidents instead of 202.</p>
+</article>
+<article class="step" data-step="2" hidden>
+<h2>Ten percent will do</h2>
+<p>Half a day a week sounds like a fair compromise. Product gets more features, and engineering still gets some time to clean up.</p>
+<p>The team cleans up the busiest parts first. The rest waits.</p>
+<p class="watch"><b>Watch the map:</b> the busiest parts stay cleaner, and the rest darkens.</p>
+<p class="result" hidden>For a year it looked like the better deal: 155 features against 147 at 20%. Then the slide began, and year three brought 111 against 148. In all: 407 features, 41 fewer, and 96 incidents instead of 11.</p>
+</article>
+<article class="step" data-step="3" hidden>
+<h2>Skip it for the launch</h2>
+<p>Back to a day a week. But every spring there’s a big launch, and for the quarter before it, the cleanup is postponed. Just this once.</p>
+<p class="watch"><b>Watch the debt</b> after each launch.</p>
+<p class="result" hidden>The three skipped quarters shipped 17 more features than keeping the Fridays. The debt they left behind never went away, because 20% keeps up with new debt and little more. After three years: 422 features, 26 fewer, 54 incidents instead of 11, and 453 days of cleanup waiting instead of 14.</p>
+</article>
+<article class="step" data-step="4" hidden>
+<h2>Inherit a mess</h2>
+<p>A new team takes over a product after five years of shortcuts: 400 days of cleanup waiting, much of it in the busiest parts. At 20%, it never gets ahead: the features stay flat and the debt keeps growing. That’s the dashed line.</p>
+<p>So for the first year it spends 40% of the week cleaning up, then goes back to 20%. Cagan again: “If you’re in really bad shape today, you might need to make this 30% or even more of the resources.”</p>
+<p class="watch"><b>Watch the top of the map,</b> where the code changes most.</p>
+<p class="result" hidden>The first three quarters were worse: 71 features against 88 at 20%. From the fourth quarter on, every quarter was better, and year three brought 151 against 105. In all: 394 features, 64 more, and 28 incidents instead of 130.</p>
+</article>
+<article class="step" data-step="5" hidden>
+<h2>Your turn</h2>
+<p>Choose how much of the week goes to cleanup, the code the team starts with, where the time for fires comes from, and whether cleanup stops for launches.</p>
+<p>Then run another three years with the same settings, and see how much is luck.</p>
+<p class="watch"><b>Each change</b> reruns the three years.</p>
+<p class="result" id="mine" hidden></p>
+</article>
+<div class="nav">
+<button class="btn primary" id="play" type="button">Play</button>
+<button class="btn" id="skip" type="button">Skip ahead</button>
+<button class="btn" id="next" type="button">Next step</button>
+</div>
+<div class="speed"><span id="speedlbl">Speed</span><div class="seg" role="radiogroup" aria-labelledby="speedlbl" id="speed"><button type="button" role="radio" data-v="1">1×</button><button type="button" role="radio" data-v="2">2×</button><button type="button" role="radio" data-v="4">4×</button></div></div>
+<ol class="dots" id="dots" aria-label="Steps"></ol>
+<p class="sr" id="said" aria-live="polite"></p>
+</aside>
+</div>
+
+<div class="wrap settings locked" id="settings">
+<div class="sethead"><h2>Run your own three years</h2><p id="setnote">Steps 1 to 5 use fixed settings. In step 6 these are yours. <button class="linkbtn" id="tofree" type="button">Skip to your turn</button></p></div>
+<div class="sets" id="sets"></div>
+<p id="resetrow" hidden><button class="linkbtn" id="reset" type="button">Start again from 20% on a healthy codebase</button></p>
+</div>
+</section>
+
+<section class="charts band" id="charts" aria-label="Same team, different habits"><div class="wrap">
+<h2>Same team, different habits</h2>
+<p class="phases">Every column is the same six people for three years. Only how much of the week goes to cleanup, and the code they start with, changes.</p>
+<figure class="chart" id="ch-matrix"><figcaption><b>Six ways to run three years, and yours</b><span>The highlighted column is the run above</span></figcaption>
+<div class="scroll"><table class="matrix" id="matrix"></table></div></figure>
+<figure class="chart" id="ch-curve"><figcaption><b>How much of the week to spend cleaning up</b><span id="curvecap">Each point averages ten runs. The band runs from the best run to the worst.</span></figcaption>
+<p class="ckey" aria-hidden="true"><span><i class="k-l1"></i>healthy codebase</span><span><i class="k-l2"></i>five years of shortcuts</span><span><i class="k-band"></i>best to worst run</span></p>
+<div class="plot"><svg tabindex="0" role="img" aria-label="Features and incidents by share of the week spent on cleanup"></svg><div class="tip" hidden></div></div></figure>
+<figure class="chart" id="ch-time"><figcaption><b>Where the team’s three years went</b><span>Share of six people’s working time</span></figcaption>
+<p class="ckey" aria-hidden="true"><span><i class="k-b"></i>new features</span><span><i class="k-w"></i>working around old problems</span><span><i class="k-f"></i>firefighting</span><span><i class="k-c"></i>cleaning up</span></p>
+<div class="plot"><svg tabindex="0" role="img" aria-label="Where the team’s three years went"></svg><div class="tip" hidden></div></div></figure>
+<details id="tablewrap"><summary>Show the numbers, every quarter</summary><div class="scroll"><table id="table"><thead><tr><th>Quarter</th><th>Features</th><th>So far</th><th>Working around</th><th>Firefighting</th><th>Cleaning up</th><th>Incidents</th><th>Debt, days</th></tr></thead><tbody></tbody></table></div></details>
+</div></section>
+
+<section class="lessons band"><div class="wrap">
+<h2>Three things to take back to work</h2>
+<div class="three">
+<article><h3>Don’t trust the first year</h3><p class="big">8 more features in the first quarter, 160 fewer in three years</p><p>Features only stayed ahead in total until week 44. Meanwhile the debt grew a little with every feature and faster with every workaround, until most of the week went to paying the interest.</p></article>
+<article><h3>Treat 20% as the floor</h3><p class="big">41 fewer at 10%, 26 fewer skipping launches</p><p>Half the cleanup looked fine for a year, then fell behind. Postponing it for launches bought 17 features and cost 43 in the quarters after, because 20% only keeps up with new debt.</p></article>
+<article><h3>Dig out first, and guard the time</h3><p class="big">64 more features after a year at 40%</p><p>From a mess, 20% kept the team stuck, and the year at 40% had paid for itself by week 78. When incidents ate the cleanup time first, the same team shipped 38 fewer features and had 207 incidents instead of 130.</p></article>
+</div>
+</div></section>
+
+<section class="evidence band"><div class="wrap">
+<h2>It’s a game. The research behind it isn’t</h2>
+<div class="three">
+<article><p class="big">Interest</p><p>Ward Cunningham coined the debt metaphor in 1992, writing about a portfolio management system: shipping first-time code is like going into debt, and a little debt speeds things up if it’s paid back promptly. “Every minute spent on not-quite-right code counts as interest on that debt.”</p><p class="src">Ward Cunningham, <a href="https://c2.com/doc/oopsla92.html">The WyCash Portfolio Management System</a>, OOPSLA ’92 experience report.</p></article>
+<article><p class="big">23% of their time</p><p>Terese Besker, Antonio Martini and Jan Bosch asked 43 developers to log their time twice a week for seven weeks. On average, they reported losing 23% of their development time to technical debt, and said existing debt often forced them to add new debt.</p><p class="src">Besker, Martini and Bosch, <a href="https://doi.org/10.1145/3194164.3194178">Technical Debt Cripples Software Developer Productivity</a>, International Conference on Technical Debt, 2018.</p></article>
+<article><p class="big">Better before worse</p><p>Nelson Repenning and John Sterman studied why so many process improvement efforts fail. Under pressure, people cut the time for improvement and work harder. Output rises at first, then falls as capability erodes. They called it the capability trap: “The benefit of working harder is, however, short-lived.”</p><p class="src">Repenning and Sterman, <a href="https://web.mit.edu/nelsonr/www/CMR_Getting_Quality_v1.0.html">Nobody Ever Gets Credit for Fixing Problems that Never Happened</a>, California Management Review, 2001.</p></article>
+</div>
+</div></section>
+
+<section class="model band"><div class="wrap">
+<h2>How the game works</h2>
+<ul>
+<li>Six engineers build features from a backlog that never runs out, for 156 weeks. A feature takes 8 person-days on clean code, though sizes vary, and touches two or three of the code’s 40 parts. Some parts change far more often than others: the ten busiest get about 60% of the changes.</li>
+<li>Debt is counted in days of cleanup. Every feature leaves 0.6 days of it in each part it touches, and every part gathers about 1.5 days a year as libraries age and security advisories land, even when nobody touches it.</li>
+<li>Every 4 days of debt in a part makes work there take 10% longer, up to four times as long. That extra time is the interest, and half of it turns into new debt, because a workaround is one more thing to clean up later.</li>
+<li>Every 10 days of debt in a part adds a 1.5% chance of an incident each week, and even clean code has about one incident a year. Putting one out takes 3 person-days, and the quick fix leaves 2 days of debt behind. Incidents come first: unless you choose otherwise, the time comes out of feature work, so the cleanup time stays protected.</li>
+<li>Cleanup goes where it hurts most: debt in the parts that change most often. A day of cleanup removes a day of debt. When no part has half a day or more left, the rest of the cleanup time goes to features.</li>
+<li>Five years of shortcuts means starting with 400 days of debt, half of it spread evenly and half where the code changes most. Launch quarters run from week 14 to week 26 of each year.</li>
+<li>The story follows one typical run, the first of the ten behind the curves. We also ran 30 runs at each step’s settings. Twenty percent pulled ahead of features only in all 30, by week 54 at the latest. Skipping cleanup for launches cost more than it bought in 30 of the 30, a year at 40% beat staying at 20% from a mess in 30, and taking the time for fires from cleanup made things worse in 30.</li>
+</ul>
+<p class="note">These are rules of thumb picked to make the essay’s argument visible, not measurements. How fast debt builds is set so that a healthy team needs about a fifth of its week to keep up, which is the size of Cagan’s rule. Real codebases are messier: some debt never hurts, some hurts all at once, and cleanup is rarely as tidy as a day for a day. What holds up is the shape: interest compounds quietly, and the teams that need cleanup time most have the least of it.</p>
+</div></section>
+
+<section class="next band"><div class="wrap">
+<h2>Keep going</h2>
+<div class="three">
+<article><h3>Read the essays</h3><p>The essay behind this game, why AI speed without judgment compounds the debt, and ten signs that a tech culture is broken.</p><a class="cta" href="https://blog.drinkbird.com/twenty-percent-rule/">The «20% Rule» of Thriving Technology Organizations</a><a class="cta" href="https://blog.drinkbird.com/ai-speed/">Why AI speed won’t save your system</a><a class="cta" href="https://blog.drinkbird.com/devops/">10 indicators that your tech culture is broken</a></article>
+<article><h3>Play another one</h3><p>Book every hour of a team’s week, pile AI-generated work in front of two reviewers, or cut the juniors and watch the senior bench.</p><a class="cta" href="https://blog.drinkbird.com/play/busy-trap/">No time to ask why</a><a class="cta" href="https://blog.drinkbird.com/play/bottleneck/">The bottleneck AI just moved</a><a class="cta" href="https://blog.drinkbird.com/play/senior-pipeline/">Senior engineers aren’t a renewable resource</a></article>
+<article><h3>Get the next essay by email</h3><p>One email a month, on the second Wednesday: a new essay on engineering and leadership, plus any new free course or book.</p><a class="cta" href="https://blog.drinkbird.com/#mc_embed_signup">Become a DrinkBird Insider</a></article>
+</div>
+</div></section>
+</main>
+<footer class="foot band"><div class="wrap">
+<p>A playable essay by <a href="https://blog.drinkbird.com/about/">Tasos Piotopoulos</a> for <a href="https://blog.drinkbird.com/">DrinkBird</a>. No tracking and no cookies: the game runs in your browser.</p>
+<p><em>Built with Claude from the essay and a specification by the author, who directed, reviewed and tested it.</em></p>
+</div></footer>
+<noscript><div class="band"><p class="nojs">The game needs JavaScript. The steps above describe each run, and the sections below explain the rules.</p></div></noscript>
+<script>
+{
+/* Twenty percent off the top: a playable essay on technical debt.
+   The model: six engineers build features for three years on a codebase of 40 parts.
+   Every feature leaves a little mess in the parts it touches, and every part gathers more as its libraries age.
+   Debt makes work in a part slower and the part more fragile, and time spent working around it leaves more behind.
+   The team can spend a share of each week cleaning up, starting where it hurts most.
+   Randomness is seeded, so the same settings always give the same three years. */
+(function (root) {
+  'use strict';
+
+  var K = {
+    weeks: 156,         // three years
+    people: 6,
+    days: 5,            // 30 person-days a week
+    parts: 40,          // the codebase: 40 parts, some changed far more often than others
+    hot: 0.8,           // how unevenly changes spread: the ten busiest parts get about 60% of them
+    effort: 8,          // person-days for an average feature on clean code
+    cv: 0.5,            // how much feature sizes vary (standard deviation over the mean)
+    mess: 0.6,          // days of cleanup each feature leaves in each part it touches
+    workaround: 0.5,    // half of the time spent working around debt turns into new debt
+    age: 0.03,          // days of cleanup each part gathers a week as libraries age and advisories land
+    slow: 40,           // 40 days of debt in a part doubles the work there: every 4 days adds 10%
+    maxSlow: 3,         // up to four times slower
+    fireBase: 0.0005,   // chance of an incident a week in any part, however clean
+    fire: 0.06,         // plus 6% a week for every 40 days of debt in the part: 1.5% for every 10 days
+    maxFire: 0.3,
+    fireCost: 3,        // person-days to put out an incident
+    patch: 2,           // the quick fix leaves two days of debt behind
+    worth: 0.5,         // a part with less than half a day of debt isn't worth cleaning: that time goes to features
+    chunk: 0.5,         // cleanup happens in half days
+    healthy: 1,         // a healthy start: a day of debt in every part
+    messy: 400,         // five years of shortcuts: 400 days of debt, more of it in the busy parts
+    launch: [13, 26]    // the weeks of each year before the launch, when cleanup is skipped if you choose
+  };
+  var DEF = { share: 0.2, first: null, start: 'healthy', fires: 'features', launch: false, seed: 18 };
+
+  function rng(seed) { // mulberry32
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function r3(x) { return Math.round(x * 1000) / 1000; }
+
+  // how often each part is changed, busiest first
+  var WEIGHT = [];
+  function weights() {
+    var w = [], sum = 0;
+    for (var k = 1; k <= K.parts; k++) { w.push(1 / Math.pow(k, K.hot)); sum += w[k - 1]; }
+    WEIGHT = w.map(function (x) { return x / sum; });
+    return WEIGHT;
+  }
+  weights();
+  function drag(c) { return Math.min(K.maxSlow, c / K.slow); }
+  function fireChance(c) { return Math.min(K.maxFire, K.fireBase + K.fire * c / K.slow); }
+  function shareAt(s, w) {
+    var y = w % 52;
+    if (s.launch && y >= K.launch[0] && y < K.launch[1]) return 0;
+    if (s.first != null && w < 52) return s.first;
+    return s.share;
+  }
+  function startDebt(s) {
+    return WEIGHT.map(function (w) {
+      if (s.start !== 'messy') return K.healthy;
+      return K.messy * (0.5 * w + 0.5 / K.parts);
+    });
+  }
+
+  function run(settings) {
+    var s = Object.assign({}, DEF, settings || {});
+    weights();
+    var R = rng(s.seed * 7919 + 17), R2 = rng(s.seed * 104729 + 3);
+    var C = K.people * K.days;
+    var sig2 = Math.log(1 + K.cv * K.cv), mu = Math.log(K.effort) - sig2 / 2, sig = Math.sqrt(sig2);
+    function size() {
+      var u1 = Math.max(1e-12, R()), u2 = R();
+      return Math.exp(mu + sig * Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2));
+    }
+    function pick(not) {
+      for (;;) {
+        var u = R(), acc = 0;
+        for (var m = 0; m < K.parts; m++) { acc += WEIGHT[m]; if (u < acc) break; }
+        if (m >= K.parts) m = K.parts - 1;
+        if (not.indexOf(m) < 0) return m;
+      }
+    }
+    function feature() {
+      var n = R() < 0.5 ? 2 : 3, parts = [];
+      while (parts.length < n) parts.push(pick(parts));
+      return { id: nextId++, size: size(), left: 0, parts: parts, interest: 0, start: w };
+    }
+    var c = startDebt(s), debt0 = c.reduce(function (a, b) { return a + b; }, 0);
+    var inc = c.map(function () { return 0; }), changed = c.map(function () { return 0; });
+    var nextId = 0, cur = null, w = 0;
+    var weeks = [], cum = { shipped: 0, build: 0, interest: 0, fire: 0, clean: 0, incidents: 0 };
+    for (w = 0; w < K.weeks; w++) {
+      // libraries age and advisories land, everywhere
+      for (var m = 0; m < K.parts; m++) c[m] += K.age;
+      // incidents, in the fragile parts
+      var fires = [], fireTime = 0;
+      for (m = 0; m < K.parts; m++) {
+        if (R2() < fireChance(c[m])) { fires.push(m); inc[m]++; c[m] += K.patch; }
+      }
+      fireTime = Math.min(C, fires.length * K.fireCost);
+      // the week's budget
+      var plan = shareAt(s, w) * C, clean, feat;
+      // fires come out of feature time, or out of the cleanup time first
+      if (s.fires === 'cleanup') clean = Math.max(0, plan - fireTime);
+      else clean = Math.min(plan, C - fireTime);
+      feat = C - fireTime - clean;
+      // cleanup, where it hurts most: debt in the parts that change most often
+      var spent = 0, cleaned = [];
+      while (clean - spent > 1e-9) {
+        var best = -1, bestPain = 0;
+        for (m = 0; m < K.parts; m++) {
+          if (c[m] < K.worth) continue;
+          var pain = WEIGHT[m] * c[m];
+          if (pain > bestPain) { bestPain = pain; best = m; }
+        }
+        if (best < 0) break;
+        var amt = Math.min(K.chunk, clean - spent, c[best]);
+        c[best] -= amt; spent += amt;
+        if (cleaned.indexOf(best) < 0) cleaned.push(best);
+      }
+      feat += clean - spent; clean = spent;
+      // features: the extra time debt adds is the interest
+      var t = feat, interest = 0, build = 0, shipped = 0, touched = [];
+      while (t > 1e-9) {
+        if (!cur) { cur = feature(); cur.left = cur.size; }
+        var d = cur.parts.reduce(function (a, p) { return a + drag(c[p]); }, 0) / cur.parts.length;
+        var need = cur.left * (1 + d), use = Math.min(t, need);
+        cur.left -= use / (1 + d);
+        interest += use * d / (1 + d); build += use / (1 + d); cur.interest += use * d / (1 + d);
+        t -= use;
+        cur.parts.forEach(function (p) { if (touched.indexOf(p) < 0) touched.push(p); });
+        if (cur.left <= 1e-9) {
+          shipped++;
+          var each = K.mess + K.workaround * cur.interest / cur.parts.length;
+          cur.parts.forEach(function (p) { c[p] += each; changed[p]++; });
+          cur = null;
+        }
+      }
+      var debt = c.reduce(function (a, b) { return a + b; }, 0);
+      cum.shipped += shipped; cum.build += build; cum.interest += interest; cum.fire += fireTime; cum.clean += clean; cum.incidents += fires.length;
+      weeks.push({
+        w: w + 1, shipped: shipped, build: r3(build), interest: r3(interest), fire: r3(fireTime), clean: r3(clean), plan: r3(plan),
+        incidents: fires.length, fires: fires, cleaned: cleaned, touched: touched, debt: r3(debt), c: c.map(function (x) { return Math.round(x * 10) / 10; }),
+        cum: { shipped: cum.shipped, incidents: cum.incidents, build: r3(cum.build), interest: r3(cum.interest), fire: r3(cum.fire), clean: r3(cum.clean) }
+      });
+    }
+    var q = [];
+    for (var i = 0; i < K.weeks / 13; i++) q.push(weeks.slice(i * 13, i * 13 + 13).reduce(function (a, x) { return a + x.shipped; }, 0));
+    var y = [0, 1, 2].map(function (k) { return q[k * 4] + q[k * 4 + 1] + q[k * 4 + 2] + q[k * 4 + 3]; });
+    var all = C * K.weeks;
+    return {
+      set: s, weeks: weeks, start: { debt: r3(debt0), c: startDebt(s) }, quarters: q, years: y,
+      shipped: cum.shipped, incidents: cum.incidents, debtEnd: weeks[weeks.length - 1].debt, inc: inc, changed: changed,
+      time: { build: r3(cum.build / all), interest: r3(cum.interest / all), fire: r3(cum.fire / all), clean: r3(cum.clean / all) }
+    };
+  }
+
+  var SHARES = [0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4];
+  var YEARS = [18, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+  function curvePoint(settings, share) {
+    var acc = { shipped: [], incidents: [], debtEnd: [] };
+    YEARS.forEach(function (seed) {
+      var r = run(Object.assign({}, settings, { share: share, seed: seed }));
+      acc.shipped.push(r.shipped); acc.incidents.push(r.incidents); acc.debtEnd.push(r.debtEnd);
+    });
+    var o = { share: share };
+    Object.keys(acc).forEach(function (key) {
+      var a = acc[key].slice().sort(function (p, q) { return p - q; });
+      o[key] = r3(a.reduce(function (p, q) { return p + q; }, 0) / a.length);
+      o[key + 'Lo'] = a[0]; o[key + 'Hi'] = a[a.length - 1];
+    });
+    return o;
+  }
+  function curve(settings) { return SHARES.map(function (x) { return curvePoint(settings, x); }); }
+
+  var api = { K: K, DEF: DEF, WEIGHT: WEIGHT, run: run, curve: curve, curvePoint: curvePoint, drag: drag, fireChance: fireChance, SHARES: SHARES, YEARS: YEARS };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.XSIM = api;
+})(this);
+
+}
+</script>
+<script>
+{
+const X = window.XSIM;
+const $ = (s, el) => (el || document).querySelector(s);
+const $$ = (s, el) => [...(el || document).querySelectorAll(s)];
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const r0 = v => Math.round(v);
+const pc = v => Math.round(v * 100);
+const fmt = v => Math.round(v).toLocaleString('en-US');
+const WEEKS = X.K.weeks, PER = 4, NP = WEEKS / PER, YEARS = X.YEARS, CAP = X.K.people * X.K.days;
+const PEOPLE = ['Nora', 'Sam', 'Priya', 'Jonas', 'Mei', 'Kofi'];
+const PARTS = ['tasks', 'boards', 'search', 'alerts', 'comments', 'API', 'login', 'billing', 'mobile', 'roles', 'reports', 'imports', 'calendar', 'files', 'dashboards', 'rules',
+  'emails', 'webhooks', 'exports', 'admin', 'settings', 'templates', 'time logs', 'onboarding', 'audit log', 'SSO', 'invoices', 'i18n', 'themes', 'flags', 'connectors', 'CSV import',
+  'PDF export', 'status', 'cron jobs', 'GDPR tools', 'sitemap', 'old sync', 'old admin', 'legacy API'];
+const feats = n => n === 1 ? '1 feature' : fmt(n) + ' features';
+const incs = n => n === 1 ? '1 incident' : fmt(n) + ' incidents';
+const dys = n => { const v = r0(n); return v === 1 ? '1 day' : fmt(v) + ' days'; };
+const DAYN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+
+const NAMES = ['Features only', 'Twenty percent off the top', 'Ten percent will do', 'Skip it for the launch', 'Inherit a mess', 'Your turn'];
+const S = {
+  zero: { share: 0 },
+  twenty: { share: 0.2 },
+  ten: { share: 0.1 },
+  launch: { share: 0.2, launch: true },
+  mess: { share: 0.2, start: 'messy' },
+  dig: { share: 0.2, first: 0.4, start: 'messy' }
+};
+// each step: its settings, and the run drawn as a dashed line behind it [settings, legend name, short label]
+const STEPS = [
+  { set: S.zero, ghost: null },
+  { set: S.twenty, ghost: ['zero', 'Features only', 'Features only'] },
+  { set: S.ten, ghost: ['twenty', 'Twenty percent', 'At 20%'] },
+  { set: S.launch, ghost: ['twenty', 'Keeping the Fridays', 'Fridays kept'] },
+  { set: S.dig, ghost: ['mess', '20% from a mess', 'At 20%'] },
+  { set: null, ghost: ['mine', 'Twenty percent, same start', 'At 20%'] }
+];
+const LAST = STEPS.length - 1;
+const COLS = [
+  ['Features only', 'no cleanup', S.zero],
+  ['Twenty percent', 'a day a week', S.twenty],
+  ['Ten percent', 'half a day a week', S.ten],
+  ['Skip for launches', '20%, except before launches', S.launch],
+  ['Mess at 20%', 'five years of shortcuts', S.mess],
+  ['Dig out', '40% for a year, then 20%', S.dig]
+];
+
+function full(s) { return Object.assign({}, X.DEF, s); }
+function norm(s) { const o = full(s); return JSON.stringify([o.share, o.first, o.start, o.fires, !!o.launch, o.seed]); }
+const cache = new Map();
+function runOf(s) {
+  const k = norm(s);
+  if (!cache.has(k)) { if (cache.size > 60) cache.clear(); cache.set(k, X.run(full(s))); }
+  return cache.get(k);
+}
+const wk = (run, w) => w <= 0 ? null : run.weeks[Math.min(w, WEEKS) - 1];
+const sumW = (run, a, b, k) => { let t = 0; for (let w = Math.max(0, a); w < Math.min(b, WEEKS); w++) t += run.weeks[w][k]; return t; };
+const interestShare = (run, a, b) => { const n = Math.min(b, WEEKS) - Math.max(0, a); return n > 0 ? (sumW(run, a, b, 'interest') + sumW(run, a, b, 'fire')) / (n * CAP) : 0; };
+const debtAt = (run, w) => w <= 0 ? run.start.debt : wk(run, w).debt;
+const partsAt = (run, w) => w <= 0 ? run.start.c : wk(run, w).c;
+const shareTxt = s => s.first != null && s.first !== s.share ? pc(s.first) + '%, then ' + pc(s.share) + '%' : pc(s.share) + '%';
+
+// what happened, in words
+function evList(run) {
+  const out = [], W = run.weeks, add = (w, k, t) => out.push({ w, k, t });
+  const s = run.set;
+  const fi = W.findIndex(x => x.incidents > 0);
+  if (fi >= 0) add(fi + 1, 'fire', 'the first incident');
+  const trail = i => interestShare(run, i - 3, i + 1), buildT = i => sumW(run, i - 3, i + 1, 'build') / (Math.min(4, i + 1) * CAP);
+  let q = -1, h = -1, o = -1;
+  for (let i = 3; i < WEEKS; i++) {
+    const t = trail(i);
+    if (q < 0 && t > 0.25) { q = i; add(i + 1, 'int', 'workarounds and fires pass a quarter of the week'); }
+    if (h < 0 && t > 0.5) { h = i; add(i + 1, 'int', 'workarounds and fires take half the week'); }
+    if (o < 0 && t > buildT(i)) { o = i; add(i + 1, 'int', 'more time on interest than on features'); }
+  }
+  [500, 1000].forEach(n => { const i = W.findIndex(x => x.debt > n); if (i >= 0 && run.start.debt <= n) add(i + 1, 'debt', 'debt passes ' + fmt(n) + ' days'); });
+  if (s.launch) [0, 1, 2].forEach(y => { add(y * 52 + X.K.launch[0] + 1, 'launch', 'cleanup postponed for the launch'); add(y * 52 + X.K.launch[1] + 1, 'back', 'the launch ships, cleanup is back'); });
+  if (s.first != null && s.first !== s.share) add(53, 'back', 'cleanup back to ' + pc(s.share) + '%');
+  if (s.start === 'messy') {
+    const i = W.findIndex(x => x.c.slice(0, 10).every(c => c < 2));
+    if (i >= 0) add(i + 1, 'good', 'the ten busiest parts are clean');
+  }
+  if (s.fires === 'cleanup') { const i = W.findIndex(x => x.plan > 0 && x.clean < x.plan - 1e-9 && x.fire > 0); if (i >= 0) add(i + 1, 'fire', 'fires eat the cleanup time'); }
+  return out.sort((a, b) => a.w - b.w);
+}
+
+// ---------- playback: three years become a list of beats, one a week ----------
+const BEAT = { week: 70, event: 800 };
+function beatsOf() {
+  const b = [];
+  for (let w = 1; w <= WEEKS; w++) b.push({ k: 'week', w, dur: BEAT.week + (EV.some(e => e.w === w) ? BEAT.event : 0) });
+  b.push({ k: 'end', w: WEEKS, dur: 0 });
+  return b;
+}
+
+let cur = 0, asm = full({}), R = null, G = null, EV = [], B = [], bi = -1, acc = 0;
+let playing = false, finished = false, speed = 1;
+const doneSteps = new Set();
+const seedNow = () => cur === LAST ? asm.seed : X.DEF.seed;
+const setNow = () => cur === LAST ? full(asm) : full(STEPS[cur].set);
+const ghostOf = () => STEPS[cur].ghost;
+const ghostSet = () => { const g = ghostOf(); if (!g) return null; return g[0] === 'mine' ? { share: 0.2, start: asm.start } : S[g[0]]; };
+const ghostName = () => { const g = ghostOf(); if (!g) return ''; return g[0] === 'mine' ? (asm.start === 'messy' ? '20% from the same mess' : 'Twenty percent') : g[1]; };
+const yearNo = () => YEARS.indexOf(seedNow()) + 1;
+function load() {
+  R = runOf(setNow());
+  const gs = ghostSet();
+  G = gs ? runOf(Object.assign({}, gs, { seed: seedNow() })) : null;
+  if (G && norm(G.set) === norm(R.set)) G = null;
+  EV = evList(R);
+  B = beatsOf();
+}
+function goto(i, auto) {
+  cur = i; finished = false; playing = false; acc = 0; bi = -1;
+  load();
+  hoverP = null; hoverPart = null; lastBoard = ''; lastEv = '';
+  renderStory(); renderSettings(); resetView();
+  if (i === LAST) { if (norm(asm) !== norm(X.DEF)) toEnd(); else renderButtons(); return; }
+  if (auto) play(); else renderButtons();
+}
+function resetView() { $$('.result').forEach(r => { r.hidden = true; }); render(); }
+function play() {
+  if (finished) { finished = false; bi = -1; acc = 0; resetView(); }
+  if (RM.matches) { toEnd(); return; }
+  playing = true;
+  if (bi < 0) { bi = 0; acc = 0; onBeat(); render(); }
+  renderButtons(); kick();
+}
+function pause() { playing = false; renderButtons(); render(); }
+function toEnd() {
+  bi = B.length - 1; acc = 0; playing = false; finished = true;
+  render(); stepDone();
+}
+function stepDone() {
+  playing = false; finished = true; doneSteps.add(cur);
+  if (cur === LAST) renderMine();
+  const r = $('.step[data-step="' + cur + '"] .result');
+  if (r) { r.hidden = false; if (cur !== LAST) say(r.textContent); }
+  renderButtons(); renderDots();
+}
+const narrow = () => innerWidth < 980;
+function inView(el, frac) { const r = el.getBoundingClientRect(); const vis = Math.min(innerHeight, r.bottom) - Math.max(0, r.top); return vis >= Math.min(r.height, innerHeight) * (frac || 0.5); }
+function next() {
+  goto(cur >= LAST ? 0 : cur + 1, !RM.matches);
+  if (RM.matches && cur < LAST) toEnd();
+}
+function say(t) { $('#said').textContent = t; }
+
+let lastT = 0, running = false;
+function kick() { if (!running) { running = true; lastT = 0; requestAnimationFrame(frame); } }
+function frame(ts) {
+  const dt = lastT ? Math.min(0.1, (ts - lastT) / 1000) : 0.016; lastT = ts;
+  if (playing) {
+    acc += dt * 1000 * speed;
+    let moved = false;
+    while (bi < B.length - 1 && acc >= B[bi].dur) { acc -= B[bi].dur; bi++; moved = true; onBeat(); }
+    if (B[bi].k === 'end') { acc = 0; playing = false; finished = true; render(); stepDone(); }
+    else if (moved) render();
+  }
+  if (playing) requestAnimationFrame(frame); else running = false;
+}
+function onBeat() {
+  const b = B[bi];
+  if (!b || b.k !== 'week') return;
+  const ev = EV.filter(e => e.w === b.w);
+  if (ev.length) say(ev.map(e => 'Week ' + e.w + ': ' + e.t + '.').join(' '));
+}
+
+// ---------- the story panel ----------
+function renderStory() {
+  $$('.step').forEach(a => { a.hidden = +a.dataset.step !== cur; });
+  $('#count span').textContent = 'Step ' + (cur + 1) + ' of ' + STEPS.length;
+  renderDots(); renderButtons();
+}
+function renderDots() {
+  const a = document.activeElement, had = a && $('#dots').contains(a) ? a.dataset.i : null;
+  $('#dots').innerHTML = NAMES.map((n, i) => '<li><button type="button" data-i="' + i + '" aria-label="Step ' + (i + 1) + ': ' + esc(n) + '"' +
+    (i === cur ? ' aria-current="step"' : '') + (doneSteps.has(i) && i !== cur ? ' class="done"' : '') + '>' + (i + 1) + '</button></li>').join('');
+  if (had != null) $('#dots button[data-i="' + had + '"]').focus({ preventScroll: true });
+}
+function renderButtons() {
+  const pb = $('#play');
+  pb.textContent = playing ? 'Pause' : finished ? 'Replay' : RM.matches ? 'Run three years' : bi >= 0 ? 'Resume' : 'Play';
+  $('#skip').disabled = finished;
+  const nb = $('#next'), glow = finished && cur < LAST;
+  nb.textContent = cur === LAST ? 'Back to step 1' : 'Next step';
+  nb.classList.toggle('glow', glow); nb.classList.toggle('primary', glow); pb.classList.toggle('primary', !glow);
+  $('#next2').textContent = cur === LAST ? 'Back to step 1' : 'Next step';
+  $$('#speed button').forEach(b => b.setAttribute('aria-checked', String(+b.dataset.v === speed)));
+  $('#resetrow').hidden = cur !== LAST || norm(asm) === norm(X.DEF);
+}
+$('#play').addEventListener('click', () => { playing ? pause() : play(); });
+$('#skip').addEventListener('click', () => { toEnd(); const a = document.activeElement; if (a === document.body || a === $('#skip')) $('#next').focus({ preventScroll: true }); });
+$('#next').addEventListener('click', next);
+$('#next2').addEventListener('click', () => { next(); $('#story').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' }); });
+$('#speed').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; speed = +b.dataset.v; renderButtons(); });
+$('#dots').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (!b) return; const i = +b.dataset.i; goto(i, !RM.matches); if (RM.matches && i < LAST) toEnd(); });
+$('#tofree').addEventListener('click', () => { goto(LAST, false); $('#story').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' }); });
+$('#reset').addEventListener('click', () => { asm = full({}); goto(LAST, false); $('#story').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' }); $('#play').focus({ preventScroll: true }); say('Back to 20% on a healthy codebase.'); });
+
+// ---------- your three years ----------
+const SETS = [
+  { k: 'share', name: 'Time for cleanup', wide: true, opts: [[0, '0%'], [0.1, '10%'], [0.2, '20%'], [0.3, '30%'], [0.4, '40%'], ['dig', '40%, then 20%']],
+    hint: 'Taken off the top of every week. When nothing is left worth cleaning, the time goes back to features.' },
+  { k: 'start', name: 'Start from', opts: [['healthy', 'A healthy codebase'], ['messy', 'Five years of shortcuts']],
+    hint: 'Five years of shortcuts: 400 days of cleanup waiting, more of it in the busiest parts.' },
+  { k: 'fires', name: 'Time for fires comes from', opts: [['features', 'Feature work'], ['cleanup', 'Cleanup time']],
+    hint: 'Incidents always come first. This decides which work waits.' },
+  { k: 'launch', name: 'Before each spring launch', opts: [[false, 'Keep cleaning up'], [true, 'Skip cleanup']],
+    hint: 'Skipping postpones cleanup for weeks 14 to 26 of every year.' }
+];
+const enc = v => typeof v === 'boolean' ? (v ? 'yes' : 'no') : String(v);
+const valOf = (s, k) => k === 'share' ? (s.first === 0.4 && s.share === 0.2 ? 'dig' : s.share) : s[k];
+function renderSettings() {
+  const lock = cur < LAST, s = setNow();
+  $('#settings').classList.toggle('locked', lock);
+  $('#setnote').hidden = !lock;
+  $('#sets').innerHTML = SETS.map(x => '<div class="set' + (x.wide ? ' wide' : '') + '"><div class="nm2" id="sn-' + x.k + '">' + esc(x.name) + '</div><div class="seg" role="radiogroup" aria-labelledby="sn-' + x.k + '">' + x.opts.map(([v, l]) =>
+    '<button type="button" role="radio" data-k="' + x.k + '" data-v="' + enc(v) + '" aria-checked="' + (enc(valOf(s, x.k)) === enc(v)) + '"' + (lock ? ' disabled' : '') + '>' + esc(l) + '</button>').join('') + '</div><p>' + esc(x.hint) + '</p></div>').join('') +
+    '<div class="set"><div class="nm2">Luck</div><button class="btn" type="button" id="another"' + (lock ? ' disabled' : '') + '>Run another three years</button><p id="yearnote">Run ' + yearNo() + ' of ' + YEARS.length + '. Same settings, different luck: features come in different sizes, and incidents strike in different weeks.</p></div>';
+  $('#resetrow').hidden = cur !== LAST || norm(asm) === norm(X.DEF);
+}
+function rerun(focusSel) {
+  load(); lastBoard = ''; lastEv = '';
+  renderSettings(); toEnd();
+  if (focusSel) { const again = $(focusSel); if (again) again.focus({ preventScroll: true }); }
+}
+const brief = () => feats(R.shipped) + ' in three years, ' + incs(R.incidents) + ', ' + dys(R.debtEnd) + ' of cleanup waiting at the end.';
+$('#settings').addEventListener('click', e => {
+  if (cur < LAST) return;
+  if (e.target.closest('#another')) {
+    asm = Object.assign({}, asm, { seed: YEARS[(YEARS.indexOf(asm.seed) + 1) % YEARS.length] });
+    rerun('#another');
+    say('Run ' + yearNo() + ': ' + brief());
+    return;
+  }
+  const b = e.target.closest('button[data-k]'); if (!b || b.disabled) return;
+  const k = b.dataset.k, v = b.dataset.v;
+  if (k === 'share') asm = Object.assign({}, asm, v === 'dig' ? { share: 0.2, first: 0.4 } : { share: +v, first: null });
+  else asm = Object.assign({}, asm, { [k]: k === 'launch' ? v === 'yes' : v });
+  rerun('#settings [data-k="' + k + '"][data-v="' + v + '"]');
+  say(brief());
+});
+function renderMine() {
+  const r = R;
+  let t = 'Your three years: ' + feats(r.shipped) + (G ? ' (' + ghostName().toLowerCase() + ': ' + fmt(G.shipped) + ')' : '') + '. ';
+  t += 'The first quarter brought ' + r.quarters[0] + ' and the last ' + r.quarters[11] + '. ';
+  t += 'Working around old problems and putting out fires took ' + pc(interestShare(r, 104, 156)) + '% of year three. ';
+  t += cap(incs(r.incidents)) + ', and ' + dys(r.debtEnd) + ' of cleanup waiting at the end.';
+  $('#mine').textContent = t; $('#mine').hidden = false;
+  say(t);
+}
+
+// ---------- what is visible at the current beat ----------
+function view() { return { w: bi < 0 ? 0 : B[bi].w }; }
+
+// ---------- render ----------
+function render() {
+  const v = view();
+  renderTiles(v); renderBoard(v); renderYear(v); renderEvents(v);
+  const y = Math.max(1, Math.ceil(v.w / 52)), q = Math.max(1, Math.ceil((v.w - (y - 1) * 52) / 13));
+  $('#phase').textContent = v.w ? 'Year ' + y + ', Q' + q : 'Week 0';
+  $('#wk').textContent = 'Week ' + v.w + ' of ' + WEEKS + (v.w ? ' · Year ' + y : '');
+  $('#prog').style.width = Math.min(100, v.w / WEEKS * 100) + '%';
+  $('#ghostkey').hidden = !G;
+  if (G) $('#ghostname').textContent = ghostName();
+  if ($('#tablewrap').open) table();
+  matrix(); curveChart(); timeChart();
+}
+
+// tiles
+function tile(id, html, small, cls) { $('#t-' + id).innerHTML = html; const d = $('#d-' + id); d.innerHTML = small ? esc(small) : '&nbsp;'; d.className = cls || ''; }
+function renderTiles(v) {
+  if (bi < 0) { ['ship', 'pace', 'int', 'inc', 'debt'].forEach(id => tile(id, '–')); return; }
+  const w = v.w, k = wk(R, w), end = finished && G, gl = G ? ghostOf()[2] : '';
+  const better = (a, b, lowIsGood) => a === b ? '' : (lowIsGood ? a < b : a > b) ? 'up' : 'down';
+  const y = Math.ceil(w / 52), thisYear = sumW(R, (y - 1) * 52, w, 'shipped');
+  tile('ship', fmt(k.cum.shipped), end ? gl + ': ' + fmt(G.shipped) : thisYear + ' this year', end ? better(k.cum.shipped, G.shipped) : '');
+  const pace = sumW(R, w - 13, w, 'shipped'), gpace = G ? sumW(G, w - 13, w, 'shipped') : 0;
+  tile('pace', String(pace), end ? gl + ': ' + gpace : w > 13 ? 'first 13 weeks: ' + R.quarters[0] : 'features', end ? better(pace, gpace) : '');
+  const it = interestShare(R, w - 4, w), gi = G ? interestShare(G, w - 4, w) : 0;
+  tile('int', pc(it) + '<small>%</small>', end ? gl + ': ' + pc(gi) + '%' : 'of the last 4 weeks', end ? better(pc(it), pc(gi), true) : '');
+  tile('inc', fmt(k.cum.incidents), end ? gl + ': ' + fmt(G.incidents) : sumW(R, w - 13, w, 'incidents') + ' in the last 13 weeks', end ? better(k.cum.incidents, G.incidents, true) : '');
+  tile('debt', fmt(k.debt) + '<small> days</small>', end ? gl + ': ' + fmt(G.debtEnd) : 'started at ' + fmt(R.start.debt), end ? better(r0(k.debt), r0(G.debtEnd), true) : '');
+}
+
+// the board: the team's week and the code
+// long names may break on a phone, with a hyphen
+const BREAKS = { comments: 'com-ments', dashboards: 'dash-boards', templates: 'tem-plates', onboarding: 'on-boarding', connectors: 'con-nectors', webhooks: 'web-hooks', invoices: 'in-voices', calendar: 'cal-endar', settings: 'set-tings' };
+const soft = p => BREAKS[p] ? BREAKS[p].split('-').map(esc).join('&shy;') : esc(p);
+let lastBoard = '';
+function weekCells(k) {
+  const parts = k ? [['f', k.fire], ['c', k.clean], ['b', k.build], ['w', k.interest]] : [];
+  const grid = PEOPLE.map(() => Array(10).fill(null));
+  if (!k) return grid;
+  const sum = parts.reduce((a, p) => a + p[1], 0) || 1, raw = parts.map(p => p[1] / sum * 60), n = raw.map(Math.floor);
+  raw.map((x, i) => [x - n[i], i]).sort((a, b) => b[0] - a[0]).slice(0, 60 - n.reduce((a, b) => a + b, 0)).forEach(([, i]) => { n[i]++; });
+  let lc = n[1], lf = n[0];
+  // cleanup from Friday afternoon backwards, fires from Monday morning forwards
+  for (let col = 9; col >= 0 && lc > 0; col--) for (let p = 0; p < PEOPLE.length && lc > 0; p++) { grid[p][col] = 'c'; lc--; }
+  for (let col = 0; col < 10 && lf > 0; col++) for (let p = 0; p < PEOPLE.length && lf > 0; p++) if (!grid[p][col]) { grid[p][col] = 'f'; lf--; }
+  // features, then the time spent working around old problems, spread across everyone
+  const nb = n[2], nw = n[3];
+  let freeAcc = 0, bAcc = 0;
+  grid.forEach(row => {
+    const free = row.filter(c => !c).length, target = nb + nw ? Math.round((freeAcc + free) * nb / (nb + nw)) : 0;
+    let nbp = target - bAcc; bAcc = target; freeAcc += free;
+    for (let i = 0; i < 10; i++) if (!row[i]) { row[i] = nbp > 0 ? 'b' : 'w'; nbp--; }
+  });
+  return grid;
+}
+const bin = c => c < 2 ? 0 : c < 10 ? 1 : c < 20 ? 2 : c < 40 ? 3 : 4;
+const LBL = { b: 'new features', w: 'working around old problems', f: 'firefighting', c: 'cleaning up' };
+function renderBoard(v, scrubbed) {
+  const w = v.w, k = wk(R, w), mw = $('#map').clientWidth, small = mw / (innerWidth <= 560 ? 5 : 8) < 64;
+  const sig = JSON.stringify([norm(R.set), w, small, hoverPart, !!scrubbed]);
+  if (sig === lastBoard) return;
+  lastBoard = sig;
+  // the week
+  const g = weekCells(k);
+  let h = '<div class="row" aria-hidden="true"><span></span>' + DAYN.map(d => '<span class="hd">' + d + '</span>').join('') + '</div>';
+  PEOPLE.forEach((p, i) => {
+    h += '<div class="row" aria-hidden="true"><span class="nm">' + p + '</span>';
+    for (let d = 0; d < 5; d++) h += '<span class="day">' + [0, 1].map(x => { const c = g[i][d * 2 + x]; return '<i' + (c ? ' class="' + c + '"' : '') + '></i>'; }).join('') + '</span>';
+    h += '</div>';
+  });
+  $('#cal').innerHTML = h;
+  if (!k) {
+    $('#split').innerHTML = '<span>' + (bi < 0 && !scrubbed ? 'Press Play to start three years.' : '') + '</span><span>Cleanup: <b>' + shareTxt(R.set) + '</b> of the week</span><span>Start: <b>' + (R.set.start === 'messy' ? 'five years of shortcuts' : 'a healthy codebase') + '</b></span>';
+    $('#cal').setAttribute('aria-label', 'The team’s week. Nothing has happened yet.');
+  } else {
+    const sh = x => pc(x / CAP);
+    $('#split').innerHTML = '<span>Week ' + w + ':</span><span><b>' + sh(k.build) + '%</b> new features</span><span><b>' + sh(k.interest) + '%</b> working around</span><span><b>' + sh(k.fire) + '%</b> firefighting</span><span><b>' + sh(k.clean) + '%</b> cleaning up</span>' +
+      (k.incidents ? '<span><b>' + k.incidents + '</b> ' + (k.incidents === 1 ? 'incident' : 'incidents') + '</span>' : '') + '<span><b>' + k.shipped + '</b> shipped</span>';
+    $('#cal').setAttribute('aria-label', 'Week ' + w + ' for the six engineers: ' + sh(k.build) + '% of the time on new features, ' + sh(k.interest) + '% working around old problems, ' + sh(k.fire) + '% firefighting, ' + sh(k.clean) + '% cleaning up. ' + feats(k.shipped) + ' shipped' + (k.incidents ? ', ' + incs(k.incidents) : '') + '.');
+  }
+  // the code
+  const c = partsAt(R, w), fires = k ? k.fires : [], cleaned = k ? k.cleaned : [];
+  const mp = $('#map');
+  mp.classList.toggle('small', small);
+  mp.innerHTML = PARTS.map((p, i) => '<li class="d' + bin(c[i]) + (hoverPart === i ? ' hov' : '') + '" data-i="' + i + '"><span>' + soft(p) + '</span>' + (fires.includes(i) ? '<b class="x">!</b>' : '') + (cleaned.includes(i) ? '<b class="cl"></b>' : '') + '</li>').join('');
+  const worst = c.map((x, i) => [x, i]).sort((a, b) => b[0] - a[0]).slice(0, 3).filter(x => x[0] >= 2);
+  mp.setAttribute('aria-label', 'The code’s 40 parts, from the busiest to the quietest. ' + (worst.length ? 'Most debt: ' + worst.map(([x, i]) => PARTS[i] + ' ' + dys(x)).join(', ') + '.' : 'Every part has less than 2 days of debt.') +
+    (fires.length ? ' Incidents this week: ' + fires.map(i => PARTS[i]).join(', ') + '.' : '') + ' Use the arrow keys to read each part.');
+  $('#mapsub').textContent = '40 parts, from the busiest to the quietest' + (scrubbed ? ', week ' + w : '');
+  partTip(w);
+}
+// the parts: hover, or arrow keys on the map
+let hoverPart = null;
+function partTip(w) {
+  const tip = $('.maptip'), mp = $('#map');
+  if (hoverPart == null) { tip.hidden = true; return; }
+  const i = hoverPart, c = partsAt(R, w)[i], slow = pc(X.drag(c));
+  let n = 0; for (let j = 0; j < Math.min(w, WEEKS); j++) if (R.weeks[j].fires.includes(i)) n++;
+  const share = 1 - Math.pow(1 - X.WEIGHT[i], 2.5);
+  tip.innerHTML = '<div><b>' + esc(PARTS[i]) + '</b> · busiest part ' + (i + 1) + ' of 40</div><div>' + dys(c) + ' of cleanup waiting</div><div>' + (slow ? 'Work here takes ' + slow + '% longer' : 'Work here takes no longer than it should') + '</div><div>About ' + Math.max(1, pc(share)) + '% of features touch it</div><div>' + cap(incs(n)) + ' here so far</div>';
+  tip.hidden = false;
+  const li = $('li[data-i="' + i + '"]', mp), wrap = mp.parentElement.getBoundingClientRect(), r = li.getBoundingClientRect();
+  const tw = tip.offsetWidth, th = tip.offsetHeight;
+  let left = r.left - wrap.left + r.width / 2 - tw / 2; left = Math.max(0, Math.min(wrap.width - tw, left));
+  let top = r.top - wrap.top - th - 6; if (top < 0) top = r.bottom - wrap.top + 6;
+  tip.style.left = left + 'px'; tip.style.top = top + 'px';
+  mp.setAttribute('aria-label', PARTS[i] + ', busiest part ' + (i + 1) + ' of 40: ' + dys(c) + ' of cleanup waiting, ' + (slow ? 'work here takes ' + slow + '% longer' : 'no slower than clean code') + ', ' + incs(n) + ' so far.');
+}
+{
+  const mp = $('#map');
+  mp.tabIndex = 0;
+  mp.setAttribute('role', 'img');
+  const showW = () => hoverP != null && hoverP <= Math.floor(view().w / PER) ? hoverP * PER : view().w;
+  const upd = () => { lastBoard = ''; renderBoard({ w: showW() }, showW() !== view().w); };
+  mp.addEventListener('pointerover', e => { const li = e.target.closest('li[data-i]'); const i = li ? +li.dataset.i : null; if (i !== hoverPart) { hoverPart = i; upd(); } });
+  mp.addEventListener('pointerleave', () => { if (hoverPart != null) { hoverPart = null; upd(); } });
+  mp.addEventListener('focus', () => { if (hoverPart == null) { hoverPart = 0; upd(); } });
+  mp.addEventListener('blur', () => { hoverPart = null; upd(); });
+  mp.addEventListener('keydown', e => {
+    const cols = getComputedStyle(mp).gridTemplateColumns.split(' ').length;
+    let h = hoverPart == null ? 0 : hoverPart;
+    if (e.key === 'ArrowLeft') h--; else if (e.key === 'ArrowRight') h++; else if (e.key === 'ArrowUp') h -= cols; else if (e.key === 'ArrowDown') h += cols;
+    else if (e.key === 'Home') h = 0; else if (e.key === 'End') h = PARTS.length - 1;
+    else if (e.key === 'Escape') { hoverPart = null; upd(); return; } else return;
+    e.preventDefault(); hoverPart = Math.max(0, Math.min(PARTS.length - 1, h)); upd();
+  });
+}
+
+// three years: features shipped, where the time went, and the debt, every four weeks
+let hoverP = null;
+const perOf = (run, p) => { const a = (p - 1) * PER, b = p * PER; return { shipped: sumW(run, a, b, 'shipped'), build: sumW(run, a, b, 'build'), interest: sumW(run, a, b, 'interest'), fire: sumW(run, a, b, 'fire'), clean: sumW(run, a, b, 'clean'), incidents: sumW(run, a, b, 'incidents'), debt: run.weeks[b - 1].debt }; };
+function niceMax(v, steps) { const s = steps.find(x => 2 * x >= v) || steps[steps.length - 1]; return { max: 2 * s, step: s }; }
+function renderYear(v) {
+  const fig = $('#year'), svg = $('#yearsvg'), tip = $('.tip', fig), W = svg.clientWidth || 600, nar = W < 520, H = nar ? 330 : 360;
+  svg.style.height = H + 'px';
+  const m = { l: 40, r: nar ? 70 : 132, t: 26, b: 24 }, pw = W - m.l - m.r;
+  const inner = H - m.t - m.b, gap = 24;
+  const p1 = [m.t, m.t + inner * 0.36], p2 = [p1[1] + gap, p1[1] + gap + inner * 0.27], p3 = [p2[1] + gap, H - m.b];
+  const np = Math.floor(v.w / PER), PR = []; for (let p = 1; p <= NP; p++) PR.push(perOf(R, p));
+  const PG = G ? Array.from({ length: NP }, (_, i) => perOf(G, i + 1)) : null;
+  const fm = niceMax(Math.max(...PR.map(x => x.shipped), PG ? Math.max(...PG.map(x => x.shipped)) : 0), [2, 3, 4, 5, 6, 8, 10, 15, 20, 25]);
+  const dm = niceMax(Math.max(R.start.debt, ...R.weeks.map(x => x.debt), G ? Math.max(G.start.debt, ...G.weeks.map(x => x.debt)) : 0), [25, 50, 100, 150, 200, 250, 300, 400, 500, 750, 1000, 1500, 2000, 2500]);
+  const x = w => m.l + w / WEEKS * pw, y1 = val => p1[1] - val / fm.max * (p1[1] - p1[0]), y3 = val => p3[1] - val / dm.max * (p3[1] - p3[0]);
+  const g = ghostOf(), gl = G ? g[2] : '';
+  let s = '';
+  [[p1, fm, y1], [p3, dm, y3]].forEach(([p, mm, yy]) => { for (let t = mm.step; t <= mm.max; t += mm.step) s += '<line class="grid-l" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + yy(t).toFixed(1) + '" y2="' + yy(t).toFixed(1) + '"/><text class="tick" x="' + (m.l - 6) + '" y="' + (yy(t) + 4).toFixed(1) + '" text-anchor="end">' + fmt(t) + '</text>'; });
+  s += '<text class="tick" x="' + (m.l - 6) + '" y="' + (p2[0] + 4) + '" text-anchor="end">100%</text>';
+  for (let q = 1; q < 12; q++) s += '<line class="' + (q % 4 ? 'qline' : 'yline') + '" x1="' + x(q * 13).toFixed(1) + '" x2="' + x(q * 13).toFixed(1) + '" y1="' + m.t + '" y2="' + p3[1] + '"/>';
+  for (let y = 0; y < 3; y++) s += '<text class="qlab" x="' + x(y * 52 + 26).toFixed(1) + '" y="' + (H - 5) + '" text-anchor="middle">Year ' + (y + 1) + '</text>';
+  // features shipped, per four weeks
+  const bw = Math.max(1.5, pw / NP - 2);
+  for (let p = 1; p <= np; p++) {
+    const k = PR[p - 1], bx = x((p - 1) * PER) + 1, hgt = k.shipped / fm.max * (p1[1] - p1[0]);
+    if (hgt > 0) s += '<rect class="fb" x="' + bx.toFixed(1) + '" y="' + (p1[1] - hgt).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hgt.toFixed(1) + '" rx="' + Math.min(3, bw / 2).toFixed(1) + '"/>';
+    // where the time went: features at the bottom, cleanup off the top
+    const tot = k.build + k.interest + k.fire + k.clean || 1, ph = p2[1] - p2[0];
+    let yb = p2[1];
+    [['sb', k.build], ['sw', k.interest], ['sf', k.fire], ['sc', k.clean]].forEach(([cls, val]) => {
+      const hh = val / tot * ph; if (hh < 0.4) return;
+      s += '<rect class="' + cls + '" x="' + bx.toFixed(1) + '" y="' + (yb - hh + 0.5).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(0.4, hh - 1).toFixed(1) + '"/>';
+      yb -= hh;
+    });
+  }
+  if (PG) s += '<path class="ghost" d="' + PG.map((k, i) => (i ? 'L' : 'M') + x(i * PER).toFixed(1) + ' ' + y1(k.shipped).toFixed(1) + 'H' + x((i + 1) * PER).toFixed(1)).join('') + '"/>';
+  // the debt
+  const dpath = run => [[0, run.start.debt]].concat(run.weeks.map((k, i) => [i + 1, k.debt]));
+  const path = pts => pts.map((p, i) => (i ? 'L' : 'M') + x(p[0]).toFixed(1) + ' ' + y3(p[1]).toFixed(1)).join('');
+  if (G) s += '<path class="ghost" d="' + path(dpath(G)) + '"/>';
+  const n = Math.min(v.w, WEEKS), dp = dpath(R).slice(0, n + 1);
+  if (dp.length > 1) { const line = path(dp); s += '<path class="debta" d="' + line + 'L' + x(n).toFixed(1) + ' ' + p3[1] + 'L' + x(0) + ' ' + p3[1] + 'Z"/><path class="debtl" d="' + line + '"/>'; }
+  [p1, p2, p3].forEach(p => { s += '<line class="sep" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + p[1].toFixed(1) + '" y2="' + p[1].toFixed(1) + '"/>'; });
+  s += '<text class="lab2 halo" x="' + (m.l + 6) + '" y="' + (p1[0] - 8) + '">Features shipped, per four weeks</text>';
+  s += '<text class="lab2 halo" x="' + (m.l + 6) + '" y="' + (p2[0] - 6).toFixed(1) + '">Where the time went</text>';
+  s += '<text class="lab2 halo" x="' + (m.l + 6) + '" y="' + (p3[0] - 6).toFixed(1) + '">Debt, days of cleanup waiting</text>';
+  // labels at the right edge
+  const lx = W - m.r + 6;
+  const place = (labs, lo, hi) => { labs.sort((a, b) => a.y - b.y); for (let i = 1; i < labs.length; i++) if (labs[i].y - labs[i - 1].y < 15) labs[i].y = labs[i - 1].y + 15; const over = labs.length ? labs[labs.length - 1].y - hi : 0; if (over > 0) labs.forEach(l => { l.y -= over; }); labs.forEach(l => { s += '<text class="' + l.c + '" x="' + lx + '" y="' + (Math.max(lo, l.y) + 4).toFixed(1) + '">' + esc(l.t) + '</text>'; }); };
+  const l1 = [];
+  if (np) l1.push({ y: y1(PR[np - 1].shipped), t: fmt(wk(R, np * PER).cum.shipped) + (nar ? '' : ' so far'), c: 'lab' });
+  if (PG) l1.push({ y: y1(PG[NP - 1].shipped), t: (nar ? '' : gl + ' ') + fmt(G.shipped), c: 'lab2' });
+  place(l1, p1[0] + 6, p1[1] - 4);
+  const l3 = [];
+  if (G) l3.push({ y: y3(G.debtEnd), t: (nar ? '' : gl + ' ') + fmt(G.debtEnd), c: 'lab2' });
+  if (dp.length > 1) {
+    const p = dp[dp.length - 1];
+    if (n >= WEEKS) l3.push({ y: y3(p[1]), t: fmt(p[1]) + (nar ? '' : ' days'), c: 'lab' });
+    else s += '<circle class="dot" cx="' + x(p[0]).toFixed(1) + '" cy="' + y3(p[1]).toFixed(1) + '" r="4.5"/>';
+  }
+  place(l3, p3[0] + 6, p3[1] - 4);
+  if (hoverP != null && hoverP <= np) s += '<rect class="hl" x="' + x((hoverP - 1) * PER).toFixed(1) + '" y="' + m.t + '" width="' + (bw + 2).toFixed(1) + '" height="' + (p3[1] - m.t).toFixed(1) + '"/>';
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.innerHTML = s;
+  svg._m = { m, pw };
+  const lp = np ? PR[np - 1] : null, tt = k => k.build + k.interest + k.fire + k.clean || 1;
+  svg.setAttribute('aria-label', 'Features shipped, where the time went and the debt, every four weeks for three years. ' + (lp ? 'Weeks ' + ((np - 1) * PER + 1) + ' to ' + np * PER + ': ' + feats(lp.shipped) + ', ' + pc((lp.interest + lp.fire) / tt(lp)) + '% of the time paying interest, ' + pc(lp.clean / tt(lp)) + '% cleaning up, ' + dys(lp.debt) + ' of debt.' : 'Nothing has happened yet.') + (G ? ' The dashed lines are ' + ghostName().toLowerCase() + '.' : '') + ' Use the arrow keys to read every four weeks. The team above follows the weeks you read.');
+  if (hoverP != null && hoverP <= np && hoverP >= 1) {
+    const k = PR[hoverP - 1], t = tt(k), yr = Math.ceil(hoverP * PER / 52);
+    let h = '<div><b>Weeks ' + ((hoverP - 1) * PER + 1) + ' to ' + hoverP * PER + '</b> · Year ' + yr + '</div><div><i class="b"></i>' + feats(k.shipped) + ' shipped, ' + pc(k.build / t) + '% of the time</div><div><i class="w"></i>' + pc(k.interest / t) + '% working around old problems</div><div><i class="f"></i>' + pc(k.fire / t) + '% firefighting, ' + incs(k.incidents) + '</div><div><i class="c"></i>' + pc(k.clean / t) + '% cleaning up</div><div><i class="d"></i>' + dys(k.debt) + ' of debt</div>';
+    if (PG) { const q = PG[hoverP - 1]; h += '<div><i class="dash"></i>' + esc(gl) + ': ' + feats(q.shipped) + ', ' + dys(q.debt) + ' of debt</div>'; }
+    EV.filter(e => Math.ceil(e.w / PER) === hoverP).forEach(e => { h += '<div>Week ' + e.w + ': ' + esc(e.t) + '</div>'; });
+    tip.hidden = false; tip.innerHTML = h;
+    const tw = tip.offsetWidth, px = x((hoverP - 0.5) * PER);
+    tip.style.left = Math.max(0, Math.min(W - tw, px + (px > W / 2 ? -tw - 14 : 14))) + 'px';
+    tip.style.top = (m.t + 4) + 'px';
+  } else tip.hidden = true;
+}
+// pointing at four weeks shows the team as it was at the end of them
+function scrub() {
+  if (playing) return;
+  const v = view(), np = Math.floor(v.w / PER), p = hoverP != null && hoverP <= np ? hoverP : null;
+  lastBoard = '';
+  if (p == null) { renderBoard(v); $('#wk').textContent = 'Week ' + v.w + ' of ' + WEEKS + (v.w ? ' · Year ' + Math.ceil(v.w / 52) : ''); return; }
+  renderBoard({ w: p * PER }, true);
+  $('#wk').textContent = 'Week ' + p * PER + ' of ' + WEEKS + ' · Year ' + Math.ceil(p * PER / 52);
+}
+{
+  const svg = $('#yearsvg');
+  const vp = () => Math.floor(view().w / PER);
+  const show = () => { renderYear(view()); scrub(); };
+  const at = e => { const r = svg.getBoundingClientRect(), k = svg._m; if (!k) return null; const p = Math.floor((e.clientX - r.left - k.m.l) / k.pw * NP) + 1; return p >= 1 && p <= vp() ? p : null; };
+  svg.addEventListener('pointermove', e => { const p = at(e); if (p !== hoverP) { hoverP = p; show(); } });
+  svg.addEventListener('pointerleave', () => { hoverP = null; show(); });
+  svg.addEventListener('focus', () => { const n = vp(); hoverP = n ? n : null; show(); });
+  svg.addEventListener('blur', () => { hoverP = null; show(); });
+  svg.addEventListener('keydown', e => {
+    const n = vp(); if (!n) return;
+    let h = hoverP == null ? n : hoverP;
+    if (e.key === 'ArrowLeft') h--; else if (e.key === 'ArrowRight') h++; else if (e.key === 'PageDown') h += 3; else if (e.key === 'PageUp') h -= 3;
+    else if (e.key === 'Home') h = 1; else if (e.key === 'End') h = n;
+    else if (e.key === 'Escape') { hoverP = null; show(); return; } else return;
+    e.preventDefault(); hoverP = Math.max(1, Math.min(n, h)); show();
+  });
+}
+let lastEv = '';
+function renderEvents(v) {
+  const ev = EV.filter(e => e.w <= v.w);
+  const h = ev.map(e => '<li' + (e.k === 'good' || e.k === 'back' ? ' class="good"' : '') + '><b>Week ' + e.w + ':</b>' + esc(e.t) + '</li>').join('') ||
+    '<li class="quiet">' + (bi < 0 ? 'Press Play to start three years.' : finished ? 'Nothing unusual in three years.' : 'Nothing unusual yet.') + '</li>';
+  if (h === lastEv) return;
+  lastEv = h;
+  $('#events').innerHTML = h;
+}
+
+// ---------- charts below ----------
+function columns() {
+  const cn = norm(R.set), seed = seedNow();
+  const cols = COLS.map(([n, k, s]) => { const r = runOf(Object.assign({}, s, { seed })); return [n, k, r, norm(r.set) === cn]; });
+  if (!cols.some(c => c[3])) cols.push(['Your run', 'your settings', R, true]);
+  return cols;
+}
+let lastMatrix = '';
+function matrix() {
+  const cols = columns(), sig = JSON.stringify(cols.map(c => [c[0], norm(c[2].set), c[3]]));
+  if (sig === lastMatrix) return; lastMatrix = sig;
+  let h = '<thead><tr><th scope="col">Three years</th>' + cols.map(c => '<th scope="col"' + (c[3] ? ' class="cur"' : '') + '>' + esc(c[0]) + '<span class="k">' + esc(c[1]) + '</span></th>').join('') + '</tr></thead><tbody>';
+  const row = (name, k, f) => '<tr><th scope="row">' + name + (k ? '<span class="k">' + k + '</span>' : '') + '</th>' + cols.map(c => '<td' + (c[3] ? ' class="cur"' : '') + '>' + f(c[2]) + '</td>').join('') + '</tr>';
+  h += row('Cleanup', 'share of the week', r => esc(shareTxt(r.set)) + (r.set.launch ? ', not before launches' : '') + (r.set.fires === 'cleanup' ? ', fires first' : ''));
+  h += row('Start', 'the code they inherit', r => r.set.start === 'messy' ? 'a mess' : 'healthy');
+  h += row('Features shipped', 'in three years', r => fmt(r.shipped));
+  h += row('First quarter', 'features', r => String(r.quarters[0]));
+  h += row('Last quarter', 'features', r => String(r.quarters[11]));
+  h += row('Paying interest', 'share of year three', r => pc(interestShare(r, 104, 156)) + '%');
+  h += row('Incidents', 'in three years', r => fmt(r.incidents));
+  h += row('Debt at the end', 'days of cleanup', r => fmt(r.debtEnd));
+  $('#matrix').innerHTML = h + '</tbody>';
+}
+
+// the curves: ten runs at every share, for both starts, worked out a little at a time so the page stays smooth
+const curves = new Map(), jobs = [];
+let jobsOn = false;
+const ckey = (s, start, dig) => { const o = full(s); return JSON.stringify([start, o.fires, !!o.launch, !!dig]); };
+const isDig = s => s.first != null && s.first !== s.share;
+function curveOf(s, start, dig) {
+  const k = ckey(s, start, dig);
+  if (curves.has(k)) return curves.get(k);
+  if (!jobs.some(j => j.k === k)) {
+    const o = full(s), base = { fires: o.fires, launch: !!o.launch, start, first: dig ? 0.4 : null };
+    jobs.push({ k, base, shares: dig ? [0.2] : X.SHARES, i: 0, acc: [] });
+    if (!jobsOn) { jobsOn = true; setTimeout(work, 30); }
+  }
+  return null;
+}
+function work() {
+  const t0 = performance.now();
+  while (jobs.length && performance.now() - t0 < 6) {
+    const j = jobs[0], sh = j.shares[Math.floor(j.i / YEARS.length)], seed = YEARS[j.i % YEARS.length];
+    const r = runOf(Object.assign({}, j.base, { share: sh, seed }));
+    j.acc.push({ shipped: r.shipped, incidents: r.incidents }); j.i++;
+    if (j.i === j.shares.length * YEARS.length) {
+      const pts = j.shares.map((s2, k) => {
+        const rs = j.acc.slice(k * YEARS.length, (k + 1) * YEARS.length), o = { share: s2 };
+        ['shipped', 'incidents'].forEach(n => { const a = rs.map(x => x[n]).sort((p, q) => p - q); o[n] = a.reduce((p, q) => p + q, 0) / a.length; o[n + 'Lo'] = a[0]; o[n + 'Hi'] = a[a.length - 1]; });
+        return o;
+      });
+      curves.set(j.k, pts); jobs.shift(); lastCurve = ''; curveChart();
+    }
+  }
+  if (jobs.length) setTimeout(work, playing ? 40 : 16); else jobsOn = false;
+}
+let hoverS = null, lastCurve = '';
+function curveChart(force) {
+  const fig = $('#ch-curve'), svg = $('svg', fig), tip = $('.tip', fig);
+  const W = svg.clientWidth || 600, nar = W < 560, H = nar ? 380 : 400;
+  const s = setNow(), dig = isDig(s);
+  const extra = [s.fires === 'cleanup' ? 'fires paid from cleanup time' : '', s.launch ? 'no cleanup before launches' : ''].filter(Boolean);
+  $('#curvecap').textContent = 'Each point averages ten runs' + (extra.length ? ', with ' + extra.join(' and ') : '') + '. The band runs from the best run to the worst.';
+  const C1 = curveOf(s, 'healthy'), C2 = curveOf(s, 'messy'), CD = dig ? curveOf(s, s.start, true) : null;
+  const sig = JSON.stringify([ckey(s, s.start, dig), s.share, s.start, !!C1, !!C2, !!CD, W, hoverS]);
+  if (!force && sig === lastCurve) return; lastCurve = sig;
+  svg.style.height = H + 'px';
+  if (!C1 || !C2 || (dig && !CD)) { svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.innerHTML = '<text class="busyt" x="' + (W / 2) + '" y="' + (H / 2) + '" text-anchor="middle">Running ten runs at every share…</text>'; tip.hidden = true; svg._m = null; return; }
+  const m = { l: 44, r: nar ? 96 : 150, t: 46, b: 34 }, pw = W - m.l - m.r, inner = H - m.t - m.b, gap = 32;
+  const p1 = [m.t, m.t + inner * 0.55], p2 = [p1[1] + gap, H - m.b];
+  const SH = X.SHARES, xmax = SH[SH.length - 1];
+  const fmx = Math.ceil(Math.max(...C1.concat(C2).map(p => p.shippedHi)) / 100) * 100;
+  const imx = Math.max(50, Math.ceil(Math.max(...C1.concat(C2).map(p => p.incidentsHi)) / 100) * 100);
+  const bx = v => m.l + v / xmax * pw, yf = v => p1[1] - v / fmx * (p1[1] - p1[0]), yi = v => p2[1] - v / imx * (p2[1] - p2[0]);
+  const line = (pts, f, k) => pts.map((p, i) => (i ? 'L' : 'M') + bx(p.share).toFixed(1) + ' ' + f(p[k]).toFixed(1)).join('');
+  const band = (pts, f, k) => pts.map((p, i) => (i ? 'L' : 'M') + bx(p.share).toFixed(1) + ' ' + f(p[k + 'Hi']).toFixed(1)).join('') + pts.slice().reverse().map(p => 'L' + bx(p.share).toFixed(1) + ' ' + f(p[k + 'Lo']).toFixed(1)).join('') + 'Z';
+  let h = '';
+  for (let t = 0; t <= fmx; t += 100) h += '<line class="grid-l" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + yf(t).toFixed(1) + '" y2="' + yf(t).toFixed(1) + '"/><text class="tick" x="' + (m.l - 6) + '" y="' + (yf(t) + 4).toFixed(1) + '" text-anchor="end">' + fmt(t) + '</text>';
+  const istep = imx <= 200 ? 50 : imx <= 400 ? 100 : 200;
+  for (let t = 0; t <= imx; t += istep) h += '<line class="grid-l" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + yi(t).toFixed(1) + '" y2="' + yi(t).toFixed(1) + '"/><text class="tick" x="' + (m.l - 6) + '" y="' + (yi(t) + 4).toFixed(1) + '" text-anchor="end">' + t + '</text>';
+  for (let v2 = 0; v2 <= xmax + 1e-9; v2 += 0.1) h += '<text class="tick" x="' + bx(v2).toFixed(1) + '" y="' + (H - 14) + '" text-anchor="middle">' + pc(v2) + '%</text>';
+  h += '<text class="tick" x="' + (W - m.r) + '" y="' + H + '" text-anchor="end">of the week on cleanup</text>';
+  h += '<text class="lab2 halo" x="' + (m.l + 6) + '" y="' + (p1[0] - 8) + '">Features shipped in three years</text>';
+  h += '<text class="lab2 halo" x="' + (m.l + 6) + '" y="' + (p2[0] - 8) + '">Incidents in three years</text>';
+  h += '<path class="band1" d="' + band(C1, yf, 'shipped') + '"/><path class="band2" d="' + band(C2, yf, 'shipped') + '"/>';
+  h += '<path class="c1" d="' + line(C1, yf, 'shipped') + '"/><path class="c2" d="' + line(C2, yf, 'shipped') + '"/>';
+  h += '<path class="c1" d="' + line(C1, yi, 'incidents') + '"/><path class="c2" d="' + line(C2, yi, 'incidents') + '"/>';
+  // the current settings
+  const mine = s.start === 'messy' ? C2 : C1, cls = s.start === 'messy' ? 'm2' : 'm1';
+  const cp = dig ? CD[0] : mine.find(p => Math.abs(p.share - s.share) < 1e-6);
+  if (cp) {
+    const cx = bx(s.share).toFixed(1);
+    h += '<line class="cur-l" x1="' + cx + '" x2="' + cx + '" y1="18" y2="' + p2[1] + '"/><text class="cur-t halo" x="' + cx + '" y="13" text-anchor="' + (s.share >= 0.35 ? 'end' : s.share <= 0.05 ? 'start' : 'middle') + '">' + (dig ? '40%, then 20%' : 'Cleanup ' + pc(s.share) + '%') + '</text>';
+    h += '<circle class="cmark ' + cls + '" cx="' + cx + '" cy="' + yf(cp.shipped).toFixed(1) + '" r="5.5"/><circle class="cmark ' + cls + '" cx="' + cx + '" cy="' + yi(cp.incidents).toFixed(1) + '" r="5.5"/>';
+  }
+  // names at the right end
+  const lx = W - m.r + 8, last1 = C1[C1.length - 1], last2 = C2[C2.length - 1];
+  const two = (a, b, lo, hi) => { const labs = [a, b].sort((p, q) => p.y - q.y); if (labs[1].y - labs[0].y < 15) labs[1].y = labs[0].y + 15; if (labs[1].y > hi) { const d = labs[1].y - hi; labs.forEach(l => { l.y -= d; }); } labs.forEach(l => { h += '<text class="' + l.c + '" x="' + lx + '" y="' + (Math.max(lo, l.y) + 4).toFixed(1) + '">' + esc(l.t) + '</text>'; }); };
+  two({ y: yf(last1.shipped), t: nar ? 'Healthy' : 'Healthy start', c: 'lab' }, { y: yf(last2.shipped), t: nar ? 'A mess' : 'Five years of shortcuts', c: 'lab2' }, p1[0] + 4, p1[1] - 4);
+  two({ y: yi(last1.incidents), t: nar ? 'Healthy' : 'Healthy start', c: 'lab' }, { y: yi(last2.incidents), t: nar ? 'A mess' : 'Five years of shortcuts', c: 'lab2' }, p2[0] + 4, p2[1] - 4);
+  if (hoverS != null) h += '<line class="xh" x1="' + bx(SH[hoverS]).toFixed(1) + '" x2="' + bx(SH[hoverS]).toFixed(1) + '" y1="' + m.t + '" y2="' + p2[1] + '"/>';
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.innerHTML = h;
+  svg._m = { m, pw };
+  const at20 = C1.find(p => Math.abs(p.share - 0.2) < 1e-6), m20 = C2.find(p => Math.abs(p.share - 0.2) < 1e-6), m40 = C2[C2.length - 1];
+  svg.setAttribute('aria-label', 'Features shipped and incidents over three years, for every share of the week on cleanup from 0% to 40%, averaged over ten runs, from a healthy codebase and from five years of shortcuts. Healthy: ' + r0(C1[0].shipped) + ' features at 0%, ' + r0(at20.shipped) + ' at 20%. From a mess: ' + r0(m20.shipped) + ' at 20%, ' + r0(m40.shipped) + ' at 40%. Use the arrow keys to read each share.');
+  if (hoverS != null) {
+    const a = C1[hoverS], b = C2[hoverS];
+    let t = '<div><b>Cleanup ' + pc(SH[hoverS]) + '%</b> · ten runs each</div><div><i class="hl1"></i>Healthy start: ' + fmt(a.shipped) + ' features (' + fmt(a.shippedLo) + ' to ' + fmt(a.shippedHi) + '), ' + fmt(a.incidents) + ' incidents</div><div><i class="hl2"></i>Five years of shortcuts: ' + fmt(b.shipped) + ' features (' + fmt(b.shippedLo) + ' to ' + fmt(b.shippedHi) + '), ' + fmt(b.incidents) + ' incidents</div>';
+    if (dig && Math.abs(SH[hoverS] - 0.2) < 1e-6) t += '<div>40% for a year, then 20%: ' + fmt(CD[0].shipped) + ' features, ' + fmt(CD[0].incidents) + ' incidents</div>';
+    tip.hidden = false; tip.innerHTML = t;
+    const tw = tip.offsetWidth, px = bx(SH[hoverS]);
+    tip.style.left = Math.max(0, Math.min(W - tw, px + (px > W / 2 ? -tw - 14 : 14))) + 'px';
+    tip.style.top = (m.t + 6) + 'px';
+  } else tip.hidden = true;
+}
+{
+  const svg = $('#ch-curve svg'), n = X.SHARES.length;
+  const at = e => { const r = svg.getBoundingClientRect(), k = svg._m; if (!k) return null; const f = (e.clientX - r.left - k.m.l) / k.pw; const i = Math.round(f * (n - 1)); return i >= 0 && i < n && f > -0.05 && f < 1.05 ? i : null; };
+  svg.addEventListener('pointermove', e => { const i = at(e); if (i !== hoverS) { hoverS = i; curveChart(); } });
+  svg.addEventListener('pointerleave', () => { hoverS = null; curveChart(); });
+  svg.addEventListener('focus', () => { const s = setNow(); hoverS = X.SHARES.findIndex(b => Math.abs(b - s.share) < 1e-6); if (hoverS < 0) hoverS = 4; curveChart(); });
+  svg.addEventListener('blur', () => { hoverS = null; curveChart(); });
+  svg.addEventListener('keydown', e => {
+    let h = hoverS == null ? 4 : hoverS;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') h--; else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') h++;
+    else if (e.key === 'Home') h = 0; else if (e.key === 'End') h = n - 1;
+    else if (e.key === 'Escape') { hoverS = null; curveChart(); return; } else return;
+    e.preventDefault(); hoverS = Math.max(0, Math.min(n - 1, h)); curveChart();
+  });
+}
+
+// where the time went: features, working around, firefighting and cleanup
+let hoverBar = null, lastTime = '';
+function timeChart(force) {
+  const fig = $('#ch-time'), svg = $('svg', fig), tip = $('.tip', fig), cols = columns();
+  const W = svg.clientWidth || 600, side = W >= 640, rowH = side ? 40 : 54;
+  const sig = JSON.stringify(cols.map(c => [c[0], norm(c[2].set), c[3]])) + W + ':' + hoverBar;
+  if (!force && sig === lastTime) return; lastTime = sig;
+  const lw = side ? 170 : 0, m = { l: lw + 8, r: side ? 130 : 16, t: 8, b: 30 }, H = m.t + cols.length * rowH + m.b, pw = W - m.l - m.r;
+  const x = v => m.l + v * pw;
+  let g = '';
+  for (let t = 0; t <= 1.0001; t += 0.25) g += '<line class="grid-l" x1="' + x(t).toFixed(1) + '" x2="' + x(t).toFixed(1) + '" y1="' + m.t + '" y2="' + (H - m.b) + '"/><text class="tick" x="' + x(t).toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle">' + pc(t) + '%</text>';
+  const seg = (xa, xb, y, h, cls, first, lastSeg) => {
+    if (xb - xa < 0.5) return '';
+    const r = Math.min(4, (xb - xa) / 2), rl = first ? r : 0, rr = lastSeg ? r : 0;
+    return '<path class="' + cls + '" d="M' + (xa + rl).toFixed(1) + ' ' + y + 'H' + (xb - rr).toFixed(1) + (rr ? 'Q' + xb.toFixed(1) + ' ' + y + ' ' + xb.toFixed(1) + ' ' + (y + rr) : '') + 'V' + (y + h - rr) + (rr ? 'Q' + xb.toFixed(1) + ' ' + (y + h) + ' ' + (xb - rr).toFixed(1) + ' ' + (y + h) : '') + 'H' + (xa + rl).toFixed(1) + (rl ? 'Q' + xa.toFixed(1) + ' ' + (y + h) + ' ' + xa.toFixed(1) + ' ' + (y + h - rl) : '') + 'V' + (y + rl) + (rl ? 'Q' + xa.toFixed(1) + ' ' + y + ' ' + (xa + rl).toFixed(1) + ' ' + y : '') + 'Z"/>';
+  };
+  cols.forEach((c, i) => {
+    const y = m.t + i * rowH, by = side ? y + 11 : y + 24, bh = 16, t = c[2].time;
+    g += '<text class="barl" x="' + (side ? lw : 0) + '" y="' + (side ? by + 13 : y + 16) + '"' + (side ? ' text-anchor="end"' : '') + (c[3] ? ' style="font-weight:900"' : '') + '>' + esc(c[0]) + '</text>';
+    const parts = [['sb', t.build], ['sw', t.interest], ['sf', t.fire], ['sc', t.clean]].filter(p => p[1] * pw >= 0.5);
+    let a = 0;
+    parts.forEach((p, k) => {
+      const xa = x(a) + (k ? 1 : 0), xb = x(a + p[1]) - (k < parts.length - 1 ? 1 : 0);
+      g += seg(xa, xb, by, bh, p[0], k === 0, k === parts.length - 1);
+      a += p[1];
+    });
+    const it = pc(t.interest + t.fire) + '% interest';
+    g += side ? '<text class="barv" x="' + (W - m.r + 8) + '" y="' + (by + 13) + '">' + it + '</text>'
+      : '<text class="barv" x="' + (m.l + pw) + '" y="' + (y + 16) + '" text-anchor="end">' + it + '</text>';
+    if (hoverBar === i || c[3]) g += '<rect x="' + (m.l - 4) + '" y="' + (by - 4) + '" width="' + (pw + 8) + '" height="' + (bh + 8) + '" rx="6" fill="none" stroke="' + (c[3] ? 'var(--brand)' : 'var(--ink2)') + '" stroke-width="1.5"/>';
+  });
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.style.height = H + 'px'; svg.innerHTML = g;
+  const sh = t => pc(t.build) + '% new features, ' + pc(t.interest) + '% working around old problems, ' + pc(t.fire) + '% firefighting, ' + pc(t.clean) + '% cleaning up';
+  svg.setAttribute('aria-label', 'Where the team’s three years went. ' + cols.map(c => c[0] + ': ' + sh(c[2].time)).join('. ') + '. Use the arrow keys to read each row.');
+  if (hoverBar != null && cols[hoverBar]) {
+    const c = cols[hoverBar], t = c[2].time, all = CAP * WEEKS, d = v => fmt(v * all) + ' person-days (' + pc(v) + '%)';
+    tip.hidden = false;
+    tip.innerHTML = '<div><b>' + esc(c[0]) + '</b></div><div><i class="b"></i>New features: ' + d(t.build) + '</div><div><i class="w"></i>Working around old problems: ' + d(t.interest) + '</div><div><i class="f"></i>Firefighting: ' + d(t.fire) + '</div><div><i class="c"></i>Cleaning up: ' + d(t.clean) + '</div>';
+    tip.style.left = Math.max(0, Math.min(W - tip.offsetWidth, x(0.5) - tip.offsetWidth / 2)) + 'px';
+    tip.style.top = (m.t + hoverBar * rowH + (side ? 34 : 46)) + 'px';
+  } else tip.hidden = true;
+  svg._m = { m, rowH, n: cols.length };
+}
+{
+  const svg = $('#ch-time svg');
+  const at = e => { const r = svg.getBoundingClientRect(), k = svg._m; if (!k) return null; const i = Math.floor((e.clientY - r.top - k.m.t) / k.rowH); return i >= 0 && i < k.n ? i : null; };
+  svg.addEventListener('pointermove', e => { const i = at(e); if (i !== hoverBar) { hoverBar = i; timeChart(); } });
+  svg.addEventListener('pointerleave', () => { hoverBar = null; timeChart(); });
+  svg.addEventListener('focus', () => { hoverBar = 0; timeChart(); });
+  svg.addEventListener('blur', () => { hoverBar = null; timeChart(); });
+  svg.addEventListener('keydown', e => {
+    const n = svg._m ? svg._m.n : 0; let h = hoverBar == null ? 0 : hoverBar;
+    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') h--; else if (e.key === 'ArrowDown' || e.key === 'ArrowRight') h++;
+    else if (e.key === 'Home') h = 0; else if (e.key === 'End') h = n - 1;
+    else if (e.key === 'Escape') { hoverBar = null; timeChart(); return; } else return;
+    e.preventDefault(); hoverBar = Math.max(0, Math.min(n - 1, h)); timeChart();
+  });
+}
+function table() {
+  const rows = [];
+  for (let q = 1; q <= 12; q++) {
+    const a = (q - 1) * 13, b = q * 13, t = (k) => pc(sumW(R, a, b, k) / (13 * CAP)) + '%', k = R.weeks[b - 1];
+    rows.push('<tr><td>Year ' + Math.ceil(q / 4) + ', Q' + ((q - 1) % 4 + 1) + '</td><td>' + R.quarters[q - 1] + '</td><td>' + fmt(k.cum.shipped) + '</td><td>' + t('interest') + '</td><td>' + t('fire') + '</td><td>' + t('clean') + '</td><td>' + fmt(k.cum.incidents) + '</td><td>' + fmt(k.debt) + '</td></tr>');
+  }
+  $('#table tbody').innerHTML = rows.join('');
+}
+$('#tablewrap').addEventListener('toggle', () => { if ($('#tablewrap').open) table(); });
+
+// ---------- resize and start ----------
+let lastW = '';
+new ResizeObserver(() => { const w = $('#yearsvg').clientWidth + ':' + innerWidth; if (w === lastW) return; lastW = w; lastBoard = ''; renderBoard(view()); renderYear(view()); }).observe($('#sim'));
+new ResizeObserver(() => { curveChart(true); timeChart(true); }).observe($('#charts'));
+RM.addEventListener('change', renderButtons);
+goto(0, false);
+curveOf(S.zero, 'healthy'); curveOf(S.zero, 'messy');
+if (RM.matches) toEnd();
+else if (!narrow()) setTimeout(() => { if (!playing && cur === 0 && !finished && bi < 0 && inView($('#year'), 0.5)) play(); }, 900);
+}
+
+</script>
+</body>
+</html>
