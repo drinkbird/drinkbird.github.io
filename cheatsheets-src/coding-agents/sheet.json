@@ -1,0 +1,9 @@
+{
+  "_comment": "Text for the card image. The landing page reads its own text from _cheatsheets/coding-agents.md. No keyboard shortcuts, so one edition.",
+  "editions": false,
+  "card": {
+    "label": "Free cheat sheet",
+    "title": "Coding agents",
+    "sub": "Brief, steer, check and review any coding agent"
+  }
+}

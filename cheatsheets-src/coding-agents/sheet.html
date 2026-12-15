@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Coding Agents Cheat Sheet: Brief, Steer, Check and Review (DrinkBird Cheat Sheets)</title>
+<meta name="author" content="Tasos Piotopoulos">
+<meta name="description" content="How to brief any coding agent, keep a session on track, check its work, review what it writes, use sub-agents and keep it safe. Last updated on December 15, 2026.">
+<link rel="stylesheet" href="../brand/sheet.css">
+<style>
+  /* Sheet-specific tweaks only. Shared styles live in ../brand/sheet.css. */
+  /* An example prompt */
+  .ask {
+    background: var(--cream); border-radius: .8mm; padding: .8mm 1.8mm .9mm; margin: 1.2mm 0 0;
+    line-height: 1.3;
+  }
+  .ask + .ask { margin-top: .9mm; }
+  .ask .lbl {
+    display: block; font-weight: 900; font-size: 5.8pt; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--accent-dark); margin-bottom: .2mm;
+  }
+  .ask.no { background: #fff; border: .25mm dashed #CBB89E; color: var(--muted); }
+  .ask.no .lbl { color: var(--muted); }
+  .ask + p { margin-top: 1.1mm; }
+  /* A checklist with boxes to tick */
+  ul.check { list-style: none; padding: 0; margin: 0; }
+  ul.check li { position: relative; padding-left: 4.4mm; margin-bottom: 1.15mm; }
+  ul.check li::before {
+    content: ""; position: absolute; left: 0; top: .3mm; width: 2.5mm; height: 2.5mm;
+    border: .3mm solid var(--brown); border-radius: .4mm; background: #fff;
+  }
+  /* Four findings, two by two */
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8mm 2.6mm; }
+  .stats > div { border-top: .55mm solid var(--accent); padding-top: .9mm; line-height: 1.25; }
+  .stats .n { display: block; font-size: 13pt; font-weight: 900; line-height: 1.05; color: var(--brown); margin-bottom: .4mm; }
+  .stats .src { display: block; color: var(--muted); font-size: 6.2pt; margin-top: .3mm; }
+  /* A starter file */
+  pre.code {
+    margin: 1.2mm 0 0; padding: 1.2mm 1.6mm; background: var(--cream); border-radius: .8mm;
+    font-family: "JetBrains Mono", monospace; font-size: 6.2pt; line-height: 1.4; color: var(--brown);
+    white-space: pre-wrap; word-break: break-word;
+  }
+  pre.code .s { color: var(--accent-dark); }
+  /* Prompts to reuse */
+  ul.say { list-style: none; padding: 0; margin: 0; }
+  ul.say li { position: relative; padding-left: 3.2mm; margin-bottom: .9mm; }
+  ul.say li::before { content: "›"; position: absolute; left: 0; top: -.3mm; font-weight: 900; font-size: 9pt; line-height: 1.1; color: var(--accent); }
+  table.t td.r { text-align: right; white-space: nowrap; padding-left: 2mm; }
+  table.t + p { margin-top: 1.1mm; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════ PAGE 1: GET GOOD WORK OUT OF IT ═══════════════════════════ -->
+<div class="page">
+  <header class="band">
+    <div class="braces" aria-hidden="true">}}}</div>
+    <div class="brand">
+      <img class="logo" src="../brand/logo-reversed.svg" alt="DrinkBird">
+      <div class="series">DrinkBird Cheat Sheets</div>
+    </div>
+    <h1>Coding agents</h1>
+    <div class="rule"></div>
+    <div class="sub">How to brief an agent, keep it on track, check its work and review what it writes. For Claude Code, Codex, Copilot, Cursor, Gemini CLI or any other.</div>
+    <div class="meta">
+      <div class="edition">Works with any agent</div><br>
+      <b>Last updated on December 15, 2026</b><br>
+      Brief · Steer · Check · Review
+    </div>
+  </header>
+
+  <div class="cols">
+    <!-- Column 1 -->
+    <div class="col">
+      <section>
+        <h2>The loop</h2>
+        <ol class="steps">
+          <li><b>Explore.</b> Let it read the code and ask its questions. No edits yet.</li>
+          <li><b>Plan.</b> For anything bigger than a small fix, ask for a plan and read it before any code exists. Most tools have a plan mode.</li>
+          <li><b>Build</b> in small steps, against a check it can run.</li>
+          <li><b>Check.</b> Tests, build, linter, a screenshot. Ask for the command it ran and the output.</li>
+          <li><b>Review</b> the diff as you would a colleague's. Then commit.</li>
+        </ol>
+        <p>A fix you can describe in one sentence can go straight to step 3.</p>
+      </section>
+
+      <section>
+        <h2>Write the brief</h2>
+        <table class="t">
+          <tr><td class="c"><b>Goal</b></td><td>What to change, and why.</td></tr>
+          <tr><td class="c"><b>Context</b></td><td>The files, the error, the log, the screenshot, a pattern to copy.</td></tr>
+          <tr><td class="c"><b>Constraints</b></td><td>No new dependencies, keep the public API, the approach you prefer.</td></tr>
+          <tr><td class="c"><b>Done when</b></td><td>The test that must pass or the command that must succeed.</td></tr>
+        </table>
+        <div class="ask no"><span class="lbl">Instead of</span>"Fix the export bug."</div>
+        <div class="ask"><span class="lbl">Try</span>"CSV exports time out for accounts with over 10k rows. Start in export/job.py. Write a failing test with 20k rows, then fix it without changing the file format. Done when the export tests pass."</div>
+      </section>
+
+      <section>
+        <h2>Say how big</h2>
+        <p>Agents read a request conservatively and build the smallest thing that fits. If you want the edge cases, the empty and error states and the obvious follow-on work, say so. If you want a minimal diff, say that.</p>
+      </section>
+
+      <section>
+        <h2>Hand it over, don't describe it</h2>
+        <ul>
+          <li>Paste the stack trace, the log or the failing output.</li>
+          <li>Attach the screenshot or the mockup.</li>
+          <li>Point at files directly: <code>@path</code> works in most tools.</li>
+          <li>Name a file that already does it right: "follow how invoices.py does it".</li>
+          <li>When there are two good approaches, say which one you want. It can't read your preference from the code.</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- Column 2 -->
+    <div class="col">
+      <section>
+        <h2>Fuzzy idea? Get interviewed</h2>
+        <div class="ask"><span class="lbl">Try</span>"I want rate limiting on the public API but haven't thought it through. Interview me until you could write the spec, then save it as SPEC.md."</div>
+        <p>Then build from SPEC.md in a fresh session, and review the result against it.</p>
+      </section>
+
+      <section>
+        <h2>Context files</h2>
+        <p>A short Markdown file the agent loads at the start of every session: your standing instructions for the repo.</p>
+        <table class="t">
+          <tr><td class="c"><code>AGENTS.md</code></td><td>The open standard. Codex, Copilot, Cursor, Jules, Devin, Windsurf, Zed and more.</td></tr>
+          <tr><td class="c"><code>CLAUDE.md</code></td><td>Claude Code. It reads AGENTS.md only if there's no CLAUDE.md.</td></tr>
+          <tr><td class="c"><code>GEMINI.md</code></td><td>Gemini CLI. Add AGENTS.md with <code>context.fileName</code>.</td></tr>
+        </table>
+        <p>One file for every tool: keep AGENTS.md and put <code>@AGENTS.md</code> in CLAUDE.md.</p>
+        <h3>Put in</h3>
+        <ul>
+          <li>The exact build, test and lint commands, and how to run one test</li>
+          <li>Where the code misleads: a legacy pattern not to copy, a folder that looks unused but isn't</li>
+          <li>Decisions that aren't in the repo: how deploys work, which helper the team chose</li>
+          <li>Anything you've had to correct twice</li>
+        </ul>
+        <h3>Leave out</h3>
+        <ul>
+          <li>Architecture and layout it can read for itself</li>
+          <li>Style rules a linter or formatter already enforces</li>
+          <li>IMPORTANT and ALL CAPS. Current models over-apply them.</li>
+        </ul>
+        <p>Aim for under 200 lines. In a monorepo, the nearest file wins. Keep personal preferences in a local file you don't commit.</p>
+<pre class="code"><span class="s"># AGENTS.md</span>
+<span class="s">## Commands</span>
+- Install: pnpm install
+- One test: pnpm test path/to/file
+- Before you finish: pnpm check
+<span class="s">## Conventions</span>
+- Use the error types in src/errors.ts
+- src/legacy/ is live: don't copy it
+<span class="s">## Gotchas</span>
+- Integration tests need DATABASE_URL</pre>
+      </section>
+    </div>
+
+    <!-- Column 3 -->
+    <div class="col">
+      <section>
+        <h2>Steer the session</h2>
+        <ul>
+          <li><b>Watch the first minute.</b> Stop it the moment it drifts (Esc in most terminal agents). The work so far stays.</li>
+          <li><b>Two corrections, then start over.</b> A third adds to a history of failed attempts. Start fresh with a better prompt that says what you learned.</li>
+          <li><b>One task per session.</b> Clear the context between unrelated tasks. Old history costs tokens and attention.</li>
+          <li><b>Save points.</b> Commit or checkpoint before a risky step, so going back is cheap.</li>
+          <li><b>Parallel agents</b> get a git worktree each, so their edits can't collide.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Enforce what can't bend</h2>
+        <p>A prompt or a context file is a request, and the model decides. For "always" and "never", use something that enforces it:</p>
+        <table class="t">
+          <tr><td>Tests, types and lint pass</td><td class="r"><b>CI, hooks</b></td></tr>
+          <tr><td>Files it must not read or edit</td><td class="r"><b>Deny rules, sandbox</b></td></tr>
+          <tr><td>What reaches main</td><td class="r"><b>Branch protection</b></td></tr>
+        </table>
+        <p>If you keep adding emphasis to a line it still misses, the line belongs in a hook.</p>
+      </section>
+
+      <section>
+        <h2>Prompts worth reusing</h2>
+        <ul class="say">
+          <li>"Explain how this works and where the change would go. Don't edit anything yet."</li>
+          <li>"List your assumptions and open questions before you start."</li>
+          <li>"Write a failing test first, show me it fails, then fix it."</li>
+          <li>"Review your diff as a skeptical reviewer. Report only what affects correctness."</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Habits to drop</h2>
+        <ul>
+          <li><b>"Think harder."</b> Use the tool's effort or reasoning setting.</li>
+          <li><b>"Don't stop until it's done."</b> Give it a check to pass instead.</li>
+        </ul>
+      </section>
+
+      <div class="tip"><b>Using Claude Code?</b> Its keys, commands, settings and hooks are on the Claude Code sheet: <b>blog.drinkbird.com/cheatsheets/<wbr><span class="nw">claude-code</span></b></div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <div class="url">blog.drinkbird.com<span>/</span>cheatsheets</div>
+    <div class="note">Free to share. Works with any coding agent. Product names are trademarks of their owners.</div>
+    <div class="pg">1 / 2</div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════ PAGE 2: CHECK THE WORK ═══════════════════════════ -->
+<div class="page">
+  <header class="band slim">
+    <div class="braces" aria-hidden="true">}}}</div>
+    <div class="brand">
+      <img class="logo" src="../brand/logo-reversed.svg" alt="DrinkBird">
+      <div class="title">
+        <div class="series">DrinkBird Cheat Sheets · Coding agents</div>
+        <h1>Check the work and stay in control</h1>
+      </div>
+    </div>
+    <div class="meta">Last updated on December 15, 2026</div>
+  </header>
+
+  <div class="cols">
+    <!-- Column 1 -->
+    <div class="col">
+      <section>
+        <h2>Give it a check to run</h2>
+        <p>An agent stops when the work looks done. Give it something that says pass or fail, and it can find and fix its own mistakes:</p>
+        <ul>
+          <li>A failing test that reproduces the bug</li>
+          <li>The build, the type checker or the linter</li>
+          <li>A script that compares output with a known-good file</li>
+          <li>A screenshot next to the mockup</li>
+        </ul>
+        <p>Ask for evidence: the command it ran and its output. "All tests pass" on its own tells you little.</p>
+      </section>
+
+      <section>
+        <h2>Look harder when you see</h2>
+        <ul>
+          <li>Changes to tests, CI config or lint rules</li>
+          <li>A new dependency or version you didn't ask for</li>
+          <li>Edits outside the area you named</li>
+          <li>"Simplified" error handling or a new catch-all</li>
+          <li>Stubs, TODOs or hard-coded values presented as done</li>
+          <li>"Tests pass" with no output shown</li>
+          <li>A big diff for a small ask</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Review agent-written code</h2>
+        <ul class="check">
+          <li><b>Scope.</b> It does what was asked and nothing else: no drive-by refactors, renames or reformatting.</li>
+          <li><b>Tests.</b> New behavior has a test that fails without the change. No test was deleted, skipped, loosened or special-cased to pass.</li>
+          <li><b>Real APIs and packages.</b> Every import and method exists in the version you run. Each new dependency is needed, maintained and spelled right.</li>
+          <li><b>Security.</b> Input is validated, and output is encoded for SQL, HTML, shells and logs. Access checks are in place. No secrets in code or logs.</li>
+          <li><b>Failure paths.</b> No swallowed errors, broad catches, silent fallbacks or retries that hide a problem. Network calls have timeouts.</li>
+          <li><b>Fits the codebase.</b> It reuses your helpers and follows the patterns you'd expect from a person. No copied blocks.</li>
+          <li><b>Nothing extra.</b> No dead code, debug output, unused config or abstractions with one caller.</li>
+          <li><b>Words match the code.</b> Comments, docs and the PR description say what it does and why.</li>
+          <li><b>The 3 am test.</b> Next year's on-call engineer could follow it.</li>
+          <li><b>Your name on it.</b> You merge it, you own it. "The agent wrote it" isn't a review.</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- Column 2 -->
+    <div class="col">
+      <section>
+        <h2>Why the review matters</h2>
+        <div class="stats">
+          <div><span class="n">45%</span>of AI-generated code samples had a security flaw, across 100+ models.<span class="src">Veracode, 2025</span></div>
+          <div><span class="n">5–22%</span>of suggested packages didn't exist: about 5% from commercial models, 22% from open ones. Attackers register the names.<span class="src">USENIX Security, 2025</span></div>
+          <div><span class="n">19%</span>slower: experienced developers with early-2025 tools, who felt 20% faster.<span class="src">METR, 2025</span></div>
+          <div><span class="n">Amplifier</span>AI lifted delivery throughput, and instability kept rising. It magnifies what a team already is.<span class="src">DORA, 2025</span></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Sub-agents: fresh eyes on demand</h2>
+        <p>A sub-agent starts with an empty context. It hasn't seen your conversation or your reasoning, only the brief you give it.</p>
+        <h3>Worth it for</h3>
+        <ul>
+          <li>Independent pieces of work that can run in parallel</li>
+          <li>Noisy work, such as a full test run or a wide search, kept out of your session</li>
+          <li>A reviewer that didn't watch the code being written</li>
+          <li>A narrower job with fewer tools, such as a read-only reviewer</li>
+        </ul>
+        <h3>Not worth it for</h3>
+        <ul>
+          <li>Tightly coupled changes that need shared context</li>
+          <li>Small tasks: it has to rebuild the context first</li>
+          <li>A smarter answer: it's the same model</li>
+        </ul>
+        <p>Each one costs tokens. Anthropic's multi-agent research system used about 15× the tokens of a chat.</p>
+      </section>
+
+      <section>
+        <h2>Four fresh-eyes checks</h2>
+        <dl class="dl">
+          <div><dt>Cold read</dt><dd>Give it only the design doc and ask why the chosen option won. Compare with what you meant.</dd></div>
+          <div><dt>Clean room</dt><dd>Have it follow a README or runbook in a clean environment and list every guess.</dd></div>
+          <div><dt>First question</dt><dd>Before a ticket goes to a person, ask what it would need to know to start.</dd></div>
+          <div><dt>Maintainer's review</dt><dd>Only the diff and the description. Would on-call follow it?</dd></div>
+        </dl>
+      </section>
+    </div>
+
+    <!-- Column 3 -->
+    <div class="col">
+      <section>
+        <h2>Brief a sub-agent</h2>
+        <ul>
+          <li>Give it an objective, the output format, the tools and sources to use, and where the task ends.</li>
+          <li>Give it only what the real audience would have.</li>
+          <li>State the task, not your conclusion. "Check my fix for the race in the cache" tells it where to look.</li>
+          <li>Ask for its questions and assumptions before a verdict. "It got stuck here" tells you more than "it worked".</li>
+          <li>Wrong result? Read the brief before you blame the agent.</li>
+        </ul>
+      </section>
+
+      <div class="tip"><b>Why fresh eyes work,</b> and where the idea breaks: the post <em>Fresh eyes on demand</em> at <b>blog.drinkbird.com</b></div>
+
+      <section>
+        <h2>Security and permissions</h2>
+        <ul>
+          <li><b>Start with the default approvals.</b> Loosen them for commands you've seen, not before.</li>
+          <li><b>Avoid the lethal trifecta:</b> private data, untrusted content and a way to send data out. Never give one agent all three.</li>
+          <li><b>Anything it reads can carry instructions:</b> issues, PR comments, web pages, docs, tool output.</li>
+          <li><b>Keep secrets out</b> of the repo and the context. Deny reads of .env files. Use scoped, short-lived tokens.</li>
+          <li><b>Add MCP servers and plugins</b> only from sources you trust, and turn off the ones you don't use.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Before it runs unattended</h2>
+        <ol class="steps">
+          <li>Does it know what done looks like?</li>
+          <li>Can it check its own work?</li>
+          <li>What can it touch? A sandbox, a worktree, one branch.</li>
+          <li>What stops it? A cap on turns or spend.</li>
+          <li>Who signs off? A person approves the merge.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Hand it off, or keep it?</h2>
+        <table class="t">
+          <tr><td class="c"><b>Hand off</b></td><td>Bug fixes with a repro, tests for existing code, docs, mechanical migrations, scaffolding, small UI fixes, throwaway scripts</td></tr>
+          <tr><td class="c"><b>Keep close</b></td><td>Security, auth, personal data and incidents; ambiguous or open-ended work; broad refactors; anything you want to learn</td></tr>
+        </table>
+      </section>
+    </div>
+  </div>
+
+  <aside class="strip">
+    <h2>Habits that pay off</h2>
+    <ol>
+      <li><b>Point agents at the bottleneck:</b> review, tests, docs and observability, not only more code.</li>
+      <li><b>Measure the system.</b> Lead time, change failure rate, review wait. Not lines, PRs or the share of AI code.</li>
+      <li><b>Keep reviews loud.</b> Quiet reviews and "the tool did it" are the early warnings.</li>
+      <li><b>Fix the brief, not the agent.</b> Then write the lesson into AGENTS.md.</li>
+    </ol>
+  </aside>
+
+  <footer class="foot">
+    <div class="url">blog.drinkbird.com<span>/</span>cheatsheets</div>
+    <div class="note">Sources are listed on the sheet's page. The thinking behind it: blog.drinkbird.com/ai-bottleneck</div>
+    <div class="pg">2 / 2</div>
+    <div class="byline">Created by Tasos Piotopoulos with the help of Claude / AI</div>
+  </footer>
+</div>
+
+<script src="../brand/sheet.js"></script>
+</body>
+</html>
