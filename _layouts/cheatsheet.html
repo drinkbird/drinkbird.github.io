@@ -1,0 +1,95 @@
+---
+layout: default
+---
+{% comment %}
+  One DrinkBird cheat sheet: _cheatsheets/<slug>.md, served at /cheatsheets/<slug>/.
+  The PDFs and page previews live in assets/cheatsheets/<slug>/ and are built by
+  cheatsheets-src/build.mjs. See "Cheat sheets" in README.md.
+{% endcomment %}
+{% assign slug = page.slug %}
+{% assign files_dir = site.baseurl | append: "/assets/cheatsheets/" | append: slug | append: "/" %}
+{% assign first_download = page.downloads[0].files[0].file %}
+<div class="container">
+	<div class="row">
+		<div class="col-md-12">
+			<article class="post-content cheatsheet-page">
+				<div class="skew-between">
+					<div class="content-headline">
+						<h1 class="posts-header">{{ page.title }}</h1>
+						<p class="lead">{{ page.excerpt }}</p>
+					</div>
+				</div>
+				<div class="post-body">
+					<div class="cheatsheet-hero">
+						<a class="cheatsheet-cover" href="{{ files_dir }}{{ first_download }}" download>
+							<img src="{{ files_dir }}{{ page.previews[0].file }}" alt="{{ page.previews[0].alt | escape }}" width="400" height="566" loading="eager" decoding="async">
+						</a>
+						<div class="cheatsheet-get">
+							<p class="cheatsheet-series">DrinkBird Cheat Sheets</p>
+							<p class="cheatsheet-name">{{ page.sheet_title }}</p>
+							<p class="cheatsheet-sub">{{ page.subtitle }}</p>
+							<p class="cheatsheet-meta">{{ page.pages }} pages · PDF · Last updated on {{ page.last_updated | date: "%B %-d, %Y" }} · Free, no sign-up</p>
+							{% for d in page.downloads %}
+							<div class="cheatsheet-edition">
+								<p class="cheatsheet-edition-name">{{ d.edition }}{% if d.note %} <span>{{ d.note }}</span>{% endif %}</p>
+								<p class="cheatsheet-edition-files">
+								{% for f in d.files %}<a class="btn {% if forloop.first %}btn-primary{% else %}btn-default{% endif %}" href="{{ files_dir }}{{ f.file }}" download>{{ f.label }}</a>{% endfor %}
+								</p>
+							</div>
+							{% endfor %}
+						</div>
+					</div>
+
+					{{ content }}
+
+					{% if page.contents %}
+					<h2>What's inside</h2>
+					<ul class="cheatsheet-contents">
+					{% for item in page.contents %}<li>{{ item | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
+					{% endfor %}
+					</ul>
+					{% endif %}
+
+					{% if page.previews.size > 0 %}
+					<div class="cheatsheet-previews">
+					{% for p in page.previews %}
+						<a href="{{ files_dir }}{{ p.file }}"><img src="{{ files_dir }}{{ p.file }}" alt="{{ p.alt | escape }}" width="400" height="566" loading="lazy" decoding="async"></a>
+					{% endfor %}
+					</div>
+					{% endif %}
+
+					<h2>Updates and corrections</h2>
+					{% if page.updates and page.updates.size > 0 %}
+					<ul>
+					{% for u in page.updates %}<li><strong>{{ u.date | date: "%B %-d, %Y" }}:</strong> {{ u.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
+					{% endfor %}
+					</ul>
+					{% else %}
+					<p>None yet. When something on the sheet changes, the fix goes here and into the PDF.</p>
+					{% endif %}
+
+					{% if page.sources %}
+					<h2>Sources</h2>
+					<ul class="cheatsheet-sources">
+					{% for s in page.sources %}<li><a href="{{ s.url }}" rel="noopener" target="_blank">{{ s.title }}</a></li>
+					{% endfor %}
+					</ul>
+					{% endif %}
+
+					<p class="cheatsheet-notice">This cheat sheet is independent. It isn't affiliated with, sponsored by or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic, PBC. You're welcome to print it, share it and pass it around; please keep the credit.</p>
+
+					{% assign others = site.cheatsheets | where_exp: "s", "s.url != page.url" | sort: "series_order" %}
+					{% if others.size > 0 %}
+					<h2>More cheat sheets</h2>
+					<ul>
+					{% for s in others %}<li><a href="{{ site.baseurl }}{{ s.url }}">{{ s.title }}</a>: {{ s.excerpt | strip_html }}</li>
+					{% endfor %}
+					</ul>
+					{% endif %}
+					<p><a href="{{ site.baseurl }}/cheatsheets/">All DrinkBird cheat sheets</a></p>
+				</div>
+				{% include social-share.html %}
+			</article>
+		</div>
+	</div>
+</div>
