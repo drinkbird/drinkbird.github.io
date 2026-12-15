@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>1:1s and Feedback Cheat Sheet: One-on-Ones, Feedback and Career Conversations (DrinkBird Cheat Sheets)</title>
+<meta name="author" content="Tasos Piotopoulos">
+<meta name="description" content="How to run one-on-ones, a question bank, seven coaching questions, a first 1:1 with someone new, a feedback model with examples, care and challenge, receiving feedback, career conversations and writing reviews. Last updated on December 15, 2026.">
+<link rel="stylesheet" href="../brand/sheet.css">
+<style>
+  /* Sheet-specific tweaks only. Shared styles live in ../brand/sheet.css. */
+  /* A question to ask */
+  ul.qs { list-style: none; padding: 0; margin: 0 0 1.1mm; }
+  ul.qs li { position: relative; padding-left: 3.2mm; margin-bottom: .75mm; }
+  ul.qs li::before { content: "?"; position: absolute; left: 0; top: 0; font-weight: 900; color: var(--accent); }
+  /* Two findings side by side */
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6mm 2.6mm; margin: 1.2mm 0 .4mm; }
+  .stats > div { border-top: .55mm solid var(--accent); padding-top: .8mm; line-height: 1.25; }
+  .stats .n { display: block; font-size: 13pt; font-weight: 900; line-height: 1.05; color: var(--brown); margin-bottom: .4mm; }
+  .stats .src { display: block; color: var(--muted); font-size: 6.2pt; margin-top: .3mm; }
+  /* The 30 minutes, to scale */
+  .split { display: grid; grid-template-columns: 3fr 2fr 1.4fr; gap: .6mm; margin: .4mm 0 1.2mm; }
+  .split > div { border-top: .9mm solid var(--accent); padding-top: .6mm; line-height: 1.2; }
+  .split > div:nth-child(2) { border-top-color: #F0B27A; }
+  .split > div:nth-child(3) { border-top-color: var(--hair); }
+  .split b { display: block; }
+  .split span { color: var(--muted); font-size: 6.4pt; }
+  /* Something to say out loud */
+  .ask {
+    background: var(--cream); border-radius: .8mm; padding: .8mm 1.8mm .9mm; margin: 1.2mm 0 0;
+    line-height: 1.3;
+  }
+  .ask .lbl {
+    display: block; font-weight: 900; font-size: 5.8pt; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--accent-dark); margin-bottom: .2mm;
+  }
+  table.t td.say { font-style: italic; }
+  table.t + p, table.t + .ask { margin-top: 1.1mm; }
+  /* Care and challenge, two by two */
+  .rc { display: grid; grid-template-columns: 3mm 1fr 1fr; gap: .8mm; margin: .6mm 0 1.1mm; }
+  .rc .q { background: var(--cream); border-radius: .8mm; padding: .8mm 1.4mm .9mm; line-height: 1.22; font-size: 6.9pt; }
+  .rc .q b { display: block; font-size: 7.3pt; }
+  .rc .q.best { background: #fff; border: .35mm solid var(--accent); padding: .45mm 1.05mm .55mm; }
+  .rc .ax { font-weight: 900; font-size: 5.6pt; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-dark); text-align: center; }
+  .rc .ax.y { grid-column: 1; grid-row: 1 / 3; writing-mode: vertical-rl; transform: rotate(180deg); }
+  .rc .ax.x { grid-column: 2 / 4; grid-row: 3; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════ PAGE 1: ONE-ON-ONES ═══════════════════════════ -->
+<div class="page">
+  <header class="band">
+    <div class="braces" aria-hidden="true">}}}</div>
+    <div class="brand">
+      <img class="logo" src="../brand/logo-reversed.svg" alt="DrinkBird">
+      <div class="series">DrinkBird Cheat Sheets</div>
+    </div>
+    <h1>1:1s and feedback</h1>
+    <div class="rule"></div>
+    <div class="sub">Run one-on-ones people look forward to, give feedback that lands, and talk about careers on purpose.</div>
+    <div class="meta">
+      <div class="edition">For managers and tech leads</div><br>
+      <b>Last updated on December 15, 2026</b><br>
+      1:1s · Feedback · Careers
+    </div>
+  </header>
+
+  <div class="cols">
+    <div class="col">
+      <section>
+        <h2>Whose meeting is it?</h2>
+        <p>Theirs. Andy Grove's rule: the report sets the agenda and the tone. You bring questions, and your own topics go second.</p>
+        <ul>
+          <li><b>Trust.</b> Learn what drives them and what drains them.</li>
+          <li><b>Unblock.</b> Hear about problems while they're small.</li>
+          <li><b>Coach.</b> Help them think it through instead of handing over answers.</li>
+          <li><b>Grow.</b> Talk about the next step, not just this sprint.</li>
+        </ul>
+        <p>Status goes in writing. Spend the time on what writing can't do.</p>
+        <div class="stats">
+          <div><span class="n">~3×</span>as likely to be engaged when a manager meets with you regularly<span class="src">Gallup, 2015</span></div>
+          <div><span class="n">#1</span>"Be a good coach" tops Google's list of what great managers do<span class="src">Project Oxygen, Google</span></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>How often</h2>
+        <table class="t">
+          <tr><td>New hire, first three months</td><td class="r">Weekly</td></tr>
+          <tr><td>Direct reports</td><td class="r">Weekly or every two weeks</td></tr>
+          <tr><td>Your own manager</td><td class="r">Weekly or every two weeks</td></tr>
+          <tr><td>Peers and partner teams</td><td class="r">Every three to four weeks</td></tr>
+          <tr><td>Skip-levels</td><td class="r">Monthly to quarterly</td></tr>
+        </table>
+        <p>Meet more often when someone is new to the work, and less as they grow into it. Plan 30 minutes for weekly, 45 to 60 for every two weeks.</p>
+      </section>
+
+      <section>
+        <h2>A 30-minute shape</h2>
+        <div class="split">
+          <div><b>15 min</b><span>Their topics</span></div>
+          <div><b>10 min</b><span>Yours</span></div>
+          <div><b>5 min</b><span>Next steps</span></div>
+        </div>
+        <p>Keep a shared doc. Both of you add topics during the week, and theirs go first. Write down what you agreed, and open with it next time.</p>
+      </section>
+
+      <section>
+        <h2>With your own manager</h2>
+        <ul class="qs">
+          <li>How am I doing against what you expect?</li>
+          <li>What's coming that I should know about?</li>
+          <li>What could I take off your plate?</li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="col">
+      <section>
+        <h2>Rules that keep them working</h2>
+        <ul>
+          <li><b>Move it, don't cancel it.</b> A canceled 1:1 tells them where they rank.</li>
+          <li><b>Full attention.</b> Phone away, notifications off, camera on if remote.</li>
+          <li><b>Ask one more question</b> when they seem done, as Grove advised. The real topic often comes last.</li>
+          <li><b>Let silence work.</b> Count to five before you fill it.</li>
+          <li><b>Don't save the urgent.</b> Feedback that can't wait shouldn't wait for the 1:1.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Questions worth asking</h2>
+        <h3>The work</h3>
+        <ul class="qs">
+          <li>What's slowing you down?</li>
+          <li>Where are you waiting on someone?</li>
+          <li>What would you change about how we work?</li>
+        </ul>
+        <h3>Energy</h3>
+        <ul class="qs">
+          <li>What gave you energy this week, and what drained it?</li>
+          <li>How are you, from 1 to 10? What would make it one higher?</li>
+        </ul>
+        <h3>The team</h3>
+        <ul class="qs">
+          <li>Who deserves credit they haven't had?</li>
+          <li>Is there tension I should know about?</li>
+        </ul>
+        <h3>You, as their manager</h3>
+        <ul class="qs">
+          <li>What could I do to make your work easier?</li>
+          <li>What's one thing I should stop doing?</li>
+        </ul>
+        <h3>Growth</h3>
+        <ul class="qs">
+          <li>What did you learn this month?</li>
+          <li>What would you like to try that you haven't yet?</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Signs a 1:1 isn't working</h2>
+        <ul>
+          <li>It's a status update every week.</li>
+          <li>They never bring a topic.</li>
+          <li>"Fine" for weeks in a row.</li>
+          <li>You talk for more than half of it.</li>
+          <li>Feedback at review time comes as a surprise.</li>
+        </ul>
+      </section>
+
+      <div class="tip"><b>Remote?</b> Keep the same slot every week, and start by sharing how you like to work. More in <em>The Remote Engineer's Playbook</em>: <b>blog.drinkbird.com/<wbr><span class="nw">fully-remote-work</span></b></div>
+    </div>
+
+    <div class="col">
+      <section>
+        <h2>Seven coaching questions</h2>
+        <p>From Michael Bungay Stanier's <em>The Coaching Habit</em>. Ask, then wait, and hold back your advice a little longer.</p>
+        <ol class="steps">
+          <li>What's on your mind?</li>
+          <li>And what else?</li>
+          <li>What's the real challenge here for you?</li>
+          <li>What do you want?</li>
+          <li>How can I help?</li>
+          <li>If you're saying yes to this, what are you saying no to?</li>
+          <li>What was most useful for you?</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>A first 1:1 with someone new</h2>
+        <p>Adapted from Lara Hogan's questions for a first 1:1. Write the answers down, and revisit them twice a year.</p>
+        <ul class="qs">
+          <li>How do you like feedback: written or spoken, as it happens or saved for our 1:1s?</li>
+          <li>Do you prefer recognition in public or in private?</li>
+          <li>How will I know you're stressed, and what helps?</li>
+          <li>What do you need from me, from the team and from your peers?</li>
+          <li>What are your goals for the next three months, and for the year?</li>
+          <li>What did your best manager do that I should copy?</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Two minutes before each one</h2>
+        <ul>
+          <li>Reread your notes and what you promised.</li>
+          <li>Pick one thing to praise, specifically.</li>
+          <li>Bring one topic of your own, two at most.</li>
+          <li>Leave your last meeting's mood at the door.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Skip-level questions</h2>
+        <ul class="qs">
+          <li>What's getting in your team's way?</li>
+          <li>What should I know that I probably don't?</li>
+          <li>What would you change if you ran the team?</li>
+          <li>Who on your team deserves more credit?</li>
+        </ul>
+      </section>
+
+      <div class="tip"><b>The team comes first.</b> Why these habits matter more than any one project: <em>Men, mission, me</em>, at <b>blog.drinkbird.com/<wbr><span class="nw">men-mission-me</span></b></div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <div class="url">blog.drinkbird.com<span>/</span>cheatsheets</div>
+    <div class="note">Free to share. Questions adapted from Andy Grove, Michael Bungay Stanier and Lara Hogan; sources are on the sheet's page.</div>
+    <div class="pg">1 / 2</div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════ PAGE 2: FEEDBACK AND CAREERS ═══════════════════════════ -->
+<div class="page">
+  <header class="band slim">
+    <div class="braces" aria-hidden="true">}}}</div>
+    <div class="brand">
+      <img class="logo" src="../brand/logo-reversed.svg" alt="DrinkBird">
+      <div class="title">
+        <div class="series">DrinkBird Cheat Sheets · 1:1s and feedback</div>
+        <h1>Give feedback, and grow people</h1>
+      </div>
+    </div>
+    <div class="meta">Last updated on December 15, 2026</div>
+  </header>
+
+  <div class="cols">
+    <div class="col">
+      <section>
+        <h2>Three kinds of feedback</h2>
+        <table class="t">
+          <tr><td class="c"><b>Appreciation</b></td><td>"I see your work, and it matters."</td></tr>
+          <tr><td class="c"><b>Coaching</b></td><td>"Here's how to get better at it."</td></tr>
+          <tr><td class="c"><b>Evaluation</b></td><td>"Here's where you stand."</td></tr>
+        </table>
+        <p>People often need one and get another. Say which one you're giving. From Stone and Heen's <em>Thanks for the Feedback</em>.</p>
+      </section>
+
+      <section>
+        <h2>Say it so it lands</h2>
+        <table class="t">
+          <tr><td class="c"><b>Situation</b></td><td class="say">"In Tuesday's design review,</td></tr>
+          <tr><td class="c"><b>Behavior</b></td><td class="say">you cut in twice while Sam was explaining the data model.</td></tr>
+          <tr><td class="c"><b>Impact</b></td><td class="say">Sam went quiet, and we missed the concern he raised later in chat.</td></tr>
+          <tr><td class="c"><b>Ask</b></td><td class="say">What was going on for you there?"</td></tr>
+        </table>
+        <p>Describe what they did, not what they are: "you cut in", not "you're rude". This is CCL's SBI model with its question about intent. Lara Hogan ends on a question or a request.</p>
+        <div class="ask"><span class="lbl">Praise works the same way</span>"Your rollback note on Friday was clear enough that on-call recovered in ten minutes. That's the bar."</div>
+      </section>
+
+      <section>
+        <h2>Giving it</h2>
+        <ul>
+          <li><b>Soon.</b> Within a day or two, while you both remember.</li>
+          <li><b>Criticism in private,</b> praise in public if they like that.</li>
+          <li><b>One thing at a time.</b></li>
+          <li><b>Specific praise.</b> "Great job" teaches nothing.</li>
+          <li><b>Skip the sandwich.</b> People learn to wait for the "but".</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Feedback up and across</h2>
+        <ul>
+          <li>Ask first: "Can I share something about Monday's planning?"</li>
+          <li>Use the same model, and end on a question.</li>
+          <li>Keep it about the work and the team, not your taste.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>When it doesn't land</h2>
+        <div class="dl">
+          <div><dt>They argue the facts</dt><dd>Ask what they saw. You may be missing context.</dd></div>
+          <div><dt>They go quiet</dt><dd>Give it time, and offer to pick it up tomorrow.</dd></div>
+          <div><dt>They get upset</dt><dd>Pause and acknowledge it. Offer a break, but don't take the feedback back.</dd></div>
+          <div><dt>They agree too fast</dt><dd>Ask what they'll do differently next time.</dd></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="col">
+      <section>
+        <h2>Care and challenge</h2>
+        <div class="rc">
+          <div class="ax y">Care personally</div>
+          <div class="q"><b>Ruinous empathy</b>Spares their feelings now, and costs them later.</div>
+          <div class="q best"><b>Radical candor</b>Says the hard thing because you care.</div>
+          <div class="q"><b>Manipulative insincerity</b>Flattery to their face, criticism behind their back.</div>
+          <div class="q"><b>Obnoxious aggression</b>Challenges without showing any care.</div>
+          <div class="ax x">Challenge directly</div>
+        </div>
+        <p>From Kim Scott's <em>Radical Candor</em>. Use the quadrants on what was said, never as labels for people.</p>
+      </section>
+
+      <section>
+        <h2>Getting it</h2>
+        <ul>
+          <li><b>Ask a narrow question.</b> "What's one thing I could do better in planning?" gets an answer. "Any feedback?" gets "All good."</li>
+          <li><b>Say thanks,</b> then ask for an example.</li>
+          <li><b>Notice the pushback in your head:</b> truth ("that's wrong"), relationship ("who are you to say?") or identity ("that's not me"). Stone and Heen call these triggers.</li>
+          <li><b>Decide later</b> what to act on, then tell them what you changed.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Hard conversations</h2>
+        <ol class="steps">
+          <li>Write your first sentence down, and say it in the first minute.</li>
+          <li>Describe what happened. Don't diagnose why.</li>
+          <li>Ask for their view, and listen to the end.</li>
+          <li>Agree on what changes, and by when.</li>
+          <li>Send a short written summary the same day.</li>
+          <li>Follow up on the date you agreed.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Grow ownership</h2>
+        <ul>
+          <li><b>Answer a question with a question.</b> "What should I do?" gets "What do you think?"</li>
+          <li><b>Ask for intent.</b> "I intend to roll back at 5" beats "Can I roll back?" From David Marquet's <em>Turn the Ship Around</em>.</li>
+          <li><b>Say "very well"</b> when their plan is close enough to yours.</li>
+          <li><b>Ask what they'd need</b> to decide this on their own next time.</li>
+        </ul>
+      </section>
+
+      <div class="tip"><b>People say the hard thing only when it's safe to.</b> More in <em>You can't threaten your way to effective engineering</em>: <b>blog.drinkbird.com/<wbr><span class="nw">psychological-safety</span></b></div>
+    </div>
+
+    <div class="col">
+      <section>
+        <h2>Three career conversations</h2>
+        <p>Russ Laraway's sequence, from <em>Radical Candor</em>. About an hour each, a couple of weeks apart.</p>
+        <ol class="steps">
+          <li><b>Life story.</b> "Starting with kindergarten, tell me about your life." Ask why at every change. The reasons show what motivates them.</li>
+          <li><b>Dreams.</b> What would they be doing at the peak of their career? Senior engineer or senior manager? What size of company?</li>
+          <li><b>Plan.</b> Skills to build, people to learn from and the next step, each with an owner and a date.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Questions for career talks</h2>
+        <ul class="qs">
+          <li>What work makes you lose track of time?</li>
+          <li>What do you want to be known for in two years?</li>
+          <li>Deeper, wider, or leading people?</li>
+          <li>Which skill would open the next door?</li>
+          <li>Who would you like to learn from?</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Two ladders</h2>
+        <table class="t">
+          <tr><td class="c"><b>Staff+ engineer</b></td><td>Grows scope through technical direction, design and mentoring</td></tr>
+          <tr><td class="c"><b>Manager</b></td><td>Grows scope through hiring, coaching and how the team delivers</td></tr>
+        </table>
+        <p>Neither is a promotion from the other. Let people try the work first: lead a project, mentor someone, run an interview loop.</p>
+      </section>
+
+      <section>
+        <h2>Mentors and sponsors</h2>
+        <div class="dl">
+          <div><dt>Mentor</dt><dd>Advises you, in private.</dd></div>
+          <div><dt>Sponsor</dt><dd>Speaks up for you in rooms you're not in.</dd></div>
+        </div>
+        <p>Find both, and be both for someone else.</p>
+      </section>
+
+      <section>
+        <h2>Ask before they leave</h2>
+        <ul class="qs">
+          <li>What keeps you here?</li>
+          <li>What might tempt you away?</li>
+          <li>What would make your work more satisfying?</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Writing a review</h2>
+        <ul>
+          <li>Keep notes all year. Memory favors the last month.</li>
+          <li>Impact over activity: what changed because of their work.</li>
+          <li>Two strengths and one or two growth areas, each with an example.</li>
+          <li>Nothing in it they're hearing for the first time.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <aside class="strip">
+    <h2>Habits that pay off</h2>
+    <ol>
+      <li><b>Move it,</b> don't cancel it.</li>
+      <li><b>Their agenda</b> goes first.</li>
+      <li><b>Feedback within days,</b> not at review time.</li>
+      <li><b>Talk careers</b> every quarter, not only at promotion time.</li>
+    </ol>
+  </aside>
+
+  <footer class="foot">
+    <div class="url">blog.drinkbird.com<span>/</span>cheatsheets</div>
+    <div class="note">Sources: Kim Scott, Lara Hogan, CCL, Stone and Heen, Russ Laraway, Gallup and Google re:Work. Full list on the sheet's page.</div>
+    <div class="pg">2 / 2</div>
+    <div class="byline">Created by Tasos Piotopoulos with the help of Claude / AI</div>
+  </footer>
+</div>
+
+<script src="../brand/sheet.js"></script>
+</body>
+</html>
