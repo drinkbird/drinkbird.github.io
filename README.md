@@ -132,6 +132,21 @@ ruby scripts/sync-courses-data.rb
 
 The course landing page lives at `_courses/<course-slug>/index.md` (overrides the layout to `course-index` and sets an explicit `permalink: /courses/<slug>/`). The top-level `/courses/` listing reads from `site.data.courses` - anything synced into `_data/courses/` shows up there automatically.
 
+## Cheat sheets
+
+Free printable cheat sheets live at `/cheatsheets/`. Each one has a page in
+`_cheatsheets/<slug>.md` (layout `cheatsheet`) and PDFs, page previews and a
+card image built from `cheatsheets-src/<slug>/sheet.html`:
+
+```sh
+npm run cheatsheets -- claude-desktop   # or no argument for every sheet
+```
+
+The build uses an installed Edge or Chrome through `playwright-core`. Commit the
+PDFs and images it writes; CI doesn't rebuild them. See
+[`cheatsheets-src/README.md`](cheatsheets-src/README.md) for the template and
+how to add a sheet.
+
 ## Deployment
 
 Pushes to `master` trigger `.github/workflows/jekyll.yml`, which:

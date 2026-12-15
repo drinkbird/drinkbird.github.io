@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Claude Desktop Cheat Sheet: Chat and Code (DrinkBird Cheat Sheets)</title>
+<meta name="author" content="Tasos Piotopoulos">
+<meta name="description" content="Shortcuts, commands and settings for the Claude desktop app: Chat and the Code tab. Last updated on December 15, 2026.">
+<link rel="stylesheet" href="../brand/sheet.css">
+<style>
+  /* Sheet-specific tweaks only. Shared styles live in ../brand/sheet.css. */
+  .tabs3 { display: grid; grid-template-columns: auto 1fr; column-gap: 2mm; row-gap: .9mm; }
+  .tabs3 .n { font-weight: 900; color: var(--brown); }
+  .cmds td.c { width: 1%; }
+  .link { word-break: break-all; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════ PAGE 1: THE APP AND CHAT ═══════════════════════════ -->
+<div class="page">
+  <header class="band">
+    <div class="braces" aria-hidden="true">}}}</div>
+    <div class="brand">
+      <img class="logo" src="../brand/logo-reversed.svg" alt="DrinkBird">
+      <div class="series">DrinkBird Cheat Sheets</div>
+    </div>
+    <h1>Claude Desktop</h1>
+    <div class="rule"></div>
+    <div class="sub">Chat and Code: the shortcuts, commands and settings worth knowing, on one sheet of paper.</div>
+    <div class="meta">
+      <div class="edition"><span class="mac-only">macOS edition</span><span class="win-only">Windows &amp; Linux edition</span></div><br>
+      <b>Last updated on December 15, 2026</b><br>
+      <k>Cmd+/</k>&nbsp; lists every shortcut in your version
+    </div>
+  </header>
+
+  <div class="cols">
+    <!-- Column 1 -->
+    <div class="col">
+      <section>
+        <h2>One app, three tabs</h2>
+        <div class="tabs3">
+          <span class="n">Chat</span><span>Ask, write, research and make files. Every plan, Free included.</span>
+          <span class="n">Cowork</span><span>Longer tasks that work on your files and apps. Paid plans. On Pro, Max and Ultra it is folding into Chat: you type once and Claude decides whether to answer or run a task.</span>
+          <span class="n">Code</span><span>Claude Code with a visual diff, terminal, live preview and parallel sessions. Paid plans. No Node or CLI install needed. Page 2.</span>
+        </div>
+      </section>
+
+      <section>
+        <h2>Chat shortcuts</h2>
+        <table class="t">
+          <tr><td>New chat</td><td class="k"><k>Cmd+N</k></td></tr>
+          <tr><td>Search chats and commands</td><td class="k"><k>Cmd+K</k></td></tr>
+          <tr><td>Show or hide the sidebar</td><td class="k"><k>Cmd+B</k></td></tr>
+          <tr><td>Jump to the message box</td><td class="k"><k>Cmd+Shift+;</k></td></tr>
+          <tr><td>Add files or photos</td><td class="k"><k>Cmd+U</k></td></tr>
+          <tr><td>Dictate</td><td class="k"><k>Cmd+D</k></td></tr>
+          <tr><td>Model menu</td><td class="k"><k>Cmd+Shift+.</k></td></tr>
+          <tr><td>Pick a response style</td><td class="k"><k>Cmd+Shift+S</k></td></tr>
+          <tr><td>Copy Claude's last response</td><td class="k"><k>Cmd+Shift+C</k></td></tr>
+          <tr><td>Bring back your last prompt</td><td class="k"><k>Cmd+Up</k></td></tr>
+          <tr><td>New line without sending</td><td class="k"><k>Shift+Enter</k></td></tr>
+          <tr><td>Stop the response</td><td class="k"><k>Esc</k></td></tr>
+          <tr><td>All shortcuts</td><td class="k"><k>Cmd+/</k></td></tr>
+          <tr><td>Settings</td><td class="k"><k>Cmd+,</k></td></tr>
+        </table>
+      </section>
+
+
+      <section class="mac-only">
+        <h2>Quick Entry <span class="tag soft">Mac</span></h2>
+        <ul>
+          <li><b>Double-tap <k>Option</k></b> in any app to ask Claude without switching windows. Prefer <k mac="⌥Space">Option+Space</k>? <span class="path">Settings<span class="sep">›</span>Desktop app<span class="sep">›</span>Quick access shortcut</span>.</li>
+          <li>Drag to attach a screenshot, or click a window to attach its contents.</li>
+          <li>Voice: set <b>Voice shortcut</b> to Caps Lock, press to talk, press again to stop.</li>
+          <li>Needs Accessibility, Screen Recording and Speech Recognition permissions.</li>
+        </ul>
+      </section>
+
+      <section class="win-only">
+        <h2>Windows and Linux notes</h2>
+        <ul>
+          <li><b>Quick Entry</b>, the summon-from-anywhere box, isn't on Windows. Pin Claude to the taskbar instead: <k win="Win+1…9">Win</k> opens it by position. On Linux it works under X11.</li>
+          <li><b>Linux is in beta</b> (Ubuntu 22.04+, Debian 12+). It updates through <code>apt</code>, not by itself. No computer use yet.</li>
+          <li><b>WSL:</b> the Code tab can run sessions inside a WSL 2 distribution. Pick <b>WSL</b> as the environment.</li>
+        </ul>
+      </section>
+
+      <section>
+        <div class="tip"><b>Keep it current.</b> Updates arrive on their own<span class="win-only"> (Linux: <code>apt upgrade</code>)</span>. To check now: <span class="mac-only"><span class="path">Claude<span class="sep">›</span>Check for Updates</span></span><span class="win-only"><span class="path">Help<span class="sep">›</span>Check for Updates</span></span>. Pick Stable or Latest in <span class="path">Settings<span class="sep">›</span>Desktop app</span>.</div>
+      </section>
+    </div>
+
+    <!-- Column 2 -->
+    <div class="col">
+      <section>
+        <h2>The message box</h2>
+        <div class="dl">
+          <div><dt>+</dt><dd>Files and photos, connectors, skills, research, and the per-chat <b>Memory</b> switch (set it before the first message).</dd></div>
+          <div><dt>/</dt><dd>Skills and commands. <code>/deep-research</code> runs a cited, multi-source report.</dd></div>
+          <div><dt>Model name</dt><dd>Next to Send. Pick a model, then <b>Effort</b>: Low, Medium, High, Extra high or Max. Hover Effort to switch <b>Thinking</b> on or off where the model allows.</dd></div>
+          <div><dt>Auto / Manual</dt><dd>How much Claude does before asking, in the unified Chat and Cowork box.</dd></div>
+          <div><dt>Ghost icon</dt><dd>Top right of a new chat: <b>incognito</b>. Not saved to history or memory.</dd></div>
+        </div>
+        <p style="margin-top:1.3mm">The unified box has no web search switch: Claude searches when it helps.</p>
+      </section>
+
+      <section>
+        <h2>Memory and context</h2>
+        <ul>
+          <li><b>Projects</b> hold files and instructions for one body of work, and each has its own memory. To keep a project to itself, turn off <span class="path">Project<span class="sep">›</span>Memory<span class="sep">›</span>Use account memory</span>.</li>
+          <li><span class="path">Settings<span class="sep">›</span>Your Claude</span>: <b>Search and reference chats</b>, <b>Generate memory from chats</b>, and <b>Your memory</b> to read or edit what Claude keeps.</li>
+          <li>Say "remember that…" or "forget…" in any chat.</li>
+          <li><span class="path">Settings<span class="sep">›</span>Instructions for Claude</span> applies to every chat.</li>
+          <li>Starting a new topic? Start a new chat. Long chats cost more and drift.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Things only the desktop app does</h2>
+        <ul>
+          <li><b>Folders.</b> Connect one and Claude reads, sorts and creates files in it while the app is open. It asks before deleting for good.</li>
+          <li><b>Browser.</b> Claude browses in its built-in browser, or in your own Chrome through Claude in Chrome.</li>
+          <li><b>Computer use.</b> Claude clicks and types in your apps. Pro, Max and Ultra<span class="mac-only">; macOS and Windows</span><span class="win-only">; Windows and macOS, not Linux yet</span>.</li>
+          <li><b>Local tools.</b> Local MCP connectors, plugins with local servers, desktop extensions.</li>
+          <li><b>Open while it works.</b> Local files, browser and computer use need the app running. Cloud tasks carry on when you close it.</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- Column 3 -->
+    <div class="col">
+      <section>
+        <h2>Make things, not just answers</h2>
+        <p>Ask in any chat, or start from a template (new look: hover <b>New chat</b>, click the arrow).</p>
+        <table class="t">
+          <tr><td><b>Docs</b></td><td>Living documents you edit with Claude</td></tr>
+          <tr><td><b>Slides</b></td><td>Decks; export to PowerPoint or PDF</td></tr>
+          <tr><td><b>Design</b></td><td>Mockups, prototypes, one-pagers</td></tr>
+          <tr><td><b>Data</b></td><td>Dashboards from connected data</td></tr>
+          <tr><td><b>Sheets, Whiteboards</b></td><td>Beta. Data, Sheets and Whiteboards need a paid plan</td></tr>
+          <tr><td><b>Apps</b></td><td>Small tools that call Claude</td></tr>
+        </table>
+        <p style="margin-top:1.2mm">Everything starts private and lives at <code class="p">claude.ai/artifacts</code>. Needs <b>Create and edit files</b> on in Settings.</p>
+      </section>
+
+      <section>
+        <h2>Find your way <span class="tag">new look</span></h2>
+        <ul>
+          <li><b>Pinned</b> chats and apps, your own <b>Sections</b>, <b>Recents</b>, <b>Projects</b>.</li>
+          <li><b>Library</b>: older chats and artifacts by day, plus archived ones.</li>
+          <li><b>Explore</b>: plugins, connectors, skills, <b>Scheduled</b> tasks and artifacts others shared.</li>
+          <li>Prefer the old layout? Open the account menu and pick <b>Back to the old look</b>.</li>
+        </ul>
+      </section>
+
+
+      <section>
+        <h2>Window and navigation</h2>
+        <table class="t">
+          <tr><td>Back <span class="d">/</span> forward</td><td class="k"><k win="Alt+←">Cmd+[</k> <k win="Alt+→">Cmd+]</k></td></tr>
+          <tr><td>Find in page <span class="d">/</span> next match</td><td class="k"><k>Cmd+F</k> <k>Cmd+G</k></td></tr>
+          <tr><td>Zoom in, out, reset</td><td class="k"><k>Cmd+=</k> <k>Cmd+-</k> <k>Cmd+0</k></td></tr>
+          <tr><td>Full screen</td><td class="k"><k win="F11">Ctrl+Cmd+F</k></td></tr>
+          <tr><td>Reload the window</td><td class="k"><k>Cmd+R</k></td></tr>
+        </table>
+      </section>
+
+      <section>
+        <h2>Open Claude from a link</h2>
+        <p>Use these in notes, scripts or a launcher. URL-encode the values. Claude asks before it uses a folder.</p>
+        <table class="t">
+          <tr><td><code class="link">claude://claude.ai/new?q=…</code></td></tr>
+          <tr><td><code class="link">claude://code/new?q=…&amp;folder=…</code></td></tr>
+          <tr><td><code class="link">claude://cowork/new?q=…&amp;folder=…</code></td></tr>
+          <tr><td><code class="link">claude://claude.ai/project/&lt;id&gt;</code></td></tr>
+        </table>
+      </section>
+
+    </div>
+  </div>
+
+  <footer class="foot">
+    <div class="url">blog.drinkbird.com<span>/</span>cheatsheets</div>
+    <div class="note">Free to share. Independent: not affiliated with or endorsed by Anthropic. Claude is a trademark of Anthropic, PBC.</div>
+    <div class="pg">1 / 2</div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════ PAGE 2: THE CODE TAB ═══════════════════════════ -->
+<div class="page">
+  <header class="band slim">
+    <div class="braces" aria-hidden="true">}}}</div>
+    <div class="brand">
+      <img class="logo" src="../brand/logo-reversed.svg" alt="DrinkBird">
+      <div class="title">
+        <div class="series">DrinkBird Cheat Sheets · Claude Desktop</div>
+        <h1>The Code tab</h1>
+      </div>
+    </div>
+    <div class="meta"><b><span class="mac-only">macOS edition</span><span class="win-only">Windows &amp; Linux edition</span></b> · Last updated on December 15, 2026</div>
+  </header>
+
+  <div class="cols">
+    <!-- Column 1 -->
+    <div class="col">
+      <section>
+        <h2>Start a session</h2>
+        <p>Everything is in the row under the prompt box. Pick, type, press <k>Enter</k>.</p>
+        <ol class="steps">
+          <li><b>Environment.</b> Local, Cloud, SSH<span class="win-only">, WSL</span>. <k>Cmd+Option+1</k>…<k>9</k> picks one, <k>Cmd+Option+0</k> adds one.</li>
+          <li><b>Folder,</b> and <b>Worktree</b> if you want an isolated Git branch in <code class="p">.claude/worktrees/</code>.</li>
+          <li><b>Permission mode</b> (below) and <b>model</b>, with effort.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Permission modes</h2>
+        <div class="dl">
+          <div><dt>Manual <code>default</code></dt><dd>Asks before every edit or command.</dd></div>
+          <div><dt>Accept edits <code>acceptEdits</code></dt><dd>Applies edits and safe file commands.</dd></div>
+          <div><dt>Plan <code>plan</code></dt><dd>Explores, then proposes a plan.</dd></div>
+          <div><dt>Auto <code>auto</code></dt><dd>A classifier checks each action first.</dd></div>
+          <div><dt>Bypass <code>bypassPermissions</code></dt><dd>Never asks. Sandboxes and VMs only.</dd></div>
+        </div>
+        <p style="margin-top:1.2mm"><k>Cmd+Shift+M</k> opens the menu; <k>Shift+Tab</k> doesn't cycle here. Your pick sticks per folder. Bypass must first be allowed in Settings. Cloud offers Accept edits, Plan and Auto. Default for new sessions: <code>permissions.defaultMode</code> in <code class="p">~/.claude/settings.json</code>.</p>
+      </section>
+
+      <section>
+        <h2>Talk to it while it works</h2>
+        <div class="dl">
+          <div><dt>Enter</dt><dd>Sends. Mid-task, a new message steers Claude after its current step.</dd></div>
+          <div><dt>Esc</dt><dd>Stops Claude right away.</dd></div>
+          <div><dt>@file</dt><dd>Pulls a file into context.</dd></div>
+          <div><dt>/</dt><dd>Commands, your skills, project and plugin skills.</dd></div>
+          <div><dt>!cmd</dt><dd>Runs a shell command yourself.</dd></div>
+          <div><dt><k>Tab</k> or <k>Right</k></dt><dd>Accepts the suggested next prompt.</dd></div>
+          <div><dt>+</dt><dd>Files, skills, connectors, plugins, <b>Add folder</b>.</dd></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Where a session runs</h2>
+        <div class="dl">
+          <div><dt>Local</dt><dd>Your machine, your files, your tools.</dd></div>
+          <div><dt>Cloud</dt><dd>Anthropic's cloud, on a fresh clone. Keeps going after you close the app.</dd></div>
+          <div><dt>SSH</dt><dd>Any machine you can reach. Use a <code class="p">Host</code> from <code class="p">~/.ssh/config</code>; Claude Code installs itself there on first connect.</dd></div>
+          <div class="win-only"><dt>WSL</dt><dd>Inside a WSL 2 distribution, with Linux paths and tools.</dd></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Column 2 -->
+    <div class="col">
+      <section>
+        <h2>Code tab shortcuts</h2>
+        <h3>Sessions</h3>
+        <table class="t">
+          <tr><td>New session</td><td class="k"><k>Cmd+N</k></td></tr>
+          <tr><td>Close session</td><td class="k"><k>Cmd+W</k></td></tr>
+          <tr><td>Next <span class="d">/</span> previous session</td><td class="k"><k>Cmd+Shift+]</k> <k>Cmd+Shift+[</k></td></tr>
+          <tr><td>Cycle sessions</td><td class="k"><k>Ctrl+Tab</k> <k>Ctrl+Shift+Tab</k></td></tr>
+          <tr><td>Stop Claude</td><td class="k"><k>Esc</k></td></tr>
+        </table>
+        <h3>Panes</h3>
+        <table class="t">
+          <tr><td>Diff</td><td class="k"><k>Cmd+Shift+D</k></td></tr>
+          <tr><td>Browser</td><td class="k"><k>Cmd+Shift+B</k></td></tr>
+          <tr><td>Pick an element in the browser</td><td class="k"><k>Cmd+Shift+S</k></td></tr>
+          <tr><td>Terminal</td><td class="k"><k mac="⌃`" win="Ctrl+`">Ctrl+`</k></td></tr>
+          <tr><td>Side chat (or <code>/btw</code>)</td><td class="k"><k>Cmd+;</k></td></tr>
+          <tr><td>Close the focused pane</td><td class="k"><k>Cmd+\</k></td></tr>
+          <tr><td>Take a session out of split view</td><td class="k"><k>Cmd+Ctrl+W</k></td></tr>
+        </table>
+        <h3>Menus and views</h3>
+        <table class="t">
+          <tr><td>Permission mode</td><td class="k"><k>Cmd+Shift+M</k></td></tr>
+          <tr><td>Model</td><td class="k"><k>Cmd+Shift+I</k></td></tr>
+          <tr><td>Effort</td><td class="k"><k>Cmd+Shift+E</k></td></tr>
+          <tr><td>Choose in an open menu</td><td class="k"><k>1</k>…<k>9</k></td></tr>
+          <tr><td>Normal › Thinking › Verbose</td><td class="k"><k mac="⌃O" win="Ctrl+O">Ctrl+O</k></td></tr>
+          <tr><td>Send diff comments</td><td class="k"><k>Cmd+Enter</k></td></tr>
+          <tr><td>All shortcuts</td><td class="k"><k>Cmd+/</k></td></tr>
+        </table>
+      </section>
+
+      <section>
+        <h2>Lay out your workspace</h2>
+        <ul>
+          <li><k>Option</k>-click a session for <b>split view</b>, <k>Cmd</k>-click for a new window.</li>
+          <li>Drag the chat, diff, terminal, file and browser panes anywhere.</li>
+          <li>The <b>usage ring</b> under the prompt box shows context and plan usage.</li>
+          <li><b>Side chats</b> read the whole session but add nothing to it.</li>
+          <li>A session that finishes while you look elsewhere sends a system notification.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Let Claude use your computer</h2>
+        <ul>
+          <li>Turn on <span class="path">Settings<span class="sep">›</span>Capabilities<span class="sep">›</span>Enable computer use</span>.<span class="mac-only"> Then grant Accessibility and Screen Recording.</span></li>
+          <li>Claude asks for each app. Browsers are <b>view only</b>, terminals and IDEs <b>click only</b>, other apps <b>full access</b>.</li>
+          <li>List apps it may never touch under <b>Denied apps</b>.</li>
+          <li>Pro, Max and Ultra; beta on Team and Enterprise. macOS and Windows.</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- Column 3 -->
+    <div class="col">
+      <section>
+        <h2>Review and ship</h2>
+        <ul>
+          <li>Click the <b>+12 −1</b> badge for the diff. Comment on lines, send with <k>Cmd+Enter</k>, Claude revises.</li>
+          <li><code>/code-review</code> returns a card: <b>Walk through in changes</b>, <b>Fix this one</b>, <b>Apply fixes</b>.</li>
+          <li>After a PR: <b>Auto-fix</b> failing CI and <b>Merge when ready</b>. Needs the <code class="p">gh</code> CLI.</li>
+          <li><b>Preview:</b> Claude starts your dev server and checks its own work in the browser pane. Configure it in <code class="p">.claude/launch.json</code>.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Commands worth knowing</h2>
+        <table class="t cmds">
+          <tr><td class="c"><code>/init</code></td><td>Write a <code class="p">CLAUDE.md</code> for the repo</td></tr>
+          <tr><td class="c"><code>/context</code></td><td>What is filling the context window</td></tr>
+          <tr><td class="c"><code>/compact</code></td><td>Summarise to free context; add a focus</td></tr>
+          <tr><td class="c"><code>/btw</code></td><td>Side question, main thread untouched</td></tr>
+          <tr><td class="c"><code>/code-review</code></td><td>Find bugs in the diff, PR or branch</td></tr>
+          <tr><td class="c"><code>/security-review</code></td><td>Check the branch for vulnerabilities</td></tr>
+          <tr><td class="c"><code>/simplify</code></td><td>Clean up the code you just changed</td></tr>
+          <tr><td class="c"><code>/run</code> <code>/verify</code></td><td>Launch the app and see the change work</td></tr>
+          <tr><td class="c"><code>/ship</code></td><td>Commit, push, open a PR, review, watch it</td></tr>
+          <tr><td class="c"><code>/deep-research</code></td><td>Cited research report on a question</td></tr>
+          <tr><td class="c"><code>/remote-control</code></td><td>Steer this session from phone or web</td></tr>
+        </table>
+        <p style="margin-top:1.2mm">Commands that open a terminal dialog, such as <code>/permissions</code>, don't work here: edit the settings file instead.</p>
+      </section>
+
+      <section>
+        <h2>Memory, settings, automation</h2>
+        <ul>
+          <li>The <b>Environment</b> card in session details edits <b>Instructions</b> (<code class="p">CLAUDE.md</code>) and <b>Memory</b> in place. Empty? Click <b>Draft for me</b>.</li>
+          <li><code class="p">.worktreeinclude</code> copies ignored files such as <code class="p">.env</code> into new worktrees.</li>
+          <li><b>Scheduled</b> in the sidebar: local tasks run while the app is open and the computer awake; cloud tasks run with it off.</li>
+          <li>A session's <b>···</b> menu has <b>Continue in cloud</b>, to hand a long task off your machine.</li>
+          <li>In the terminal CLI, <code>/desktop</code> moves a session into the app.</li>
+        </ul>
+      </section>
+
+    </div>
+  </div>
+
+  <aside class="strip">
+    <h2>Habits that pay off</h2>
+    <ol>
+      <li><b>Plan before big changes.</b> Start in Plan, agree the approach, then switch to Accept edits.</li>
+      <li><b>One task per session.</b> Run parallel tasks in their own worktrees so they never collide.</li>
+      <li><b>Write rules down once.</b> Standing instructions go in <code class="p">CLAUDE.md</code>, not in every prompt.</li>
+      <li><b>Read the diff, not the summary.</b> Comment on lines and let Claude revise before you merge.</li>
+    </ol>
+  </aside>
+
+  <footer class="foot">
+    <div class="url">blog.drinkbird.com<span>/</span>cheatsheets</div>
+    <div class="note">Sources: code.claude.com/docs/en/desktop and support.claude.com. Plans and features change often: check before you rely on one.</div>
+    <div class="pg">2 / 2</div>
+    <div class="byline">Created by Tasos Piotopoulos with the help of Claude / AI</div>
+  </footer>
+</div>
+
+<script src="../brand/sheet.js"></script>
+</body>
+</html>

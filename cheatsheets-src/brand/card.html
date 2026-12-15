@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cheat sheet card</title>
+<!-- The 710×360 card for a sheet: card.html?title=…&sub=…&label=…
+     build.mjs renders it at 1x and 2x into images/cheatsheet-<slug>-{1x,2x}.jpg -->
+<link rel="stylesheet" href="sheet.css">
+<style>
+  html, body { width: 710px; height: 360px; margin: 0; background: var(--ink); overflow: hidden; }
+  .card { position: relative; width: 710px; height: 360px; padding: 40px 48px; color: var(--cream); }
+  .braces { position: absolute; right: -30px; top: -78px; font-weight: 300; font-size: 400px; line-height: 1;
+    letter-spacing: -22px; color: var(--brace); }
+  .brand { position: relative; display: flex; align-items: center; gap: 16px; }
+  .brand img { height: 66px; }
+  .series { font-weight: 800; font-size: 14px; letter-spacing: .3em; color: var(--accent); text-transform: uppercase; }
+  h1 { position: relative; margin: 34px 0 0; font-weight: 900; font-size: 64px; line-height: 1; letter-spacing: -.01em; }
+  .rule { position: relative; width: 80px; height: 6px; background: var(--accent); margin: 20px 0 16px; }
+  .sub { position: relative; font-size: 22px; color: #E8DCCB; max-width: 520px; line-height: 1.3; }
+  .label { position: absolute; right: 48px; bottom: 40px; border: 2px solid var(--accent); color: var(--accent);
+    border-radius: 6px; padding: 6px 14px 5px; font-weight: 900; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="braces" aria-hidden="true">}}}</div>
+  <div class="brand"><img src="logo-reversed.svg" alt="DrinkBird"><div class="series">DrinkBird Cheat Sheets</div></div>
+  <h1 id="title">Cheat sheet</h1>
+  <div class="rule"></div>
+  <div class="sub" id="sub"></div>
+  <div class="label" id="label">Free cheat sheet</div>
+</div>
+<script>
+  const q = new URLSearchParams(location.search);
+  for (const id of ['title', 'sub', 'label']) if (q.get(id)) document.getElementById(id).textContent = q.get(id);
+</script>
+</body>
+</html>

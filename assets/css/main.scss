@@ -81,6 +81,7 @@ $navbar-default-toggle-border-color:		$brand-primary-lighter;
 @import "bootstrap";
 @import "syntax-highlighting";
 @import "courses";
+@import "cheatsheets";
 /* @import "site"; */
 
 
@@ -1871,12 +1872,24 @@ time.post-updated {
 	}
 }
 
-// Tablets: the menu has six links plus search in a 750px container, so the
-// links sit a little closer together to keep everything on one row.
+// Tablets: the menu links and search share a 750px container, so the links
+// sit closer together in a slightly smaller size and search drops its keyboard
+// hint, to keep everything on one row. Pagefind already hides the hint on touch
+// screens, and only !important beats its selectors.
 @media (min-width: $screen-sm-min) and (max-width: $screen-sm-max) {
 	.navbar-nav > li > a {
 		padding-left: 8px;
 		padding-right: 8px;
+		font-size: 18px;
+	}
+
+	.navbar-nav > .nav-search > pagefind-modal-trigger {
+		padding-left: 8px;
+		padding-right: 8px;
+	}
+
+	.navbar-nav > .nav-search .pf-trigger-shortcut {
+		display: none !important;
 	}
 }
 
