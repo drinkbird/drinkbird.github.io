@@ -33,7 +33,7 @@ featured: true
 
 In [The bottleneck AI just moved]({{ site.baseurl }}/ai-bottleneck/) I flagged a side effect of the current moment and promised to come back to it: *the supply of senior engineers is not a renewable resource that refills itself*. That sentence has been doing more work in conversations than I expected, so it earns its own post.
 
-> **Play it:** [Senior engineers aren't a renewable resource, as a playable essay]({{ site.baseurl }}/play/senior-pipeline/). Cut the juniors to fund the AI tools and watch one team's senior bench for fifteen years. Six steps, about three minutes.
+> **Play it:** [Senior engineers aren't a renewable resource, as a playable essay]({{ site.baseurl }}/play/senior-pipeline/){:target="_blank" rel="noopener"}. Cut the juniors to fund the AI tools and watch one team's senior bench for fifteen years. Six steps, about three minutes.
 
 The pattern is easy to describe. A team trims its junior headcount, often framed as "funding the AI tooling spend", on the reasonable-sounding logic that generative tools cover the work juniors used to do. Two years later, the senior engineers who carried that team are leaving and there is nobody internal to promote into the gap. Hiring laterally takes nine to twelve months per seat, costs more than the savings and lands engineers who do not yet know the system. The replacements that do arrive then need senior review themselves, which falls on a smaller pool of seniors so the loop tightens.
 

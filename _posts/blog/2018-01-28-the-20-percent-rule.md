@@ -30,7 +30,7 @@ reads:
 
 A key characteristic of a thriving technology organization is the ability to rapidly experiment and verify numerous hypotheses. That way, it can keep adapting to what the marketplace really needs and win big, while keeping true to its own vision.
 
-> **Play it:** [Twenty percent off the top, a playable essay]({{ site.baseurl }}/play/twenty-percent-rule/). Run a team of six for three years, decide how much of the week goes to cleaning up, and watch the interest compound. Six steps, about five minutes.
+> **Play it:** [Twenty percent off the top, a playable essay]({{ site.baseurl }}/play/twenty-percent-rule/){:target="_blank" rel="noopener"}. Run a team of six for three years, decide how much of the week goes to cleaning up, and watch the interest compound. Six steps, about five minutes.
 
 For such an organization to be able to create unique value propositions and execute efficiently on its customer promises, software has to remain *soft*. That is, to be easy to change with the minimum required effort possible, without causing unintentional side-effects with every change.
 
