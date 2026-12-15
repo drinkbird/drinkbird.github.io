@@ -24,11 +24,12 @@ pagefind_ignore: true
       {% if result == 1 %}<div class="row">{% endif %}
       <div class="col-md-6">
         <article class="article-list course-card">
-          <a href="{{ site.baseurl }}/play/{{ game.slug }}/" title="{{ game.title }}">
+          <a href="{{ site.baseurl }}/play/{{ game.slug }}/" title="{{ game.title }}" target="_blank" rel="noopener">
             <figure class="course-card-feature">
               <img src="{{ site.baseurl }}/play/{{ game.slug }}/og.png" alt="" class="img-responsive" width="1200" height="630" loading="{% if forloop.index <= 2 %}eager{% else %}lazy{% endif %}" decoding="async">
             </figure>
             <h1>{{ game.title }}</h1>
+            <span class="sr-only">(opens in a new tab)</span>
           </a>
           <p class="course-card-meta"><span>{{ game.length }}</span></p>
           <p>{{ game.blurb }}</p>
@@ -41,7 +42,7 @@ pagefind_ignore: true
           {%- endfor -%}
           </p>
           <p class="course-card-cta">
-            <a class="btn btn-info" href="{{ site.baseurl }}/play/{{ game.slug }}/" aria-label="Play {{ game.title }}">Play</a>
+            <a class="btn btn-info" href="{{ site.baseurl }}/play/{{ game.slug }}/" target="_blank" rel="noopener" aria-label="Play {{ game.title }} (opens in a new tab)">Play</a>
           </p>
         </article>
       </div>
