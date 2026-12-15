@@ -1,0 +1,9 @@
+{
+  "_comment": "Text for the card image. The landing page reads its own text from _cheatsheets/reliable-messaging.md. No keyboard shortcuts, so one edition.",
+  "editions": false,
+  "card": {
+    "label": "Free cheat sheet",
+    "title": "Reliable messaging",
+    "sub": "Publish events without losing them, and handle them without doing things twice"
+  }
+}
