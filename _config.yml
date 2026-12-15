@@ -59,7 +59,7 @@ include: [.well-known]
 keep_files: [.git, .svn, pagefind]
 
 links:
-  - title: Stories
+  - title: Essays
     url: /posts/
     page-key: posts
   - title: Courses
