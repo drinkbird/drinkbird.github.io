@@ -6,6 +6,7 @@ excerpt: "A free two-page cheat sheet for the Claude desktop app: shortcuts, com
 series_order: 1
 last_updated: 2026-12-15
 pages: 2
+companions: [claude-code]
 image:
   feature: cheatsheet-claude-desktop-1x.jpg
   alt: "DrinkBird cheat sheet: Claude Desktop, Chat and Code"

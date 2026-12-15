@@ -143,3 +143,66 @@ $cheatsheet-cream: #F5EFE6;
 		margin-bottom: 8px;
 	}
 }
+
+/* "Goes well with": a link to a sheet that pairs with this one */
+.cheatsheet-companions {
+	margin: 24px 0 8px;
+}
+
+.cheatsheet-companion {
+	display: flex;
+	align-items: center;
+	gap: 18px;
+	padding: 14px 18px;
+	margin-bottom: 12px;
+	background: $cheatsheet-cream;
+	border-left: 4px solid $brand-primary;
+	color: $text-color;
+	text-decoration: none;
+
+	&:hover, &:focus {
+		text-decoration: none;
+		color: $text-color;
+		background: darken($cheatsheet-cream, 3%);
+	}
+
+	img {
+		width: 213px;
+		height: auto;
+		flex: 0 0 auto;
+	}
+}
+
+.cheatsheet-companion-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.cheatsheet-companion-label {
+	font-size: 12px;
+	font-weight: 800;
+	letter-spacing: .14em;
+	text-transform: uppercase;
+	color: $brand-primary-dark;
+}
+
+.cheatsheet-companion-name {
+	font-size: 22px;
+	font-weight: 800;
+	color: $cheatsheet-ink;
+}
+
+.cheatsheet-companion-sub {
+	font-size: 16px;
+}
+
+@media (max-width: $screen-xs-max) {
+	.cheatsheet-companion {
+		flex-direction: column;
+		align-items: flex-start;
+
+		img {
+			width: 100%;
+		}
+	}
+}

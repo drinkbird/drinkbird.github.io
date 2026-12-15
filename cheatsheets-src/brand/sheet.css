@@ -258,3 +258,6 @@ html[data-os="mac"] .win-only, html[data-os="win"] .mac-only { display: none !im
   column-gap: 4mm; row-gap: .5mm; margin-top: 1.4mm;
 }
 .foot .byline { grid-column: 2; text-align: center; }
+
+/* Keep a command, value or URL part on one line. */
+.nw { white-space: nowrap; }

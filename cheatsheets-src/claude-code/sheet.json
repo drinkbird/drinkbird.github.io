@@ -1,0 +1,8 @@
+{
+  "_comment": "Text for the card image. The landing page reads its own text from _cheatsheets/claude-code.md.",
+  "card": {
+    "label": "Free cheat sheet",
+    "title": "Claude Code",
+    "sub": "The terminal agent: keys, commands and flags"
+  }
+}
