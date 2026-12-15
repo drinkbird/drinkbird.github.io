@@ -4,20 +4,25 @@
     {
       "id": 1,
       "question": "Inside a layout file, which variable holds the rendered output of the page or child layout that is being wrapped?",
-      "choices": ["page.body", "content", "page.content", "include.content"],
-      "correct": 1,
+      "choices": [
+        "page.body",
+        "page.content",
+        "content",
+        "include.content"
+      ],
+      "correct": 2,
       "explanation": "Jekyll passes the rendered child output into a layout as the magic variable `content`. Every non-leaf layout must emit `{{ content }}` exactly once or the body disappears."
     },
     {
       "id": 2,
       "question": "You want a reusable callout box that accepts a `kind` parameter from its caller. How do you read that parameter inside `_includes/callout.html`?",
       "choices": [
-        "{{ page.kind }}",
-        "{{ site.kind }}",
         "{{ include.kind }}",
+        "{{ site.kind }}",
+        "{{ page.kind }}",
         "{{ kind }}"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "Parameters passed to an include are scoped under the `include.` namespace. `{{ include.kind }}` reads the value the caller passed via `{% include callout.html kind=\"warning\" %}`."
     },
     {

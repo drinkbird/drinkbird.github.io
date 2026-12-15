@@ -3,39 +3,39 @@
   "questions": [
     {
       "id": 1,
-      "question": "Where does the TLS certificate for your custom GitHub Pages domain come from, and what does GitHub do to renew it?",
+      "question": "Where does the TLS certificate for your custom GitHub Pages domain come from, and who renews it?",
       "choices": [
-        "GitHub issues its own internal cert; renewal is manual every 12 months",
-        "Let's Encrypt issues a 90-day cert; GitHub renews it automatically as long as DNS stays valid",
-        "You upload a cert you buy from your registrar; you renew it yourself",
-        "Cloudflare provides the cert through a GitHub partnership"
+        "You buy it from your registrar and upload it in Settings → Pages once a year",
+        "GitHub requests it from Let's Encrypt and renews it automatically, as long as your DNS keeps pointing at GitHub",
+        "Cloudflare issues it automatically for every domain that points at GitHub",
+        "GitHub issues it from its own certificate authority and it never expires"
       ],
       "correct": 1,
-      "explanation": "GitHub Pages requests a Let's Encrypt certificate (90-day lifetime) once DNS and the `CNAME` file are correct. Renewal is automatic. The only way it breaks is if DNS records change such that Let's Encrypt can no longer validate the domain."
+      "explanation": "Pages requests a Let's Encrypt certificate once DNS and the custom domain are correct, and renews it without any action from you. Let's Encrypt is shortening certificate lifetimes (64 days from February 2027), which changes nothing for you as long as DNS stays valid."
     },
     {
       "id": 2,
-      "question": "You enabled 'Enforce HTTPS'. After 'announcing' the blog to a friend, they report that the social preview image is broken on Twitter. The image renders correctly when you open the post directly. What is the most likely cause?",
+      "question": "With \"Enforce HTTPS\" on, `curl -sI http://example.com` returns a 301 to HTTPS, but `curl -sI https://example.com | grep -i strict-transport-security` prints nothing. What does that tell you?",
       "choices": [
-        "Twitter caches social previews per URL; clear the cache via the Card Validator and re-check",
-        "Let's Encrypt revoked the cert because Twitter's fetcher doesn't validate it",
-        "HSTS is blocking Twitter's fetcher from loading the image",
-        "GitHub Pages strips Open Graph meta tags on the live site"
+        "The certificate failed to provision, so HTTPS isn't really active",
+        "The HTTPS redirect is broken and visitors are being served over HTTP",
+        "You need to add `hsts: true` to `_config.yml` and redeploy",
+        "Pages isn't sending an HSTS header for your custom domain; the redirect still protects visitors, and Pages has no setting to add the header"
       ],
-      "correct": 0,
-      "explanation": "Social platforms cache previews aggressively per URL and use what they saw at first fetch. Re-running the post through the Twitter Card Validator forces a refresh. (A separate, related gotcha is using a relative `og:image` URL - fix that with `absolute_url`, then re-validate.) HSTS and the cert have no effect on metadata fetching."
+      "correct": 3,
+      "explanation": "Enforce HTTPS adds the HTTP-to-HTTPS redirect, not necessarily a `Strict-Transport-Security` header. Pages doesn't let you configure response headers, so check for HSTS rather than assuming it, and rely on the redirect."
     },
     {
       "id": 3,
-      "question": "Both `https://example.com/post/` and `https://www.example.com/post/` serve the same content with no redirect. Your `CNAME` file contains `example.com`. What is the trade-off in leaving this state versus fixing it?",
+      "question": "Your site deploys with GitHub Actions and the custom domain is `example.com`, but `https://www.example.com` doesn't load at all. A teammate suggests committing a `CNAME` file listing both hostnames. What's the better fix, and why?",
       "choices": [
-        "It's fine - search engines automatically pick the canonical based on link count",
-        "Fix it: split traffic across two hostnames hurts SEO, analytics, and caching; the `CNAME` file is meant to make GitHub 301 one to the other, so investigate why the redirect isn't happening",
-        "Fix it: serving on both hostnames violates the Let's Encrypt terms of service",
-        "It's fine if you add `rel=canonical` link tags to every page"
+        "Add a `CNAME www → <username>.github.io` DNS record: GitHub can only redirect `www` to the apex when its DNS points at Pages, and a `CNAME` file is ignored on Actions deploys",
+        "Add a second custom domain for `www` in Settings → Pages",
+        "Leave it: search engines only index the apex anyway",
+        "Commit the file as suggested; GitHub reads every hostname in it"
       ],
-      "correct": 1,
-      "explanation": "The point of putting one hostname in the `CNAME` file is to make GitHub 301 the other to it. Two live canonical hostnames split SEO signal, fragment analytics, and reduce cache effectiveness. If both serve without redirect despite a correct `CNAME` file, something is wrong (often a stale Pages config) - re-save Settings → Pages → Custom domain. `rel=canonical` helps SEO but doesn't solve the analytics/cache split."
+      "correct": 0,
+      "explanation": "The redirect from the non-canonical hostname happens at GitHub's edge, so that hostname's DNS must point at GitHub. With an Actions deploy the custom domain lives in Settings → Pages and any `CNAME` file is ignored; even on branch deploys it holds a single hostname."
     }
   ]
 }

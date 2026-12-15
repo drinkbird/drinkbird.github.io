@@ -2,7 +2,7 @@
 chapter_id: 2
 chapter_slug: open-graph-and-social-previews
 chapter_title: "Open Graph and Twitter cards - making shared links look great"
-chapter_summary: "Shows the Open Graph and Twitter card meta `jekyll-seo-tag` emits, adds per-post `image:` front matter with site-wide fallback, and demonstrates the absolute-URL requirement plus the social debuggers used to validate previews."
+chapter_summary: "Shows the Open Graph and Twitter card meta `jekyll-seo-tag` emits, sets a site-wide fallback image through front-matter `defaults:` (the plugin ignores a top-level `image:`), and explains how the card type follows the image. Covers the debuggers that still work, X's removed card preview, and Mastodon's `fediverse:creator` author attribution."
 ---
 
 ## What you'll learn
@@ -10,7 +10,7 @@ chapter_summary: "Shows the Open Graph and Twitter card meta `jekyll-seo-tag` em
 - How `jekyll-seo-tag` already emits most of them, and what's left for you to add.
 - The Twitter card types and when `summary_large_image` is the right pick.
 - A per-post `image:` front-matter pattern with a sensible site-wide fallback.
-- How to validate previews on Facebook, LinkedIn, Mastodon, and (still) Twitter/X.
+- How to validate previews on Facebook, LinkedIn, Mastodon, Bluesky, and X, and how to claim authorship of shared links on Mastodon.
 
 ## Concepts
 
@@ -18,11 +18,11 @@ When someone pastes your URL into Slack, Mastodon, LinkedIn, or X, the platform 
 
 Open Graph is a [Facebook-originated standard](https://ogp.me/) that everyone else adopted. The five tags worth caring about are `og:title`, `og:description`, `og:image`, `og:url`, and `og:type`. `og:type` is `article` for posts and `website` for everything else; the difference influences how cards display on some platforms. `og:image` should be at least 1200×630 with the most important content centered - many platforms crop the edges, and small images render either tiny or pixelated.
 
-Twitter cards live alongside OG and override it when X renders a card. Most pages should set `twitter:card` to `summary_large_image` - the variant with the big hero image - and let everything else fall through to the OG equivalents (X reads `og:title` and `og:description` when the `twitter:*` versions are absent). The smaller `summary` card uses a square thumbnail and looks unloved on engineering posts where you want the image to do work. The `twitter:site` and `twitter:creator` tags attribute the post to a handle; they still resolve correctly even though X's brand has changed and the card validator UI moved.
+Twitter cards live alongside OG and override it when X renders a card. Most pages should set `twitter:card` to `summary_large_image` - the variant with the big hero image - and let everything else fall through to the OG equivalents (X reads `og:title` and `og:description` when the `twitter:*` versions are absent). The smaller `summary` card uses a square thumbnail and looks unloved on engineering posts where you want the image to do work. The `twitter:site` and `twitter:creator` tags attribute the post to an X handle, and X still reads the `twitter:*` names.
 
-`jekyll-seo-tag` writes most of this for you. It emits `og:title`, `og:description`, `og:url`, `og:type`, `twitter:card`, `twitter:site`, and `twitter:creator` based on front matter and `_config.yml` defaults. What it does *not* always handle well is `og:image` - the plugin will use `page.image` if you set it, but you need to provide either a per-post image or a sensible site-wide fallback, and you need the URL to be absolute. A relative path like `/images/post.png` breaks every social debugger.
+`jekyll-seo-tag` writes most of this for you. It emits `og:title`, `og:description`, `og:url`, `og:type`, `twitter:card`, `twitter:title`, `twitter:description`, `twitter:site`, and `twitter:creator` based on front matter and `_config.yml`. The image is where people trip. The plugin reads `image` **only from the page** - a top-level `image:` in `_config.yml` is ignored - so a site-wide fallback has to arrive through front-matter defaults. The path can be root-relative (`/assets/img/x.png`): the plugin prefixes `site.url`. And `twitter:card` follows the image: `summary_large_image` when the page has one, the small `summary` card when it doesn't.
 
-The validators are how you confirm the tags resolve. The [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) is the most useful - it shows the parsed tags and lets you force a re-scrape, which matters because every platform caches aggressively. [LinkedIn's Post Inspector](https://www.linkedin.com/post-inspector/) is similarly useful. The [Twitter Card Validator](https://cards-dev.twitter.com/validator) was moved behind login and the UI is creaky, but cards still render in posts - the standard didn't go anywhere. Mastodon and Slack both read OG directly, so a passing Facebook debugger usually means they will render correctly too.
+The validators are how you confirm the tags resolve. The [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) is the most useful - it shows the parsed tags and lets you force a re-scrape, which matters because every platform caches aggressively. [LinkedIn's Post Inspector](https://www.linkedin.com/post-inspector/) is similarly useful. X removed the preview from its Card Validator in 2022; to check a card there, paste the link into a new post without sending it, and expect X to cache what it sees for about a week. Mastodon, Bluesky, and Slack read OG directly, so a passing Facebook debugger usually means they will render correctly too. Mastodon adds one extra: a `fediverse:creator` meta tag puts your profile under every shared link to your posts, once you list your domain under **Author attribution** in your Mastodon profile settings.
 
 ## Walkthrough
 
@@ -42,16 +42,26 @@ social:
     - https://github.com/janeengineer
     - https://mastodon.social/@janeengineer
 
-# A fallback image used when a post has no `image:` set.
-# Absolute path, not URL - jekyll-seo-tag prefixes site.url for you.
-image: /assets/img/social-default.png
+# jekyll-seo-tag reads `image` only from the page, so the fallback
+# image is a front-matter default applied to every page and post.
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/img/social-default.png
+```
+
+Then add the Mastodon tag by hand in your `<head>`, next to the `{% raw %}{% seo %}{% endraw %}` tag:
+
+```html
+<meta name="fediverse:creator" content="@janeengineer@mastodon.social">
 ```
 
 For a per-post image, add `image:` to front matter. Either a string path or a hash with extra metadata works; the hash form lets you set width and height (some platforms render faster when those are present):
 
 ```yaml
-# _posts/2026-01-15-on-rate-limiting.md
 ---
+# _posts/2026-01-15-on-rate-limiting.md
 layout: post
 title: "On rate limiting"
 description: "Token bucket vs. leaky bucket, and how to choose."
@@ -77,25 +87,7 @@ If you want to see what `{% raw %}{% seo %}{% endraw %}` actually emits, view so
 <meta name="twitter:site" content="@janeengineer">
 ```
 
-For posts where you forgot to add an image but want a smarter fallback than the site default, write a small layout snippet that derives the image from the first inline `<img>` in the post body. Put it in `_layouts/post.html` *above* the `{% raw %}{% seo %}{% endraw %}` call:
-
-```liquid
-{% raw %}<!-- _layouts/post.html, above {% seo %} -->
-{%- assign og_image = page.image.path | default: page.image -%}
-{%- unless og_image -%}
-  {%- comment -%} Fall back to first inline image in the rendered content. {%- endcomment -%}
-  {%- assign first_img = content | split: '<img' | slice: 1, 1 -%}
-  {%- if first_img -%}
-    {%- assign og_image = first_img | split: 'src="' | last | split: '"' | first -%}
-  {%- endif -%}
-{%- endunless -%}
-{%- if og_image -%}
-  <meta property="og:image" content="{{ og_image | absolute_url }}">
-{%- endif -%}
-{% seo %}{% endraw %}
-```
-
-The interesting line is `absolute_url`. Social platforms refuse relative paths; this filter prefixes `site.url` for you. If you skip it, your card silently breaks in production.
+Because the fallback is a front-matter default, a post that sets its own `image:` simply overrides it, and the plugin still writes one `og:image` and the matching `twitter:card`. Resist writing extra `og:image` tags by hand in a layout (say, scraped from the first `<img>` in the post): the plugin doesn't know about them, so the page ends up with two `og:image` tags, and with no `page.image` the card drops to the small `summary` type anyway.
 
 ## How it fits together
 
@@ -106,7 +98,8 @@ flowchart LR
   seo --> og["og:* + twitter:* in HTML head"]
   og --> fb[Facebook debugger]
   og --> li[LinkedIn inspector]
-  og --> tw[Twitter card validator]
+  og --> x[X post composer]
+  og --> bsky[Bluesky]
   og --> mast[Mastodon / Slack auto-fetch]
 ```
 
@@ -116,23 +109,23 @@ A single set of tags is read by every platform - there is no per-platform integr
 
 | Pitfall | Why it happens | Fix |
 |---|---|---|
-| Card shows the old image after you've changed it. | Every platform caches its scrape for hours to days. | Force a re-scrape in the [Facebook debugger](https://developers.facebook.com/tools/debug/) or LinkedIn Post Inspector; Twitter caches by URL hash, so adding `?v=2` to the link sometimes helps. |
-| `og:image` points to a relative path and no card renders. | `image: /assets/...` was used without `absolute_url`. | Use `absolute_url` in your layout, or let `jekyll-seo-tag` handle the prefix by setting `url:` in `_config.yml`. |
-| Image renders as a small thumbnail instead of a hero. | `twitter:card` defaults to `summary`, not `summary_large_image`. | Set `twitter.card: summary_large_image` in `_config.yml`. |
+| Card shows the old image after you've changed it. | Every platform caches its scrape, X for about a week. | Force a re-scrape in the [Facebook debugger](https://developers.facebook.com/tools/debug/) or LinkedIn Post Inspector; on X, a link with a query string (`?v=2`) counts as a new URL. |
+| `og:image` points at `http://localhost:4000/...`. | You checked a page built by `jekyll serve`, which swaps `site.url` for the local address. | Check the production build (`JEKYLL_ENV=production bundle exec jekyll build`), and make sure `url:` is set in `_config.yml`. |
+| No image on pages without their own `image:`, despite `image:` in `_config.yml`. | jekyll-seo-tag only reads `image` from the page. | Set the fallback under `defaults:` as shown above. |
+| Image renders as a small thumbnail instead of a hero. | The page has no image, so the plugin falls back to the `summary` card. | Give every page an image, through the `defaults:` fallback or per post. |
 | Card title is the site title for every post. | `<title>` was hardcoded above `{% raw %}{% seo %}{% endraw %}` and `og:title` is being scraped from there. | Remove the hardcoded `<title>`; `{% raw %}{% seo %}{% endraw %}` emits its own. |
 | The validator shows "Hmm, something went wrong" for a 200 page. | Often a redirect chain (http → https → trailing slash) that the scraper followed too many times. | Ensure one canonical URL with one redirect at most; the chapter on HTTPS covers this. |
 
 ## Exercises
 1. Pick three existing posts and create a 1200×630 social image for each. The image should be readable when cropped to a 1.91:1 aspect ratio; center the headline. Add the `image:` front-matter key to each post.
 2. Run a post URL through the [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) and [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/). Confirm both render the expected card. Note any warnings.
-3. Add a site-wide fallback image at `/assets/img/social-default.png` and verify that a post without an `image:` key falls back to it (view source on the built page).
+3. Add a site-wide fallback image at `/assets/img/social-default.png` through `defaults:` and verify that a post without an `image:` key gets it, with `twitter:card` set to `summary_large_image` (view source on the built page).
 
 ## Recap & next
 - Open Graph plus Twitter card meta is the contract every social platform reads - set it once and every share benefits.
 - `jekyll-seo-tag` writes most of the tags from front matter and `_config.yml` defaults; you supply the images and the defaults.
 - `summary_large_image` is the right Twitter card for an engineering blog with hero images.
-- Always use absolute URLs in `og:image` - relative paths break every validator.
+- jekyll-seo-tag reads `image` only from the page: set the site-wide fallback with front-matter `defaults:`, and let the plugin make the URL absolute.
 - Re-scrape via the debuggers when you change a post's image, because every platform caches.
 
 Next, **RSS feeds via `jekyll-feed` and giving readers a way to subscribe** - let readers follow new posts without depending on an algorithmic feed.
-

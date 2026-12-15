@@ -5,6 +5,7 @@ chapter_title: "How GitHub Pages builds Jekyll - the safelist, and why you'll ou
 chapter_summary: "Explains GitHub Pages' built-in Jekyll build: the pinned `github-pages` meta-gem, the short plugin safelist, and the silent-failure mode where `--safe` drops unsafelisted gems without error. Shows how to reproduce the production build locally with `--safe` and lists the signals that you've outgrown the built-in build."
 ---
 
+{% raw %}
 ## What you'll learn
 - How the legacy "GitHub Pages built-in" Jekyll build actually runs, and what it pins.
 - What the plugin safelist is and which gems are on it.
@@ -16,9 +17,9 @@ chapter_summary: "Explains GitHub Pages' built-in Jekyll build: the pinned `gith
 
 The original GitHub Pages product, the one that exists if you just push a Jekyll repo and flip the switch under Settings → Pages, runs Jekyll *for* you. There is a server-side build step you never see: GitHub clones the chosen branch, runs `bundle exec jekyll build` inside a sandboxed environment, and publishes the resulting `_site/` to a CDN. This is the path the official docs describe at [docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll](https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll). It is also the path you should understand the limits of before you adopt it.
 
-The build environment is fixed. Everything it pins - the Jekyll version, the Ruby version, the theme versions, the plugin versions - is enumerated in a single meta-gem called `github-pages`. The live, authoritative table is at [pages.github.com/versions](https://pages.github.com/versions/). At the time of writing it pins Jekyll 3.10, not Jekyll 4.x. That alone disqualifies a lot of modern plugin work. More importantly, it ships an allowlist - usually called the **safelist** - of plugins it will load. Anything outside the safelist is silently ignored at build time.
+The build environment is fixed. Everything it pins - the Jekyll version, the Ruby version, the theme versions, the plugin versions - is enumerated in a single meta-gem called `github-pages`. The live, authoritative table is at [pages.github.com/versions](https://pages.github.com/versions/). As of `github-pages` 233 (November 2026) it still pins Jekyll 3.10, not Jekyll 4.x, along with Rouge 3 and the old Sass converter. That alone disqualifies a lot of modern plugin work. More importantly, it ships an allowlist - usually called the **safelist** - of plugins it will load. Anything outside the safelist is silently ignored at build time.
 
-The safelist is short. It exists because GitHub has to execute arbitrary Ruby on its servers and is not willing to run anything you push. Today it includes [`jekyll-feed`](https://github.com/jekyll/jekyll-feed), [`jekyll-seo-tag`](https://github.com/jekyll/jekyll-seo-tag), [`jekyll-sitemap`](https://github.com/jekyll/jekyll-sitemap), [`jekyll-redirect-from`](https://github.com/jekyll/jekyll-redirect-from), [`jekyll-paginate`](https://github.com/jekyll/jekyll-paginate), `jekyll-gist`, `jekyll-coffeescript`, `jekyll-avatar`, `jemoji`, `jekyll-mentions`, `jekyll-relative-links`, `jekyll-optional-front-matter`, `jekyll-readme-index`, `jekyll-default-layout`, `jekyll-titles-from-headings`, and `jekyll-include-cache`. That's it. The plugin you put in for responsive images in Chapter 4.5, `jekyll-picture-tag`, is not on the list. Neither is `jekyll-archives`, `jekyll-compose`, `jekyll-toc`, or anything you'd write yourself in `_plugins/`.
+The safelist is short. It exists because GitHub has to execute arbitrary Ruby on its servers and is not willing to run anything you push. Today it includes [`jekyll-feed`](https://github.com/jekyll/jekyll-feed), [`jekyll-seo-tag`](https://github.com/jekyll/jekyll-seo-tag), [`jekyll-sitemap`](https://github.com/jekyll/jekyll-sitemap), [`jekyll-redirect-from`](https://github.com/jekyll/jekyll-redirect-from), [`jekyll-paginate`](https://github.com/jekyll/jekyll-paginate), `jekyll-gist`, `jekyll-coffeescript`, `jekyll-avatar`, `jemoji`, `jekyll-mentions`, `jekyll-relative-links`, `jekyll-optional-front-matter`, `jekyll-readme-index`, `jekyll-default-layout`, `jekyll-titles-from-headings`, `jekyll-include-cache`, plus the plumbing gems `jekyll-github-metadata`, `jekyll-remote-theme`, and `jekyll-commonmark-ghpages`. Check the versions page for the current list rather than trusting any copy of it, this one included. The plugin you put in for responsive images in Chapter 4.5, `jekyll_picture_tag`, is not on the list. Neither is `jekyll-archives`, `jekyll-compose`, `jekyll-toc`, or anything you'd write yourself in `_plugins/`.
 
 The failure mode is the part that catches people. **Builds do not fail when you use an unsupported plugin.** GitHub's Jekyll build runs in `--safe` mode, which loads only safelisted gems and ignores `_plugins/`. Your `Gemfile` can list anything; the build will simply not load the unsafe ones. So your site builds green and your `<picture>` tags are missing, or your archive pages 404, or your custom Liquid tag renders as literal text. There is no warning in the Actions tab and no email. You find out because a reader tells you.
 
@@ -37,7 +38,7 @@ group :jekyll_plugins do
   gem "jekyll-seo-tag"
   gem "jekyll-sitemap"
   # The plugin from Module 4.5 - NOT on the GitHub Pages safelist.
-  gem "jekyll-picture-tag"
+  gem "jekyll_picture_tag"
 end
 
 # Pin Jekyll and the safelist to whatever GitHub Pages currently uses.
@@ -55,7 +56,7 @@ bundle update github-pages
 bundle list | head -30
 ```
 
-You will notice three things. Jekyll is downgraded - likely from 4.x to 3.10. Several of your direct gems are now pinned to older majors than you'd otherwise pick. And `jekyll-picture-tag` is still in the lockfile, because Bundler doesn't know the GitHub Pages build will refuse to load it.
+You will notice three things. Jekyll is downgraded - likely from 4.x to 3.10. Several of your direct gems are now pinned to older majors than you'd otherwise pick. And `jekyll_picture_tag` is still in the lockfile, because Bundler doesn't know the GitHub Pages build will refuse to load it.
 
 Now confirm the safelist behavior locally with the same flag GitHub uses:
 
@@ -103,4 +104,4 @@ The push is fine, the build is green, the missing features show up only when a r
 - Reproduce the production build locally with `--safe` to catch silent-drop problems before pushing.
 
 Next, **Repo setup: user-site vs project-site, branches, and the deploy source** - choose the right repo shape and tell Pages where to deploy from.
-
+{% endraw %}

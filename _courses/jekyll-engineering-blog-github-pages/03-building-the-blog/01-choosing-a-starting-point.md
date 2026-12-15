@@ -34,7 +34,7 @@ Locate `minima` on your machine after `bundle install`:
 bundle info minima
 ```
 
-The output ends with a path like `/Users/you/.gem/ruby/3.3.0/gems/minima-2.5.1`. Open that directory in your editor - read-only, since editing here would be invisible to git and would vanish on `bundle update`:
+The output ends with a path like `/Users/you/.rbenv/versions/3.4.13/lib/ruby/gems/3.4.0/gems/minima-2.5.2` (the prefix depends on how you installed Ruby; 2.5.2 is the current minima release). Open that directory in your editor - read-only, since editing here would be invisible to git and would vanish on `bundle update`:
 
 ```bash
 # Open the gem in your editor without checking it out anywhere
@@ -44,7 +44,7 @@ $EDITOR "$(bundle info --path minima)"
 You should see a familiar Jekyll tree:
 
 ```text
-minima-2.5.1/
+minima-2.5.2/
   _includes/
     disqus_comments.html
     footer.html
@@ -108,6 +108,4 @@ The gem provides defaults; your repo overrides them path-by-path. You only ever 
 - You've outgrown a theme when the color tokens, typography, or markup you want to change don't have hooks; that's the signal to fork or replace, not before.
 
 Next, **Customizing layouts and styles without forking the whole theme** - the exact override workflow that keeps your diff with the theme gem small.
-
-
 {% endraw %}

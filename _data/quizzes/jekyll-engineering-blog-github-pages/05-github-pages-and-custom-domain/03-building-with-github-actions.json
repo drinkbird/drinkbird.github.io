@@ -6,11 +6,11 @@
       "question": "Which two permissions must a Pages-deploying workflow grant in addition to the default `contents: read`?",
       "choices": [
         "`actions: write` and `packages: write`",
-        "`pages: write` and `id-token: write`",
+        "`secrets: write` and `metadata: write`",
         "`deployments: write` and `repository-projects: write`",
-        "`secrets: write` and `metadata: write`"
+        "`pages: write` and `id-token: write`"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "`pages: write` is required for `deploy-pages` to publish; `id-token: write` is required because the deploy action exchanges an OIDC token for short-lived credentials. Without either, the deploy step fails with 'Resource not accessible by integration.'"
     },
     {
@@ -23,7 +23,7 @@
         "Actions auto-collapses them into a single combined run"
       ],
       "correct": 1,
-      "explanation": "Without a `concurrency` group, multiple runs proceed in parallel. Whichever finishes last wins the deploy slot, which can mean an older commit ends up live. A `concurrency: { group: pages, cancel-in-progress: true }` block prevents that."
+      "explanation": "Without a `concurrency` group, multiple runs proceed in parallel. Whichever finishes last wins the deploy slot, which can mean an older commit ends up live. A `concurrency: { group: pages, cancel-in-progress: false }` block runs deploys one at a time and drops older waiting runs, so the newest commit is always published last."
     },
     {
       "id": 3,

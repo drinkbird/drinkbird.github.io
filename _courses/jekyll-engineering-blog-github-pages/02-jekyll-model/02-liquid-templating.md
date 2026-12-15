@@ -102,7 +102,7 @@ flowchart LR
 | Pitfall | Why it happens | Fix |
 |---|---|---|
 | `{% raw %}{% if x = 1 %}{% endraw %}` always renders. | Liquid uses `==`, not `=`. `=` is for `assign`. | Use `{% raw %}{% if x == 1 %}{% endraw %}`. |
-| `date` filter produces gibberish. | You're piping a string the parser can't read. | Ensure it's a Date (`page.date` is, `"2026-01-15"` is not unless you `| date: "%s"` it first). |
+| `date` filter prints the input unchanged, or the wrong day. | The value is a string Ruby can't parse (it comes back as-is), or one it parses differently than you meant: Ruby reads `"01/02/2026"` as 1 February, not January 2. | Store dates as ISO `YYYY-MM-DD` (front matter `date:` and data files alike) and format them only at output. |
 | `where` returns nothing. | Wrong key name or strict comparison (string vs int). | Compare types via `where_exp: "p", "p.draft != true"` for boolean checks. |
 | Code samples render as Liquid tags, not literal text. | You wrote `{% raw %}{{ var }}{% endraw %}` in a tutorial post. | Wrap examples in a `raw` block so Liquid leaves them alone. |
 | Adding a key to `_config.yml` doesn't show up. | Jekyll only reads `_config.yml` at startup. | Restart `jekyll serve` after editing `_config.yml`. |
@@ -120,4 +120,3 @@ flowchart LR
 - Debug by dumping with `jsonify` and reading `--trace` output - there is no Liquid REPL.
 
 Next, **The `_posts` collection and designing your permalink structure** - applying the Liquid model to the most important built-in collection on your site.
-

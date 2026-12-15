@@ -6,35 +6,35 @@
       "question": "Which Twitter card type renders a large hero image alongside the post title and description?",
       "choices": [
         "summary",
-        "app",
+        "summary_large_image",
         "player",
-        "summary_large_image"
+        "app"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "`summary_large_image` is the variant with a wide hero image - typically what an engineering blog with custom share images wants. `summary` shows only a small square thumbnail."
     },
     {
       "id": 2,
-      "question": "You set `image: /assets/img/posts/foo.png` on a post and the Facebook Sharing Debugger reports no image found. Why?",
+      "question": "You add `image: /assets/img/social-default.png` at the top level of `_config.yml` so every post without its own image gets a card. Built pages show no `og:image` and a small `summary` card. Why?",
       "choices": [
-        "Facebook only supports `og:image` with `.jpg` extensions",
-        "The path needs to be absolute (include scheme and host); relative paths are not resolved by social scrapers",
-        "Open Graph images must be exactly 1200×630 - any other size is rejected",
-        "`og:image` cannot be set from front matter; it must be hardcoded in the layout"
+        "The path must be a full URL with scheme and host",
+        "`_config.yml` changes need `jekyll clean` before they apply",
+        "Open Graph images must be JPEG, not PNG",
+        "jekyll-seo-tag only reads `image` from the page, so the fallback has to be set as a front-matter default under `defaults:`"
       ],
-      "correct": 1,
-      "explanation": "Social scrapers refuse relative paths. The URL needs scheme and host - use `absolute_url` in Liquid or let `jekyll-seo-tag` prefix it via `site.url`. Size, extension, and front-matter sourcing are all flexible."
+      "correct": 3,
+      "explanation": "The plugin builds `og:image` from `page.image` alone and ignores a site-level `image` key. A `defaults:` entry with `scope: { path: \"\" }` gives every page that value, and then `twitter:card` switches to `summary_large_image` too."
     },
     {
       "id": 3,
       "question": "You updated a post's social image yesterday, but LinkedIn still shows the old one when you paste the URL. What's the best first action?",
       "choices": [
-        "Wait 30 days for the platform's cache to expire naturally",
-        "Rename the post URL so LinkedIn treats it as new content",
         "Run the URL through LinkedIn's Post Inspector to force a re-scrape",
+        "Rename the post URL so LinkedIn treats it as new content",
+        "Wait 30 days for the platform's cache to expire naturally",
         "Delete the old image file from your repo so the broken-image fallback kicks in"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "Every social platform caches scrape results aggressively. The debugger/inspector tools let you force a re-fetch - that's their primary use. Renaming the URL works but breaks links; waiting is correct but slow; deleting the file makes things worse."
     }
   ]

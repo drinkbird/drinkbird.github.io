@@ -48,7 +48,7 @@ A project source file under `_projects/sapling.md`:
 ```markdown
 ---
 title: "Sapling"
-url: "https://github.com/example/sapling"
+repo: "https://github.com/example/sapling"
 screenshot: "/assets/img/sapling.png"
 status: "active"
 tags: [tooling, llms]
@@ -59,7 +59,7 @@ Sapling generates roadmap-style courses with Claude. Built because every
 "course generator" I tried produced flat lists of bullet points.
 ```
 
-This file becomes `https://yoursite.com/projects/sapling/` and renders through `_layouts/project.html`, which can read every front-matter field as `page.url`, `page.screenshot`, etc.
+This file becomes `https://yoursite.com/projects/sapling/` and renders through `_layouts/project.html`, which can read every front-matter field as `page.repo`, `page.screenshot`, etc. Don't name a field `url`: Jekyll sets `page.url` to the page's own generated URL, and that wins over a `url:` you put in front matter.
 
 A project layout that emits a structured page:
 
@@ -79,8 +79,8 @@ layout: default
 
   {{ content }}
 
-  {% if page.url %}
-    <p><a href="{{ page.url }}">Project on GitHub →</a></p>
+  {% if page.repo %}
+    <p><a href="{{ page.repo }}">Project on GitHub →</a></p>
   {% endif %}
 </article>{% endraw %}
 ```
@@ -107,7 +107,7 @@ permalink: /projects/
 </ul>{% endraw %}
 ```
 
-`project.url` here is the *generated URL of that project page* (`/projects/sapling/`), distinct from the front-matter `page.url` (an external link) used in the project layout. Two different `url`s - Jekyll resolves the one in template context, the front matter wins when keyed on `page`.
+`project.url` here is the *generated URL of that project page* (`/projects/sapling/`), which is why the external link lives in `repo` instead. Jekyll reserves a few names on every document - `url`, `path`, `id`, `collection`, `content` - so pick your own field names around them.
 
 A second collection, declared the same way, for talks:
 
@@ -144,6 +144,7 @@ A collection produces both standalone pages and a `site.<name>` array that any o
 |---|---|---|
 | Collection items don't get URLs. | `output: true` is missing from the collection's config. | Add it. Without it the items are data-only. |
 | Layout doesn't apply to new items. | No `defaults:` block; layout only set on some files. | Add a `defaults:` entry matching `type: <collection>`. |
+| A front-matter `url:` link points back at the page itself. | `url` is one of the names Jekyll computes for every document, and the computed value wins. | Rename the field (`repo`, `link`, `external_url`). |
 | Folder named `projects/` (no leading underscore). | Jekyll only treats `_projects/` as the collection source. | Rename to `_projects/`. |
 | `site.projects` is empty in templates. | `_config.yml` change was made but server wasn't restarted. | Restart `jekyll serve` - `_config.yml` is read once at startup. |
 | Plugin that generates collection pages breaks on GitHub Pages. | GH Pages only whitelists a small set of plugins. | Either keep within whitelisted plugins or build elsewhere and deploy `_site/`. |
@@ -161,4 +162,3 @@ A collection produces both standalone pages and a `site.<name>` array that any o
 - Reach for a collection when items have a distinct schema, distinct URLs, or a distinct list page; reach for a tag or data file otherwise.
 
 Next, **Data files (`_data/*.yml`) and driving the site from structured data** - the third option in the collection/tag/data triangle, and the cleanest way to drive lists and tables from outside templates.
-
