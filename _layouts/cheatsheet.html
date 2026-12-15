@@ -31,7 +31,7 @@ layout: default
 							<p class="cheatsheet-meta">{{ page.pages }} pages · PDF · Last updated on {{ page.last_updated | date: "%B %-d, %Y" }} · Free, no sign-up</p>
 							{% for d in page.downloads %}
 							<div class="cheatsheet-edition">
-								<p class="cheatsheet-edition-name">{{ d.edition }}{% if d.note %} <span>{{ d.note }}</span>{% endif %}</p>
+								{% if d.edition %}<p class="cheatsheet-edition-name">{{ d.edition }}{% if d.note %} <span>{{ d.note }}</span>{% endif %}</p>{% endif %}
 								<p class="cheatsheet-edition-files">
 								{% for f in d.files %}<a class="btn {% if forloop.first %}btn-primary{% else %}btn-default{% endif %}" href="{{ files_dir }}{{ f.file }}" download>{{ f.label }}</a>{% endfor %}
 								</p>
@@ -42,18 +42,16 @@ layout: default
 
 					{{ content }}
 
-					{% if page.companions %}
+					{% assign course = nil %}
+					{% if page.course %}{% assign course_url = "/courses/" | append: page.course | append: "/" %}{% assign course = site.courses | where: "url", course_url | first %}{% endif %}
+					{% if page.companions or course %}
 					<div class="cheatsheet-companions">
-					{% for c in page.companions %}{% assign comp = site.cheatsheets | where: "slug", c | first %}{% if comp %}
-						<a class="cheatsheet-companion" href="{{ site.baseurl }}{{ comp.url }}">
-							<img src="{{ site.baseurl }}/images/{{ comp.image.feature }}" alt="" width="213" height="108" loading="lazy" decoding="async">
-							<span class="cheatsheet-companion-text">
-								<span class="cheatsheet-companion-label">Goes well with</span>
-								<span class="cheatsheet-companion-name">{{ comp.title }}</span>
-								<span class="cheatsheet-companion-sub">{{ comp.subtitle }}</span>
-							</span>
-						</a>
+					{% for c in page.companions %}{% assign comp = site.cheatsheets | where: "slug", c | first %}{% if comp %}{% assign comp_href = site.baseurl | append: comp.url %}
+						{% include cheatsheet-link-card.html href=comp_href img=comp.image.feature label="Goes well with" name=comp.title sub=comp.subtitle %}
 					{% endif %}{% endfor %}
+					{% if course %}{% assign course_href = site.baseurl | append: course.url %}
+						{% include cheatsheet-link-card.html href=course_href img=course.image label="The free course behind it" name=course.title sub=course.description %}
+					{% endif %}
 					</div>
 					{% endif %}
 
@@ -86,12 +84,12 @@ layout: default
 					{% if page.sources %}
 					<h2>Sources</h2>
 					<ul class="cheatsheet-sources">
-					{% for s in page.sources %}<li><a href="{{ s.url }}" rel="noopener" target="_blank">{{ s.title }}</a></li>
+					{% for s in page.sources %}{% assign first_char = s.url | slice: 0 %}<li>{% if first_char == "/" %}<a href="{{ site.baseurl }}{{ s.url }}">{{ s.title }}</a>{% else %}<a href="{{ s.url }}" rel="noopener" target="_blank">{{ s.title }}</a>{% endif %}</li>
 					{% endfor %}
 					</ul>
 					{% endif %}
 
-					<p class="cheatsheet-notice">This cheat sheet is independent. It isn't affiliated with, sponsored by or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic, PBC. You're welcome to print it, share it and pass it around; please keep the credit.</p>
+					<p class="cheatsheet-notice">{% if page.notice %}{{ page.notice }} {% endif %}You're welcome to print it, share it and pass it around; please keep the credit.</p>
 
 					{% assign others = site.cheatsheets | where_exp: "s", "s.url != page.url" | sort: "series_order" %}
 					{% assign more = "" | split: "" %}

@@ -31,8 +31,9 @@ The build drives a Chromium-based browser that's already installed: Microsoft
 Edge on Windows, otherwise Google Chrome. Point `CHEATSHEET_BROWSER` at
 `chrome` or `msedge` if it can't find one. It writes, for each sheet:
 
-- `assets/cheatsheets/<slug>/drinkbird-<slug>-cheat-sheet-{macos,windows}-{a4,letter}.pdf`
-- `assets/cheatsheets/<slug>/page-1.jpg`, `page-2.jpg`, … (macOS, A4) for the landing page
+- `assets/cheatsheets/<slug>/drinkbird-<slug>-cheat-sheet-{macos,windows}-{a4,letter}.pdf`,
+  or `drinkbird-<slug>-cheat-sheet-{a4,letter}.pdf` for a sheet with one edition
+- `assets/cheatsheets/<slug>/page-1.jpg`, `page-2.jpg`, … (A4, macOS) for the landing page
 - `images/cheatsheet-<slug>-1x.jpg` and `-2x.jpg`, the card and social image
 
 The build stops if any column runs past the bottom of its page, so a PDF never
@@ -54,13 +55,29 @@ Copy `claude-desktop/` to a new folder and keep the markup:
 - Write shortcuts the macOS way: `<k>Cmd+Shift+D</k>`. The Windows & Linux
   edition turns Cmd into Ctrl, Option into Alt and Cmd+Ctrl into Ctrl+Alt.
   Where Windows differs, add `win="F11"`; where the Mac differs, add `mac="⌥Space"`.
-- Text for one edition only goes in `.mac-only` or `.win-only`. A sheet that
-  isn't about keyboards can ignore editions and list one download.
-- An optional `aside.strip` above the footer holds four short tips.
+- Text for one edition only goes in `.mac-only` or `.win-only`.
+- A sheet about a terminal tool sets `<html data-keys="text">`, so macOS keys
+  read Ctrl+R and Option+P, the way terminal docs write them, instead of ⌃R and ⌥P.
+- A sheet that isn't about keyboards sets `"editions": false` in `sheet.json`.
+  It builds one PDF per paper size, and its page lists one download with no
+  `edition` name.
+- An optional `aside.strip` above the footer holds four short tips. Add
+  `class="t"` tables, `.dl` rows, `.tip` boxes and `ol.steps` as needed, and
+  `.nw` to keep a command or a URL part on one line.
 
 Then add `_cheatsheets/<slug>.md` (copy `claude-desktop.md`): title, excerpt,
 `last_updated` date, `series_order`, downloads, previews, contents and
 sources. The index page and the "More cheat sheets" list pick it up from there.
+Optional fields:
+
+- `notice`: a sentence before the sharing note, such as a trademark notice.
+- `companions`: slugs of sheets that pair with this one. Each shows as a
+  "Goes well with" card instead of in "More cheat sheets". List the pairing on
+  both sheets, and point to the other sheet on both PDFs.
+- `course`: the slug of a course the sheet comes from, such as `engineers-mba`.
+  The sheet's page shows the course, and the course page shows the sheet.
+
+Sources that start with `/` are pages on the blog and open in the same tab.
 
 ## Keeping sheets current
 

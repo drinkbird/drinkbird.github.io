@@ -6,6 +6,7 @@ excerpt: "A free two-page cheat sheet for the Claude desktop app: shortcuts, com
 series_order: 1
 last_updated: 2026-12-15
 pages: 2
+notice: "This cheat sheet is independent. It isn't affiliated with, sponsored by or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic, PBC."
 companions: [claude-code]
 image:
   feature: cheatsheet-claude-desktop-1x.jpg

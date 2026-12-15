@@ -9,6 +9,9 @@
 //   assets/cheatsheets/<slug>/page-{1,2,...}.jpg       previews for the landing page
 //   images/cheatsheet-<slug>-{1x,2x}.jpg               card and social image
 //
+// A sheet with no keyboard shortcuts sets "editions": false in its sheet.json.
+// It gets one PDF per paper size, drinkbird-<slug>-cheat-sheet-{a4,letter}.pdf.
+//
 // It needs a Chromium-based browser. It tries, in order: CHEATSHEET_BROWSER
 // (a path to chrome or msedge), installed Microsoft Edge, installed Google
 // Chrome, then a browser that Playwright downloaded.
@@ -43,6 +46,7 @@ const EDITIONS = [
   { os: 'mac', name: 'macos' },
   { os: 'win', name: 'windows' },
 ];
+const ONE_EDITION = [{ os: 'mac', name: '' }];
 const PAPERS = ['a4', 'letter'];
 
 async function sheets(only) {
@@ -97,15 +101,16 @@ async function main() {
       await mkdir(outDir, { recursive: true });
       const src = pathToFileURL(path.join(dir, 'sheet.html')).href;
 
-      for (const ed of EDITIONS) {
+      const editions = meta.editions === false ? ONE_EDITION : EDITIONS;
+      for (const ed of editions) {
         for (const paper of PAPERS) {
           const page = await browser.newPage();
           await page.emulateMedia({ media: 'print' });
           await page.goto(`${src}?os=${ed.os}&paper=${paper}`, { waitUntil: 'load' });
           await page.evaluate(() => document.fonts.ready);
-          const label = `${slug} ${ed.name} ${paper}`;
+          const label = [slug, ed.name, paper].filter(Boolean).join(' ');
           await checkFit(page, label);
-          const file = path.join(outDir, `drinkbird-${slug}-cheat-sheet-${ed.name}-${paper}.pdf`);
+          const file = path.join(outDir, `drinkbird-${slug}-cheat-sheet-${ed.name ? `${ed.name}-` : ''}${paper}.pdf`);
           await page.pdf({ path: file, preferCSSPageSize: true, printBackground: true, tagged: true, outline: true });
           const kb = Math.round((await stat(file)).size / 1024);
           console.log(`${label}: ${path.relative(repo, file)} (${kb} KB). Spare px per column: ${JSON.stringify(await slack(page))}`);
@@ -113,7 +118,7 @@ async function main() {
         }
       }
 
-      // Page previews for the landing page: macOS edition, A4.
+      // Page previews for the landing page: A4, and the macOS edition if there are two.
       const prev = await browser.newPage({ deviceScaleFactor: 1.25 });
       await prev.emulateMedia({ media: 'print' });
       await prev.goto(`${src}?os=mac&paper=a4`, { waitUntil: 'load' });
