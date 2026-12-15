@@ -110,7 +110,7 @@ The name is more than something that sounds playful. It comes from my Greek heri
 
 The views and opinions on this blog and social media under the *DrinkBird* banner are solely mine and do not reflect those of my employer or clients. Reader discretion is advised.
 
-Illustrations on this site are AI-generated, art-directed and curated by me.
+Illustrations on this site are AI-generated, art-directed and curated by me. The [courses](/courses/) and [playable essays](/play/) were drafted with Claude from my outlines and specifications. I directed, reviewed, tested and edited every one.
 
 ## Short Bio
 
