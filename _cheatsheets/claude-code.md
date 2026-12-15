@@ -6,6 +6,7 @@ excerpt: "A free two-page cheat sheet for Claude Code in the terminal: keys, com
 series_order: 2
 last_updated: 2026-12-15
 pages: 2
+notice: "This cheat sheet is independent. It isn't affiliated with, sponsored by or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic, PBC."
 companions: [claude-desktop]
 image:
   feature: cheatsheet-claude-code-1x.jpg

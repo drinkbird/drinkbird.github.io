@@ -3,7 +3,7 @@ layout: default
 page-key: cheatsheets
 permalink: /cheatsheets/
 title: Cheat sheets
-excerpt: "Free, print-ready cheat sheets for the tools engineers use every day. One double-sided page each, dated and sourced."
+excerpt: "Free, print-ready cheat sheets for engineers and engineering leaders. One double-sided page each, dated and sourced."
 image:
   feature: cheatsheet-claude-desktop-1x.jpg
 pagefind_ignore: true
@@ -37,8 +37,8 @@ pagefind_ignore: true
             </figure>
             <h2>{{ sheet.title }}</h2>
           </a>
-          {% assign editions = sheet.downloads | map: "edition" | join: " and " %}
-          <p class="cheatsheet-card-meta">{{ sheet.pages }} pages · {{ editions }} editions · Last updated on {{ sheet.last_updated | date: "%B %-d, %Y" }}</p>
+          {% assign editions = sheet.downloads | map: "edition" | compact %}
+          <p class="cheatsheet-card-meta">{{ sheet.pages }} pages · {% if editions.size > 1 %}{{ editions | join: " and " }} editions{% else %}A4 and US Letter{% endif %} · Last updated on {{ sheet.last_updated | date: "%B %-d, %Y" }}</p>
           <p>{{ sheet.excerpt }}</p>
           <p><a class="btn btn-primary" href="{{ site.baseurl }}{{ sheet.url }}">Get the cheat sheet</a></p>
         </article>

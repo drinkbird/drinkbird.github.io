@@ -87,6 +87,15 @@ layout: default
 
           {{ content }}
 
+          {% assign course_sheets = site.cheatsheets | where: "course", page.course_slug | sort: "series_order" %}
+          {% if course_sheets.size > 0 %}
+          <div class="cheatsheet-companions">
+          {% for s in course_sheets %}{% assign sheet_href = site.baseurl | append: s.url %}
+            {% include cheatsheet-link-card.html href=sheet_href img=s.image.feature label="Free cheat sheet" name=s.title sub=s.subtitle %}
+          {% endfor %}
+          </div>
+          {% endif %}
+
           {% unless page.retired %}
           <div class="course-overview-share">
             {% include social-share.html %}

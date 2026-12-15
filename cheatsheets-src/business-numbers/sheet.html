@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Business Numbers Cheat Sheet for Engineers (DrinkBird Cheat Sheets)</title>
+<meta name="author" content="Tasos Piotopoulos">
+<meta name="description" content="The P&amp;L, cash, ARR, retention, unit economics and efficiency metrics, what an engineer costs, build or buy, and how to make the case for your work. Last updated on December 15, 2026.">
+<link rel="stylesheet" href="../brand/sheet.css">
+<style>
+  /* Sheet-specific tweaks only. Shared styles live in ../brand/sheet.css. */
+  /* A formula on its own line */
+  .f {
+    background: var(--cream); border-radius: .8mm; padding: .7mm 1.6mm .6mm; margin: .3mm 0 1mm;
+    font-weight: 800; color: var(--brown); line-height: 1.25;
+  }
+  /* Four benchmark ranges side by side, best first */
+  .scale { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6mm; margin: .3mm 0 1.2mm; }
+  .scale > div { border-top: .55mm solid var(--hair); padding: .5mm .4mm 0; line-height: 1.2; }
+  .scale > div:first-child { border-top-color: var(--accent); }
+  .scale b { display: block; }
+  .scale span { color: var(--muted); font-size: 6.4pt; }
+  /* The P&L */
+  table.pnl td.v { text-align: right; white-space: nowrap; padding-left: 2mm; }
+  table.pnl tr.sum td { font-weight: 800; color: var(--brown); }
+  table.pnl td .d { color: var(--muted); }
+  table.t td.r { text-align: right; white-space: nowrap; padding-left: 2mm; }
+  table.t tr.sum td { font-weight: 800; color: var(--brown); }
+  table.t th { text-align: left; font-weight: 800; font-size: 6.4pt; color: var(--muted); padding: 0 0 .4mm; }
+  table.t th.r { text-align: right; }
+  .lead { color: var(--muted); }
+  table.t + p, table.t + ul, table.t + .f { margin-top: 1.1mm; }
+  /* A glossary strip: same box as the habits strip, four columns of terms */
+  .strip.words { background: #fff; border: .3mm solid var(--hair); }
+  .strip.words dl { margin: 0; font-size: 7pt; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 3.2mm; row-gap: .9mm; }
+  .strip.words dl div { line-height: 1.25; }
+  .strip.words dt { display: inline; font-weight: 800; color: var(--brown); }
+  .strip.words dt::after { content: " "; }
+  .strip.words dd { display: inline; margin: 0; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════ PAGE 1: READ THE NUMBERS ═══════════════════════════ -->
+<div class="page">
+  <header class="band">
+    <div class="braces" aria-hidden="true">}}}</div>
+    <div class="brand">
+      <img class="logo" src="../brand/logo-reversed.svg" alt="DrinkBird">
+      <div class="series">DrinkBird Cheat Sheets</div>
+    </div>
+    <h1>Business numbers</h1>
+    <div class="rule"></div>
+    <div class="sub">For engineers in business reviews: what the numbers mean, what good looks like, and how to put your own work in the same terms.</div>
+    <div class="meta">
+      <div class="edition">Engineer's MBA companion</div><br>
+      <b>Last updated on December 15, 2026</b><br>
+      Rules of thumb for US B2B SaaS
+    </div>
+  </header>
+
+  <div class="cols">
+    <!-- Column 1 -->
+    <div class="col">
+      <section>
+        <h2>The P&amp;L, top to bottom</h2>
+        <table class="t pnl">
+          <tr><td>Revenue</td><td class="v">100%</td></tr>
+          <tr><td>− Cost of revenue (COGS) <span class="d">hosting, support, running production</span></td><td class="v"></td></tr>
+          <tr class="sum"><td>= Gross profit</td><td class="v">70–85%</td></tr>
+          <tr><td>− R&amp;D</td><td class="v">15–30%</td></tr>
+          <tr><td>− Sales &amp; marketing (S&amp;M) <span class="d">while growing</span></td><td class="v">30–50%</td></tr>
+          <tr><td>− General &amp; admin (G&amp;A)</td><td class="v">8–15%</td></tr>
+          <tr class="sum"><td>= Operating income</td><td class="v"></td></tr>
+          <tr><td>± Other income, − taxes</td><td class="v"></td></tr>
+          <tr class="sum"><td>= Net income</td><td class="v"></td></tr>
+        </table>
+        <div class="f">Gross margin = (revenue − COGS) ÷ revenue</div>
+        <ul>
+          <li>The most telling line. AI features pull it down, because every model call is COGS.</li>
+          <li>SaaS revenue is booked month by month: a $120k annual contract shows as $10k a month.</li>
+          <li>Non-GAAP margins leave out stock-based compensation. Ask which one you're looking at.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Three statements</h2>
+        <table class="t">
+          <tr><td class="c"><b>P&amp;L</b></td><td>Did we make money this period?</td></tr>
+          <tr><td class="c"><b>Balance sheet</b></td><td>What do we own and owe now?</td></tr>
+          <tr><td class="c"><b>Cash flow</b></td><td>How did the cash actually move?</td></tr>
+        </table>
+        <p>The cash flow statement links the other two: it turns the P&amp;L's profit into the change in the bank balance.</p>
+      </section>
+
+      <section>
+        <h2>Where engineering lands</h2>
+        <table class="t">
+          <tr><td>SREs, support engineers</td><td class="r"><b>COGS</b></td></tr>
+          <tr><td>Product and platform engineers</td><td class="r"><b>R&amp;D</b></td></tr>
+          <tr><td>Sales engineers</td><td class="r"><b>S&amp;M</b></td></tr>
+          <tr><td>IT</td><td class="r"><b>G&amp;A</b></td></tr>
+        </table>
+        <p>Moving people from R&amp;D to COGS lowers gross margin. Some new-feature work is capitalised and amortised over 3–5 years: it lifts operating income now and costs it later.</p>
+      </section>
+
+      <section>
+        <h2>Growth, year on year</h2>
+        <div class="scale">
+          <div><b>100%+</b><span>hypergrowth</span></div>
+          <div><b>40–60%</b><span>solid growth stage</span></div>
+          <div><b>20–30%</b><span>late stage, healthy</span></div>
+          <div><b>&lt;20%</b><span>mature if profitable</span></div>
+        </div>
+        <p>Under 20% without a profit is a problem.</p>
+      </section>
+
+    </div>
+
+    <!-- Column 2 -->
+    <div class="col">
+      <section>
+        <h2>Cash is not profit</h2>
+        <p>Accrual accounting books revenue when it's earned and costs when they're incurred, whenever the cash moves.</p>
+        <ul>
+          <li><b>Paid upfront:</b> the cash is in, the revenue arrives month by month. The gap is <b>deferred revenue</b>, a liability.</li>
+          <li><b>Billed in arrears:</b> the revenue is booked, the cash isn't in yet. The gap is <b>receivables</b>.</li>
+          <li>So annual upfront billing lets a loss-making SaaS company make cash, and long payment terms can sink a profitable one. Growth eats cash.</li>
+        </ul>
+        <div class="f">Burn = net cash out per month</div>
+        <div class="f">Runway (months) = cash ÷ monthly burn</div>
+        <p>Boards also watch the trailing 12-month average burn. Read cash from operations before the P&amp;L.</p>
+      </section>
+
+      <section>
+        <h2>ARR and retention</h2>
+        <div class="f">ARR = MRR × 12</div>
+        <p>The annualised value of recurring contracts, without one-time fees or services. It's a management number; revenue is the accounting one. Usage-based companies quote annualised run-rate revenue.</p>
+        <p><b>GRR</b> counts only what last year's customers took away: churn and downgrades. It tops out at 100%. <b>NRR</b> adds what they expanded, so it can pass 100%.</p>
+        <table class="t">
+          <tr><th>Good</th><th class="r">GRR</th><th class="r">NRR</th></tr>
+          <tr><td>SMB</td><td class="r">80–90%</td><td class="r">100–110%</td></tr>
+          <tr><td>Mid-market</td><td class="r">90–95%</td><td class="r">110–120%</td></tr>
+          <tr><td>Enterprise</td><td class="r">95%+</td><td class="r">115–125%</td></tr>
+          <tr><td>Usage-based</td><td class="r"></td><td class="r">120–140%</td></tr>
+        </table>
+        <p>Read them together. A wide gap means expansion is hiding churn.</p>
+      </section>
+
+      <section>
+        <h2>Logo churn, per year</h2>
+        <div class="scale">
+          <div><b>5–7%</b><span>healthy</span></div>
+          <div><b>7–10%</b><span>typical</span></div>
+          <div><b>10–15%</b><span>needs a plan</span></div>
+          <div><b>15%+</b><span>concerning</span></div>
+        </div>
+        <p>A customer's expected lifetime is 1 ÷ churn: 10% a year means about 10 years.</p>
+      </section>
+
+      <div class="tip"><b>The why behind every number</b> is in The Engineer's MBA, a free course: <b>blog.drinkbird.com/courses/<wbr><span class="nw">engineers-mba</span></b></div>
+    </div>
+
+    <!-- Column 3 -->
+    <div class="col">
+      <section>
+        <h2>Unit economics</h2>
+        <div class="f">CAC = S&amp;M spend ÷ new customers</div>
+        <p>Blended, paid-only or fully loaded can be 10× apart. Ask which.</p>
+        <div class="f">LTV = ARPU × gross margin ÷ churn</div>
+        <p>In gross profit, not revenue. It isn't discounted, so low churn flatters it.</p>
+        <div class="f">Payback (months) = CAC ÷ monthly gross profit per customer</div>
+        <div class="scale">
+          <div><b>&lt;12</b><span>excellent</span></div>
+          <div><b>12–18</b><span>healthy</span></div>
+          <div><b>18–24</b><span>acceptable</span></div>
+          <div><b>24+</b><span>needs cheap capital</span></div>
+        </div>
+        <p>Payback is the honest one. Use LTV:CAC as a sanity check.</p>
+      </section>
+
+      <section>
+        <h2>Efficiency</h2>
+        <div class="f">Magic number = net new ARR this quarter ÷ last quarter's S&amp;M</div>
+        <div class="scale">
+          <div><b>&gt;1</b><span>excellent</span></div>
+          <div><b>0.75–1</b><span>good</span></div>
+          <div><b>0.5–0.75</b><span>acceptable</span></div>
+          <div><b>&lt;0.5</b><span>inefficient</span></div>
+        </div>
+        <p>From quarterly revenue, multiply its change by 4. ARR is already annual.</p>
+        <div class="f">Burn multiple = net burn ÷ net new ARR</div>
+        <div class="scale">
+          <div><b>&lt;1</b><span>outstanding</span></div>
+          <div><b>1–1.5</b><span>healthy</span></div>
+          <div><b>1.5–2</b><span>acceptable</span></div>
+          <div><b>&gt;2</b><span>capital-hungry</span></div>
+        </div>
+        <div class="f">Rule of 40 = revenue growth % + margin %</div>
+        <p>40 or more passes: 50% growth at −10% margin, or 20% at 20%. Ask which margin: GAAP operating, EBITDA or free cash flow.</p>
+      </section>
+
+      <section>
+        <h2>Pipeline, from sales reviews</h2>
+        <div class="f">Coverage = open pipeline ÷ quota</div>
+        <p>3× is the minimum, 4× healthy.</p>
+        <div class="f">Sales velocity = opportunities × deal size × win rate ÷ cycle length</div>
+        <p>A 25% shorter cycle lifts velocity by a third. Engineering moves the leading indicators; revenue follows 2–4 quarters later.</p>
+      </section>
+
+      <div class="tip"><b>Ask for the definition.</b> Every one of these can be gamed: ARR with one-time fees, NRR with a friendly cohort, burn multiple without stock pay, CAC from marketing alone. A definition that changes between quarters is a signal.</div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <div class="url">blog.drinkbird.com<span>/</span>cheatsheets</div>
+    <div class="note">Free to share. Ranges are rules of thumb for US B2B SaaS; your company's own definitions win.</div>
+    <div class="pg">1 / 2</div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════ PAGE 2: MAKE THE CASE ═══════════════════════════ -->
+<div class="page">
+  <header class="band slim">
+    <div class="braces" aria-hidden="true">}}}</div>
+    <div class="brand">
+      <img class="logo" src="../brand/logo-reversed.svg" alt="DrinkBird">
+      <div class="title">
+        <div class="series">DrinkBird Cheat Sheets · Business numbers</div>
+        <h1>Put your work in business terms</h1>
+      </div>
+    </div>
+    <div class="meta">Last updated on December 15, 2026</div>
+  </header>
+
+  <div class="cols">
+    <!-- Column 1 -->
+    <div class="col">
+      <section>
+        <h2>What an engineer costs</h2>
+        <table class="t">
+          <tr><td>Base salary</td><td class="r">$200k</td></tr>
+          <tr><td>Bonus and equity</td><td class="r">$110k</td></tr>
+          <tr><td>Payroll taxes and benefits</td><td class="r">$50k</td></tr>
+          <tr><td>Office, equipment, HR, recruiting, IT</td><td class="r">$35k</td></tr>
+          <tr><td>Engineering management</td><td class="r">$30k</td></tr>
+          <tr class="sum"><td>Fully loaded, per year</td><td class="r">$425k</td></tr>
+        </table>
+        <p>A US senior engineer. Loaded cost runs 1.5–2× base salary, or 1.2–1.4× total pay.</p>
+        <div class="f">1 engineer-month = about $35k</div>
+        <p>Two engineers for six months: $200k in salary, about $425k loaded.</p>
+      </section>
+
+      <section>
+        <h2>Cost a feature</h2>
+        <p class="lead">SSO/SAML, at loaded cost:</p>
+        <table class="t">
+          <tr><td>2 senior engineers × 3 months</td><td class="r">$213k</td></tr>
+          <tr><td>Product, design, QA, docs</td><td class="r">$52k</td></tr>
+          <tr><td>Support and sales training, launch</td><td class="r">$17k</td></tr>
+          <tr class="sum"><td>Total</td><td class="r">~$280k</td></tr>
+          <tr><td>Upkeep after launch</td><td class="r">~$30k a year</td></tr>
+        </table>
+        <p>At $1M of enterprise ARR in a year, the math works. If a $50k integration would do, it's the wrong build.</p>
+      </section>
+
+      <section>
+        <h2>Capacity is not velocity</h2>
+        <p><b>Capacity</b> is what a team could do in ideal conditions. <b>Velocity</b> is what it sustains. They differ by 30–50%: on-call, support, bugs, meetings, reviews, hiring and time off.</p>
+        <p>A team of 6 has about 12,500 hours a year, and 6,500–8,500 of them go to new features. Plan on observed velocity, or hold back 30–50%.</p>
+      </section>
+
+      <section>
+        <h2>Hiring is next year's capacity</h2>
+        <table class="t">
+          <tr><th>Level</th><th class="r">Req to seat</th><th class="r">Productive</th></tr>
+          <tr><td>Junior</td><td class="r">6–8 weeks</td><td class="r">2–3 months</td></tr>
+          <tr><td>Mid-level</td><td class="r">8–12 weeks</td><td class="r">3–4 months</td></tr>
+          <tr><td>Senior</td><td class="r">12–20 weeks</td><td class="r">4–6 months</td></tr>
+          <tr><td>Staff</td><td class="r">16–24 weeks</td><td class="r">6–9 months</td></tr>
+        </table>
+        <p>One senior hire is $1.2–2.5M over 3–5 years. Treat it like capex: what it enables, the return, the alternative use of the money, and when you'd stop.</p>
+      </section>
+    </div>
+
+    <!-- Column 2 -->
+    <div class="col">
+      <section>
+        <h2>Build or buy</h2>
+        <div class="f">TCO = licence + setup + running + training + support + compliance + switching</div>
+        <p>A SaaS tool's 3-year TCO is 1.5–2× its subscription, 3–5× for a CRM or ERP. Builds are underestimated more: in the course's auth example, buying costs about $240k over 3 years and building about $1.49M, before opportunity cost.</p>
+        <h3>Build when</h3>
+        <ul>
+          <li>It's what sets your product apart.</li>
+          <li>At your volume the vendor's price stops working, as Dropbox found with S3.</li>
+          <li>No vendor meets a hard requirement.</li>
+          <li>The only vendor may not be around for long.</li>
+        </ul>
+        <h3>Otherwise, by default</h3>
+        <table class="t">
+          <tr><td>Your differentiator</td><td class="r"><b>Build</b></td></tr>
+          <tr><td>Commodity infrastructure</td><td class="r"><b>Buy or use cloud</b></td></tr>
+          <tr><td>Standards: SSO, payments, email</td><td class="r"><b>Buy</b></td></tr>
+          <tr><td>Internal developer tooling</td><td class="r"><b>Buy first</b></td></tr>
+          <tr><td>Emerging tech, such as AI</td><td class="r"><b>Partner, then build</b></td></tr>
+        </table>
+        <h3>Once you buy</h3>
+        <ul>
+          <li>A trial is cheap to undo; every integration deepens the commitment.</li>
+          <li>Switching means migrating data, rewriting integrations, retraining and running both for a while.</li>
+          <li>Put each vendor behind a thin interface in your own terms. On critical paths, keep a tested second source and ask for price caps, deprecation notice and data portability.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Cost of delay</h2>
+        <div class="f">Cost of delay = monthly value once shipped + idle cost + competitor risk + lost position</div>
+        <p>A $2M-a-year project that ships a quarter late loses $500k of revenue alone.</p>
+        <p><b>Two-way doors,</b> like a vendor trial: decide fast. <b>One-way doors,</b> like a hire, a deep integration or a core data store: slow down. Decide in proportion to how easily it can be undone.</p>
+        <p><b>Options</b> such as an abstraction layer or a staged migration are worth the chance you'll use them × their value then, minus the cost of keeping them open.</p>
+      </section>
+    </div>
+
+    <!-- Column 3 -->
+    <div class="col">
+      <section>
+        <h2>Make the case</h2>
+        <ol class="steps">
+          <li><b>The problem and why now,</b> in customer or revenue terms.</li>
+          <li><b>The proposal,</b> with what's in and out of scope.</li>
+          <li><b>Outcomes:</b> base, upside and downside, each with a probability.</li>
+          <li><b>Cost:</b> loaded capital, calendar time, and what won't get done.</li>
+          <li><b>The decision you need,</b> and kill criteria that are specific, dated and observable.</li>
+        </ol>
+        <div class="f">Expected value = sum of (probability × value)</div>
+        <table class="t">
+          <tr><th>Audit log, 5 enterprise deals</th><th class="r">P</th><th class="r">ARR</th></tr>
+          <tr><td>Base: win 3</td><td class="r">60%</td><td class="r">$2.4M</td></tr>
+          <tr><td>Upside: win all 5</td><td class="r">20%</td><td class="r">$4.0M</td></tr>
+          <tr><td>Downside: win 1, late</td><td class="r">20%</td><td class="r">$0.8M</td></tr>
+          <tr class="sum"><td>Expected value</td><td class="r"></td><td class="r">~$2.4M</td></tr>
+        </table>
+        <p>Against $283k of engineering, or $583k with what it displaces: about 4× in year one, and the ARR recurs.</p>
+        <p>Size the memo to the ask: under 1 engineer-month, a paragraph; 1–3, one page; 3–6, two or three; more, a full memo.</p>
+      </section>
+
+      <section>
+        <h2>The bar to clear</h2>
+        <p>Growth-stage SaaS: 3–5× over 2–3 years, or payback under 18 months. Mature: 4–6× over 3–5 years. Compare with the next-best project, not with doing nothing, and ignore money already spent.</p>
+      </section>
+
+      <section>
+        <h2>Say it as an outcome</h2>
+        <table class="t">
+          <tr><td>p99 latency</td><td class="r">conversion, retention</td></tr>
+          <tr><td>Uptime</td><td class="r">churn, GRR, NRR</td></tr>
+          <tr><td>Time to resolve incidents</td><td class="r">support and ops cost</td></tr>
+          <tr><td>Time to value</td><td class="r">free-to-paid conversion</td></tr>
+          <tr><td>Infra cost per unit</td><td class="r">gross margin</td></tr>
+          <tr><td>Security posture</td><td class="r">enterprise win rate</td></tr>
+        </table>
+        <p>Output: "cut p99 from 800 to 200 ms." Outcome: "checkout conversion up 0.4%, about $1.2M a year." Cite the source, and don't claim sole credit.</p>
+        <p>Some work has no tidy ROI, like paying down debt or hardening security. Call it table stakes and say why.</p>
+      </section>
+    </div>
+  </div>
+
+  <aside class="strip words">
+    <h2>Words you'll hear</h2>
+    <dl>
+      <div><dt>ACV</dt><dd>a deal's annual contract value</dd></div>
+      <div><dt>ARPU</dt><dd>average revenue per user or account</dd></div>
+      <div><dt>Quota</dt><dd>the new ARR a sales rep must close</dd></div>
+      <div><dt>Commit</dt><dd>deals sales is sure will close this quarter</dd></div>
+      <div><dt>Slipped</dt><dd>a deal pushed into next quarter</dd></div>
+      <div><dt>OpEx, CapEx</dt><dd>expensed now, or depreciated over years</dd></div>
+      <div><dt>SBC</dt><dd>stock-based compensation</dd></div>
+      <div><dt>EBITDA</dt><dd>operating profit before depreciation and amortisation</dd></div>
+      <div><dt>FCF</dt><dd>free cash flow: cash from operations minus capex</dd></div>
+      <div><dt>ICP</dt><dd>ideal customer profile: who the product is best for</dd></div>
+      <div><dt>PLG</dt><dd>product-led growth: users try it, then buy</dd></div>
+      <div><dt>QBR</dt><dd>quarterly business review</dd></div>
+    </dl>
+  </aside>
+
+  <aside class="strip">
+    <h2>Habits that pay off</h2>
+    <ol>
+      <li><b>Ask for the definition,</b> then compare like with like.</li>
+      <li><b>Use loaded cost.</b> About $425k a year for a senior engineer, not the salary.</li>
+      <li><b>Plan on velocity.</b> Hold back 30–50% for the work that keeps things running.</li>
+      <li><b>Lead with the problem.</b> Then the ask, the cost and when you'd stop.</li>
+    </ol>
+  </aside>
+
+  <footer class="foot">
+    <div class="url">blog.drinkbird.com<span>/</span>cheatsheets</div>
+    <div class="note">Source: The Engineer's MBA, blog.drinkbird.com/courses/engineers-mba. Ranges are rules of thumb for US B2B SaaS.</div>
+    <div class="pg">2 / 2</div>
+    <div class="byline">Created by Tasos Piotopoulos with the help of Claude / AI</div>
+  </footer>
+</div>
+
+<script src="../brand/sheet.js"></script>
+</body>
+</html>
