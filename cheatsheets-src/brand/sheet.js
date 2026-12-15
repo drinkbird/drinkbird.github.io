@@ -9,6 +9,9 @@
 //
 // Write shortcuts the macOS way, as Anthropic's docs do. On Windows & Linux,
 // Cmd becomes Ctrl, Option becomes Alt, and Cmd+Ctrl becomes Ctrl+Alt.
+//
+// <html data-keys="text"> spells macOS keys out (Ctrl+R, Option+P) instead of
+// using symbols. Terminal sheets use it, because terminal docs write keys that way.
 (function () {
   const q = new URLSearchParams(location.search);
   const os = q.get('os') === 'win' ? 'win' : 'mac';
@@ -45,6 +48,18 @@
     return mods.map(sym).join('') + keys.map(sym).join(' ');
   }
 
+  // Spelled-out macOS keys for sheets that set <html data-keys="text">.
+  const MAC_TEXT = { cmd: 'Cmd', shift: 'Shift', option: 'Option', alt: 'Option', ctrl: 'Ctrl', enter: 'Enter',
+    return: 'Enter', esc: 'Esc', tab: 'Tab', space: 'Space', up: '↑', down: '↓', left: '←', right: '→', backspace: 'Delete' };
+
+  function macText(spec) {
+    const p = parts(spec);
+    const mods = p.filter(x => MAC_ORDER.includes(x.toLowerCase()))
+      .sort((a, b) => MAC_ORDER.indexOf(a.toLowerCase()) - MAC_ORDER.indexOf(b.toLowerCase()));
+    const keys = p.filter(x => !MAC_ORDER.includes(x.toLowerCase()));
+    return [...mods, ...keys].map(x => MAC_TEXT[x.toLowerCase()] || x).join('+');
+  }
+
   function win(spec) {
     let p = parts(spec).map(x => x.toLowerCase() === 'option' ? 'alt' : x);
     const hasCmd = p.some(x => x.toLowerCase() === 'cmd');
@@ -56,9 +71,10 @@
     return [...mods.map(name), ...keys.map(name)].join('+');
   }
 
+  const macKeys = root.dataset.keys === 'text' ? macText : mac;
   for (const k of document.querySelectorAll('k')) {
     const spec = k.textContent;
-    const text = os === 'mac' ? (k.getAttribute('mac') || mac(spec)) : (k.getAttribute('win') || win(spec));
+    const text = os === 'mac' ? (k.getAttribute('mac') || macKeys(spec)) : (k.getAttribute('win') || win(spec));
     const chip = document.createElement('kbd');
     chip.textContent = text;
     k.replaceWith(chip);

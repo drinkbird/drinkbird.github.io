@@ -42,6 +42,21 @@ layout: default
 
 					{{ content }}
 
+					{% if page.companions %}
+					<div class="cheatsheet-companions">
+					{% for c in page.companions %}{% assign comp = site.cheatsheets | where: "slug", c | first %}{% if comp %}
+						<a class="cheatsheet-companion" href="{{ site.baseurl }}{{ comp.url }}">
+							<img src="{{ site.baseurl }}/images/{{ comp.image.feature }}" alt="" width="213" height="108" loading="lazy" decoding="async">
+							<span class="cheatsheet-companion-text">
+								<span class="cheatsheet-companion-label">Goes well with</span>
+								<span class="cheatsheet-companion-name">{{ comp.title }}</span>
+								<span class="cheatsheet-companion-sub">{{ comp.subtitle }}</span>
+							</span>
+						</a>
+					{% endif %}{% endfor %}
+					</div>
+					{% endif %}
+
 					{% if page.contents %}
 					<h2>What's inside</h2>
 					<ul class="cheatsheet-contents">
@@ -79,10 +94,12 @@ layout: default
 					<p class="cheatsheet-notice">This cheat sheet is independent. It isn't affiliated with, sponsored by or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic, PBC. You're welcome to print it, share it and pass it around; please keep the credit.</p>
 
 					{% assign others = site.cheatsheets | where_exp: "s", "s.url != page.url" | sort: "series_order" %}
-					{% if others.size > 0 %}
+					{% assign more = "" | split: "" %}
+					{% for s in others %}{% unless page.companions contains s.slug %}{% assign more = more | push: s %}{% endunless %}{% endfor %}
+					{% if more.size > 0 %}
 					<h2>More cheat sheets</h2>
 					<ul>
-					{% for s in others %}<li><a href="{{ site.baseurl }}{{ s.url }}">{{ s.title }}</a>: {{ s.excerpt | strip_html }}</li>
+					{% for s in more %}<li><a href="{{ site.baseurl }}{{ s.url }}">{{ s.title }}</a>: {{ s.excerpt | strip_html }}</li>
 					{% endfor %}
 					</ul>
 					{% endif %}
