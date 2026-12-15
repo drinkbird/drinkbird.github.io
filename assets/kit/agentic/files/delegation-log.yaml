@@ -1,0 +1,10 @@
+# delegation-log.yaml - one entry per task you hand to an agent
+- date: 2026-12-14
+  task: "Add pagination to GET /orders"
+  level: supervised            # autocomplete | chat | supervised | autonomous
+  expected_minutes: 45         # write this BEFORE starting
+  actual_minutes: 70           # include review and rework, not only agent time
+  evidence: "4 new tests, full build green, checked the SQL plan by hand"
+  replaced_checkpoint: "plan approval + integration tests"
+  outcome: merged              # merged | reworked | abandoned
+  surprise: "Agent changed the default sort order; caught in the diff"

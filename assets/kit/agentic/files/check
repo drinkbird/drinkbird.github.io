@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# check - usage: ./check [quick|full]
+set -uo pipefail
+
+mode="${1:-quick}"
+case "$mode" in
+  quick) goal=test ;;       # compile, unit tests, architecture rules
+  full)  goal=verify ;;     # adds integration tests
+  *) echo "usage: ./check [quick|full]" >&2; exit 64 ;;
+esac
+
+mkdir -p target
+log=target/check.log
+start=$SECONDS
+
+if mvn -q -B "$goal" >"$log" 2>&1; then
+  echo "CHECK $mode PASSED in $((SECONDS - start))s"
+else
+  status=$?                 # Maven's status, captured before anything overwrites it
+  echo "CHECK $mode FAILED (exit $status)"
+  grep -E '^\[ERROR\]' "$log" | head -n 30
+  echo "Full log: $log"
+  exit "$status"
+fi

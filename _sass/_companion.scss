@@ -1,0 +1,77 @@
+// Book companion pages (/kit/<book>/), rendered by _includes/companion.html.
+
+.companion-intro {
+	display: flex;
+	gap: 28px;
+	align-items: flex-start;
+	margin: 10px 0 30px;
+
+	@media (max-width: 600px) {
+		flex-direction: column;
+	}
+}
+
+.companion-cover {
+	flex: 0 0 auto;
+	width: 200px;
+	height: auto;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.companion-series {
+	margin: 0 0 6px;
+	font-size: 0.75em;
+	font-weight: 700;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	color: $brand-primary-darker;
+}
+
+.companion-title {
+	margin: 0 0 6px;
+	font-size: 1.4em;
+	font-weight: 700;
+	line-height: 1.25;
+}
+
+.companion-subtitle {
+	font-style: italic;
+}
+
+.companion-files,
+.companion-updates,
+.companion-links {
+	padding-left: 1.2em;
+
+	li {
+		margin-bottom: 0.4em;
+	}
+}
+
+.companion-files code {
+	margin-left: 0.4em;
+	font-size: 0.8em;
+}
+
+.companion-from {
+	display: block;
+	font-size: 0.85em;
+	color: lighten($text-color, 20%);
+}
+
+.companion-chapter {
+	margin: 1em 0 0.3em;
+	font-weight: 700;
+}
+
+// The sign-up uses the footer's form styles, which expect the footer's background.
+.companion-signup {
+	background-color: $brand-secondary-dark;
+	margin: 10px 0 30px;
+	padding: 28px 0 16px;
+}
+
+.companion-host {
+	font-size: 0.85em;
+	color: lighten($text-color, 20%);
+}

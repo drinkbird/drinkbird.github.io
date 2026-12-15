@@ -1,0 +1,85 @@
+{% comment %}
+  A book's companion page: the files from its chapters, corrections, every link
+  in the book and an optional sign-up for update emails.
+
+  The data comes from the book build in ai-tutor (exports/<slug>/companion/):
+  companion.json goes to _data/companions/<slug>.json, and the files and cover to
+  assets/kit/<kit>/. The page that includes this sets:
+    companion: <slug>         the data file's name
+    kit: <kit>                the folder under assets/kit/
+    kit_form: <Kit form ID>   the book's own Kit form, so sign-ups show which book they came from
+    updates: optional list of { date, text } corrections, newest first
+
+  Nothing here is gated. Ebook stores don't allow books to link to sign-up
+  forms, so the files and links never ask for an email address.
+{% endcomment %}
+{% assign c = site.data.companions[page.companion] %}
+{% assign kit_path = site.baseurl | append: "/assets/kit/" | append: page.kit %}
+<div class="companion">
+  <div class="companion-intro">
+    <img class="companion-cover" src="{{ kit_path }}/cover.jpg" alt="Cover of {{ c.title }}" width="200" height="320" loading="eager">
+    <div class="companion-intro-text">
+      {% if c.series %}<p class="companion-series">{{ c.series }}</p>{% endif %}
+      <p class="companion-title">{{ c.title }}</p>
+      <p class="companion-subtitle">{{ c.subtitle }}</p>
+      <p>{{ c.description }}</p>
+    </div>
+  </div>
+
+  <h2 id="files">Files from the book</h2>
+  <p>Copied out of the chapters, so they match what you read. Each chapter explains how to adapt its file to your project.</p>
+  <ul class="companion-files">
+    {% for f in c.files %}
+    <li>
+      <a href="{{ kit_path }}/files/{{ f.file }}" download>{{ f.title }}</a>
+      <code>{{ f.file }}</code>
+      <span class="companion-from">from {{ f.chapter }}, {{ f.chapter_title }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+
+  <h2 id="updates">Updates and corrections</h2>
+  {% if page.updates and page.updates.size > 0 %}
+  <ul class="companion-updates">
+    {% for u in page.updates %}
+    <li><time datetime="{{ u.date | date_to_xmlschema }}">{{ u.date | date: "%-d %B %Y" }}</time>: {{ u.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p>None yet. Product names, model names, prices and settings were checked in {{ c.checked }}. When one changes, the correction goes here.</p>
+  {% endif %}
+
+  {% if page.kit_form %}
+  <div class="row companion-signup">
+    <div class="col-md-12 mc_embed_signup_postbody" id="mc_embed_signup">
+      <h2>Get an email when the book is updated</h2>
+      <p>You'll also get the DrinkBird newsletter: one email a month, on the second Wednesday, with a new essay on engineering and leadership, plus any new free course or book. Opt out anytime.</p>
+      <form action="https://app.kit.com/forms/{{ page.kit_form }}/subscriptions" method="post" id="newsletter-form">
+        <div class="mc-field-group">
+          <label for="newsletter-email" class="sr-only">Email Address</label>
+          <input type="email" name="email_address" id="newsletter-email" placeholder="you@example.com" autocomplete="email" required>
+        </div>
+        <div class="clear submit-row">
+          <input type="submit" id="mc-embedded-subscribe" class="btn btn-primary btn-lg" value="Keep me posted">
+        </div>
+        <p class="subscribe-fineprint">You'll get an email asking you to confirm. Unsubscribe anytime via the link in any email. The newsletter is sent with Kit, so your email address is stored and processed by Kit. See the <a href="/privacy-policy/">privacy policy</a> and <a href="https://kit.com/privacy" target="_blank" rel="noopener">Kit's privacy policy</a>.</p>
+      </form>
+    </div>
+  </div>
+  {% endif %}
+
+  <h2 id="links">Every link in the book</h2>
+  <p>The web pages the chapters refer to, in order, so you don't have to type them from the page.</p>
+  {% for m in c.links %}
+  <h3>{{ m.module }}</h3>
+  {% for ch in m.chapters %}
+  <p class="companion-chapter">{{ ch.label }} {{ ch.title }}</p>
+  <ul class="companion-links">
+    {% for l in ch.links %}
+    {% assign parts = l.url | split: "/" %}
+    <li><a href="{{ l.url }}" rel="noopener">{{ l.text }}</a> <span class="companion-host">({{ parts[2] | remove_first: "www." }})</span></li>
+    {% endfor %}
+  </ul>
+  {% endfor %}
+  {% endfor %}
+</div>
