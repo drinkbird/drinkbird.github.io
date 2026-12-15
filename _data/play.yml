@@ -1,0 +1,74 @@
+# Playable essays, listed on /play/ in this order.
+# Each game is a self-contained page in play/<slug>/index.html, with its share image at play/<slug>/og.png.
+# `essays` are the source paths of the posts or course chapters each game belongs to.
+
+- slug: cost-of-delay
+  title: Who waits
+  blurb: One team, five projects, a year. Put them in order and see what biggest first, quick wins, doing everything at once and waiting for better numbers cost.
+  length: Seven steps, about five minutes
+  essays:
+    - _courses/engineers-mba/05-capital-risk-decisions/05-time-optionality-cost-of-delay.md
+
+- slug: bottleneck
+  title: The bottleneck AI just moved
+  blurb: Give a team AI coding assistants and watch where the work goes.
+  length: Six steps, about two minutes
+  essays:
+    - _posts/blog/2026-05-22-ai-bottleneck.md
+
+- slug: senior-pipeline
+  title: Senior engineers aren't a renewable resource
+  blurb: Cut the juniors to fund the AI tools, then watch one team's senior bench over the next fifteen years.
+  length: Six steps, about three minutes
+  essays:
+    - _posts/blog/2026-05-28-senior-engineers-arent-a-renewable-resource.md
+
+- slug: busy-trap
+  title: No time to ask why
+  blurb: AI writes the code twice as fast, so the calendar fills up. Book every hour of a team's week and watch what goes first.
+  length: Six steps, about five minutes
+  essays:
+    - _posts/blog/2025-09-11-ai-speed.md
+
+- slug: twenty-percent-rule
+  title: Twenty percent off the top
+  blurb: Run a team of six for three years, decide how much of the week goes to cleaning up, and watch the interest compound.
+  length: Six steps, about five minutes
+  essays:
+    - _posts/blog/2018-01-28-the-20-percent-rule.md
+
+- slug: curse-of-knowledge
+  title: The song in your head
+  blurb: Tap a song and guess how many people would name it, then find the song hiding in a runbook.
+  length: Six steps, about five minutes, with sound
+  essays:
+    - _posts/blog/2023-04-19-the-curse-of-knowledge.md
+    - _posts/blog/2026-11-11-fresh-eyes-on-demand-sub-ai-agents-and-the-curse-of-knowledge.md
+
+- slug: false-consensus
+  title: The meeting where everyone agreed
+  blurb: Seven people approve a plan most of them doubt. Change how the meeting runs and watch what it costs over the next year.
+  length: Six steps, about five minutes
+  essays:
+    - _posts/blog/2026-06-07-false-consensus.md
+
+- slug: psychological-safety
+  title: Fear works for a quarter
+  blurb: Run an engineering team for a year and answer six moments, then look under the waterline at what fear costs.
+  length: Six steps, about five minutes
+  essays:
+    - _posts/blog/2025-07-19-psychological-safety.md
+
+- slug: conways-law
+  title: Where conversations stop
+  blurb: Draw the teams that build an online store and watch the system take the shape of the org chart.
+  length: Six steps, about five minutes
+  essays:
+    - _posts/blog/2025-07-07-conways-law.md
+
+- slug: prisoners-dilemma
+  title: Help or hoard
+  blurb: Eight teams ask each other for help for two years. Change what the review counts, how long teams stay together and who can see the answers.
+  length: Six steps, about five minutes
+  essays:
+    - _posts/blog/2021-05-25-the-prisoners-dilemma.md

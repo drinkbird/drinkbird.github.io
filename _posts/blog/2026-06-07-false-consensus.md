@@ -39,6 +39,8 @@ reads:
 
 The meeting lasted fifty minutes and ended early, even though the technical lead suspected the plan would leave the team maintaining a difficult integration for years and described the complexity as manageable. The product manager doubted that customers had asked for the capability, yet turned that concern into something to validate later. The VP thought the timeline was optimistic, but asked whether tighter milestones would make it work.
 
+> **Play it:** [The meeting where everyone agreed, a playable essay]({{ site.baseurl }}/play/false-consensus/). Seven people approve a plan most of them doubt. Change how the meeting runs and watch what it costs over the next year. Six steps, about five minutes.
+
 The concerns were technically raised, but only as implementation details or follow-up work that could not affect the decision, so all three approved the plan.
 
 Nobody forced the decision through, and there was no obvious moment where somebody failed to listen. The room asked sensible questions about implementation before everyone nodded, which made it look like a good meeting.

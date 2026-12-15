@@ -65,6 +65,9 @@ links:
   - title: Courses
     url: /courses/
     page-key: courses
+  - title: Play
+    url: /play/
+    page-key: play
   - title: Books
     url: /books/
     page-key: books
