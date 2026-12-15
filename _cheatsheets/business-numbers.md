@@ -7,6 +7,7 @@ series_order: 3
 last_updated: 2026-12-15
 pages: 2
 course: engineers-mba
+companions: [engineering-metrics]
 image:
   feature: cheatsheet-business-numbers-1x.jpg
   alt: "DrinkBird cheat sheet: Business numbers, the numbers behind business reviews"
