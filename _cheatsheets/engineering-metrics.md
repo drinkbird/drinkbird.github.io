@@ -6,7 +6,7 @@ excerpt: "A free two-page cheat sheet of engineering metrics for leaders: DORA's
 series_order: 5
 last_updated: 2026-12-15
 pages: 2
-companions: [business-numbers]
+companions: [business-numbers, incidents]
 image:
   feature: cheatsheet-engineering-metrics-1x.jpg
   alt: "DrinkBird cheat sheet: Engineering metrics, what to measure about a software team and what to leave alone"

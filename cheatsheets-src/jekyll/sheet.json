@@ -1,0 +1,9 @@
+{
+  "_comment": "Text for the card image. The landing page reads its own text from _cheatsheets/jekyll.md. No keyboard shortcuts, so one edition.",
+  "editions": false,
+  "card": {
+    "label": "Free cheat sheet",
+    "title": "Jekyll",
+    "sub": "Build a blog, and ship it to GitHub Pages on your own domain"
+  }
+}
