@@ -1,0 +1,12 @@
+# .typos.toml
+[default]
+extend-ignore-re = [
+  # ignore code blocks fenced with ``` from spell-check entirely
+  "(?s)```.*?```"
+]
+
+[default.extend-words]
+# project-specific words typos doesn't know
+htmlproofer = "htmlproofer"
+lychee = "lychee"
+giscus = "giscus"
