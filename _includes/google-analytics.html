@@ -9,7 +9,12 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){ dataLayer.push(arguments); }
     gtag('js', new Date());
-    gtag('config', '{{ site.owner.google.analytics }}');
+    // No Google signals or ad personalization: without these, GA also pings
+    // Google's ads audience endpoint on every page view.
+    gtag('config', '{{ site.owner.google.analytics }}', {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    });
   }
   document.addEventListener('drinkbird:consent-granted', loadGA, { once: true });
 })();
