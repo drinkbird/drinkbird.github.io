@@ -42,6 +42,28 @@ pagefind_ignore: true
       {% endfor %}
     </div>
 
+    <h2 class="section-heading" id="side-projects">Side projects</h2>
+    <div class="row featured-projects">
+      {% assign side_slugs = "dice-android,next-tram" | split: "," %}
+      {% for slug in side_slugs %}
+        {% for post in site.categories['project'] %}
+          {% if post.url contains slug %}
+            <div class="col-md-6">
+              <article class="article-list project-featured">
+                <a href="{{ site.baseurl }}{{ post.url }}" title="{{ post.title }}">
+                  {% include image-feature-list.html %}
+                  <h2>{{ post.title }}</h2>
+                </a>
+                {% if post.role %}<p class="role-meta">{{ post.role }} · {{ post.date_range }}</p>{% endif %}
+                <p>{{ post.excerpt | strip_html }}</p>
+                <p><a href="{{ site.baseurl }}{{ post.url }}" class="btn btn-default">Read more</a></p>
+              </article>
+            </div>
+          {% endif %}
+        {% endfor %}
+      {% endfor %}
+    </div>
+
     <h2 class="section-heading">Career timeline</h2>
     <ul class="career-timeline">
       <li>
@@ -56,13 +78,6 @@ pagefind_ignore: true
         <div class="timeline-content">
           <strong>Staff Software Engineer, Walmart Global Tech / Jet.com</strong> · Dublin<br>
           Joined via the Jet.com acquisition as a Senior Engineer, promoted to Squad Lead (2018) and then Staff Engineer (2019). Led supply-chain and competitive-intelligence systems across distributed squads. <a href="/projects/walmart/">More →</a>
-        </div>
-      </li>
-      <li>
-        <span class="timeline-year">2026</span>
-        <div class="timeline-content">
-          <strong>Side projects</strong> · still shipping code<br>
-          Rebuilt <a href="/projects/dice-android/">Dice Radio for Android</a> in Kotlin and Jetpack Compose (version 1.7) and shipped a Wear OS version on Google Play. Built <a href="/projects/next-tram/">Next Tram</a>, a Wear OS app for Dublin's Luas.
         </div>
       </li>
       <li>
@@ -83,7 +98,7 @@ pagefind_ignore: true
         <span class="timeline-year">2014 - 2015</span>
         <div class="timeline-content">
           <strong>Dice Radio</strong> · personal projects<br>
-          Built the <a href="/projects/dice-web/">Dice Radio Web Portal</a> (ASP.NET MVC) alongside the SiEBEN day job, then <a href="/projects/dice-android/">Dice Radio on Android</a> as coursework for UCD's Android Development module. One of my favorite long-running projects, and still going (see 2026).
+          Built the <a href="/projects/dice-web/">Dice Radio Web Portal</a> (ASP.NET MVC) alongside the SiEBEN day job, then <a href="/projects/dice-android/">Dice Radio on Android</a> as coursework for UCD's Android Development module. One of my favorite long-running projects: in 2026 I rebuilt the app in Kotlin and Jetpack Compose and shipped a Wear OS version on Google Play (see <a href="#side-projects">Side projects</a>).
         </div>
       </li>
       <li>
@@ -126,9 +141,12 @@ pagefind_ignore: true
     <h2 class="section-heading">Author, speaker, organizer</h2>
     <div class="row activities-row">
       <div class="col-md-6">
-        <h3>Author and Packt</h3>
+        <h3>Author</h3>
         <ul>
-          <li><a href="{{ site.baseurl }}/courses/azure-java-microservices-video-course-packt/"><em>Microservices Development on Azure with Java</em></a>, Packt Publishing, 2018 (ISBN 9781789808858)</li>
+          <li><a href="{{ site.baseurl }}/kit/jekyll-blog/"><em>Build an Engineering Blog with Jekyll and GitHub Pages</em></a>, DrinkBird Field Guides, 2026 (free PDF and EPUB)</li>
+          <li>Free courses: <a href="{{ site.baseurl }}/courses/engineers-mba/"><em>The Engineer's MBA</em></a> and <a href="{{ site.baseurl }}/courses/jekyll-engineering-blog-github-pages/"><em>How to Create an Engineering Blog with Jekyll</em></a>, 2026</li>
+          <li><a href="{{ site.baseurl }}/cheatsheets/">Cheat sheets</a> and <a href="{{ site.baseurl }}/play/">playable essays</a> for engineers and engineering leaders, 2026</li>
+          <li><a href="{{ site.baseurl }}/courses/azure-java-microservices-video-course-packt/"><em>Microservices Development on Azure with Java</em></a>, video course, Packt Publishing, 2018 (ISBN 9781789808858)</li>
           <li>Technical reviewer, Packt Publishing, 2014 and 2021</li>
           <li>Writer, <a href="{{ site.baseurl }}/">DrinkBird</a>, since 2015</li>
         </ul>
@@ -143,8 +161,8 @@ pagefind_ignore: true
 
         <h3>Education</h3>
         <ul>
-          <li>MBA candidate, Frederick University Cyprus, 2025–2026</li>
-          <li>M.Sc. Software Engineering &amp; Ubicomp, University College Dublin, 2014–2015 (First Class Honours)</li>
+          <li>MBA candidate, Frederick University Cyprus, 2025–2027 (expected)</li>
+          <li>M.Sc. Software Engineering, University College Dublin, 2014–2015 (First Class Honours)</li>
           <li>B.Sc. Computer &amp; Telecommunications Engineering, University of Thessaly, 2008–2011 (First Class Honours)</li>
         </ul>
       </div>
