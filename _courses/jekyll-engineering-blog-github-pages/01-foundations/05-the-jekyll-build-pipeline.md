@@ -60,13 +60,13 @@ date: 2026-01-15
 The dashboard had been flat for weeks.
 ```
 
-The layout it points at:
+The layout it points at, `_layouts/post.html`. Front matter has to be the very first thing in the file, so the comment naming the file goes after it:
 
 ```liquid
-<!-- _layouts/post.html -->
 ---
 layout: default
 ---
+<!-- _layouts/post.html -->
 <article>
   <h1>{{ page.title }}</h1>
   <time datetime="{{ page.date | date_to_xmlschema }}">
@@ -166,6 +166,4 @@ flowchart LR
 - Build errors come in three predictable shapes (YAML, Liquid, missing layout); read the file and line, fix in source, re-run.
 
 Next module - **The Jekyll model: Layouts, Liquid, and content**. Chapter 2.1, **Layouts and includes - composing pages from reusable parts**, picks up exactly where this chapter leaves off: building the layout system you just watched a post pass through.
-
-
 {% endraw %}

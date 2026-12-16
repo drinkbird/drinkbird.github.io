@@ -33,7 +33,7 @@ Common shape of the bar at different company stages:
 
 Engineering projects rarely articulate ROI explicitly. The implicit framing is: *would this customer have churned without this?*, *would this deal close faster?*, *would we hire fewer engineers in five years if we built this platform?*
 
-The skill engineers need: estimate the ROI of their work *before* asking for funding. Most engineering proposals don't do this. Most proposals that do, get funded.
+The skill engineers need: estimate the ROI of their work *before* asking for funding. Most engineering proposals don't do this, and the ones that do are far easier to fund.
 
 ### Opportunity cost
 
@@ -43,7 +43,7 @@ If your team can ship two of: (A) a new feature, (B) a reliability improvement, 
 
 This is why senior engineers and managers sometimes seem irrationally negative about good projects: they're not comparing the project to "doing nothing" - they're comparing it to what *else* the team could do.
 
-A useful discipline: when proposing a project, always include "what we won't do if we do this" in the proposal. Most teams find this exercise surfaces an alternative that's better than the original proposal.
+A useful discipline: when proposing a project, always include "what we won't do if we do this" in the proposal. Often the exercise surfaces an alternative that's better than the original proposal.
 
 ### Sunk-cost trap
 
@@ -119,14 +119,16 @@ A team or company that does all of these will allocate capital better than one t
 A worked decision. An engineering org has $15M of capital for the year (after fixed costs). Three projects compete:
 
 ```text
-Project A: Build enterprise-grade audit log feature
+Project A: Enterprise readiness - audit log, SSO/SCIM, granular roles
   Cost: $1.5M
-  ROI: Unblocks $8M of stalled enterprise pipeline; ~5x return
+  ROI: Unblocks $8M of enterprise pipeline stalled in security review;
+       at a ~30% close rate, ~$2.4M of expected new ARR
+       (~1.6x in year one, recurring)
   Strategic: Strong (enterprise positioning)
   
 Project B: Migrate to a new infrastructure platform
   Cost: $8M
-  ROI: Reduce annual infra spend by $2M; ~3x over 5 years
+  ROI: Reduce annual infra spend by $2M; $10M over 5 years = ~1.25x
   Strategic: Medium (enables future scale)
   
 Project C: Build AI-powered customer-facing feature
@@ -139,9 +141,9 @@ Total ask: $13.5M for the three projects → fits in the $15M budget
 
 The naive answer: fund all three. But:
 
-- Project A is fundable on ROI alone - $1.5M for $8M of pipeline is a great deal.
-- Project B has a real ROI but a long payback. The 3x over 5 years is below the implicit bar of "3-5x in 2-3 years." It also competes against alternative uses of the $8M.
-- Project C is the highest-expected-value bet but also the highest variance. Funding it as a $4M investment with kill criteria at month 6 might be smart; funding it as a no-questions-asked commitment is risky.
+- Project A is fundable on ROI alone. $8M of pipeline is not $8M of revenue - at the close rates in [The funnel & pipeline math](/courses/engineers-mba/03-markets-customers-gtm/05-funnel-and-pipeline-math/), it's ~$2.4M of expected ARR - but that ARR recurs every year, so $1.5M for it is a strong deal. (The audit log on its own is a much smaller ask - [The investment case](/courses/engineers-mba/05-capital-risk-decisions/03-investment-case/) costs it at ~$283k. Most of Project A's cost is SSO, SCIM provisioning and granular roles.)
+- Project B pays back, but slowly: $10M of savings over 5 years on an $8M cost is ~1.25x, with a 4-year payback - far below the implicit bar of "3-5x in 2-3 years." It also competes against alternative uses of the $8M.
+- Project C may be the highest-expected-value bet, and it is certainly the highest variance. Funding it as a $4M investment with kill criteria at month 6 might be smart; funding it as a no-questions-asked commitment is risky.
 
 The execution decision might be: fund A fully, fund C with kill criteria, postpone B until either (a) infra spend gets worse or (b) the migration cost shrinks. The remaining capital becomes optionality for next quarter.
 
@@ -177,7 +179,7 @@ flowchart TD
 
 1. For three projects your team has shipped, estimate the actual realised ROI (revenue moved, cost saved, churn avoided). Compare with the implicit case made at the time of funding. The gap is often educational.
 2. Identify one project your team is currently working on. Apply the forward-looking test: from where we are today, with what we now know, is finishing this the best use of remaining capital? Sometimes the answer is no.
-3. For your team's roadmap, write down each project's opportunity cost - "if we do this, we don't do __." Most teams find this exercise surfaces uncomfortable trade-offs.
+3. For your team's roadmap, write down each project's opportunity cost - "if we do this, we don't do __." Many teams find this exercise surfaces uncomfortable trade-offs.
 
 ## Recap & next
 

@@ -14,7 +14,7 @@ chapter_summary: "Surveys SaaS pricing models (seat-based, usage-based, hybrid),
 
 ## Concepts
 
-Pricing is the single highest-leverage business decision a software company makes. A 1% price increase that holds without churn drops directly to operating income. A 5% packaging change can shift NRR by a dozen points. And yet pricing rarely gets the attention it deserves - most companies do an annual review at best, and engineering is almost never consulted.
+Pricing is the single highest-leverage business decision a software company makes. A 1% price increase that holds without churn drops directly to operating income. A packaging change can move NRR by several points. And yet pricing rarely gets the attention it deserves - most companies do an annual review at best, and engineering is almost never consulted.
 
 That last bit is wrong. Engineering touches pricing in five ways: what's *meterable*, what's *gateable* (feature flags), what's *deployable* (SaaS architecture for entitlements), what's *integratable* (billing systems), and what's *enforceable* (without violating customer trust). Get any of these wrong and the pricing strategy can't ship.
 
@@ -28,7 +28,7 @@ Cons: Discourages broad adoption (people share logins); caps revenue at user cou
 Engineering surface: Need accurate seat counting; SSO/user-management integration.
 ```
 
-**Usage-based (consumption).** Customer pays per unit consumed - API calls, GB stored, minutes processed. AWS, Twilio, Stripe, Cloudflare. Aligns revenue with value generated.
+**Usage-based (consumption).** Customer pays per unit consumed - API calls, GB stored, minutes processed. AWS, Twilio, Snowflake, Stripe. Aligns revenue with value generated.
 
 ```text
 Pros: Scales with customer success; lower friction to start; NRR > 100% common.
@@ -37,7 +37,7 @@ Engineering surface: Accurate metering, real-time rating, billing aggregation,
                      cost-control features (caps, alerts), credit systems.
 ```
 
-**Hybrid (subscription + consumption).** A subscription floor with usage-based overages. Datadog (per-host pricing + log volume), Snowflake-style data platforms, Cloudflare Workers. Combines the predictability of subscription with usage-based upside.
+**Hybrid (subscription + consumption).** A subscription floor with usage-based overages. Datadog (per-host pricing + log volume), Snowflake-style capacity commitments, Cloudflare Workers. Combines the predictability of subscription with usage-based upside.
 
 ```text
 Pros: Predictable base; expansion built-in; matches enterprise procurement preferences.
@@ -45,7 +45,9 @@ Cons: Complex to communicate; complex to bill; price sheet hard to read.
 Engineering surface: Metering + entitlements + commit consumption tracking.
 ```
 
-A fourth, rarer model: **outcome-based**. Customer pays based on a measured business outcome (loans approved, fraud detected, customers acquired). Powerful but operationally hard. Usually appears as a custom enterprise contract rather than a standard SKU.
+AI features have made one hybrid variant common: **credits**. The plan includes a monthly allowance of AI credits and heavier use is bought in packs. Credits let a vendor pass through variable inference cost without itemising every model call on the invoice - and they need the same metering and balance-tracking machinery as any usage model.
+
+A fourth, rarer model: **outcome-based**. Customer pays based on a measured business outcome (loans approved, fraud detected, customers acquired). Powerful but operationally hard. Usually appears as a custom enterprise contract rather than a standard SKU. AI agents have revived it: Intercom's Fin, for example, is priced per resolved customer conversation rather than per seat.
 
 ### Packaging: tiers, gates, add-ons
 
@@ -71,9 +73,9 @@ The economic engine behind tiering is *price discrimination*: charging different
 
 - **Detectability.** You can't price-discriminate based on properties customers can hide. Hence: charging large companies more requires *signals* (seat counts, request volume, contract size).
 - **Customer perception of fairness.** Charging different list prices for the same feature publicly creates backlash. Hence: differentiated *packaging* rather than differentiated *prices* for the same thing.
-- **Arbitrage.** Customers near a tier boundary will minimise to stay below it. Hence: limit selection of features per tier shouldn't be too obviously gameable.
+- **Arbitrage.** Customers near a tier boundary will minimise to stay below it. Hence: tier boundaries should be hard to game - a customer shouldn't get most of a higher tier's value by staying one seat or one event under a limit.
 
-The trick is to package *bundles of features* such that each bundle naturally attracts the right segment. Enterprise customers can't easily downgrade because they need SSO and audit logs. SMBs can't easily upgrade because they don't need (or want to pay for) those.
+The trick is to package *bundles of features* such that each bundle naturally attracts the right segment. Enterprise customers can't easily downgrade because they need SSO and audit logs. SMBs have no reason to upgrade, because they don't need (or want to pay for) those.
 
 ### Pricing as strategy
 
@@ -81,10 +83,10 @@ The price sheet *encodes* the company's strategy. Look at any two competitors an
 
 - Atlassian's per-user-per-month, sub-$20 starting price → low-touch, mid-market, self-service.
 - Workday's "contact sales for all tiers" → enterprise-only, sales-led, custom contracts.
-- DataDog's per-host pricing → infrastructure-monitoring positioning.
+- Datadog's per-host pricing → infrastructure-monitoring positioning.
 - Cloudflare's free-tier-for-most + enterprise → freemium funnel + upmarket motion.
 
-When pricing changes, strategy is changing. When companies switch from seat-based to consumption-based, the entire GTM motion changes (see Module 3 Chapter 4).
+When pricing changes, strategy is changing. When companies switch from seat-based to consumption-based, the entire GTM motion changes (see [GTM motions: PLG, sales-led, hybrid](/courses/engineers-mba/03-markets-customers-gtm/04-gtm-motions/)).
 
 ### What engineering needs to know
 
@@ -99,15 +101,16 @@ The pricing model determines what engineering builds:
 | Free tier | Strict, race-free enforcement of limits (prevents abuse) |
 | Tiered features | Feature-flagging by plan, entitlement service, plan-aware code paths |
 
-These are deep engineering investments. A company that wants to add usage-based pricing without metering infrastructure is making a multi-quarter commitment. Most companies underestimate this work by a factor of 2-3x.
+These are deep engineering investments. A company that wants to add usage-based pricing without metering infrastructure is making a multi-quarter commitment. Teams routinely underestimate this work, often by 2-3x.
 
 ### Price changes
 
-Raising prices is the single highest-ROI experiment a SaaS company can run, and the most rarely run. Industry studies (e.g. Patrick Campbell's research at [ProfitWell](https://www.profitwell.com/blog/pricing-strategy)) consistently find:
+Raising prices is one of the highest-ROI moves a SaaS company can make, and one of the most rarely made. The classic evidence is McKinsey's: in ["Managing Price, Gaining Profit"](https://hbr.org/1992/09/managing-price-gaining-profit) (HBR, 1992), Marn and Rosiello found that across a large sample of companies, a 1% price increase with volume held steady lifted operating profit by 11.1% on average - more than a 1% gain in volume or a 1% cut in costs. The mechanism is arithmetic: a price rise falls straight through to profit, so its effect is magnified by however thin the margin is. For a SaaS company with a 20% operating margin, the same 1% is worth about 5% of operating income.
 
-- B2B SaaS companies under-price by 20–40% on average.
-- A 1% price increase produces ~10% improvement in EBIT in steady state.
-- Annual price reviews are a baseline; quarterly is better.
+Practitioners add three rules of thumb, which are judgement rather than measured results:
+
+- Many B2B SaaS companies under-price, especially early, because founders price against cost or competitors rather than customer value.
+- Review pricing at least annually; fast-moving companies do it more often.
 - Grandfathering existing customers reduces churn; new pricing applies to new logos and renewals.
 
 Engineering's role in pricing changes: the entitlement and billing systems need to support "old pricing" and "new pricing" simultaneously. Migrations are non-trivial.
@@ -116,27 +119,27 @@ Engineering's role in pricing changes: the entitlement and billing systems need 
 
 Two contrasting packaging tables.
 
-**Confluence (Atlassian) - seat-based with feature-gated tiers:**
+**Confluence (Atlassian) - seat-based with feature-gated tiers** (monthly list price per user, as of December 2026; Atlassian revises these regularly):
 
 ```text
-Free      $0          Up to 10 users, basic features
-Standard  $5.16/user  Standard support, 250GB storage
-Premium   $9.81/user  Advanced features, IP allowlisting, 24/7 support
-Enterprise Custom     Centralised admin, audit logs, unlimited storage
+Free       $0           Up to 10 users, basic features
+Standard   $5.78/user   Standard support, 250GB storage
+Premium    $11.16/user  Advanced features, IP allowlisting, 24/7 support
+Enterprise Custom       Centralised admin, audit logs, unlimited storage
 ```
 
 This packaging encodes Atlassian's PLG strategy: a generous free tier acquires users; the paid tiers are explicitly priced; feature differentiation is mild (more about scale and admin); enterprise gets bespoke treatment.
 
-**Snowflake - pure consumption (simplified):**
+**Snowflake - consumption, priced by edition** (simplified; on-demand compute list prices in AWS US East, per the [pricing guide](https://www.snowflake.com/pricing/pricing-guide/)):
 
 ```text
-Standard   $2/credit       Basic data warehouse
-Enterprise $3/credit       + multi-cluster, time-travel up to 90 days
-Business Critical $4/credit + advanced security, HIPAA, BAA
-Virtual Private $6/credit  + isolated infrastructure
+Standard           $2/credit      Core data warehouse
+Enterprise         $3/credit      + multi-cluster, time travel up to 90 days
+Business Critical  $4/credit      + advanced security, HIPAA support
+Virtual Private    Contact sales  + fully isolated deployment
 ```
 
-Notice the structure: same product (Snowflake), four tiers, each is a *multiplier* on the credit price. The customer's bill is `credits used × tier multiplier × $/credit`. This packaging encodes Snowflake's enterprise-trust strategy - security and isolation features push customers up because they have to.
+Notice the structure: same product (Snowflake), four editions, each a higher price for the same unit of compute. The customer's compute bill is `credits used × the edition's $/credit`, with storage and data transfer billed separately. Most large customers don't pay on demand: they pre-purchase capacity at a discount and draw it down, which is why Snowflake behaves like a hybrid in practice. This packaging encodes Snowflake's enterprise-trust strategy - security and isolation features push customers up because they have to.
 
 The two pricing pages communicate different strategies even before you read any product information. That's the point.
 

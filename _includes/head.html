@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 <title>{% if page.chapter_title %}{{ page.chapter_title }} | {{ site.title }}{% elsif page.title %}{{ page.title }} | {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
-<meta name="description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.longdescription }}{% endif %}">
+<meta name="description" content="{% if page.excerpt and page.excerpt != "" %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% elsif page.chapter_summary %}{{ page.chapter_summary | strip_html | strip_newlines | remove: '`' | truncate: 160 | escape_once }}{% elsif page.description %}{{ page.description | strip_html | strip_newlines | remove: '`' | truncate: 160 | escape_once }}{% else %}{{ site.longdescription }}{% endif %}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/main.css?v={{ site.time | date: '%s' }}">

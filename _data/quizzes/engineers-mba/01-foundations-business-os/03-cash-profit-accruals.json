@@ -5,37 +5,37 @@
       "id": 1,
       "question": "A SaaS company reports a $15M net loss on its P&L for the quarter, but its cash flow statement shows $22M of positive cash from operations. Which combination most plausibly explains the gap?",
       "choices": [
-        "The P&L is wrong.",
-        "Stock-based compensation (a non-cash expense), growth in deferred revenue (customers prepaying for future service), and a small increase in receivables - net positive cash despite accrual loss.",
-        "Revenue recognition fraud.",
-        "The company issued bonds during the quarter."
+        "Stock-based compensation (non-cash), growing deferred revenue from prepaid contracts, and a small rise in receivables.",
+        "An error in the P&L, because a company cannot lose money and generate operating cash in the same quarter.",
+        "Bonds issued during the quarter, with the proceeds reported as part of the company's cash from operating activities.",
+        "Revenue recognised early on multi-year deals, which pulls future cash into the current quarter."
       ],
-      "correct": 1,
-      "explanation": "The cash flow statement reconciles accrual-basis P&L to actual cash movement. The biggest reconciling items for SaaS are SBC (non-cash compensation), deferred revenue (annual prepayments that create cash today for future-period revenue), and changes in receivables. Together these typically swing a high-growth SaaS company from net loss on accrual to positive cash from operations."
+      "correct": 0,
+      "explanation": "The cash flow statement reconciles the accrual-basis P&L to actual cash movement. For SaaS the biggest reconciling items are SBC (non-cash compensation), deferred revenue (annual prepayments that bring cash in today for future-period revenue), and changes in receivables. Together they often swing a high-growth SaaS company from a net loss to positive operating cash flow. Bond proceeds are financing cash flow, not operating."
     },
     {
       "id": 2,
-      "question": "Why does a SaaS company billing annual contracts upfront often have a *negative* cash conversion cycle?",
+      "question": "Why does a SaaS company billing annual contracts upfront often have a negative cash conversion cycle?",
       "choices": [
-        "Because software has no inventory and customers pay before service is delivered, while the company pays its own suppliers on standard 30–60 day terms.",
-        "Because revenue is recognised faster than cash arrives.",
-        "Because SBC reduces operating expenses.",
-        "Because deferred revenue is a current asset."
+        "Revenue is recognised faster than cash arrives, so the cycle is measured from an earlier starting point.",
+        "Stock-based compensation lowers operating expenses, which shortens the time taken to pay suppliers.",
+        "Deferred revenue counts as a current asset, which offsets the receivables that are still waiting to be collected.",
+        "Software has no inventory and customers prepay, while the company pays its own suppliers on 30–60 day terms."
       ],
-      "correct": 0,
-      "explanation": "Cash conversion cycle = DSO + DIO − DPO. Software has zero inventory (DIO=0). With annual-billing-upfront, DSO is effectively negative - customers pay before the company delivers. The company pays its bills on standard terms (DPO of 30-60 days). The result: the company is financed by its customers, one of the structural reasons SaaS is a beloved business model."
+      "correct": 3,
+      "explanation": "Cash conversion cycle = DSO + DIO − DPO. Software has no inventory (DIO = 0). With annual billing upfront, customers pay before the service is delivered; strictly, DSO stays small and positive and the prepayment shows up as deferred revenue, but the effective collection period is negative. With DPO of 30–60 days, the company is in effect financed by its customers. Deferred revenue is a liability, not an asset."
     },
     {
       "id": 3,
       "question": "An engineer is asked to evaluate the financial health of a private company before joining. Which statement should they read first to understand whether the business is generating its own fuel?",
       "choices": [
-        "The income statement (P&L), because it shows profitability.",
-        "The balance sheet, because it shows assets and liabilities.",
-        "The cash flow statement - specifically the 'cash from operating activities' line - because it reveals whether the core business is generating cash regardless of accrual-based profitability.",
-        "The audit report, because it confirms the numbers are accurate."
+        "The cash flow statement, starting with the cash from operating activities line.",
+        "The income statement, because net income shows whether the business is profitable.",
+        "The balance sheet, because total assets show how much value the business has built.",
+        "The auditor's report, because it confirms whether the numbers can be trusted at all."
       ],
-      "correct": 2,
-      "explanation": "The 'cash from operations' line on the cash flow statement is the single most diagnostic figure for whether a business is sustainable. It strips out non-cash items (SBC, depreciation) and reveals whether the company is funding itself or burning capital. Many growth-stage SaaS companies have ugly P&Ls but positive operating cash flow - that's a structurally healthier business than the reverse."
+      "correct": 0,
+      "explanation": "Cash from operations is the most diagnostic single figure for whether a business funds itself. It starts from net income, adds back non-cash items such as SBC and depreciation, and adjusts for working capital. Many growth-stage SaaS companies have ugly P&Ls but positive operating cash flow, which is structurally healthier than the reverse - a profitable company whose growth eats its cash."
     }
   ]
 }

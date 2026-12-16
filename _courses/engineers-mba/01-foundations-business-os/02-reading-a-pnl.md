@@ -14,7 +14,7 @@ chapter_summary: "Walks through the standard software P&L line by line - revenue
 
 ## Concepts
 
-The Profit and Loss statement - P&L, or income statement - is the single document executives stare at most. Public companies publish theirs quarterly in their [10-Q filings](https://www.sec.gov/page/searchedgar-form-types-explanation); private ones produce a version every month for the board. Once you can read one fluently, you can follow most exec conversations about company health.
+The Profit and Loss statement - P&L, or income statement - is the single document executives stare at most. Public companies publish theirs quarterly in their [10-Q filings](https://www.sec.gov/edgar/search/); private ones produce a version every month for the board. Once you can read one fluently, you can follow most exec conversations about company health.
 
 It always has the same skeleton:
 
@@ -41,7 +41,7 @@ You read top-to-bottom. Each section answers one question.
 
 ### Revenue: what did customers pay us this period?
 
-For SaaS, this is almost always recognised *ratably* - a $120k annual contract becomes $10k of revenue each month, not a $120k spike at signing. The cash hit the bank account upfront; the *revenue* line on the P&L doesn't. This is why "ARR" (annualised run-rate revenue) and "revenue" can diverge sharply when a company is growing fast or signing long deals - more on that in [Cash, profit, accruals](/courses/engineers-mba/01-foundations-business-os/03-cash-profit-accruals/).
+For SaaS, this is almost always recognised *ratably* - a $120k annual contract becomes $10k of revenue each month, not a $120k spike at signing. The cash hit the bank account upfront; the *revenue* line on the P&L doesn't. This is why "ARR" (annual recurring revenue) and "revenue" can diverge sharply when a company is growing fast or signing long deals - more on that in [Cash, profit, accruals: what each actually means](/courses/engineers-mba/01-foundations-business-os/03-cash-profit-accruals/).
 
 Read the year-over-year growth rate (typically shown alongside the absolute number). For B2B SaaS, the rough bar is: 100%+ is hypergrowth, 40–60% is solid growth-stage, 20–30% is late-stage but healthy, sub-20% with profitability is mature, sub-20% without profitability is a problem.
 
@@ -49,7 +49,7 @@ Read the year-over-year growth rate (typically shown alongside the absolute numb
 
 For a SaaS company, COGS is mostly *cloud infrastructure, customer support, third-party service costs*, and *the salaries of people who run the production service* (SREs, support engineers, sometimes a fraction of platform engineering). It does *not* include the salaries of engineers building *new* features - that's R&D.
 
-Gross margin = (Revenue − COGS) / Revenue. This is the most important number on the entire statement. It tells you how much money is left over after you've delivered what the customer paid for, before you've paid for anything else.
+Gross margin = (Revenue − COGS) / Revenue. This is the most diagnostic number on the entire statement. It tells you how much money is left over after you've delivered what the customer paid for, before you've paid for anything else.
 
 | Industry | Typical gross margin |
 |---|---|
@@ -59,7 +59,9 @@ Gross margin = (Revenue − COGS) / Revenue. This is the most important number o
 | Retail | 20–40% |
 | Cloud infrastructure providers | 50–65% |
 
-A SaaS company with 50% gross margin is doing something wrong, or isn't really SaaS. A SaaS company at 85% has a beautiful business - they have huge surplus to spend on R&D and S&M.
+A SaaS company with 50% gross margin is usually doing something wrong, or isn't really pure software. A SaaS company at 85% has a beautiful business - they have huge surplus to spend on R&D and S&M.
+
+The modern exception is AI-heavy products. Every call to a large model costs inference compute, and that compute is COGS, so a product built on model calls often runs a gross margin well below the 70-85% band even when it is "just software". That is one reason AI features tend to be priced on usage or credits rather than flat seats ([Pricing & packaging in B2B SaaS](/courses/engineers-mba/03-markets-customers-gtm/03-pricing-and-packaging/) covers the pricing side).
 
 ### Operating expenses: R&D, S&M, G&A
 
@@ -77,7 +79,7 @@ These are the costs of *growing* the business, not delivering what the customer 
 
 ### Where engineering lands
 
-A senior engineer's loaded cost (~$400k all-in including comp, benefits, equity, infrastructure) is on the P&L *somewhere*. The placement depends on what they do:
+A senior engineer's loaded cost (~$425k all-in including comp, benefits, equity, infrastructure) is on the P&L *somewhere*. The placement depends on what they do:
 
 | Role | Where on the P&L | Why |
 |---|---|---|
@@ -90,26 +92,31 @@ A senior engineer's loaded cost (~$400k all-in including comp, benefits, equity,
 
 The same person doing the same work can land in two different buckets depending on framing. This matters: shifting headcount from R&D to COGS can hurt gross margin while improving R&D efficiency, and vice-versa. Finance teams care about which bucket because the ratios drive valuation multiples.
 
+One more wrinkle surprises most engineers: not every engineering salary dollar hits the P&L when it's paid. Under US GAAP's rules for internal-use software (ASC 350-40, which covers most SaaS platforms), part of the cost of engineers building new functionality can be *capitalised* - recorded as an asset on the balance sheet - and then *amortised* over the software's useful life, often three to five years. Two consequences follow. Capitalising more engineering raises operating income today and lowers it in later years, as the amortisation arrives. And because EBITDA adds amortisation back, EBITDA and operating income can tell quite different stories about the same engineering spend. If finance asks you to tag time against "capitalisable" projects, this is why. The FASB [rewrote the capitalisation trigger in 2025](https://dart.deloitte.com/USDART/home/news/all-news/2025/sep/fasb-amends-guidance-on-software-costs) (ASU 2025-06, effective for annual periods beginning after 15 December 2027), dropping the old project-stage model; exactly what qualifies is your finance team's call.
+
 ## Walkthrough
 
-Pull a real one. Here's Atlassian's FY24 P&L (rounded, [10-K filing](https://investors.atlassian.com/)) presented in the same structure:
+Pull a real one. Here's Atlassian's FY24 GAAP P&L (fiscal year ended June 2024; [results release](https://investors.atlassian.com/news/news-details/2024/Atlassian-Announces-Fourth-Quarter-and-Fiscal-Year-2024-Results/default.aspx)) presented in the same structure:
 
 ```text
-Revenue                          $4,360M         100%
-Gross profit                     $3,640M          83.5%
-  R&D                            $2,036M          46.7%
-  S&M                            $890M            20.4%
-  G&A                            $440M             10.1%
-Operating loss                   $266M             6.1%
+Revenue                          $4,359M         100%
+Gross profit                     $3,555M          81.6%
+  R&D                           $(2,184)M        (50.1)%
+  Marketing & sales               $(878)M        (20.1)%
+  G&A                             $(611)M        (14.0)%
+Operating loss                    $(117)M         (2.7)%
 ```
 
-Three things to notice:
+(Lines are rounded to the nearest million, so they sum to within $1M of the reported operating loss.)
 
-1. Gross margin of ~83% is excellent - pure-software SaaS at scale.
-2. R&D at 47% of revenue is enormous. Atlassian invests heavily in product breadth (Jira, Confluence, Bitbucket, Compass, Loom…). That's a strategic choice - they're betting product breadth is the moat.
+Four things to notice:
+
+1. Gross margin of ~82% is excellent - pure-software SaaS at scale.
+2. R&D at 50% of revenue is enormous. Atlassian invests heavily in product breadth (Jira, Confluence, Bitbucket, Compass, Loom…). That's a strategic choice - they're betting product breadth is the moat.
 3. S&M at only 20% is unusually low for SaaS. Atlassian famously runs a low-touch, self-service motion - most customers buy without ever talking to a salesperson. The low S&M ratio is the visible footprint of that strategy.
+4. Stock-based compensation (roughly $1.1B in FY24) more than accounts for the GAAP operating loss. On a non-GAAP basis, which strips SBC out, Atlassian is solidly profitable - exactly the GAAP/non-GAAP gap the pitfalls table below warns about.
 
-Compare with a sales-led peer: Salesforce's R&D is ~15% and S&M is ~36%. Same industry, completely different P&L shape, because the *strategy* is different.
+Compare with a sales-led peer: Salesforce's R&D is ~14% and S&M is ~37% of revenue (FY24). Same industry, completely different P&L shape, because the *strategy* is different.
 
 ## How it fits together
 

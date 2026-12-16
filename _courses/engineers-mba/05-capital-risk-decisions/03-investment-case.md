@@ -52,9 +52,10 @@ If you can't answer "why now," the project probably isn't urgent and shouldn't b
 
 ```text
 Bad: We should build an audit log feature.
-Good: Three enterprise prospects ($4.2M total ACV) have audit log
-       as a hard requirement in their RFP. Two more will start RFP
-       in Q3. Without audit log, we lose all five deals.
+Good: Three enterprise prospects ($2.4M total ACV) have audit log
+       as a hard requirement in their RFP. Two more of similar size
+       (~$1.6M) will start RFP in Q3. Without audit log, we lose all
+       five deals.
 ```
 
 ### 2. The proposal
@@ -65,7 +66,8 @@ What you're proposing to do. Crisp, one paragraph. Include the rough scope so re
 Build an enterprise-grade audit log that captures user actions,
 admin changes, and data access, retains 1 year, exports via API,
 and meets the SOC 2 requirement. Phase 1: core capture + UI.
-Phase 2: SIEM integrations. Total 4 engineer-months.
+Phase 2: SIEM integrations. Total 8 engineer-months
+(2 engineers × 4 months).
 ```
 
 ### 3. Expected outcome - base, upside, downside
@@ -86,13 +88,13 @@ Concretely:
 
 ```text
 Base case (60% prob): Win 3 of 5 RFPs → $2.4M ARR. EV contribution: $1.44M
-Upside (20% prob): Win all 5 → $4.2M ARR + reference logos. EV contribution: $840k
-Downside (20% prob): Win 1, deals delayed → $700k ARR. EV contribution: $140k
+Upside (20% prob): Win all 5 → $4.0M ARR + reference logos. EV contribution: $800k
+Downside (20% prob): Win 1, deals delayed → $800k ARR. EV contribution: $160k
                                                        ────────
 Total expected value: ~$2.4M ARR
 ```
 
-Compare to the cost ($400-500k of engineering, see [Module 4 Chapter 4](/courses/engineers-mba/04-operating-a-software-business/04-headcount-and-cost-of-engineer/)). EV/cost ratio of 5-6x is excellent. The proposal funds itself.
+Compare to the cost: ~$283k of engineering (2 engineers × 4 months at ~$425k per engineer-year, see [Headcount, capacity & the cost of an engineer](/courses/engineers-mba/04-operating-a-software-business/04-headcount-and-cost-of-engineer/)), or ~$583k once section 4 adds the opportunity cost. An expected ~$2.4M of new ARR against that is roughly 4x in the first year alone, and the ARR recurs. The proposal funds itself.
 
 The discipline of writing down the scenarios is more valuable than the math. It surfaces what you're really betting on. If you can't construct a credible upside or downside, you don't understand the problem well enough.
 
@@ -100,17 +102,17 @@ The discipline of writing down the scenarios is more valuable than the math. It 
 
 Three components:
 
-- **Capital cost** - fully-loaded engineering cost, plus any vendor, infrastructure, or third-party costs. See [Module 4 Chapter 4](/courses/engineers-mba/04-operating-a-software-business/04-headcount-and-cost-of-engineer/) for fully-loaded.
+- **Capital cost** - fully-loaded engineering cost, plus any vendor, infrastructure, or third-party costs. See [Headcount, capacity & the cost of an engineer](/courses/engineers-mba/04-operating-a-software-business/04-headcount-and-cost-of-engineer/) for fully-loaded.
 - **Time cost** - calendar time. "4 engineer-months" can mean 4 months × 1 engineer or 2 months × 2 engineers - different time-to-value.
 - **Opportunity cost** - what else those engineers won't do. Be specific.
 
 ```text
 Cost:
-  Capital: 2 engineers × 4 months × $400k/yr = $267k
+  Capital: 2 engineers × 4 months × $425k/yr = ~$283k
   Time: Ships in 4 months calendar time (parallel team allocation)
   Opportunity cost: Defers the analytics dashboard work for the
                     same period; impact ~$300k of post-Q3 ARR.
-  Net: $567k of capital + opportunity, against $2.4M expected ARR.
+  Net: ~$583k of capital + opportunity, against $2.4M expected ARR.
 ```
 
 ### 5. Decision and kill criteria
@@ -149,7 +151,7 @@ The intensity of the memo should match the size of the ask.
 | < 1 engineer-month | Slack message, paragraph |
 | 1-3 engineer-months | 1-page memo |
 | 3-6 engineer-months | 2-3 page memo, includes the five sections |
-| 6+ engineer-months | Full memo, often a 6-pager (see [Module 6 Chapter 2](/courses/engineers-mba/06-technical-leaders-playbook/02-strategy-and-investment-memos/)) |
+| 6+ engineer-months | Full memo, often a 6-pager (see [Writing strategy & investment memos](/courses/engineers-mba/06-technical-leaders-playbook/02-strategy-and-investment-memos/)) |
 | Strategic bets (multi-team, $5M+) | Full memo + verbal pitch + Q&A cycle |
 
 Over-investing in the memo for small asks looks weird; under-investing for big asks gets you rejected.
@@ -209,7 +211,7 @@ EV ~ 0.6 × $800k + 0.25 × $1.2M + 0.15 × $400k = $840k/year ongoing
 
 COST
 
-Capital: 4 engineers × 6 months × $400k loaded = $800k
+Capital: 4 engineers × 6 months × $425k loaded = $850k
 Vendor: New platform-as-a-service licensing = $80k Year 1, $50k/yr ongoing
 Opportunity cost: Defers internal developer-tools roadmap by 6 months 
                    (~$300k of efficiency improvements deferred)

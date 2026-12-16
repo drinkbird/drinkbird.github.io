@@ -24,7 +24,7 @@ Three primary rationales:
 
 **1. Capability acquisition.** The acquirer wants a technology, talent pool, or product the target has built. The classic case is "acqui-hire" - buying a struggling startup for its engineers. The strategic version: buying a company because it built something the acquirer can't reasonably replicate in a useful timeframe.
 
-Examples: Microsoft acquiring GitHub (2018, $7.5B) for the developer community and developer tools market presence. Atlassian acquiring Trello (2017, $425M) for a consumer-grade product the enterprise-focused Atlassian had no DNA to build.
+Examples: Microsoft acquiring GitHub (2018, $7.5B) for the developer community and developer tools market presence. Atlassian acquiring Trello (2017, $425M) for a consumer-grade product aimed at non-technical teams, which Atlassian's developer- and IT-focused tools weren't built for.
 
 **2. Market access.** The acquirer wants to enter a new market - geographic, customer segment, or industry - and the target is established there.
 
@@ -46,17 +46,21 @@ This is where most acquisitions fail. The acquired company's value usually depen
 | Culture clash | Acquired team rejects acquirer's processes | Maintain separate operations longer than feels comfortable |
 | Roadmap disruption | Acquirer reprioritises the target's product | Lock down a 12-month roadmap as part of the deal |
 | Customer attrition | Acquired customers worry about being deprecated | Strong public commitments; rapid product investment signals |
-| Technical debt accumulation | Migrations and re-platforming take years | Budget realistically; expect 2-3x the initial estimate |
+| Technical debt accumulation | Migrations and re-platforming take years | Budget realistically; overruns of 2-3x the initial estimate are common |
 
-McKinsey research and post-mortems on hundreds of deals converge on a depressing baseline: most acquisitions don't create value for the acquirer. The successful ones share a few traits - clear strategic rationale, preserved autonomy, retained leadership, and a board-level integration discipline.
+Studies disagree on the exact number, but they converge on a depressing baseline. A widely cited [HBR review of M&A research](https://hbr.org/2011/03/the-big-idea-the-new-ma-playbook) puts the failure rate between 70% and 90%: most acquisitions don't create value for the acquirer. The successful ones share a few traits - clear strategic rationale, preserved autonomy, retained leadership, and a board-level integration discipline.
 
 ### Build vs. buy: the strategic question
 
 The strategic build vs. buy question is *not* "what's cheaper?" It's "what's the cost of being late?"
 
-Build cost = $X engineering investment + ($X × n quarters delay) × opportunity cost.
+```text
+Build cost = engineering investment
+           + (value lost per quarter of delay × quarters until launch)
 
-Buy cost = Acquisition price + integration cost + integration risk × probability of failure.
+Buy cost   = acquisition price + integration cost
+           + (probability integration fails × value lost if it does)
+```
 
 For a non-strategic capability, build is often correct. For a strategically critical capability with a closing window, buy is often correct. The fatal misreading is to estimate build cost as just the engineering work, ignoring time-to-market and opportunity cost.
 
@@ -117,6 +121,8 @@ The right answer depends on:
 
 In practice, many companies execute all three sequentially: partner now to unblock customers, build a thin layer to test commitment, buy if it becomes strategically central.
 
+The AI version of "partner pricing risk" deserves its own line. Model providers change prices, rate limits and model line-ups on their schedule, not yours, and retire older models. Teams that partner well keep a thin abstraction between their product and any one provider, and keep an evaluation suite that tells them within days whether an alternative model is good enough to switch to.
+
 ## Walkthrough
 
 Two real examples, contrasted.
@@ -125,19 +131,19 @@ Two real examples, contrasted.
 
 **Rationale:** Market access. Stripe wanted Africa; Paystack was the leading payments processor in Nigeria with a strong product.
 
-**Integration approach:** Preserved Paystack's brand, leadership, and product autonomy. Paystack still operates under its own name, with its own leadership, on its own stack.
+**Integration approach:** Paystack kept its own name, leadership and product after the deal rather than being folded into Stripe's.
 
-**Outcome:** Considered a strong acquisition. Paystack's footprint grew; Stripe entered Africa without building it internally; the brand still has trust in market. The structural choice was: market entry capability > brand consolidation.
+**Outcome:** Widely regarded as a strong acquisition. Paystack's footprint grew; Stripe entered Africa without building it internally; the brand still has trust in market. The structural choice was: market entry capability > brand consolidation.
 
 ### Atlassian acquiring Trello (2017, $425M)
 
-**Rationale:** Capability and customer base. Trello had a beloved consumer-grade kanban product with a self-serve, freemium motion. Atlassian wanted to expand from enterprise project management down into smaller teams and individual users.
+**Rationale:** Capability and customer base. Trello had a beloved consumer-grade kanban product with a self-serve, freemium motion. Atlassian wanted to reach non-technical teams and individual users beyond its developer and IT base.
 
 **Integration approach:** Preserved Trello as a separate product with its own product team. The "Atlassian Trello" rebrand happened but the product retained its identity. Trello continues to operate alongside Jira, with overlap but not consolidation.
 
 **Outcome:** Cited as a successful acquisition. The cultural and product autonomy preservation has been credited as the reason - Atlassian resisted the temptation to fold Trello into Jira. The lesson: when you acquire a culture-driven product, the value depends on letting the culture continue.
 
-Both cases share a common factor: the acquirer didn't try to absorb the target. The opposite pattern - try to "integrate fully" - usually destroys value. Marissa Mayer's Yahoo era acquisitions (Tumblr, Polyvore, dozens more) are the canonical anti-examples.
+Both cases share a common factor: the acquirer didn't try to absorb the target. Absorbing a target quickly often destroys what made it valuable. But autonomy is necessary, not sufficient: Yahoo promised to keep Tumblr independent after buying it for $1.1B in 2013, largely did, and still wrote most of its value off within a few years, because there was no workable plan to make money from it. Autonomy protects a good rationale; it can't rescue a missing one.
 
 ## How it fits together
 
@@ -165,8 +171,8 @@ flowchart TD
 ## Exercises
 
 1. List the last three acquisitions your company made (or major OSS dependencies adopted). For each, identify which of the three rationales (capability, market, time-to-market) was operative. Then evaluate the integration outcome.
-2. Pick a recent failed acquisition in tech (e.g. Slack into Salesforce so far, or Yahoo into anything). Read coverage and identify which integration risk dominated.
-3. For your team's next "build vs. buy" decision, write out the strategic build-cost (including time-to-market) and partner cost. Most teams discover the partner option is dramatically cheaper than the build option once opportunity cost is included.
+2. Pick a failed or contested acquisition in tech (e.g. Yahoo and Tumblr, or Salesforce and Slack, which is still debated). Read coverage and identify which integration risk dominated.
+3. For your team's next "build vs. buy" decision, write out the strategic build-cost (including time-to-market) and partner cost. Many teams discover the partner option is far cheaper than the build option once opportunity cost is included.
 
 ## Recap & next
 

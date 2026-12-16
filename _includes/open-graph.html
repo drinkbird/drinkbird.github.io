@@ -111,7 +111,7 @@
 
 <!-- Twitter Cards -->
 <meta name="twitter:title" content="{{ og_title }}">
-<meta name="twitter:description" content="{{ og_description }}">
+<meta name="twitter:description" content="{{ og_description | escape_once }}">
 {% if site.owner.twitter %}<meta name="twitter:site" content="@{{ site.owner.twitter }}">{% endif %}
 {% if og_image_is_large %}
 <meta name="twitter:card" content="summary_large_image">
@@ -124,7 +124,7 @@
 <meta property="og:locale" content="{{ site.locale }}">
 <meta property="og:type" content="{{ og_type }}">
 <meta property="og:title" content="{{ og_title }}">
-<meta property="og:description" content="{{ og_description }}">
+<meta property="og:description" content="{{ og_description | escape_once }}">
 <meta property="og:url" content="{{ og_canonical_url }}">
 <meta property="og:site_name" content="{{ site.title }}">
 <meta property="og:image" content="{{ og_image }}">
@@ -147,7 +147,9 @@
 {% assign og_lang = site.locale | replace: "_", "-" %}
 {% capture og_course_url %}{{ site.url }}{{ site.baseurl }}{{ og_course_index.url }}{% endcapture %}
 {% if og_course_index and page.chapter_id == nil %}
-{% comment %} Course index → schema.org Course (eligible for Google's Course rich result) {% endcomment %}
+{% comment %} Course index → schema.org Course (eligible for Google's Course rich result).
+   An upcoming course has no chapters yet, so it gets none. {% endcomment %}
+{% unless page.upcoming %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -188,6 +190,7 @@
   }]
 }
 </script>
+{% endunless %}
 {% elsif og_course_index %}
 {% comment %} Course chapter → schema.org Article (rich-result eligible), linked to parent Course via isPartOf {% endcomment %}
 <script type="application/ld+json">
@@ -272,9 +275,13 @@
     "url": "{{ site.url }}/about/",
     "image": "{{ site.url }}{{ site.owner.photo }}",
     "jobTitle": "Senior Engineering Manager",
-    "description": "Senior Engineering Manager who helps engineers become leaders without leaving the craft. Since 2005 building systems and growing teams across startups and Fortune 500s.",
+    "description": "Senior Engineering Manager at MongoDB who builds teams that can deliver and helps engineers become leaders without leaving the craft. Since 2005 building systems and growing teams across startups and Fortune 500s.",
     "knowsAbout": [
       "Engineering Leadership",
+      "Engineering Management",
+      "AI-Assisted Software Engineering",
+      "API Design and Governance",
+      "Business Acumen",
       "Software Architecture",
       "Distributed Systems",
       "Cloud-Native Systems",
@@ -285,6 +292,7 @@
       "Java",
       "Scala",
       "Python",
+      "Go",
       "C#",
       "F#",
       "Kubernetes",

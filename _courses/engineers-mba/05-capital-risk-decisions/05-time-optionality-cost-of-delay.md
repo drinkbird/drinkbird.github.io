@@ -6,6 +6,8 @@ chapter_summary: "Distinguishes two-way from one-way doors (Bezos), introduces c
 ---
 
 {% raw %}
+> **Play it:** [Who waits, a playable essay](/play/cost-of-delay/){:target="_blank" rel="noopener"}. Put five projects in order and see what biggest first, quick wins, doing everything at once and waiting for better numbers cost. Seven steps, about five minutes.
+
 ## What you'll learn
 - Bezos' one-way vs. two-way doors framework and why most decisions are more reversible than they feel.
 - Cost of delay as a first-class engineering economic concept.
@@ -20,7 +22,7 @@ The frameworks below - Bezos' two doors, cost of delay, real options - give a vo
 
 ### Two-way doors vs. one-way doors
 
-[Jeff Bezos' 1997 letter to shareholders](https://www.aboutamazon.com/news/company-news/2016-letter-to-shareholders) introduced the framing that still dominates:
+[Jeff Bezos' 2015 letter to shareholders](https://s2.q4cdn.com/299287126/files/doc_financials/annual/2015-Letter-to-Shareholders.PDF) (published in April 2016) introduced the framing that still dominates:
 
 > "Some decisions are consequential and irreversible or nearly irreversible - one-way doors - and these decisions must be made methodically, carefully, slowly, with great deliberation and consultation. If you walk through and don't like what you see on the other side, you can't get back to where you were before. We can call these Type 1 decisions.
 >
@@ -34,14 +36,15 @@ Examples:
 
 | Decision | Door type | Often treated as |
 |---|---|---|
-| Hire a senior engineer | Two-way (some cost to undo) | One-way |
-| Choose between two SaaS vendors | Two-way (switching costs but doable) | One-way |
+| Hire a senior engineer | One-way-ish: a multi-year commitment that is costly to reverse ([Headcount, capacity & the cost of an engineer](/courses/engineers-mba/04-operating-a-software-business/04-headcount-and-cost-of-engineer/)) | Two-way (a routine headcount line) |
+| Trial a SaaS vendor | Two-way | One-way (months of evaluation) |
+| Integrate a vendor deeply into the product | One-way-ish: switching costs grow with every integration ([Vendor economics & build-vs-buy at scale](/courses/engineers-mba/04-operating-a-software-business/05-build-vs-buy-economics/)) | Two-way ("we can switch later") |
 | Rebrand the company | One-way | Two-way (mistakenly) |
-| Pick a tech-stack for a new service | Two-way | One-way |
+| Pick a tech-stack for a new service | Two-way while the service is small; one-way-ish once data and teams depend on it | One-way |
 | Acquire a company | One-way | Often appropriate consideration |
 | Major architectural rewrite | One-way (effectively) | Sometimes too readily entered |
 
-The discipline: for two-way doors, make the decision *fast* - within hours, by the senior-most person available. The wrong answer can be reversed. The cost of slowness compounds. For one-way doors, slow deliberation is justified.
+The discipline: for two-way doors, make the decision *fast* - within hours, by the person closest to the problem. The wrong answer can be reversed. The cost of slowness compounds. For one-way doors, slow deliberation is justified.
 
 ### Cost of delay
 
@@ -73,7 +76,7 @@ A real option is the right (but not the obligation) to take an action at a futur
 - A modular architecture is a real option - you can refactor pieces independently.
 - A "wait and see" on a hot new technology is a real option - let early adopters de-risk it.
 
-Real options have *value*. The value of optionality is roughly the probability-weighted upside of being able to take the option × the cost saved by not committing yet.
+Real options have *value*. The value of optionality is roughly the probability of exercising the option × the value when exercised, minus the cost of holding the option open.
 
 Common engineering examples:
 
@@ -96,7 +99,7 @@ The practical heuristic from senior engineers: *make the decision in proportion 
 
 ### Speed as competitive advantage
 
-A consistent finding across competitive software: faster decision-making compounds. Companies that move 2x faster than competitors on small decisions accumulate a large advantage over years.
+A common observation in competitive software: faster decision-making compounds. Companies that move faster than competitors on small decisions accumulate a large advantage over years.
 
 The mechanisms:
 
@@ -107,7 +110,7 @@ The mechanisms:
 
 The downside risk of fast decision-making is making more "bad" decisions. But: if most decisions are two-way doors, the wrong call costs the time to make a new decision, not the time of being stuck.
 
-Bezos, Steve Jobs, Marc Andreessen, and Bret Taylor have all variously emphasised this. The implicit business model is: decision-making is a manufacturing process; the *velocity* of decisions is the rate of learning.
+Bezos made the argument explicitly in his [2016 letter](https://www.aboutamazon.com/news/company-news/2016-letter-to-shareholders), under the heading "high-velocity decision making", where he suggests most decisions should be made with around 70% of the information you wish you had. The implicit business model is: decision-making is a manufacturing process; the *velocity* of decisions is the rate of learning.
 
 ### Where engineers struggle
 
@@ -133,12 +136,12 @@ Junior engineer's instinct: research deeply, compare for two weeks, build proof-
 
 Senior engineer's analysis:
 
-1. **What kind of door is this?** Two-way. Either choice can be migrated later with moderate cost (a few months of engineering work).
+1. **What kind of door is this?** Two-way - *if* the choice sits behind an auth adapter that the rest of the API calls, so swapping sessions for JWTs (or back) is a sprint of work. Without the adapter, a later switch would take months, which by the heuristic above makes it closer to a one-way door. The adapter is cheap optionality that turns this into a fast decision.
 2. **Cost of delay?** The API blocks 3 other teams. Delay costs ~$50k/week of other-team idle time and slipped customer commitments.
 3. **What's the decision-quality gap?** Both options are workable. The difference in outcome is maybe 10-20% on operational characteristics. The decision-quality gap doesn't change with two weeks of further analysis.
 4. **What information would actually change the answer?** A specific customer requirement that mandates JWTs (federated identity) or a specific operational constraint (server-side revocation). These are findable in an hour, not two weeks.
 
-The senior engineer's call: "Spend one hour validating that JWTs satisfy the planned federation case. If yes, choose B. If no, choose A. Make the call by end of day."
+The senior engineer's call: "Spend one hour validating that JWTs satisfy the planned federation case. If yes, choose B. If no, choose A. Either way, put it behind the auth adapter. Make the call by end of day."
 
 The probability that the *other* option was "correct" and would have produced materially better outcomes is low. The cost of a 2-week analysis to reduce that probability is high. Speed wins here.
 

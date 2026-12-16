@@ -1,0 +1,21 @@
+{% comment %}
+  The DrinkBird Field Guides: one card per book page under /kit/, books that
+  are out first, each group in series_order. Used at the top of /books/.
+
+  A book's page sets `book:` (title from the page, subtitle or the first
+  sentence of the description) while the book is in progress, and
+  `companion:` once the companion page from the book build replaces it.
+  Keep `book.course_url` on the page when that happens: course pages use it
+  to link to their book.
+{% endcomment %}
+{% assign field_guides = site.pages | where_exp: "p", "p.url contains '/kit/'" | sort: "series_order" %}
+{% assign guides_out = field_guides | where_exp: "p", "p.companion" %}
+{% assign guides_upcoming = field_guides | where_exp: "p", "p.companion == nil" %}
+{% assign field_guides = guides_out | concat: guides_upcoming %}
+{% if field_guides.size > 0 %}
+<div class="cheatsheet-companions field-guides">
+{% for guide in field_guides %}{% assign guide_href = site.baseurl | append: guide.url %}{% if guide.companion %}{% assign guide_data = site.data.companions[guide.companion] %}{% assign guide_name = guide_data.title %}{% assign guide_sub = guide_data.subtitle %}{% if guide.downloads %}{% assign guide_label = "DrinkBird Field Guide · Free PDF and EPUB" %}{% else %}{% assign guide_label = "DrinkBird Field Guide" %}{% endif %}{% else %}{% assign guide_name = guide.title %}{% assign guide_sub = guide.book.subtitle | default: "" %}{% if guide_sub == "" %}{% assign guide_sub = guide.book.description | split: ". " | first | append: "." %}{% endif %}{% assign guide_label = "DrinkBird Field Guide · In progress" %}{% endif %}
+{% include cheatsheet-link-card.html href=guide_href label=guide_label name=guide_name sub=guide_sub %}
+{% endfor %}
+</div>
+{% endif %}

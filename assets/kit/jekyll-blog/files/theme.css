@@ -1,0 +1,26 @@
+/* assets/css/main.css */
+:root {
+  color-scheme: light dark;  /* native scrollbars and form controls follow the theme */
+  --bg: #ffffff;
+  --fg: #1a1a1a;       /* 16.1:1 on white - well over 4.5:1 */
+  --muted: #555555;    /* 7.4:1 on white - still passes for body text */
+  --link: #0a4ec0;
+  --focus: #0a4ec0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1a1a;
+    --fg: #f0f0f0;
+    --muted: #b0b0b0;
+    --link: #8ab4ff;
+    --focus: #8ab4ff;
+  }
+}
+
+/* manual override wins over the media query */
+:root[data-theme="light"] { color-scheme: light; --bg: #fff; --fg: #1a1a1a; --muted: #555; --link: #0a4ec0; }
+:root[data-theme="dark"]  { color-scheme: dark; --bg: #1a1a1a; --fg: #f0f0f0; --muted: #b0b0b0; --link: #8ab4ff; }
+
+body { background: var(--bg); color: var(--fg); }
+a { color: var(--link); }

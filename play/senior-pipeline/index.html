@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Senior engineers aren't a renewable resource, playable</title>
+<meta name="description" content="Cut the juniors to fund the AI tools, then watch one team's senior bench over the next fifteen years. A playable companion to the essay Senior engineers aren't a renewable resource.">
+<link rel="canonical" href="https://blog.drinkbird.com/play/senior-pipeline/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DrinkBird">
+<meta property="og:title" content="Senior engineers aren't a renewable resource, a playable essay">
+<meta property="og:description" content="Cut the juniors to fund the AI tools, then watch one team's senior bench over the next fifteen years.">
+<meta property="og:url" content="https://blog.drinkbird.com/play/senior-pipeline/">
+<meta property="og:image" content="https://blog.drinkbird.com/play/senior-pipeline/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@thedrinkbird">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;800;900&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16120e);--paper:light-dark(#fbf6ee,#1f1a14);--line:light-dark(#e6dccd,#3a3027);
+--ink:light-dark(#2b2118,#f3ece2);--ink2:light-dark(#6b5d50,#b9ab9b);--head:light-dark(#3f2808,#ffe3c7);
+--blue:light-dark(#0078d7,#3d8fe0);--orange:light-dark(#c8640f,#e88a3c);--brand:light-dark(#e67e22,#f0954a);
+--green:light-dark(#2f8a4c,#3fa865);--red:light-dark(#d6342c,#e5534b);--bar:light-dark(#0078d7,#0f3157);--violet:light-dark(#6a4ce2,#9887ef);
+--btn:light-dark(#d9711c,#e67e22);--btnh:light-dark(#8b5220,#f0954a);--chip:light-dark(#f4ece0,#2a231b);--focus:light-dark(#0078d7,#7cc0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Nunito Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+h1,h2,h3{color:var(--head);line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5.2vw,50px);font-weight:900;line-height:1.05;letter-spacing:-.01em}
+h2{font-size:clamp(23px,2.6vw,30px);font-weight:900}
+h3{font-size:19px;font-weight:800}
+p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.band{padding-block:clamp(26px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-60px;background:var(--head);color:var(--bg);padding:10px 14px;z-index:9;font-weight:800}
+.skip:focus{top:8px}
+.top{background:var(--bar);color:#fff;padding:12px max(5vw,16px)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.top a{color:#fff;text-decoration:none;font-weight:800}
+.top a:hover{text-decoration:underline}
+.brand{font-size:20px;font-weight:900!important}
+.hero{padding-bottom:12px}
+.hero .wrap{display:grid;gap:10px}
+.kick{color:var(--orange);font-weight:800}
+.lede{font-size:clamp(18px,2vw,21px);max-width:60ch}
+.by{color:var(--ink2);font-size:15px}
+.stage{padding-top:14px}
+.grid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);grid-template-areas:"story" "left" "set"}
+@media(min-width:980px){.grid{grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"left story" "set set";align-items:start}}
+.left{grid-area:left;display:grid;gap:18px}
+.floor{background:var(--paper);border-radius:14px;padding:10px 10px 14px;display:grid;gap:10px}
+#floor{display:block;width:100%;height:340px}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--ink2);font-weight:700;padding-inline:4px}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key i{display:inline-block;flex:none}
+.key .k-plant{width:10px;height:10px;border-radius:50% 50% 50% 0;background:var(--green);transform:rotate(-45deg)}
+.key .k-card{width:12px;height:9px;border-radius:2px;background:var(--bg);border:1px solid var(--ink2);border-top:3px solid var(--btn)}
+.key .k-new{font-style:normal;font-size:11px;font-weight:900;color:#fff;background:var(--violet);border-radius:8px;padding:0 6px;line-height:16px}
+.key .k-open{width:12px;height:12px;border-radius:50%;border:2px dashed var(--ink2)}
+.ticker{list-style:none;margin:0;padding:0 4px;display:flex;flex-wrap:wrap;gap:6px;min-height:30px;align-items:center}
+.ticker li{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.ticker li b{color:var(--orange);margin-right:4px}
+.ticker li.good b{color:var(--green)}
+.ticker .quiet{background:none;border:0;padding:0;color:var(--ink2)}
+.story{grid-area:story;background:var(--paper);border-radius:14px;padding:18px;display:grid;gap:12px;align-content:start}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:620px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{border-top:3px solid var(--line);padding-top:8px;display:grid;gap:2px;align-content:start}
+.tile span{font-size:14px;color:var(--ink2);font-weight:700;line-height:1.3}
+.tile b{font-size:clamp(28px,3.2vw,38px);font-weight:900;line-height:1.05;color:var(--ink)}
+.tile b small{font-size:.5em;color:var(--ink2);font-weight:800}
+.tile small{font-size:13px;color:var(--ink2)}
+.tile small.up{color:var(--green)}.tile small.down{color:var(--red)}
+.count{font-weight:800;color:var(--orange);font-size:15px;display:flex;justify-content:space-between;gap:8px}
+.count span:last-child{color:var(--ink2);font-weight:700}
+.step{display:grid;gap:10px}
+.step p{font-size:16.5px}
+.watch{color:var(--ink2)}
+.watch b{color:var(--ink)}
+.result{background:var(--bg);border-radius:10px;padding:12px 14px;font-weight:700;border-left:4px solid var(--brand)}
+.nav{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-weight:800;cursor:pointer;font-size:15px}
+.btn:hover{border-color:var(--ink2)}
+.btn.primary{background:var(--btn);border-color:var(--btn);color:#fff}
+.btn.primary:hover{background:var(--btnh);border-color:var(--btnh)}
+.btn[disabled]{opacity:.45;cursor:default}
+.btn.glow{box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 35%,transparent)}
+.prog{height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--brand)}
+.dots{display:flex;gap:6px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.dots button{min-width:44px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-weight:800;cursor:pointer;font-size:15px}
+.dots button[aria-current=step]{background:var(--head);color:var(--bg);border-color:var(--head)}
+.dots button.done{border-color:var(--brand)}
+.speed{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--ink2);font-weight:700}
+.speed .seg button{min-height:36px;min-width:44px}
+.seg{display:flex;flex-wrap:wrap;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.speed .seg{display:inline-flex}
+.seg button{flex:1 1 auto;border:0;background:transparent;min-height:44px;min-width:44px;padding:6px 8px;font-weight:800;cursor:pointer;font-size:15px;color:var(--ink)}
+.seg button+button{border-left:2px solid var(--line)}
+.seg button[aria-checked=true],.seg button[aria-pressed=true]{background:var(--head);color:var(--bg)}
+.seg button[disabled]{cursor:default}
+.senior{display:grid;gap:6px}
+.senior h3{font-size:15px;font-weight:800;color:var(--ink)}
+.sbar{display:flex;gap:2px;height:28px}
+.sbar div{border-radius:4px;display:flex;align-items:center;padding-inline:8px;font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;transition:flex-basis .4s}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--ink2);font-weight:700}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend i.ln{height:3px;width:14px;border-radius:2px;vertical-align:3px}
+.legend i.dash{height:0;width:16px;border-radius:0;border-top:2px dashed var(--ink2);vertical-align:3px}
+.settings{grid-area:set;border-top:3px solid var(--line);padding-top:16px;display:grid;gap:14px}
+.sethead{display:flex;justify-content:space-between;align-items:baseline;gap:10px 20px;flex-wrap:wrap}
+.sethead p{color:var(--ink2);font-size:15px}
+.linkbtn{background:none;border:0;padding:0;color:var(--blue);text-decoration:underline;cursor:pointer;font-weight:700;min-height:0}
+.setgroup{display:grid;gap:10px}
+.setgroup h3{font-size:16px;color:var(--ink2);font-weight:800}
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.set{background:var(--paper);border-radius:12px;padding:12px 14px;display:grid;gap:8px;align-content:start;border:2px solid transparent;margin:0}
+.set.changed{border-color:var(--brand)}
+.set .nm{font-weight:800;font-size:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;align-items:baseline}
+.set .nm em{font-style:normal;font-size:13px;color:var(--orange);font-weight:800;white-space:nowrap}
+.set p{font-size:14px;color:var(--ink2);line-height:1.45}
+.sw{display:flex;align-items:center;gap:10px;min-height:44px;background:none;border:0;padding:0;cursor:pointer;font-weight:800;font-size:15px;text-align:left}
+.sw[disabled]{cursor:default}
+.sw .tr{width:46px;height:26px;border-radius:13px;background:var(--line);position:relative;flex:none;transition:background .2s}
+.sw .tr::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .2s}
+.sw[aria-checked=true] .tr{background:var(--btn)}
+.sw[aria-checked=true] .tr::after{transform:translateX(20px)}
+.locked .set button{opacity:.75}
+.set .off{opacity:.5}
+.charts{background:var(--paper)}
+.charts .wrap{display:grid;gap:16px}
+.phases{color:var(--ink2);font-size:15px;max-width:75ch}
+.cgrid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.chart{margin:0;background:var(--bg);border-radius:12px;padding:14px 14px 8px;display:grid;gap:6px}
+.chart figcaption{display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;align-items:baseline}
+.chart figcaption b{font-size:17px;color:var(--ink)}
+.plot{position:relative}
+.plot svg{display:block;width:100%;height:190px;overflow:visible}
+.plot svg:focus-visible{outline-offset:4px}
+.grid-l{stroke:var(--line);stroke-width:1}
+.tick{fill:var(--ink2);font-size:13px;font-variant-numeric:tabular-nums}
+.ph{fill:var(--ink2);font-size:13px;font-weight:800}
+.phl{stroke:var(--ink2);stroke-width:1;opacity:.45}
+.endv{fill:var(--ink);font-size:13px;font-weight:800}
+.endg{fill:var(--ink2);font-size:13px;font-weight:700}
+.xh{stroke:var(--ink2);stroke-width:1}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--bg);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.12);border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.45;white-space:nowrap;z-index:2}
+.tip b{font-size:15px}
+.tip i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:6px;vertical-align:3px}
+.tip i.sq{height:10px;width:10px;vertical-align:-1px}
+.tip i.dash{height:0;border-top:2px dashed var(--ink2);border-radius:0}
+details{background:var(--bg);border-radius:12px;padding:4px 14px}
+summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;width:100%;font-variant-numeric:tabular-nums;margin-bottom:10px}
+th,td{padding:6px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:800}
+.lessons .wrap,.evidence .wrap,.model .wrap,.next .wrap{display:grid;gap:18px}
+.three{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.three article{display:grid;gap:8px;align-content:start;border-top:3px solid var(--brand);padding-top:12px}
+.three article p{font-size:16.5px}
+.three article p.big{font-size:clamp(28px,3.2vw,40px);font-weight:900;color:var(--ink);line-height:1.08}
+.evidence{background:var(--paper)}
+.evidence .three article{border-top-color:var(--line)}
+.src{font-size:14px;color:var(--ink2)}
+.model ul{margin:0;padding-left:20px;display:grid;gap:6px;max-width:75ch}
+.model li{font-size:16px}
+.note{color:var(--ink2);font-size:15px;max-width:75ch}
+.next .three article{border-top-color:var(--blue)}
+.cta{display:inline-flex;align-items:center;min-height:44px;font-weight:800}
+.foot{border-top:1px solid var(--line);color:var(--ink2);font-size:14px}
+.foot .wrap{display:grid;gap:6px}
+.foot em{font-size:13px}
+.nojs{background:var(--paper);border-radius:12px;padding:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{.stage,.charts .cgrid,.top{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#sim">Skip to the simulator</a>
+<header class="top"><div class="wrap"><a class="brand" href="https://blog.drinkbird.com/">DrinkBird</a><a href="https://blog.drinkbird.com/senior-engineers-arent-a-renewable-resource/">Read the essay</a></div></header>
+<main>
+<section class="hero band"><div class="wrap">
+<p class="kick">A playable essay</p>
+<h1>Senior engineers aren't a renewable resource</h1>
+<p class="lede">Cut the juniors to fund the AI tools, then watch one team's senior bench over the next fifteen years. Six short steps, about three minutes.</p>
+<p class="by">By <a href="https://blog.drinkbird.com/about/">Tasos Piotopoulos</a>. A companion to the essay <a href="https://blog.drinkbird.com/senior-engineers-arent-a-renewable-resource/">Senior engineers aren't a renewable resource</a>.</p>
+</div></section>
+
+<section id="sim" class="stage band" aria-label="Simulator"><div class="wrap grid">
+<div class="left">
+<div class="floor">
+<canvas id="floor" role="img" aria-label="The team's pipeline: juniors, mids, the succession bench and ten senior seats."></canvas>
+<p class="key" id="key"><span><i class="k-plant"></i>mentoring</span><span><i class="k-card"></i>reviews on the desk</span><span><i class="k-new">New</i>hired from the market, still learning the system</span><span><i class="k-open"></i>open seat</span></p>
+<ol class="ticker" id="ticker" aria-label="What happened so far"></ol>
+<div class="senior" id="senior">
+<h3>Where an average senior's week goes</h3>
+<div class="sbar" id="sbar" role="img" aria-label="Senior time"></div>
+<div class="legend" id="slegend"></div>
+</div>
+</div>
+<div class="tiles" id="tiles">
+<div class="tile"><span>Senior seats filled</span><b id="t-seat">–</b><small id="d-seat">&nbsp;</small></div>
+<div class="tile"><span>Ready within two years</span><b id="t-bench">–</b><small id="d-bench">&nbsp;</small></div>
+<div class="tile"><span>Seniors leaving a year</span><b id="t-leave">–</b><small id="d-leave">&nbsp;</small></div>
+<div class="tile"><span>Saved on salaries</span><b id="t-saved">–</b><small id="d-saved">junior-years of pay</small></div>
+</div>
+</div>
+
+<aside class="story" id="story">
+<p class="count" id="count"><span>Step 1 of 6</span><span id="yr">2026</span></p>
+<div class="prog" aria-hidden="true"><i id="prog"></i></div>
+<article class="step" data-step="0">
+<h2>A team that grows its own</h2>
+<p>Meet the team: ten senior engineers and twenty juniors and mids. It hires a few juniors every year, and the ones who stay are ready for a senior seat after about six years.</p>
+<p>When a senior leaves, someone from the bench steps up. The bench is everyone ready to step up within two years. An average senior's week is 12 hours of review, 6 of mentoring and 22 of design and architecture.</p>
+<p class="watch"><b>Watch</b> the bench. It holds at about 7 people.</p>
+<p class="result" hidden>Over fifteen years 15 seniors leave, and each time someone from the bench takes the seat. The team never has to hire a senior from the market.</p>
+</article>
+<article class="step" data-step="1">
+<h2>Cut the juniors to fund the AI tools</h2>
+<p>It's 2026 and the AI tools bill is due. The team lets half of its juniors go and stops hiring new ones, on the theory that the tools now do the junior work.</p>
+<p>The code still has to be reviewed, and now nobody below the seniors takes the first pass.</p>
+<p class="watch"><b>Watch</b> the juniors room empty out, then the bench, then the seats. Saved on salaries climbs the whole time.</p>
+<p class="result" hidden>Every seat stayed full until 2032, and by 2031 the cut had saved 66 junior-years of pay. Underneath, mentoring stopped, senior attrition went from 10% to 17% a year, and by 2031 nobody was ready to step up. By 2040 the team had hired 22 seniors from the market, and an average senior spent 31 hours a week on review and 6 on design.</p>
+</article>
+<article class="step" data-step="2">
+<h2>Change your mind in 2031</h2>
+<p>Same cut. In 2031 seniors are leaving faster than the bench can replace them, so the team starts hiring juniors again.</p>
+<p>You can buy back the salary line in a quarter. The pipeline takes longer.</p>
+<p class="watch"><b>Watch</b> how long the bench stays empty after the juniors come back.</p>
+<p class="result" hidden>The juniors hired in 2031 didn't reach the bench until 2035. The bench was empty for 4 years, seats went unfilled from 2033 to 2035, and 5 seniors came from the market. The new juniors grew slowly at first, because the seniors were out of practice as mentors.</p>
+</article>
+<article class="step" data-step="3">
+<h2>Everyone else cuts too</h2>
+<p>Back to the cut, with no change of mind. This time every other company makes the same trade, so the market's benches drain too.</p>
+<p>Hiring seniors from the market only works while other teams grow more of them than they need.</p>
+<p class="watch"><b>Watch</b> how long it takes to fill a seat from the market, under Senior seats.</p>
+<p class="result" hidden>Time to fill a senior seat went from 9 months to 24 by 2035. By 2040 the team had 6 of its 10 senior seats filled, and 38% of its seniors left each year.</p>
+</article>
+<article class="step" data-step="4">
+<h2>Grow seniors on purpose</h2>
+<p>The market is still short. This time the team keeps hiring juniors and runs an apprenticeship program: named mentors, protected mentoring time, and review treated as teaching.</p>
+<p>Other companies will try to hire your seniors, because you're the one growing them.</p>
+<p class="watch"><b>Watch</b> the bench while poaching pushes senior attrition up.</p>
+<p class="result" hidden>Every seat stayed filled through 2040, and the bench held at 7 or more. Poaching pushed senior attrition to 14% a year, and the bench covered it. The program costs senior time: 8 hours a week on mentoring, and 20 on design instead of 22.</p>
+</article>
+<article class="step" data-step="5">
+<h2>Your turn</h2>
+<p>Every setting below is yours now. You start from the cut in step 2. See if you can rescue the team.</p>
+<p>Hire juniors again in 2028 instead of 2031. Add the apprenticeship program to the cut. If you think my numbers are off, change the assumptions: a shorter path to senior, a faster market, less extra review.</p>
+<p class="watch"><b>Each change</b> reruns the fifteen years at once. Replay shows them year by year.</p>
+</article>
+<div class="nav">
+<button class="btn primary" id="play" type="button">Play</button>
+<button class="btn" id="skip" type="button">Skip ahead</button>
+<button class="btn" id="next" type="button">Next step</button>
+</div>
+<div class="speed"><span id="speedlbl">Speed</span><div class="seg" role="radiogroup" aria-labelledby="speedlbl" id="speed"><button type="button" role="radio" data-v="1">1×</button><button type="button" role="radio" data-v="2">2×</button><button type="button" role="radio" data-v="4">4×</button></div></div>
+<ol class="dots" id="dots" aria-label="Steps"></ol>
+<p class="sr" id="said" aria-live="polite"></p>
+</aside>
+
+<div class="settings locked" id="settings">
+<div class="sethead"><h2>Settings</h2><p id="setnote">Each step changes these for you. In step 6 they're all yours. <button class="linkbtn" id="tofree" type="button">Skip to free play</button></p></div>
+<div class="setgroup"><h3>What the company does</h3><div class="sets" id="sets-pol"></div></div>
+<div class="setgroup"><h3>Assumptions, if you think mine are off</h3><div class="sets" id="sets-asm"></div></div>
+</div>
+</div></section>
+
+<section class="charts band" id="charts" aria-label="Charts"><div class="wrap">
+<h2>Year by year</h2>
+<p class="phases">Each chart shows this run against the same team if it had kept hiring juniors (dashed).</p>
+<div class="cgrid">
+<figure class="chart" id="ch-seat"><figcaption><b>Senior seats filled, out of 10</b><span class="legend" data-ghost><span><i class="ln" style="background:var(--blue)"></i>This team</span><span><i class="ln dash"></i>Kept hiring</span></span></figcaption><div class="plot"><svg tabindex="0" role="img"></svg><div class="tip" hidden></div></div></figure>
+<figure class="chart" id="ch-bench"><figcaption><b>Ready to step up within two years</b><span class="legend" data-ghost><span><i class="ln" style="background:var(--orange)"></i>This team</span><span><i class="ln dash"></i>Kept hiring</span></span></figcaption><div class="plot"><svg tabindex="0" role="img"></svg><div class="tip" hidden></div></div></figure>
+<figure class="chart" id="ch-week"><figcaption><b>An average senior's week, hours</b><span class="legend" id="wlegend"></span></figcaption><div class="plot"><svg tabindex="0" role="img"></svg><div class="tip" hidden></div></div></figure>
+<figure class="chart" id="ch-leave"><figcaption><b>Seniors leaving per year, %</b><span class="legend" data-ghost><span><i class="ln" style="background:var(--red)"></i>This team</span><span><i class="ln dash"></i>Kept hiring</span></span></figcaption><div class="plot"><svg tabindex="0" role="img"></svg><div class="tip" hidden></div></div></figure>
+</div>
+<details id="tablewrap"><summary>Show the numbers</summary><div class="scroll"><table id="table"><thead><tr><th>End of</th><th>Senior seats filled</th><th>Ready within two years</th><th>Juniors</th><th>Mids</th><th>Seniors leaving a year</th><th>Review, h</th><th>Mentoring, h</th><th>Design, h</th><th>Months to fill a seat</th><th>Hired from the market</th><th>Saved, junior-years</th></tr></thead><tbody></tbody></table></div></details>
+</div></section>
+
+<section class="lessons band"><div class="wrap">
+<h2>Three things to take back to work</h2>
+<div class="three">
+<article><h3>The savings show up first</h3><p class="big">66 junior-years saved by 2031</p><p>By 2031 the cut had saved 66 junior-years of pay and every senior seat was still full. The first seat went unfilled in 2032, and by 2040 the market had filled 22 senior seats. A quarterly P&amp;L sees the first number years before anyone sees the rest.</p></article>
+<article><h3>Watch the leading indicators</h3><p class="big">4 years of warning</p><p>Mentoring hours halved by 2028 and the bench was half empty by 2030. Open seats came in 2032, when the only fix left takes six years. Count the hours seniors spend mentoring, and the people ready to step up, every quarter.</p></article>
+<article><h3>Grow seniors on purpose</h3><p class="big">10 of 10 seats through 2040</p><p>With juniors and an apprenticeship program, the team kept every seat filled while the rest of the market cut. It costs senior time, about 8 hours a week each. As the essay argues, it's also the cheapest way to get the seniors you'll need in five years.</p></article>
+</div>
+</div></section>
+
+<section class="evidence band"><div class="wrap">
+<h2>It's a model. The hiring data already points this way</h2>
+<div class="three">
+<article><p class="big">7% of Big Tech hires</p><p>New graduates made up 7% of Big Tech hires in 2024. New-grad hiring was down 25% from 2023 and by more than half from 2019. At startups, new grads were under 6% of hires.</p><p class="src">SignalFire, <a href="https://www.signalfire.com/blog/signalfire-state-of-talent-report-2025">The SignalFire State of Tech Talent Report 2025</a>, May 2025.</p></article>
+<article><p class="big">19% below trend</p><p>Employment of 22- to 25-year-olds in the most AI-exposed jobs is about 19% below where it would be had it kept pace with less exposed ones. Experienced workers show no such gap, and the shortfall comes mostly from fewer hires rather than more layoffs.</p><p class="src">Brynjolfsson, Chandar and Chen, Stanford Digital Economy Lab, <a href="https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine/">Canaries in the Coal Mine?</a>, revised August 2026. ADP payroll data; the authors call the findings descriptive, not causal.</p></article>
+<article><p class="big">50% vs 67% on the quiz</p><p>In a randomized trial, 52 mostly junior engineers learned a new Python library, either with an AI assistant or by hand. The AI group scored 50% on the follow-up quiz and the hand-coding group 67%, with the widest gap on debugging. Those who asked the AI for explanations scored higher than those who handed it the work.</p><p class="src">Shen and Tamkin, Anthropic, <a href="https://www.anthropic.com/research/AI-assistance-coding-skills">How AI assistance impacts the formation of coding skills</a>, January 2026.</p></article>
+</div>
+</div></section>
+
+<section class="model band"><div class="wrap">
+<h2>How the model works</h2>
+<ul>
+<li>One team with ten senior seats and twenty junior and mid seats, in quarterly steps from 2026 to 2040.</li>
+<li>Juniors are ready for a senior seat after five to seven years, six on average. The model follows each year's intake as a group, so nobody gets there faster than that.</li>
+<li>With the usual mentoring, people grow at that pace. Without mentoring they grow up to 30% slower. Mentoring is a skill too: it fades over about two years without mentees and takes about as long to come back.</li>
+<li>When a senior seat opens, someone ready from the bench steps up. If nobody is ready, the team hires from the market: about nine months to fill a seat when the market is healthy. A lateral hire then needs nine months, and a quarter of a senior's week, to learn the system.</li>
+<li>Seniors spend 30% of the week on review with a full team below them. When nobody below takes the first pass, review doubles. Mentoring takes 15% of the week with a full team of mentees and shrinks with fewer of them. The rest goes to design and architecture, so that's where extra review comes from.</li>
+<li>Seniors leave at 10% a year. Once review and onboarding take more than 40% of their week, that rises by 5 points for every 10 points over. Juniors leave at 15% a year, mids at 12%, and people who are ready but have no seat at 30%, because someone else will give them the title.</li>
+<li>Everyone else cuts too runs the same cut across the rest of the market. As the market's benches drain, filling a seat takes longer and other companies poach your seniors, adding up to 6 points of attrition.</li>
+<li>The apprenticeship program protects a fifth of senior time for mentoring, speeds growth by 10% and keeps juniors longer.</li>
+<li>Saved on salaries counts junior and mid pay against a team that kept hiring, in junior-years (a mid costs about 1.3 juniors). It leaves out recruiting fees, the premium for senior hires in a short market and the work that doesn't get done in an empty seat.</li>
+</ul>
+<p class="note">These are rules of thumb picked to make the mechanism visible, not measurements of any team. Change the assumptions in step 6 and the years move. The shape doesn't: a pipeline with a six-year transit can't be refilled in a year.</p>
+</div></section>
+
+<section class="next band"><div class="wrap">
+<h2>Keep going</h2>
+<div class="three">
+<article><h3>Read the essay</h3><p>The argument behind this simulation, with four practices that keep the pipeline running.</p><a class="cta" href="https://blog.drinkbird.com/senior-engineers-arent-a-renewable-resource/">Senior engineers aren't a renewable resource</a></article>
+<article><h3>Play the other one</h3><p>Give a team AI coding assistants and watch the work pile up in front of two senior reviewers.</p><a class="cta" href="https://blog.drinkbird.com/play/bottleneck/">The bottleneck AI just moved</a></article>
+<article><h3>Get the next essay by email</h3><p>One email a month, on the second Wednesday: a new essay on engineering and leadership, plus any new free course or book.</p><a class="cta" href="https://blog.drinkbird.com/#mc_embed_signup">Become a DrinkBird Insider</a></article>
+</div>
+</div></section>
+</main>
+<footer class="foot band"><div class="wrap">
+<p>A playable essay by <a href="https://blog.drinkbird.com/about/">Tasos Piotopoulos</a> for <a href="https://blog.drinkbird.com/">DrinkBird</a>. No tracking and no cookies: the simulation runs in your browser.</p>
+</div></footer>
+<noscript><div class="band"><p class="nojs">The simulator needs JavaScript. The steps above describe what happens in each one, and the sections below explain the model.</p></div></noscript>
+<script>
+{
+// Senior engineer pipeline model for "Senior engineers aren't a renewable resource".
+// A quarterly model of one engineering team and the market it hires from.
+// Juniors move through an aging chain, so nobody becomes senior faster than the transit allows.
+// Every number in C is a rule of thumb for the model, not a measurement.
+const C = {
+  start: 2026, years: 15, dt: 0.25,
+  seats: 10,            // senior seats the team needs filled
+  nonSeats: 20,         // junior and mid seats (including people ready to step up)
+  transit: 6,           // years from first job to ready for senior, give or take a year
+  junior: 2,            // the first two of those years count as junior
+  aJ: 0.15, aM: 0.12, aP: 0.3, aS: 0.1, // yearly attrition: juniors, mids, ready-and-waiting, seniors
+  load: 0.5,            // extra senior attrition per unit of the week over 40% on review and onboarding
+  overload: 0.4,        // share of the week on review and onboarding before seniors start to leave faster
+  review: 0.3,          // share of senior time on review with a full team below them
+  firstPass: 1,         // review grows by this much (1 = doubles) when nobody below does a first pass
+  mentor: 0.15,         // share of senior time on mentoring with a full team of mentees
+  mentorProg: 0.2,      // with an apprenticeship program, protected
+  onboard: 0.25,        // share of one senior's week to onboard one lateral hire
+  fill: 0.75,           // years to fill a senior seat from the market when it's healthy (nine months)
+  ramp: 3,              // quarters before a lateral hire knows the system
+  layoff: 0.5,          // share of juniors let go in the cut
+  progSpeed: 1.1,       // an apprenticeship program speeds growth a little
+  progAJ: 0.04,         // and keeps juniors longer
+  maxHire: 2.5,         // juniors a team can take on in a quarter
+  pay: { j: 1, m: 1.3, p: 1.4, s: 1.8 } // yearly cost in junior salaries
+};
+
+// policy: freeze (stop hiring juniors), cut (lay off juniors at the start), rehire (year or null),
+// program (apprenticeship), market (everyone else cuts too)
+// opts: overrides for C, for readers who want to test their own assumptions
+function makeSim(policy, opts) {
+  const pol = Object.assign({ freeze: false, cut: false, rehire: null, program: false, market: false }, policy);
+  const c = Object.assign({}, C, opts || {});
+  const dt = c.dt;
+  const ref = { cap: 16, mentees: 16, per: 1, mFTE: 1.5 };
+
+  function team(p) { return { co: [], P: 0, S: c.seats, O: new Array(c.ramp).fill(0), MC: 1, p }; }
+  const NEAR = c.transit - 2; // within two years of ready, at normal speed
+  // J juniors, M mids, N nearly ready (on the bench), P ready and waiting (on the bench), S seniors, O lateral hires onboarding
+  function counts(T) {
+    let J = 0, M = 0, N = 0;
+    for (const k of T.co) { if (k.g < c.junior) J += k.n; else if (k.g < NEAR) M += k.n; else N += k.n; }
+    const O = T.O.reduce((a, b) => a + b, 0);
+    return { J, M: M + N, mid: M, N, P: T.P, S: T.S, O, near: N, bench: T.P + N, filled: T.S + O };
+  }
+  function time(T, n) {
+    const prog = !!T.p.program;
+    const se = Math.max(0.5, n.S + 0.5 * n.O);
+    const cap = 0.5 * n.J + n.M + n.P, fp = Math.min(1, cap / ref.cap);
+    const r = Math.min(0.8, c.review * c.seats * (1 + c.firstPass * (1 - fp)) / se);
+    const o = Math.min(0.5, c.onboard * n.O / se);
+    const mentees = n.J + n.M;
+    const want = (prog ? c.mentorProg : c.mentor) * c.seats * Math.min(1.5, mentees / ref.mentees);
+    const room = prog ? Math.min(want, 0.3 * se) : Math.min(want, Math.max(0, 0.85 - r - o) * se);
+    const m = room / se;
+    const d = Math.max(0, 1 - r - m - o);
+    return { r, m, o, d, se, mFTE: room, rFTE: r * se, oFTE: o * se, dFTE: d * se };
+  }
+  function stepTeam(T, Q, yr) {
+    const p = T.p, prog = !!p.program;
+    const n = counts(T), tm = time(T, n);
+    // growth speed depends on the mentoring each mentee gets and on the mentors' practice
+    const per = tm.mFTE * T.MC / Math.max(0.5, n.J + n.M);
+    const x = per / ref.per;
+    const f = (0.7 + 0.3 * Math.min(1.4, x)) * (prog ? c.progSpeed : 1);
+    const poach = 0.06 * (1 - Math.min(1, Q));
+    const aS = c.aS + c.load * Math.max(0, tm.r + tm.o - c.overload) + poach;
+    const aJ = c.aJ - (prog ? c.progAJ : 0);
+    const F = g => Math.max(0, Math.min(1, (g - (c.transit - 1)) / 2));
+    let xJ = 0, xM = 0, xN = 0, jm = 0, mn = 0, mp = 0;
+    const keep = [];
+    for (const k of T.co) {
+      const a = k.g < c.junior ? aJ : c.aM;
+      const out = k.n * a * dt;
+      if (k.g < c.junior) xJ += out; else if (k.g < NEAR) xM += out; else xN += out;
+      k.n -= out;
+      const g0 = k.g, g1 = g0 + f * dt;
+      if (g0 < c.junior && g1 >= c.junior) jm += k.n;
+      if (g0 < NEAR && g1 >= NEAR) mn += k.n;
+      const F0 = F(g0), F1 = F(g1);
+      if (F1 > F0) { const go = F0 >= 1 ? k.n : k.n * (F1 - F0) / (1 - F0); k.n -= go; mp += go; }
+      k.g = g1;
+      if (k.n > 1e-6 && F1 < 1) keep.push(k); else if (k.n > 0) { mp += k.n; }
+    }
+    T.co = keep;
+    const xP = T.P * (c.aP + poach) * dt;
+    T.P += mp - xP;
+    const xS = T.S * aS * dt;
+    let xO = 0;
+    for (let i = 0; i < T.O.length; i++) { const o = T.O[i] * aS * dt; T.O[i] -= o; xO += o; }
+    T.S -= xS;
+    const done = T.O[T.O.length - 1];
+    for (let i = T.O.length - 1; i > 0; i--) T.O[i] = T.O[i - 1];
+    T.O[0] = 0;
+    T.S += done;
+    // fill senior seats: promote from the bench first, then hire from the market
+    const filled = T.S + T.O.reduce((a, b) => a + b, 0);
+    const vac = Math.max(0, c.seats - filled);
+    const prom = Math.min(T.P, vac);
+    T.P -= prom; T.S += prom;
+    const open = Math.max(0, vac - prom);
+    const fillT = c.fill / Math.pow(Math.max(0.15, Math.min(1, Q)), 0.8);
+    const lat = open * Math.min(1, dt / fillT);
+    T.O[0] += lat;
+    // hire juniors into open junior and mid seats
+    let hiring = !p.freeze;
+    if (p.freeze && p.rehire != null && yr >= p.rehire) hiring = true;
+    let hires = 0;
+    if (hiring) {
+      const nn = counts(T);
+      hires = Math.min(c.maxHire, Math.max(0, c.nonSeats - (nn.J + nn.M + nn.P)));
+      if (hires > 0) T.co.push({ n: hires, g: 0 });
+    }
+    // mentoring practice follows the mentoring actually done, with a lag of about two years
+    T.MC += (Math.min(1.2, tm.mFTE / ref.mFTE) - T.MC) * dt / 2;
+    return { tm, aS, f, prom, lat, done, hires, open, fillT, jm, mn, mp, xJ, xM, xN, xP, xS: xS + xO };
+  }
+  // settle a team that keeps hiring, and take its numbers as the reference
+  const base = team({});
+  for (let it = 0; it < 4; it++) {
+    for (let i = 0; i < 240; i++) stepTeam(base, 1, 0);
+    const n = counts(base), tm = time(base, n);
+    ref.cap = 0.5 * n.J + n.M + n.P; ref.mentees = n.J + n.M; ref.mFTE = tm.mFTE;
+    ref.per = tm.mFTE * base.MC / (n.J + n.M);
+  }
+  for (let i = 0; i < 80; i++) stepTeam(base, 1, 0);
+  const clone = (T, p) => ({ co: T.co.map(k => ({ n: k.n, g: k.g })), P: T.P, S: T.S, O: T.O.slice(), MC: T.MC, p });
+  const me = clone(base, pol), shadow = clone(base, {}), ind = clone(base, {});
+  const indBase = counts(ind);
+  if (pol.cut) for (const k of me.co) if (k.g < c.junior) k.n *= 1 - c.layoff;
+  if (pol.market) { ind.p = { freeze: true }; for (const k of ind.co) if (k.g < c.junior) k.n *= 1 - c.layoff; }
+  const juniorPay = n => n.J * c.pay.j + n.M * c.pay.m + n.P * c.pay.p;
+  const S = { q: 0, quarters: [], pol, ref, c, cum: { saved: 0, lateral: 0, promoted: 0, left: 0, hired: 0 } };
+  function record(r, rb, Q) {
+    const n = counts(me), nb = counts(shadow);
+    const tm = r ? r.tm : time(me, n), tb = rb ? rb.tm : time(shadow, nb);
+    S.quarters.push({
+      q: S.q, year: c.start + S.q * dt,
+      J: n.J, M: n.M, mid: n.mid, N: n.N, P: n.P, S: n.S, O: n.O, near: n.near, bench: n.bench, filled: n.filled,
+      r: tm.r, m: tm.m, o: tm.o, d: tm.d, rFTE: tm.rFTE, mFTE: tm.mFTE, oFTE: tm.oFTE, dFTE: tm.dFTE,
+      aS: r ? r.aS : c.aS, fillT: r ? r.fillT : c.fill, Q, f: r ? r.f : 1, MC: me.MC,
+      benchBase: nb.bench, filledBase: nb.filled, aSBase: rb ? rb.aS : c.aS, dBase: tb.d, mBase: tb.m, rBase: tb.r, dFTEBase: tb.dFTE, mFTEBase: tb.mFTE,
+      saved: S.cum.saved, lateral: S.cum.lateral, promoted: S.cum.promoted, left: S.cum.left, hired: S.cum.hired,
+      flows: r ? { hires: r.hires, jm: r.jm, mn: r.mn, prom: r.prom, lat: r.lat, done: r.done, xJ: r.xJ, xM: r.xM, xN: r.xN, xP: r.xP, xS: r.xS } : null
+    });
+  }
+  record(null, null, 1);
+  function step() {
+    const yr = c.start + S.q * dt;
+    const ni = counts(ind);
+    const Q = Math.max(0.05, Math.min(1.2, (ni.P + ni.near) / indBase.bench * 0.6 + ni.S / indBase.S * 0.4));
+    const rb = stepTeam(shadow, 1, yr);
+    stepTeam(ind, 1, yr);
+    const r = stepTeam(me, Q, yr);
+    S.cum.saved += (juniorPay(counts(shadow)) - juniorPay(counts(me))) * dt;
+    S.cum.lateral += r.lat; S.cum.promoted += r.prom; S.cum.left += r.xS; S.cum.hired += r.hires;
+    S.q++;
+    record(r, rb, Q);
+  }
+  return { S, step, c, near: NEAR, done: () => S.q >= c.years / dt, run() { while (S.q < c.years / dt) step(); return S; } };
+}
+
+if (typeof module !== 'undefined') module.exports = { makeSim, C };
+if (typeof window !== 'undefined') window.SSIM = { makeSim, C };
+
+}
+</script>
+<script>
+{
+const { makeSim, C } = window.SSIM;
+const $ = (s, el) => (el || document).querySelector(s);
+const $$ = (s, el) => [...(el || document).querySelectorAll(s)];
+const root = document.documentElement;
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+const DQ = matchMedia('(prefers-color-scheme: dark)');
+const isDark = () => root.dataset.theme === 'dark' || (root.dataset.theme !== 'light' && DQ.matches);
+
+const PAL = {
+  light: { paper: '#fbf6ee', zone: '#f3eadc', zoneEdge: '#e3d5c1', ink: '#2b2118', ink2: '#6b5d50', blue: '#0078d7', orange: '#c8640f', brand: '#e67e22',
+    green: '#2f8a4c', red: '#d6342c', violet: '#6a4ce2', senior: '#6b4423', skin: '#f0cba7', desk: '#c9a27a', deskFront: '#b48a60', laptop: '#3a3f4b',
+    card: '#fffdf8', cardEdge: '#cdbba4', pot: '#b5652f', bar: '#e6dccd', bg: '#ffffff', segText: '#ffffff',
+    wk: { review: '#d9711c', onboard: '#6a4ce2', mentor: '#008a17', design: '#257de0' } },
+  dark: { paper: '#1f1a14', zone: '#29221a', zoneEdge: '#3d3328', ink: '#f3ece2', ink2: '#b9ab9b', blue: '#3d8fe0', orange: '#e88a3c', brand: '#f0954a',
+    green: '#3fa865', red: '#e5534b', violet: '#9887ef', senior: '#d0a16e', skin: '#e2bd99', desk: '#8a6747', deskFront: '#765536', laptop: '#0d1015',
+    card: '#efe6d8', cardEdge: '#7d6c59', pot: '#a0522d', bar: '#3a3027', bg: '#16120e', segText: '#14110d',
+    wk: { review: '#e76624', onboard: '#9887ef', mentor: '#0aac23', design: '#338ced' } }
+};
+let P = isDark() ? PAL.dark : PAL.light;
+
+const NQ = Math.round(C.years / C.dt), QPS = 4;
+const DEF = { hiring: 'keep', rehire: null, program: false, market: false, transit: 6, fill: 9, firstPass: 1 };
+const STEPS = [
+  { set: {}, changed: [] },
+  { set: { hiring: 'cut' }, changed: ['hiring'] },
+  { set: { hiring: 'cut', rehire: 2031 }, changed: ['rehire'] },
+  { set: { hiring: 'cut', market: true }, changed: ['rehire', 'market'] },
+  { set: { hiring: 'keep', program: true, market: true }, changed: ['hiring', 'program'] },
+  { set: { hiring: 'cut' }, changed: [] }
+];
+const NAMES = ['A team that grows its own', 'Cut the juniors', 'Change your mind in 2031', 'Everyone else cuts too', 'Grow seniors on purpose', 'Your turn'];
+const LAST = STEPS.length - 1;
+const R1 = v => Math.round(v * 10) / 10;
+const yearOf = q => Math.floor(C.start + Math.max(0, q - 1) * C.dt);
+const qLabel = q => q === 0 ? 'Start of ' + C.start : yearOf(q) + ' Q' + ((q - 1) % 4 + 1);
+
+// runs are deterministic, so each policy is computed once and played back
+const cache = new Map();
+function polOf(s) {
+  return {
+    pol: { freeze: s.hiring !== 'keep', cut: s.hiring === 'cut', rehire: s.hiring !== 'keep' ? s.rehire : null, program: !!s.program, market: !!s.market },
+    opts: { transit: s.transit, fill: s.fill / 12, firstPass: s.firstPass }
+  };
+}
+function runOf(s) {
+  const { pol, opts } = polOf(s), key = JSON.stringify([pol, opts]);
+  if (!cache.has(key)) { const sim = makeSim(pol, opts); cache.set(key, { Q: sim.run().quarters, near: sim.near }); }
+  return cache.get(key);
+}
+const isBase = s => s.hiring === 'keep' && !s.program && !s.market;
+function milestones(R, s) {
+  const out = [], m0 = R[0].m, b0 = R[0].bench;
+  const seen = {};
+  const hit = (k, q, t, good) => { if (!seen[k]) { seen[k] = true; out.push({ q, t, good: !!good }); } };
+  for (let q = 1; q < R.length; q++) {
+    const w = R[q];
+    if (w.m < m0 * 0.5) hit('m', q, 'mentoring hours halved');
+    if (w.aS >= 0.15) hit('a', q, 'seniors leaving faster');
+    if (w.bench < b0 * 0.5) hit('bh', q, 'bench half empty');
+    if (w.bench < 1) hit('b', q, 'nobody ready to step up');
+    if (w.filled < 9.5) hit('g', q, 'a senior seat goes unfilled');
+    if (w.fillT >= 1) hit('f', q, 'a year to fill a senior seat');
+    if (s.hiring !== 'keep' && w.flows && w.flows.hires > 0.01) hit('h', q, 'hiring juniors again', true);
+    if (seen.b && w.bench >= 1) hit('bb', q, 'someone ready to step up again', true);
+    if (seen.g && w.filled >= 9.5) hit('gg', q, 'every seat filled again', true);
+  }
+  return out;
+}
+
+let cur = 0, set = Object.assign({}, DEF), free = null, run = null, R = null, B = null, MS = [], ghost = false;
+let q = 0, playing = false, speed = 1, acc = 0, finished = false;
+const doneSteps = new Set();
+
+function settingsFor(i) { return i === LAST && free ? free : Object.assign({}, DEF, STEPS[i].set); }
+function load(s) {
+  set = s; run = runOf(s); R = run.Q; B = runOf(Object.assign({}, s, { hiring: 'keep', rehire: null, program: false, market: false })).Q;
+  MS = milestones(R, s); ghost = !isBase(s);
+}
+function goto(i, auto) {
+  cur = i; finished = false; playing = false; acc = 0; q = 0;
+  if (i === LAST && !free) free = Object.assign({}, DEF, STEPS[LAST].set);
+  load(settingsFor(i));
+  hover.seat = hover.bench = hover.week = hover.leave = null;
+  snapDisp();
+  renderStory(); renderSettings(); update();
+  if (i === LAST) { toEnd(); return; }
+  if (auto) play(); else { renderButtons(); kick(); }
+}
+function play() {
+  if (finished) { q = 0; finished = false; acc = 0; snapDisp(); $$('.result').forEach(r => { r.hidden = true; }); update(); }
+  if (RM.matches) { fastForward(); return; }
+  playing = true; renderButtons(); kick();
+}
+function pause() { playing = false; renderButtons(); }
+function toEnd() { q = NQ; snapDisp(); update(); finished = true; playing = false; renderButtons(); renderDots(); kick(); }
+function fastForward() {
+  q = NQ; snapDisp(); update(); stepDone();
+}
+const narrow = () => innerWidth < 980;
+function inView(el, frac) { const r = el.getBoundingClientRect(); const vis = Math.min(innerHeight, r.bottom) - Math.max(0, r.top); return vis >= r.height * (frac || 0.5); }
+function scrollTo(el) { if (narrow()) el.scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' }); }
+function next() {
+  if (cur >= LAST) { goto(0, !RM.matches); return; }
+  goto(cur + 1, !RM.matches);
+  if (RM.matches && cur < LAST) fastForward();
+}
+function stepDone() {
+  playing = false; finished = true; doneSteps.add(cur);
+  const r = $('.step[data-step="' + cur + '"] .result');
+  if (r) { r.hidden = false; $('#said').textContent = r.textContent; }
+  renderButtons(); renderDots(); kick();
+  if (r && narrow() && inView(cv, 0.4)) scrollTo(r);
+}
+
+// story panel
+function renderStory() {
+  $$('.step').forEach(a => { a.hidden = +a.dataset.step !== cur; });
+  $$('.result').forEach(r => { r.hidden = true; });
+  $('#count span').textContent = 'Step ' + (cur + 1) + ' of ' + STEPS.length;
+  renderDots(); renderButtons();
+}
+function renderDots() {
+  $('#dots').innerHTML = NAMES.map((n, i) => '<li><button type="button" data-i="' + i + '" aria-label="Step ' + (i + 1) + ': ' + n + '"' +
+    (i === cur ? ' aria-current="step"' : '') + (doneSteps.has(i) && i !== cur ? ' class="done"' : '') + '>' + (i + 1) + '</button></li>').join('');
+}
+function renderButtons() {
+  const pb = $('#play');
+  pb.textContent = playing ? 'Pause' : finished ? (cur === LAST ? 'Replay the years' : 'Replay') : RM.matches ? 'Run this step' : q > 0 ? 'Resume' : 'Play';
+  $('#skip').disabled = finished;
+  const nb = $('#next');
+  nb.textContent = cur === LAST ? 'Back to step 1' : 'Next step';
+  const glow = finished && cur < LAST;
+  nb.classList.toggle('glow', glow);
+  nb.classList.toggle('primary', glow);
+  pb.classList.toggle('primary', !glow);
+  $$('#speed button').forEach(b => b.setAttribute('aria-checked', String(+b.dataset.v === speed)));
+}
+$('#play').addEventListener('click', () => { const was = playing; was ? pause() : play(); if (!was && playing && !inView(cv, 0.9)) scrollTo($('.nav')); });
+$('#skip').addEventListener('click', () => { if (cur === LAST) toEnd(); else fastForward(); });
+$('#next').addEventListener('click', () => { next(); if (playing && !inView(cv, 0.9)) scrollTo($('.nav')); });
+$('#speed').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; speed = +b.dataset.v; renderButtons(); });
+$('#dots').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; goto(i, !RM.matches); if (RM.matches && i < LAST) fastForward(); });
+$('#tofree').addEventListener('click', () => { goto(LAST, false); $('#settings').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' }); });
+
+// settings
+const SETS = [
+  { k: 'hiring', g: 'pol', name: 'Junior hiring', opts: [['keep', 'Keep hiring'], ['freeze', 'Freeze'], ['cut', 'Cut and freeze']], hint: 'Freeze stops hiring juniors. Cut and freeze also lets half of today’s juniors go.' },
+  { k: 'rehire', g: 'pol', name: 'Start hiring juniors again', opts: [[null, 'Never'], [2028, '2028'], [2031, '2031'], [2034, '2034']], hint: 'Only matters after a freeze. The team hires up to ten juniors a year until its seats are full.' },
+  { k: 'program', g: 'pol', name: 'Apprenticeship program', sw: true, hint: 'Named mentors and protected mentoring time, a fifth of each senior’s week. People grow a little faster and juniors stay longer.' },
+  { k: 'market', g: 'pol', name: 'Everyone else cuts too', sw: true, hint: 'The rest of the market makes the same cut, so its benches drain and its companies poach your seniors.' },
+  { k: 'transit', g: 'asm', name: 'Years to grow a senior', opts: [[5, '5'], [6, '6'], [7, '7']], hint: 'From first job to ready for a senior seat, with the usual mentoring. The essay says five to seven.' },
+  { k: 'fill', g: 'asm', name: 'Months to fill a senior seat', opts: [[6, '6'], [9, '9'], [12, '12']], hint: 'From the market, while it’s healthy. The essay says nine to twelve. A short market takes longer.' },
+  { k: 'firstPass', g: 'asm', name: 'Extra review with nobody below', opts: [[0.5, '+50%'], [1, '+100%'], [1.5, '+150%']], hint: 'How much senior review grows when no juniors or mids take the first pass.' }
+];
+const valStr = v => v === null ? 'null' : String(v);
+function renderSettings() {
+  const lock = cur < LAST, s = set, ch = STEPS[cur].changed;
+  $('#settings').classList.toggle('locked', lock);
+  $('#setnote').hidden = !lock;
+  for (const g of ['pol', 'asm']) {
+    $('#sets-' + g).innerHTML = SETS.filter(x => x.g === g).map(x => {
+      const off = x.k === 'rehire' && s.hiring === 'keep';
+      const dis = lock || off ? ' disabled' : '';
+      let ctl;
+      if (x.sw) ctl = '<button type="button" class="sw" role="switch" data-k="' + x.k + '" aria-checked="' + !!s[x.k] + '"' + dis + '><span class="tr"></span><span>' + (s[x.k] ? 'On' : 'Off') + '</span></button>';
+      else ctl = '<div class="seg' + (off ? ' off' : '') + '" role="radiogroup" aria-label="' + x.name + '">' + x.opts.map(([v, l]) =>
+        '<button type="button" role="radio" data-k="' + x.k + '" data-v="' + valStr(v) + '" aria-checked="' + (s[x.k] === v) + '"' + dis + '>' + l + '</button>').join('') + '</div>';
+      const isNew = ch.includes(x.k);
+      return '<div class="set' + (isNew ? ' changed' : '') + '"><div class="nm"><span>' + x.name + '</span>' + (isNew ? '<em>New in this step</em>' : '') + '</div>' + ctl + '<p>' + x.hint + '</p></div>';
+    }).join('');
+  }
+}
+$('#settings').addEventListener('click', e => {
+  if (cur < LAST) return;
+  const b = e.target.closest('button[data-k]'); if (!b || b.disabled) return;
+  const k = b.dataset.k;
+  if (b.getAttribute('role') === 'switch') free[k] = !free[k];
+  else { const v = b.dataset.v; free[k] = v === 'null' ? null : isNaN(+v) ? v : +v; }
+  load(Object.assign({}, free));
+  renderSettings();
+  toEnd();
+  const sel = b.getAttribute('role') === 'switch' ? '[data-k="' + k + '"][role=switch]' : '[data-k="' + k + '"][data-v="' + b.dataset.v + '"]';
+  const again = $(sel, $('#settings'));
+  if (again) again.focus();
+});
+
+// tiles, senior bar, ticker, live text
+function delta(el, v, ref, upGood, fmt) {
+  const d = $(el);
+  if (!ghost) { d.textContent = 'same as a team that keeps hiring'; d.className = ''; return; }
+  if (Math.abs(v - ref) < 0.5) { d.textContent = 'kept hiring: ' + fmt(ref); d.className = ''; return; }
+  d.textContent = 'kept hiring: ' + fmt(ref);
+  d.className = (v > ref) === upGood ? 'up' : 'down';
+}
+function update() {
+  const w = R[q], b = B[q];
+  $('#t-seat').innerHTML = Math.round(w.filled) + ' <small>of 10</small>';
+  delta('#d-seat', Math.round(w.filled), Math.round(b.filled), true, v => String(v));
+  $('#t-bench').textContent = Math.round(w.bench);
+  delta('#d-bench', Math.round(w.bench), Math.round(b.bench), true, v => String(v));
+  $('#t-leave').textContent = Math.round(w.aS * 100) + '%';
+  delta('#d-leave', Math.round(w.aS * 100), Math.round(b.aS * 100), false, v => v + '%');
+  const sv = Math.round(w.saved);
+  $('#t-saved').textContent = Math.abs(sv) < 1 ? '0' : sv < 0 ? '−' + Math.abs(sv) : String(sv);
+  $('#yr').textContent = q === 0 ? String(C.start) : q >= NQ ? 'End of ' + yearOf(q) : String(yearOf(q));
+  $('#prog').style.width = (q / NQ * 100) + '%';
+  seniorBar(); ticker(); drawCharts();
+  if ($('#tablewrap').open) table();
+  cv.setAttribute('aria-label', ($('#yr').textContent) + '. ' + Math.round(w.J) + ' juniors, ' + Math.round(w.mid) + ' mids, ' + Math.round(w.bench) + ' on the bench, ' +
+    Math.round(w.filled) + ' of 10 senior seats filled' + (w.O >= 0.5 ? ', ' + Math.round(w.O) + ' of them hired from the market and still learning the system' : '') + '.');
+}
+const WK = [['review', 'Review', 'r'], ['onboard', 'Onboarding', 'o'], ['mentor', 'Mentoring', 'm'], ['design', 'Design and architecture', 'd']];
+function seniorBar() {
+  const w = R[q], bar = $('#sbar'), bw = bar.clientWidth || 300;
+  bar.innerHTML = WK.map(([c, n, k]) => {
+    const v = w[k], h = Math.round(v * 40), px = v * bw;
+    if (v <= 0.004) return '';
+    const txt = px > 120 ? n.split(' ')[0] + ' ' + h + ' h' : px > 40 ? h + ' h' : '';
+    return '<div style="flex:0 0 calc(' + (v * 100) + '% - 2px);background:' + P.wk[c] + ';color:' + P.segText + '" title="' + n + ', ' + h + ' hours">' + txt + '</div>';
+  }).join('');
+  bar.setAttribute('aria-label', 'An average senior’s 40-hour week: ' + WK.map(([c, n, k]) => n + ' ' + Math.round(w[k] * 40) + ' hours').join(', '));
+  $('#slegend').innerHTML = WK.map(([c, n]) => '<span><i style="background:' + P.wk[c] + '"></i>' + n + '</span>').join('');
+}
+let tickerShown = -1;
+function ticker() {
+  const shown = MS.filter(m => m.q <= q);
+  if (shown.length === tickerShown && q > 0) return;
+  const added = shown.length > tickerShown && tickerShown >= 0 ? shown[shown.length - 1] : null;
+  tickerShown = shown.length;
+  const el = $('#ticker');
+  if (!shown.length) el.innerHTML = '<li class="quiet">' + (!ghost ? 'Steady: about one senior leaves a year, and the bench fills the seat.' : q >= NQ ? 'No warning signs in fifteen years.' : 'No warning signs yet.') + '</li>';
+  else el.innerHTML = shown.map(m => '<li' + (m.good ? ' class="good"' : '') + '><b>' + yearOf(m.q) + '</b>' + m.t + '</li>').join('');
+  if (added && playing) $('#said').textContent = yearOf(added.q) + ': ' + added.t + '.';
+}
+
+// charts
+const CH = [
+  { id: 'seat', k: 'filled', c: 'blue', fixed: 10, label: 'seats filled', name: 'Senior seats filled, out of 10', fmt: v => R1(v).toFixed(1) },
+  { id: 'bench', k: 'bench', c: 'orange', min: 8, label: 'ready within two years', name: 'Ready to step up within two years', fmt: v => R1(v).toFixed(1) },
+  { id: 'week', stack: true, fixed: 40, name: 'An average senior’s week, hours' },
+  { id: 'leave', k: 'aS', c: 'red', min: 20, pct: true, label: 'leaving a year', name: 'Seniors leaving per year, percent', fmt: v => Math.round(v) + '%' }
+];
+const hover = {};
+function nice(v) { const steps = [1, 2, 5, 10]; const e = Math.pow(10, Math.floor(Math.log10(v))); for (const s of steps) if (s * e >= v - 1e-9) return s * e; return 10 * e; }
+function drawCharts() {
+  $$('[data-ghost] span:last-child').forEach(s => { s.hidden = !ghost; });
+  $('#wlegend').innerHTML = WK.slice().reverse().map(([c, n]) => '<span><i style="background:' + P.wk[c] + '"></i>' + n.split(' ')[0] + '</span>').join('');
+  for (const c of CH) drawChart(c);
+}
+function drawChart(c) {
+  const fig = $('#ch-' + c.id), svg = $('svg', fig);
+  const W = svg.clientWidth || 360, H = 190;
+  const m = { l: 34, r: 40, t: 22, b: 26 };
+  const val = w => c.pct ? w[c.k] * 100 : w[c.k];
+  let mx = c.fixed || c.min;
+  if (!c.fixed) { for (let i = 0; i <= NQ; i++) { mx = Math.max(mx, val(R[i])); if (ghost) mx = Math.max(mx, val(B[i])); } }
+  const stepv = c.fixed ? (c.fixed === 40 ? 10 : 2) : nice(mx * 1.05 / 5), top = c.fixed || Math.ceil(mx * 1.05 / stepv) * stepv;
+  const X = i => m.l + i / NQ * (W - m.l - m.r);
+  const Y = v => H - m.b - Math.max(0, v) / top * (H - m.t - m.b);
+  let g = '';
+  for (let t = 0; t <= top + 1e-9; t += stepv) {
+    g += '<line class="grid-l" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + Y(t).toFixed(1) + '" y2="' + Y(t).toFixed(1) + '"/>';
+    g += '<text class="tick" x="' + (m.l - 6) + '" y="' + (Y(t) + 4).toFixed(1) + '" text-anchor="end">' + (Math.round(t * 10) / 10) + '</text>';
+  }
+  for (const yr of W < 360 ? [2026, 2033, 2040] : [2026, 2030, 2035, 2040]) {
+    const x = X((yr - C.start) * 4);
+    g += '<text class="tick" x="' + x.toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle">' + yr + '</text>';
+  }
+  if (set.hiring !== 'keep' && set.rehire) {
+    const x = X((set.rehire - C.start) * 4);
+    g += '<line class="phl" x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="' + (m.t - 16) + '" y2="' + (H - m.b) + '"/>';
+    g += '<text class="ph" x="' + (x + 4).toFixed(1) + '" y="' + (m.t - 6) + '">Hiring again</text>';
+  }
+  const ends = [];
+  if (c.stack) {
+    const layers = WK.map(([k, n, f]) => ({ col: P.wk[k], n, f }));
+    const lo = new Array(q + 1).fill(0);
+    for (const L of layers) {
+      const hi = lo.map((v, i) => v + R[i][L.f] * 40);
+      if (q > 0) {
+        let d = 'M' + X(0).toFixed(1) + ' ' + Y(hi[0]).toFixed(1);
+        for (let i = 1; i <= q; i++) d += 'L' + X(i).toFixed(1) + ' ' + Y(hi[i]).toFixed(1);
+        for (let i = q; i >= 0; i--) d += 'L' + X(i).toFixed(1) + ' ' + Y(lo[i]).toFixed(1);
+        g += '<path d="' + d + 'Z" fill="' + L.col + '" stroke="' + P.bg + '" stroke-width="1.5" stroke-linejoin="round"/>';
+        const mid = (hi[q] + lo[q]) / 2, band = Y(lo[q]) - Y(hi[q]);
+        if (band >= 13) ends.push({ x: X(q), y: Y(mid), t: Math.round(hi[q] - lo[q]) + ' h', cls: 'endv' });
+      }
+      for (let i = 0; i <= q; i++) lo[i] = hi[i];
+    }
+  } else {
+    const line = (src, upto, col, dash) => {
+      let d = '';
+      for (let i = 0; i <= upto; i++) d += (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(val(src[i])).toFixed(1);
+      return '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="2"' + (dash ? ' stroke-dasharray="5 4" opacity=".9"' : '') + ' stroke-linejoin="round" stroke-linecap="round"/>';
+    };
+    if (ghost) {
+      g += line(B, NQ, P.ink2, true);
+      ends.push({ x: X(NQ), y: Y(val(B[NQ])), t: c.fmt(val(B[NQ])), cls: 'endg' });
+    }
+    g += line(R, q, P[c.c]);
+    const e = { x: X(q), y: Y(val(R[q])) };
+    g += '<circle cx="' + e.x.toFixed(1) + '" cy="' + e.y.toFixed(1) + '" r="4" fill="' + P[c.c] + '" stroke="' + P.bg + '" stroke-width="2"/>';
+    if (q > NQ - 4 || !ghost) ends.push({ x: e.x, y: e.y, t: c.fmt(val(R[q])), cls: 'endv' });
+    else g += '<text class="endv" x="' + (e.x + 8).toFixed(1) + '" y="' + (e.y - 8).toFixed(1) + '">' + c.fmt(val(R[q])) + '</text>';
+  }
+  // keep end labels apart
+  ends.sort((a, b) => a.y - b.y);
+  for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 14) ends[i].y = ends[i - 1].y + 14;
+  for (const e of ends) g += '<text class="' + e.cls + '" x="' + (e.x + 8).toFixed(1) + '" y="' + (e.y + 4).toFixed(1) + '">' + e.t + '</text>';
+  const hv = hover[c.id], tip = $('.tip', fig);
+  if (hv != null) {
+    const i = Math.max(0, Math.min(q, hv)), x = X(i), w = R[i], b = B[i];
+    g += '<line class="xh" x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="' + m.t + '" y2="' + (H - m.b) + '"/>';
+    let h = '<div>' + qLabel(i) + '</div>';
+    if (c.stack) h += WK.slice().reverse().map(([k, n, f]) => '<div><i class="sq" style="background:' + P.wk[k] + '"></i><b>' + Math.round(w[f] * 40) + ' h</b> ' + n.toLowerCase() + '</div>').join('');
+    else {
+      h += '<div><i style="background:' + P[c.c] + '"></i><b>' + c.fmt(val(w)) + '</b> ' + c.label + '</div>';
+      if (ghost) h += '<div><i class="dash"></i><b>' + c.fmt(val(b)) + '</b> if it kept hiring</div>';
+    }
+    tip.hidden = false; tip.innerHTML = h;
+    const tw = tip.offsetWidth;
+    tip.style.left = Math.max(0, Math.min(W - tw, x + (x > W / 2 ? -tw - 12 : 12))) + 'px';
+  } else tip.hidden = true;
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  svg.innerHTML = g;
+  const w = R[q];
+  let al = c.name + ', ' + qLabel(q) + ': ';
+  if (c.stack) al += WK.map(([k, n, f]) => n.toLowerCase() + ' ' + Math.round(w[f] * 40) + ' hours').join(', ');
+  else al += c.fmt(val(w)) + (ghost ? ', against ' + c.fmt(val(B[q])) + ' if the team had kept hiring' : '');
+  svg.setAttribute('aria-label', al + '. Use the arrow keys to read earlier quarters.');
+  svg._m = { m, W };
+}
+for (const c of CH) {
+  const svg = $('#ch-' + c.id + ' svg');
+  const at = e => { const r = svg.getBoundingClientRect(), k = svg._m; if (!k) return null; return Math.round((e.clientX - r.left - k.m.l) / (k.W - k.m.l - k.m.r) * NQ); };
+  svg.addEventListener('pointermove', e => { const i = at(e); hover[c.id] = i == null || i < 0 ? null : Math.min(q, i); drawChart(c); });
+  svg.addEventListener('pointerleave', () => { hover[c.id] = null; drawChart(c); });
+  svg.addEventListener('focus', () => { hover[c.id] = q; drawChart(c); });
+  svg.addEventListener('blur', () => { hover[c.id] = null; drawChart(c); });
+  svg.addEventListener('keydown', e => {
+    let h = hover[c.id] == null ? q : hover[c.id];
+    if (e.key === 'ArrowLeft') h--; else if (e.key === 'ArrowRight') h++; else if (e.key === 'Home') h = 0; else if (e.key === 'End') h = q;
+    else if (e.key === 'Escape') { hover[c.id] = null; drawChart(c); return; } else return;
+    e.preventDefault(); hover[c.id] = Math.max(0, Math.min(q, h)); drawChart(c);
+  });
+}
+function table() {
+  const rows = [];
+  for (let y = 0; (y + 1) * 4 <= q; y++) {
+    const w = R[(y + 1) * 4];
+    rows.push('<tr><td>' + (C.start + y) + '</td><td>' + R1(w.filled).toFixed(1) + '</td><td>' + R1(w.bench).toFixed(1) + '</td><td>' + R1(w.J).toFixed(1) + '</td><td>' + R1(w.M).toFixed(1) +
+      '</td><td>' + Math.round(w.aS * 100) + '%</td><td>' + Math.round(w.r * 40) + '</td><td>' + Math.round(w.m * 40) + '</td><td>' + Math.round(w.d * 40) + '</td><td>' + Math.round(w.fillT * 12) +
+      '</td><td>' + R1(w.lateral).toFixed(1) + '</td><td>' + Math.round(w.saved) + '</td></tr>');
+  }
+  $('#table tbody').innerHTML = rows.length ? rows.reverse().join('') : '<tr><td colspan="12">The first year isn’t over yet.</td></tr>';
+}
+$('#tablewrap').addEventListener('toggle', () => { if ($('#tablewrap').open) table(); });
+
+// the floor
+const cv = $('#floor'), ctx = cv.getContext('2d');
+let FW = 0, FH = 0, V = false, Z = null;
+function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); }
+function font(px, wt) { ctx.font = (wt || 700) + ' ' + px + 'px "Nunito Sans", system-ui, sans-serif'; }
+function room(x, y, w, h, head, cols, rows) {
+  const c = { x: x + 8, y: y + head, w: w - 16, h: h - head - 6 };
+  return { x, y, w, h, head, c, cols, rows, cw: c.w / cols, ch: c.h / rows };
+}
+function layout() {
+  const w = cv.clientWidth || 600;
+  V = w < 560;
+  const h = V ? 452 : Math.round(Math.max(330, Math.min(390, w * 0.44)));
+  FW = w; FH = h;
+  cv.style.height = h + 'px';
+  const d = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = Math.round(w * d); cv.height = Math.round(h * d);
+  ctx.setTransform(d, 0, 0, d, 0, 0);
+  const z = {}, pad = 4;
+  if (!V) {
+    const top = 56, gap = 14, inner = w - pad * 2 - gap * 3, rh = h - top - pad;
+    const fr = [0.235, 0.18, 0.205, 0.38];
+    let x = pad;
+    const wJ = inner * fr[0], wM = inner * fr[1], wB = inner * fr[2], wS = inner * fr[3];
+    const cell = w > 760 ? 40 : 36;
+    const cols = ww => Math.max(2, Math.floor((ww - 16) / cell));
+    z.J = room(x, top, wJ, rh, 46, cols(wJ - 10), 0); x += wJ + gap;
+    z.M = room(x, top, wM, rh, 46, cols(wM), 0); x += wM + gap;
+    z.B = room(x, top, wB, rh, 46, cols(wB), 0); x += wB + gap;
+    z.S = room(x, top, wS, rh, 46, 5, 2);
+    for (const k of ['J', 'M', 'B']) { const q = z[k]; q.rows = Math.max(2, Math.floor(q.c.h / (cell + 6))); q.ch = q.c.h / q.rows; }
+    z.J.c.x += 10; z.J.c.w -= 10; z.J.cw = z.J.c.w / z.J.cols;
+    z.S.c.w -= 8; z.S.cw = z.S.c.w / 5;
+    z.r = w > 760 ? 9 : 8; z.year = { x: pad + 2, y: 36, size: 30 }; z.tl = { x0: pad + 112, x1: w - pad - 8, y: 26 };
+  } else {
+    const top = 46, gap = 10, half = (w - pad * 2 - gap) / 2;
+    z.J = room(pad, top, half, 150, 40, 5, 4);
+    z.M = room(pad + half + gap, top, half, 150, 40, 5, 4);
+    z.B = room(pad, top + 150 + gap, w - pad * 2, 96, 40, 10, 2);
+    z.S = room(pad, top + 150 + gap + 96 + gap, w - pad * 2, h - (top + 150 + gap + 96 + gap) - pad, 40, 5, 2);
+    for (const k of ['J', 'M', 'B']) { const q = z[k]; q.cols = Math.max(4, Math.floor(q.c.w / 30)); q.cw = q.c.w / q.cols; q.ch = q.c.h / q.rows; }
+    z.J.c.x += 8; z.J.c.w -= 8; z.J.cw = z.J.c.w / z.J.cols;
+    z.S.c.w -= 6; z.S.cw = z.S.c.w / 5;
+    z.r = 6.5; z.year = { x: pad + 2, y: 30, size: 24 }; z.tl = { x0: pad + 84, x1: w - pad - 8, y: 20 };
+  }
+  for (const k of ['J', 'M', 'B']) { z[k].cap = z[k].cols * z[k].rows; }
+  const S = z.S, rowH = Math.min(S.c.h / 2, V ? 56 : 96);
+  S.ch = rowH; S.dy = S.c.y + (S.c.h - rowH * 2) / 2;
+  Z = z;
+}
+function slot(k, i) {
+  const q = Z[k], n = Math.min(i, q.cap - 1);
+  return { x: q.c.x + (n % q.cols + 0.5) * q.cw, y: q.c.y + (Math.floor(n / q.cols) + 0.5) * q.ch + Z.r * 0.4 };
+}
+function deskCell(i) { const q = Z.S; return { x: q.c.x + (i % 5) * q.cw, y: q.dy + Math.floor(i / 5) * q.ch, w: q.cw, h: q.ch }; }
+function deskSeat(i) { const c = deskCell(i), r = seatR(); return { x: c.x + c.w / 2, y: c.y + c.h * 0.5 - r * 0.6 }; }
+const seatR = () => Math.max(5.5, Math.min(V ? 8 : 11.5, Z.S.cw * 0.16, Z.S.ch * 0.15));
+const HAIR = ['#3b2a20', '#6b4a2b', '#1f1a17', '#b5652f', '#d8b26a', '#4a3a30', '#8a8a8a'];
+function figure(x, y, r, shirt, hair, a) {
+  ctx.globalAlpha = a == null ? 1 : a;
+  ctx.fillStyle = shirt; rr(x - r * 1.25, y + r * 0.15, r * 2.5, r * 1.9, [r * 0.9, r * 0.9, r * 0.3, r * 0.3]); ctx.fill();
+  ctx.fillStyle = P.skin; ctx.beginPath(); ctx.arc(x, y - r * 0.75, r * 0.82, 0, 7); ctx.fill();
+  ctx.fillStyle = hair; ctx.beginPath(); ctx.arc(x, y - r * 0.85, r * 0.85, Math.PI * 1.05, Math.PI * 1.95); ctx.fill();
+  ctx.globalAlpha = 1;
+}
+const COL = () => ({ J: P.green, M: P.blue, B: P.orange, S: P.senior });
+function zone(q, name, sub, right) {
+  rr(q.x, q.y, q.w, q.h, 12); ctx.fillStyle = P.zone; ctx.fill();
+  ctx.lineWidth = 1; ctx.strokeStyle = P.zoneEdge; ctx.stroke();
+  ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+  ctx.fillStyle = P.ink; font(V ? 14 : 15, 900); ctx.fillText(name, q.x + 10, q.y + (V ? 17 : 20), q.w - 20);
+  if (right) { font(V ? 13 : 14, 900); ctx.textAlign = 'right'; ctx.fillText(right, q.x + q.w - 10, q.y + (V ? 17 : 20)); ctx.textAlign = 'left'; }
+  if (sub) { font(13, 700); ctx.fillStyle = P.ink2; ctx.fillText(sub, q.x + 10, q.y + (V ? 33 : 37), q.w - 20); }
+}
+function door(x, y, open, dir) {
+  // a gap in the wall with an arrow pointing in; a bar across it when closed
+  ctx.fillStyle = P.paper; ctx.fillRect(x - 3, y - 15, 6, 30);
+  ctx.strokeStyle = open ? P.brand : P.ink2; ctx.lineWidth = 2.5; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x, y - 15); ctx.lineTo(x, y - 11); ctx.moveTo(x, y + 11); ctx.lineTo(x, y + 15); ctx.stroke();
+  if (open) {
+    const a = x + dir * 3, b = x + dir * 13;
+    ctx.beginPath(); ctx.moveTo(a, y); ctx.lineTo(b, y); ctx.moveTo(b, y); ctx.lineTo(b - dir * 5, y - 4); ctx.moveTo(b, y); ctx.lineTo(b - dir * 5, y + 4); ctx.stroke();
+  } else {
+    ctx.strokeStyle = P.red; ctx.beginPath(); ctx.moveTo(x - 6, y - 8); ctx.lineTo(x + 6, y + 8); ctx.moveTo(x + 6, y - 8); ctx.lineTo(x - 6, y + 8); ctx.stroke();
+  }
+}
+const doorJ = () => ({ x: Z.J.x, y: Z.J.c.y + Z.J.c.h * 0.42 });
+const doorS = () => ({ x: Z.S.x + Z.S.w, y: Z.S.c.y + Z.S.c.h * 0.5 });
+
+// people shown on the floor: whole people, moved by the model's flows
+const disp = { J: 0, M: 0, B: 0, inJ: 0, inM: 0, inB: 0, desks: [] };
+let walkers = [], accF = {};
+function snapDisp() {
+  const w = R[q];
+  walkers = []; accF = {};
+  disp.J = Math.round(w.J); disp.M = Math.round(w.mid); disp.B = Math.round(w.bench);
+  disp.inJ = disp.inM = disp.inB = 0;
+  const f = Math.min(10, Math.round(w.filled)), o = Math.min(f, Math.round(w.O));
+  disp.desks = Array.from({ length: 10 }, (_, i) => i < f - o ? 'S' : i < f ? 'O' : '');
+  tickerShown = -1;
+  kick();
+}
+function walk(from, to, col, opts) {
+  const d = Math.max(0.3, Math.min(0.9, 0.9 / speed));
+  walkers.push(Object.assign({ x0: from.x, y0: from.y, x1: to.x, y1: to.y, t: 0, d, col, hair: HAIR[(Math.random() * HAIR.length) | 0] }, opts || {}));
+}
+const pick = arr => arr[(Math.random() * arr.length) | 0];
+function deskIdx(states) { const a = []; disp.desks.forEach((s, i) => { if (states.includes(s)) a.push(i); }); return a; }
+function advance() {
+  q++;
+  const w = R[q], f = w.flows;
+  if (f && !RM.matches) {
+    const add = (k, v) => { accF[k] = Math.min(2.5, (accF[k] || 0) + v); };
+    add('hires', f.hires); add('jm', f.jm); add('mn', f.mn); add('prom', f.prom); add('lat', f.lat); add('done', f.done);
+    add('xJ', f.xJ); add('xM', f.xM); add('xB', f.xN + f.xP); add('xS', f.xS);
+    const col = COL();
+    const leave = (k, key) => { while (accF[key] >= 1 && disp[k] > 0) { accF[key]--; disp[k]--; const p = slot(k, disp[k]); walk(p, { x: p.x + 4, y: Z[k].y + Z[k].h + 16 }, col[k], { out: true }); } };
+    leave('J', 'xJ'); leave('M', 'xM'); leave('B', 'xB');
+    while (accF.xS >= 1) {
+      const occ = deskIdx(['S', 'O']); if (!occ.length) break;
+      accF.xS--; const i = pick(occ); disp.desks[i] = ''; const p = deskSeat(i);
+      walk(p, { x: p.x + 6, y: Z.S.y + Z.S.h + 16 }, col.S, { out: true });
+    }
+    const move = (a, b, key) => {
+      const inK = 'in' + b;
+      while (accF[key] >= 1 && disp[a] > 0) {
+        accF[key]--; disp[a]--;
+        const from = slot(a, disp[a]), to = slot(b, disp[b] + disp[inK]); disp[inK]++;
+        walk(from, to, col[b], { col0: col[a], done: () => { disp[inK]--; disp[b]++; } });
+      }
+    };
+    move('J', 'M', 'jm'); move('M', 'B', 'mn');
+    while (accF.prom >= 1 && disp.B > 0) {
+      const em = deskIdx(['']); if (!em.length) break;
+      accF.prom--; disp.B--; const i = em[0]; disp.desks[i] = 'R';
+      walk(slot('B', disp.B), deskSeat(i), col.S, { col0: col.B, done: () => { disp.desks[i] = 'S'; } });
+    }
+    while (accF.lat >= 1) {
+      const em = deskIdx(['']); if (!em.length) break;
+      accF.lat--; const i = em[0]; disp.desks[i] = 'R'; const dr = doorS();
+      walk({ x: dr.x + 14, y: dr.y }, deskSeat(i), col.S, { inn: true, done: () => { disp.desks[i] = 'O'; } });
+    }
+    while (accF.done >= 1) { const o = deskIdx(['O']); accF.done--; if (o.length) disp.desks[o[0]] = 'S'; }
+    while (accF.hires >= 1) {
+      accF.hires--; const dr = doorJ(), to = slot('J', disp.J + disp.inJ); disp.inJ++;
+      walk({ x: dr.x - 14, y: dr.y }, to, col.J, { inn: true, done: () => { disp.inJ--; disp.J++; } });
+    }
+  }
+  reconcile(w);
+  update();
+}
+function reconcile(w) {
+  if (RM.matches) {
+    disp.J = Math.round(w.J); disp.M = Math.round(w.mid); disp.B = Math.round(w.bench);
+  } else {
+    for (const [k, v] of [['J', w.J], ['M', w.mid], ['B', w.bench]]) {
+      const have = disp[k] + disp['in' + k];
+      if (have < v - 0.8) disp[k]++;
+      else if (have > v + 0.8 && disp[k] > 0) disp[k]--;
+    }
+  }
+  const filled = disp.desks.filter(s => s).length;
+  if (filled < w.filled - 0.8) { const em = deskIdx(['']); if (em.length) disp.desks[em[0]] = 'S'; }
+  else if (filled > w.filled + 0.8) { const s = deskIdx(['S']); if (s.length) disp.desks[s[s.length - 1]] = ''; }
+  const nO = deskIdx(['O']).length;
+  if (nO > w.O + 0.8) { const o = deskIdx(['O']); disp.desks[o[0]] = 'S'; }
+  if (RM.matches) {
+    const f = Math.min(10, Math.round(w.filled)), o = Math.min(f, Math.round(w.O));
+    let s = 0, oo = 0;
+    disp.desks = disp.desks.map(() => s < f - o ? (s++, 'S') : oo < o ? (oo++, 'O') : '');
+  }
+}
+
+let lastT = 0, running = false;
+function kick() { if (!running) { running = true; lastT = 0; requestAnimationFrame(frame); } }
+function frame(ts) {
+  const dt = lastT ? Math.min(0.1, (ts - lastT) / 1000) : 0.016; lastT = ts;
+  if (playing) {
+    acc += dt * QPS * speed;
+    while (acc >= 1 && q < NQ) { acc--; advance(); }
+    if (q >= NQ) { if (cur === LAST) { finished = true; playing = false; renderButtons(); } else stepDone(); }
+  }
+  const moving = drawFloor(dt);
+  if (playing || moving) requestAnimationFrame(frame); else running = false;
+}
+function drawFloor(dt) {
+  if (!Z) layout();
+  const w = R[q], col = COL();
+  ctx.clearRect(0, 0, FW, FH);
+  // year and timeline
+  ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+  font(Z.year.size, 900); ctx.fillStyle = P.ink;
+  ctx.fillText(q === 0 ? String(C.start) : String(yearOf(q)), Z.year.x, Z.year.y);
+  const t = Z.tl, tw = t.x1 - t.x0;
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = P.bar; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(t.x0, t.y); ctx.lineTo(t.x1, t.y); ctx.stroke();
+  if (q > 0) { ctx.strokeStyle = P.brand; ctx.beginPath(); ctx.moveTo(t.x0, t.y); ctx.lineTo(t.x0 + tw * q / NQ, t.y); ctx.stroke(); }
+  font(12, 700); ctx.fillStyle = P.ink2;
+  for (const yr of V ? [2026, 2040] : [2026, 2030, 2035, 2040]) {
+    const x = t.x0 + tw * (yr - C.start) * 4 / NQ;
+    ctx.textAlign = yr === 2026 ? 'left' : yr === 2040 && V ? 'right' : 'center';
+    ctx.fillText(String(yr), V && yr === 2040 ? t.x1 : x, t.y + 20);
+  }
+  for (const m of MS) {
+    if (m.q > q) continue;
+    const x = t.x0 + tw * m.q / NQ;
+    ctx.fillStyle = m.good ? P.green : P.red; ctx.beginPath(); ctx.arc(x, t.y, 4.5, 0, 7); ctx.fill();
+    ctx.strokeStyle = P.paper; ctx.lineWidth = 1.5; ctx.stroke();
+  }
+  ctx.textAlign = 'left';
+  // rooms
+  const near = run.near, jr = C.junior;
+  const hiringOpen = set.hiring === 'keep' || (set.rehire && q > 0 && yearOf(q) >= set.rehire && q >= (set.rehire - C.start) * 4 + 1);
+  zone(Z.J, 'Juniors', 'years 0 to ' + jr, null);
+  zone(Z.M, 'Mids', 'years ' + jr + ' to ' + near, null);
+  zone(Z.B, V ? 'Succession bench' : 'Bench', 'ready within two years', null);
+  const fillTxt = Math.round(w.fillT * 12) + ' months to fill a seat from the market';
+  zone(Z.S, 'Senior seats', V ? fillTxt : Math.round(w.fillT * 12) + ' months to fill from the market', Math.round(w.filled) + ' of 10 filled');
+  const dj = doorJ(), ds = doorS();
+  door(dj.x, dj.y, hiringOpen, 1); door(ds.x, ds.y, true, -1);
+  if (!hiringOpen) { font(12, 800); ctx.fillStyle = P.red; ctx.fillText('Hiring frozen', Z.J.x + 10, Z.J.y + Z.J.h - 10); }
+  // people in rooms
+  for (const k of ['J', 'M', 'B']) {
+    const n = disp[k], cap = Z[k].cap;
+    for (let i = 0; i < Math.min(n, cap); i++) { const p = slot(k, i); figure(p.x, p.y, Z.r, col[k], HAIR[(i * 5 + k.charCodeAt(0)) % HAIR.length]); }
+    if (n > cap) { font(13, 900); ctx.fillStyle = P.ink; ctx.textAlign = 'right'; ctx.fillText('+' + (n - cap), Z[k].x + Z[k].w - 10, Z[k].y + (V ? 33 : 37)); ctx.textAlign = 'left'; }
+  }
+  // senior desks
+  const seated = deskIdx(['S']);
+  const plants = Math.min(seated.length, Math.round(w.m / R[0].m * seated.length));
+  const cards = Math.max(1, Math.min(8, Math.round(w.r * 10)));
+  for (let i = 0; i < 10; i++) {
+    const c = deskCell(i), s = disp.desks[i], r = seatR(), sx = c.x + c.w / 2, sy = c.y + c.h * 0.5 - r * 0.6;
+    const dy = sy + r * 1.7, dx = c.x + c.w * 0.1, dw = c.w * 0.8;
+    if (s === 'S' || s === 'O') figure(sx, sy, r, col.S, HAIR[(i * 3 + 1) % HAIR.length]);
+    else {
+      ctx.setLineDash([3, 3]); ctx.strokeStyle = P.ink2; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(sx, sy, r * 0.95, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+    }
+    ctx.fillStyle = P.deskFront; ctx.fillRect(dx + 2, dy + r * 0.45, dw - 4, r * 0.9);
+    ctx.fillStyle = P.desk; rr(dx, dy, dw, r * 0.5, 2); ctx.fill();
+    if (s === 'S' || s === 'O') {
+      ctx.fillStyle = P.laptop; rr(sx - r * 1.0, dy - r * 1.05, r * 2.0, r * 1.07, 2); ctx.fill();
+      // review cards stacked at the right of the desk
+      const cw = Math.max(8, r * 1.5), chh = Math.max(2.5, r * 0.34), cx0 = Math.min(dx + dw - cw - 1, sx + r * 1.3);
+      for (let k = 0; k < cards; k++) {
+        const y = dy - (k + 1) * (chh + 1);
+        ctx.fillStyle = P.card; ctx.fillRect(cx0, y, cw, chh); ctx.fillStyle = P.wk.review; ctx.fillRect(cx0, y, cw, Math.max(1, chh * 0.4));
+      }
+      if (s === 'S' && seated.indexOf(i) < plants) {
+        const px = Math.max(dx + r * 0.6, sx - r * 1.75), py = dy;
+        ctx.fillStyle = P.pot; rr(px - r * 0.45, py - r * 0.7, r * 0.9, r * 0.7, 2); ctx.fill();
+        ctx.fillStyle = P.green;
+        ctx.beginPath(); ctx.ellipse(px - r * 0.3, py - r * 1.15, r * 0.32, r * 0.6, -0.6, 0, 7); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(px + r * 0.3, py - r * 1.2, r * 0.32, r * 0.6, 0.6, 0, 7); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(px, py - r * 1.45, r * 0.26, r * 0.55, 0, 0, 7); ctx.fill();
+      }
+      if (s === 'O') {
+        font(V ? 10 : 11, 900); const tt = 'New', bw = ctx.measureText(tt).width + 10, bx = sx - bw / 2, by = sy - r * 2.6 - 4;
+        ctx.fillStyle = P.violet; rr(bx, by, bw, 15, 7.5); ctx.fill(); ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText(tt, sx, by + 11.5); ctx.textAlign = 'left';
+      }
+    } else if (!V && c.w > 44) {
+      font(11, 800); ctx.fillStyle = P.ink2; ctx.textAlign = 'center'; ctx.fillText('open', sx, dy + r * 0.45 + r * 0.9 + 12); ctx.textAlign = 'left';
+    }
+  }
+  // people on the move
+  let moving = false;
+  for (let i = walkers.length - 1; i >= 0; i--) {
+    const k = walkers[i]; k.t += dt;
+    const u = Math.min(1, k.t / k.d), e = u * u * (3 - 2 * u);
+    const x = k.x0 + (k.x1 - k.x0) * e, y = k.y0 + (k.y1 - k.y0) * e;
+    const a = k.out ? 1 - u : k.inn ? Math.min(1, u * 3) : 1;
+    figure(x, y, Z.r, k.col0 && u < 0.5 ? k.col0 : k.col, k.hair, a);
+    if (u >= 1) { walkers.splice(i, 1); if (k.done) k.done(); }
+    moving = true;
+  }
+  return moving;
+}
+
+// theme and resize
+function retheme() { P = isDark() ? PAL.dark : PAL.light; update(); kick(); }
+DQ.addEventListener('change', retheme);
+new MutationObserver(retheme).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+let lastW = 0;
+const ro = new ResizeObserver(() => { const w = cv.clientWidth; if (w === lastW) return; lastW = w; layout(); snapDisp(); update(); });
+RM.addEventListener('change', () => { renderButtons(); kick(); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => kick());
+
+// start
+layout();
+goto(0, false);
+ro.observe(cv);
+if (RM.matches) fastForward();
+else if (!narrow()) setTimeout(() => { if (!playing && cur === 0 && !finished && q === 0) play(); }, 900);
+}
+
+</script>
+</body>
+</html>

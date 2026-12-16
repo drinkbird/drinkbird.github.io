@@ -125,9 +125,9 @@ A worked example. You're a tech lead writing the year-end summary for your team.
 >
 > 1. **$6.4M of enterprise pipeline unblocked.** Audit log, SSO/SAML, and custom roles were the three most-requested security features in enterprise RFPs. With these shipped, the deal team converted 4 of 6 stalled enterprise prospects (close-won $4.2M ARR), and the remaining 2 are now in active negotiation. (Reference: Q3 sales pipeline report.)
 >
-> 2. **Improved NRR from 109% to 114%.** Reliability work (60% p99 latency reduction, uptime 99.97%) was cited by CS as a top-3 retention factor in expansion conversations. The combined improvement contributes ~$2M of annualized revenue retention.
+> 2. **Contributed to NRR moving from 109% to 114%.** Reliability work (60% p99 latency reduction, uptime 99.97%) was one of the top three retention factors CS cited in expansion conversations. CS attributes roughly $2M of annualized retained revenue to fewer reliability-driven downgrades.
 >
-> 3. **Doubled team capacity for next year.** The deployment platform migration cut our mean PR-to-prod time from 47 minutes to 6 minutes. Per the onboarding survey, new hires now ship their first feature in 6 weeks instead of 12. Net effect: we can absorb 8 new engineers next year while shipping the same feature roadmap.
+> 3. **Faster delivery and onboarding going into next year.** The deployment platform migration cut our mean PR-to-prod time from 47 minutes to 6 minutes. Per the onboarding survey, new hires now ship their first feature in 6 weeks instead of 12. Net effect: we can absorb 8 new engineers next year while shipping the same feature roadmap.
 >
 > Looking ahead: the three biggest engineering risks for next year are platform scale (we're at 70% of our hosting capacity), security tooling (one CISO-level audit signaled gaps in incident triage automation), and the auth migration (we still have one key-person dependency I'm working to reduce)."
 
@@ -145,7 +145,7 @@ The translation conversation in real time. A scenario.
 
 **Better answer (outcome):**
 
-> "Three things. First, the reliability work has reduced P0 incidents by 40% - and per CS, 3 of the 8 churned accounts this quarter cited reliability concerns, so we expect that to improve next quarter as customers see the change. Second, we shipped the API rate-limit fairness changes that unblocked the heaviest users - that was the most-cited frustration in churn interviews. Third, the bigger pattern in churn interviews is product breadth - customers leaving for competitors that have specific features we don't. We're prioritizing those for Q3 - three of the top five churn reasons should be addressed by end of Q3."
+> "Three things. First, the reliability work has reduced P0 incidents by 40% - and per CS, 3 of the 8 churned accounts this quarter cited reliability concerns, so we expect that to improve next quarter as customers see the change. Second, we shipped the API rate-limit fairness changes that unblocked the heaviest users - that was the top complaint from our heaviest users. Third, the bigger pattern across all churn interviews is product breadth - customers leaving for competitors that have specific features we don't. We're prioritizing those for Q3 - three of the top five churn reasons should be addressed by end of Q3."
 
 The second answer maps engineering work directly to the question being asked, acknowledges what engineering doesn't yet solve, and signals action. The first answer answers a different question. The skill of the second is purely translation.
 

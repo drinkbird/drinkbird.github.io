@@ -22,7 +22,7 @@ The three supported formats compose nicely: YAML for the common case (human-edit
 
 The decision rule is the third side of the triangle from chapter 2.4. Use a collection when items need their own URL or layout. Use front matter when the data belongs to *one specific page* (a post's `tags`, a project's `screenshot`). Use a data file when the data is shared across templates, has no body, and doesn't need per-item pages. A glossary entry rendered inline on a `/glossary/` page is a data file; a glossary entry that deserves its own URL is a collection.
 
-Pages from data is the one advanced move worth knowing about. Out of the box, Jekyll doesn't loop a data file and emit a file per entry - the build is template-driven, not data-driven, by default. Two paths exist. The community plugin [`jekyll-datapage-generator`](https://github.com/avillafiorita/jekyll-datapage_gen) (not whitelisted on GitHub Pages - needs a separate build step) does this in one declarative block. Alternatively, you can write a single index template that iterates the data and emits anchored sections on one page, which is enough for glossaries, link lists, and most "list of records" cases. Reach for the plugin only when you genuinely need each record at its own URL - in which case you should reconsider whether it should be a collection instead.
+Pages from data is the one advanced move worth knowing about. Out of the box, Jekyll doesn't loop a data file and emit a file per entry - the build is template-driven, not data-driven, by default. Two paths exist. The community plugin [`jekyll-datapage-generator`](https://github.com/avillafiorita/jekyll-datapage_gen) does this in one declarative block, but it isn't on the GitHub Pages safelist (so it needs an Actions build) and its last release was in 2021. Alternatively, you can write a single index template that iterates the data and emits anchored sections on one page, which is enough for glossaries, link lists, and most "list of records" cases. Reach for the plugin only when you genuinely need each record at its own URL - in which case you should reconsider whether it should be a collection instead.
 
 ## Walkthrough
 
@@ -68,14 +68,14 @@ Token bucket internals,2025-09-12,Berlin Backend Meetup,https://example.com/talk
 Schema migrations without downtime,2025-11-04,RustConf,https://example.com/talks/migrations.pdf
 ```
 
-Saved as `_data/talks.csv`, this is iterable as `site.data.talks` exactly like the YAML file. CSV rows always come through as strings - note that `date` is a string here, so format it via the `date` filter only after coercing:
+Saved as `_data/talks.csv`, this is iterable as `site.data.talks` exactly like the YAML file. Every CSV value comes through as a string, including `date`. That's fine for the `date` filter, which parses ISO strings like `2025-09-12`, but it means numbers won't sort numerically and `"false"` is truthy:
 
 ```liquid
 {% raw %}{% for talk in site.data.talks %}
   <article>
     <h3>{{ talk.title }}</h3>
     <p>
-      {{ talk.venue }} - {{ talk.date }}
+      {{ talk.venue }} - {{ talk.date | date: "%-d %b %Y" }}
     </p>
     <a href="{{ talk.slides }}">Slides</a>
   </article>
@@ -120,8 +120,8 @@ flowchart LR
 |---|---|---|
 | Edited `_data/x.yml` and nothing changed. | Browser cache, or `jekyll serve` didn't pick up the change. | Hard refresh; data files are watched but verify the build output rebuilt. |
 | `site.data.foo` is `nil`. | Filename typo, or YAML failed to parse silently. | Run `jekyll build --trace`; check for tab characters in YAML (use spaces). |
-| Dates in CSV format wrong. | CSV values come through as strings. | Parse with `| date: "%Y-%m-%d"` only after the field is a date; consider YAML for date-heavy data. |
-| Keys with hyphens fail in dot access. | `link.label-text` is a Liquid syntax error. | Use bracket access: `link["label-text"]`. |
+| CSV numbers sort wrong, or a `"false"` column counts as true. | CSV values always come through as strings: `"10"` sorts before `"9"`, and any non-empty string is truthy. | Keep dates in ISO form (the `date` filter parses them), use YAML or JSON when you need real numbers or booleans. |
+| `site.data.2024.talks` prints nothing, with a Liquid warning. | Dot access needs a name; a file or key that starts with a digit (`_data/2024.yml`) isn't one. Keys with spaces fail the same way. | Use bracket access: `site.data["2024"].talks`, `entry["first name"]`. |
 | Same data drifts between several files. | Copy-pasted a list into both a data file and a layout. | Pick one home for the list; templates read from `site.data`, layouts don't duplicate. |
 
 ## Exercises
@@ -139,4 +139,3 @@ flowchart LR
 You now have Jekyll's templating and content model in your head: layouts compose pages, Liquid drives the renders, `_posts/` plus your permalink scheme is the spine of the blog, custom collections handle distinct content types, and `_data/` handles the structured glue.
 
 Next, in Module 3, **Choosing a starting point - `minima`, a community theme, or from scratch** - turning all this theory into a real blog by picking the right base to build on.
-

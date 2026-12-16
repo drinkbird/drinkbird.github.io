@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The meeting where everyone agreed, a playable essay on false consensus</title>
+<meta name="description" content="Seven people approve a plan most of them doubt. Change how the meeting runs, not who is in it, and watch what reaches the decision and what it costs over the next year.">
+<link rel="canonical" href="https://blog.drinkbird.com/play/false-consensus/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DrinkBird">
+<meta property="og:title" content="The meeting where everyone agreed, a playable essay">
+<meta property="og:description" content="Seven people approve a plan most of them doubt. Change how the meeting runs and watch what reaches the decision, and what it costs over the next year.">
+<meta property="og:url" content="https://blog.drinkbird.com/play/false-consensus/">
+<meta property="og:image" content="https://blog.drinkbird.com/play/false-consensus/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@thedrinkbird">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;800;900&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16120e);--paper:light-dark(#fbf6ee,#1f1a14);--line:light-dark(#e6dccd,#3a3027);
+--ink:light-dark(#2b2118,#f3ece2);--ink2:light-dark(#6b5d50,#b9ab9b);--head:light-dark(#3f2808,#ffe3c7);
+--blue:light-dark(#0078d7,#3d8fe0);--orange:light-dark(#c8640f,#e88a3c);--brand:light-dark(#e67e22,#f0954a);
+--green:light-dark(#2f8a4c,#3fa865);--red:light-dark(#d6342c,#e5534b);--bar:light-dark(#0078d7,#0f3157);--violet:light-dark(#6a4ce2,#9887ef);
+--btn:light-dark(#d9711c,#e67e22);--btnh:light-dark(#8b5220,#f0954a);--chip:light-dark(#f4ece0,#2a231b);--focus:light-dark(#0078d7,#7cc0ff);
+--wood1:light-dark(#ecd0a4,#5b4431);--wood2:light-dark(#dcb37e,#47331f);--woodink:light-dark(#5a3a17,#f6e4c8);--note:light-dark(#fff1a8,#d9c560);--noteink:#3b3000}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Nunito Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+h1,h2,h3{color:var(--head);line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5.2vw,50px);font-weight:900;line-height:1.05;letter-spacing:-.01em}
+h2{font-size:clamp(23px,2.6vw,30px);font-weight:900}
+h3{font-size:19px;font-weight:800}
+p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.band{padding-block:clamp(26px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-60px;background:var(--head);color:var(--bg);padding:10px 14px;z-index:9;font-weight:800}
+.skip:focus{top:8px}
+.top{background:var(--bar);color:#fff;padding:12px max(5vw,16px)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.top a{color:#fff;text-decoration:none;font-weight:800}
+.top a:hover{text-decoration:underline}
+.brand{font-size:20px;font-weight:900!important}
+.hero{padding-bottom:12px}
+.hero .wrap{display:grid;gap:10px}
+.kick{color:var(--orange);font-weight:800}
+.lede{font-size:clamp(18px,2vw,21px);max-width:62ch}
+.by{color:var(--ink2);font-size:15px}
+.stage{padding-top:14px}
+.grid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);grid-template-areas:"story" "left"}
+@media(min-width:980px){.grid{grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"left story";align-items:start}.story{position:sticky;top:12px}}
+.left{grid-area:left;display:grid;gap:18px}
+@media(max-width:979px){#tiles{order:3}.nav2{order:4}}
+.duo{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));align-items:start}
+.panel{background:var(--paper);border-radius:14px;padding:14px;display:grid;gap:12px;align-content:start}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap;font-weight:800;color:var(--ink2);font-size:14.5px}
+.phead b{color:var(--ink);font-size:16px}
+.clock{font-variant-numeric:tabular-nums}
+.clock.over{color:var(--red)}
+.agenda{font-size:15px;font-weight:800;color:var(--ink)}
+.agenda span{display:block;font-size:12.5px;color:var(--ink2);text-transform:uppercase;letter-spacing:.05em}
+#roomsvg{display:block;width:100%;height:232px}
+.tbl{fill:var(--wood2);stroke:var(--wood1);stroke-width:3}
+.seat{fill:var(--chip);stroke:var(--line);stroke-width:2}
+.seat.on{stroke:var(--brand);stroke-width:4}
+.ini{fill:var(--ink);font-size:13px;font-weight:900}
+.nm{fill:var(--ink2);font-size:12px;font-weight:800}
+.bdg rect{stroke:var(--bg);stroke-width:1.5}
+.bdg text{font-size:11px;font-weight:900;fill:#fff}
+.vote rect{fill:var(--bg);stroke:var(--ink2);stroke-width:1.5}
+.vote text{fill:var(--ink);font-size:13px;font-weight:900}
+.vote.hi rect{stroke:var(--brand);stroke-width:2.5}
+.stick{fill:var(--note);stroke:rgba(0,0,0,.18)}
+.mkey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--ink2);font-weight:700}
+.mkey i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.k-obj{background:var(--blue)}.k-soft{background:var(--orange)}.k-along{background:var(--ink2)}.k-dev{background:var(--violet)}
+.log{list-style:none;margin:0;padding:0 2px 0 0;display:grid;gap:8px;max-height:360px;overflow:auto;scroll-behavior:smooth;align-content:start}
+.log li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 10px;background:var(--bg);border-radius:10px;padding:8px 10px;border:2px solid transparent}
+.log li.now{border-color:var(--brand)}
+.log .av{width:34px;height:34px;border-radius:50%;background:var(--chip);border:2px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:900;color:var(--ink)}
+.log .body{display:grid;gap:3px}
+.log .who{font-size:14px;font-weight:800;color:var(--ink2);display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center}
+.log .who b{color:var(--ink);font-size:15px}
+.tag{font-size:12px;font-weight:900;border-radius:999px;padding:0 8px;color:#fff;line-height:20px;white-space:nowrap}
+.tag.object{background:var(--blue)}.tag.soft{background:var(--orange)}.tag.quiet{background:var(--ink2);color:var(--bg)}.tag.devil{background:var(--violet)}.tag.present{background:var(--head);color:var(--bg)}
+.tag.premortem,.tag.poll{background:var(--green)}.tag.morning{background:var(--blue)}
+.said{font-size:15.5px;font-weight:700;color:var(--ink);line-height:1.45}
+.thought{font-size:14.5px;font-style:italic;color:var(--orange);font-weight:700;line-height:1.4}
+.thought::before{content:"Thinks: ";font-style:normal;color:var(--ink2)}
+.why{font-size:13.5px;color:var(--ink2);line-height:1.4}
+.notes{display:grid;gap:4px;margin:2px 0 0;padding:0;list-style:none}
+.notes li{display:block;background:var(--note);color:var(--noteink);border-radius:4px;padding:3px 8px;font-size:14px;font-weight:700;border:0}
+.notes li.wrong{text-decoration:none}
+.votes{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.votes span{min-width:30px;height:30px;border-radius:6px;border:2px solid var(--ink2);display:grid;place-items:center;font-weight:900;font-size:15px;background:var(--bg)}
+.votes span.hi{border-color:var(--brand)}
+.dec{background:var(--bg);border-radius:12px;padding:12px 14px;display:grid;gap:8px;border-left:4px solid var(--brand)}
+.dec .out{font-size:20px;font-weight:900;color:var(--ink);line-height:1.2}
+.dec ul{margin:0;padding-left:20px;font-size:15px;display:grid;gap:2px}
+.dec .fol{font-size:14px;color:var(--ink2)}
+.dec .fol b{color:var(--ink)}
+.doubts{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.doubts li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 10px;font-size:14.5px;background:var(--bg);border-radius:8px;padding:6px 10px;border-left:4px solid var(--line)}
+.doubts li b{font-weight:800}
+.doubts li em{font-style:normal;color:var(--ink2);font-weight:700}
+.doubts li span{color:var(--ink2);font-size:13.5px;font-weight:700}
+.doubts li.in{border-left-color:var(--blue)}
+.doubts li.in span{color:var(--blue)}
+.doubts li.soft{border-left-color:var(--orange)}
+.doubts .fine{font-weight:700;color:var(--ink2);font-size:13px}
+.ticker{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;min-height:28px;align-items:center}
+.ticker li{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.ticker li b{color:var(--orange);margin-right:4px}
+.ticker li.good b{color:var(--green)}
+.ticker .quiet{background:none;border:0;padding:0;color:var(--ink2)}
+.regret{background:var(--bg);border-radius:12px;padding:10px 14px;display:grid;gap:6px;border-left:4px solid var(--red)}
+.regret q{font-size:18px;font-weight:900;color:var(--ink);quotes:"“" "”"}
+.regret p{font-size:14px;color:var(--ink2)}
+.story{grid-area:story;background:var(--paper);border-radius:14px;padding:18px;display:grid;gap:12px;align-content:start}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:620px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{border-top:3px solid var(--line);padding-top:8px;display:grid;gap:2px;align-content:start}
+.tile span{font-size:14px;color:var(--ink2);font-weight:700;line-height:1.3}
+.tile b{font-size:clamp(26px,3vw,36px);font-weight:900;line-height:1.05;color:var(--ink)}
+.tile b small{font-size:.5em;color:var(--ink2);font-weight:800}
+.tile small{font-size:13px;color:var(--ink2)}
+.tile small.up{color:var(--green)}.tile small.down{color:var(--red)}
+.count{font-weight:800;color:var(--orange);font-size:15px;display:flex;justify-content:space-between;gap:8px}
+.count span:last-child{color:var(--ink2);font-weight:700}
+.step{display:grid;gap:10px}
+.step p{font-size:16.5px}
+.step p.rule{font-weight:800;border-left:4px solid var(--blue);padding-left:10px}
+.watch{color:var(--ink2)}
+.watch b{color:var(--ink)}
+.result{background:var(--bg);border-radius:10px;padding:12px 14px;font-weight:700;border-left:4px solid var(--brand)}
+.nav{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-weight:800;cursor:pointer;font-size:15px;line-height:1.25}
+.btn:hover{border-color:var(--ink2)}
+.btn.primary{background:var(--btn);border-color:var(--btn);color:#fff}
+.btn.primary:hover{background:var(--btnh);border-color:var(--btnh)}
+.btn[disabled]{opacity:.45;cursor:default}
+.btn.glow{box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 35%,transparent)}
+.prog{height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--brand)}
+.dots{display:flex;gap:6px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.dots button{min-width:44px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-weight:800;cursor:pointer;font-size:15px}
+.dots button[aria-current=step]{background:var(--head);color:var(--bg);border-color:var(--head)}
+.dots button.done{border-color:var(--brand)}
+.nav2{display:flex;justify-content:flex-end}
+@media(min-width:980px){.nav2{display:none}}
+.speed{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--ink2);font-weight:700}
+.speed .seg button{min-height:36px;min-width:44px}
+.seg{display:flex;flex-wrap:wrap;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.speed .seg{display:inline-flex}
+.seg button{flex:1 1 auto;border:0;background:transparent;min-height:44px;min-width:44px;padding:6px 8px;font-weight:800;cursor:pointer;font-size:15px;color:var(--ink)}
+.seg button+button{border-left:2px solid var(--line)}
+.seg button[aria-checked=true]{background:var(--head);color:var(--bg)}
+.seg button[disabled]{cursor:default}
+.set .seg{flex-wrap:nowrap}
+.set .seg button{font-size:14.5px;padding:6px 4px}
+.settings{border-top:3px solid var(--line);padding-top:16px;margin-top:24px;display:grid;gap:14px}
+.sethead{display:flex;justify-content:space-between;align-items:baseline;gap:10px 20px;flex-wrap:wrap}
+.sethead p{color:var(--ink2);font-size:15px}
+.linkbtn{background:none;border:0;padding:0;color:var(--blue);text-decoration:underline;cursor:pointer;font-weight:700}
+.setgroup{display:grid;gap:10px}
+.setgroup h3{font-size:16px;color:var(--ink2);font-weight:800}
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.set{background:var(--paper);border-radius:12px;padding:12px 14px;display:grid;gap:8px;align-content:start;border:2px solid transparent;margin:0}
+.set.changed{border-color:var(--brand)}
+.set .nm2{font-weight:800;font-size:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;align-items:baseline}
+.set .nm2 em{font-style:normal;font-size:13px;color:var(--orange);font-weight:800;white-space:nowrap}
+.set p{font-size:14px;color:var(--ink2);line-height:1.45}
+.sw{display:flex;align-items:center;gap:10px;min-height:44px;background:none;border:0;padding:0;cursor:pointer;font-weight:800;font-size:15px;text-align:left}
+.sw[disabled]{cursor:default}
+.sw .tr{width:46px;height:26px;border-radius:13px;background:var(--line);position:relative;flex:none;transition:background .2s}
+.sw .tr::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .2s}
+.sw[aria-checked=true] .tr{background:var(--btn)}
+.sw[aria-checked=true] .tr::after{transform:translateX(20px)}
+.locked .set button{opacity:.75}
+/* charts */
+.charts{background:var(--paper)}
+.charts .wrap{display:grid;gap:16px}
+.phases{color:var(--ink2);font-size:15px;max-width:75ch}
+.chart{margin:0;background:var(--bg);border-radius:12px;padding:14px 14px 8px;display:grid;gap:8px}
+.chart figcaption{display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;align-items:baseline}
+.chart figcaption b{font-size:17px;color:var(--ink)}
+.plot{position:relative}
+.plot svg{display:block;width:100%;overflow:visible}
+.plot svg:focus-visible{outline-offset:4px}
+#yearsvg{height:230px}
+.grid-l{stroke:var(--line);stroke-width:1}
+.tick{fill:var(--ink2);font-size:12.5px;font-variant-numeric:tabular-nums}
+.barl{fill:var(--ink);font-size:13.5px;font-weight:700}
+.barv{fill:var(--ink);font-size:13.5px;font-weight:800}
+.refl{stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:4 4}
+.reft{fill:var(--ink2);font-size:12.5px;font-weight:800}
+.ghostb{fill:none;stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:4 3}
+.xh{stroke:var(--ink2);stroke-width:1}
+.mark{fill:var(--orange);font-size:12px;font-weight:900}
+.halo{paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--bg);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.12);border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.45;white-space:nowrap;z-index:2}
+.tip b{font-size:15px}
+.tip i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tip i.dash{height:0;width:14px;border-radius:0;border-top:2px dashed var(--ink2);vertical-align:3px}
+.matrix td,.matrix th{text-align:center;white-space:normal}
+.matrix thead th{min-width:92px;vertical-align:bottom;line-height:1.3}
+.matrix th:first-child,.matrix td:first-child{text-align:left}
+.matrix tbody th,.matrix thead th:first-child{position:sticky;left:0;background:var(--bg);z-index:1;min-width:150px}
+.matrix td{font-weight:700}
+.matrix td.object,.matrix td.premortem,.matrix td.devil,.matrix td.overnight{color:var(--blue);font-weight:800}
+.matrix td.soft{color:var(--orange)}
+.matrix td.quiet{color:var(--ink2)}
+.matrix .k{display:block;font-size:12.5px;color:var(--ink2);font-weight:700}
+.matrix th.cur,.matrix td.cur{background:color-mix(in srgb,var(--brand) 12%,var(--bg))}
+.matrix tr.sum th,.matrix tr.sum td{border-top:2px solid var(--line);font-weight:900;color:var(--ink)}
+details{background:var(--bg);border-radius:12px;padding:4px 14px}
+summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;width:100%;font-variant-numeric:tabular-nums;margin-bottom:10px}
+th,td{padding:6px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:800}
+td.wide{white-space:normal;text-align:left;min-width:220px}
+.lessons .wrap,.evidence .wrap,.model .wrap,.next .wrap{display:grid;gap:18px}
+.three{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.three article{display:grid;gap:8px;align-content:start;border-top:3px solid var(--brand);padding-top:12px}
+.three article p{font-size:16.5px}
+.three article p.big{font-size:clamp(28px,3.2vw,40px);font-weight:900;color:var(--ink);line-height:1.08}
+.evidence{background:var(--paper)}
+.evidence .three article{border-top-color:var(--line)}
+.src{font-size:14px;color:var(--ink2)}
+.model ul{margin:0;padding-left:20px;display:grid;gap:6px;max-width:75ch}
+.model li{font-size:16px}
+.note{color:var(--ink2);font-size:15px;max-width:75ch}
+.next .three article{border-top-color:var(--blue)}
+.cta{display:inline-flex;align-items:center;min-height:44px;font-weight:800}
+.foot{border-top:1px solid var(--line);color:var(--ink2);font-size:14px}
+.foot .wrap{display:grid;gap:6px}
+.foot em{font-size:13px}
+.nojs{background:var(--paper);border-radius:12px;padding:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{.stage,.top{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#sim">Skip to the game</a>
+<header class="top"><div class="wrap"><a class="brand" href="https://blog.drinkbird.com/">DrinkBird</a><a href="https://blog.drinkbird.com/false-consensus/">Read the essay</a></div></header>
+<main>
+<section class="hero band"><div class="wrap">
+<p class="kick">A playable essay</p>
+<h1>The meeting where everyone agreed</h1>
+<p class="lede">Seven people approve a plan that most of them doubt. Change how the meeting runs, not who’s in it, and watch what reaches the decision and what it costs over the next year. Six short steps, about five minutes.</p>
+<p class="by">By <a href="https://blog.drinkbird.com/about/">Tasos Piotopoulos</a>. A companion to the essay <a href="https://blog.drinkbird.com/false-consensus/">The decision everyone agreed with and no one believed</a>.</p>
+</div></section>
+
+<section id="sim" class="stage band" aria-label="The game"><div class="wrap grid">
+<div class="left">
+<div class="tiles" id="tiles">
+<div class="tile"><span>Real doubts in the decision</span><b id="t-in">–</b><small id="d-in">&nbsp;</small></div>
+<div class="tile"><span>Minutes on whether, not how</span><b id="t-wh">–</b><small id="d-wh">&nbsp;</small></div>
+<div class="tile"><span>Team capacity in month 6</span><b id="t-m6">–</b><small id="d-m6">&nbsp;</small></div>
+<div class="tile"><span>Team time in the first year</span><b id="t-yr">–</b><small id="d-yr">&nbsp;</small></div>
+</div>
+<div class="duo">
+<div class="panel" id="room">
+<div class="phead"><b>The meeting</b><span class="clock" id="clock">Minute 0 of 50</span></div>
+<p class="agenda"><span>To decide</span>Build the partner integration and ship it in Q3?</p>
+<svg id="roomsvg" role="img" aria-label="The meeting room"></svg>
+<p class="mkey" aria-hidden="true"><span><i class="k-obj"></i>objected</span><span><i class="k-soft"></i>made it a follow-up</span><span><i class="k-along"></i>went along</span><span id="k-dev" hidden><i class="k-dev"></i>devil’s advocate</span></p>
+</div>
+<div class="panel" id="said-panel">
+<div class="phead"><b>What they said, and what they thought</b></div>
+<ol class="log" id="log" aria-label="What each person said and thought"></ol>
+</div>
+<div class="panel" id="decision">
+<div class="phead"><b>The decision</b><span id="decat"></span></div>
+<div id="decbody"><p class="small" style="color:var(--ink2)">Not decided yet.</p></div>
+</div>
+<div class="panel" id="year">
+<div class="phead"><b>The next twelve months</b><span>Share of the team’s capacity</span></div>
+<div class="plot"><svg id="yearsvg" tabindex="0" role="img" aria-label="Share of the team’s capacity by month"></svg><div class="tip" hidden></div></div>
+<ol class="ticker" id="events" aria-label="What happened during the year"></ol>
+<div class="regret" id="regret" hidden></div>
+</div>
+</div>
+<div class="nav2"><button class="btn" id="next2" type="button">Next step</button></div>
+</div>
+
+<aside class="story" id="story">
+<p class="count" id="count"><span>Step 1 of 6</span><span id="phase">The meeting</span></p>
+<div class="prog" aria-hidden="true"><i id="prog"></i></div>
+<article class="step" data-step="0">
+<h2>The fifty-minute meeting</h2>
+<p>A staff engineer has spent weeks on a prototype of a partner integration, and it already runs. Today seven people decide whether to build it and ship it in Q3.</p>
+<p>Five of them have a real doubt, and the designer has a worry that will turn out to be wrong. You can read what each person thinks. The room only hears what they say.</p>
+<p class="watch"><b>Watch</b> the gap between the two, then the year that follows.</p>
+<p class="result" hidden>Approved 7 to 0 at minute 34, with 3 follow-ups and 23 minutes on how to do it. Nobody spent a minute on whether. In month 6 it took 26% of the team, and 5 of the 7 said, in separate conversations, “I never thought it was the right call.”</p>
+</article>
+<article class="step" data-step="1">
+<h2>The VP speaks last</h2>
+<p>Same people, same doubts. This time the VP asks questions but keeps their own view until everyone else has spoken.</p>
+<p>Seniority speaks before words do. Without the VP’s early “I like this”, the first person to speak has nothing to edit around.</p>
+<p class="watch"><b>Watch</b> the tech lead, and then the VP.</p>
+<p class="result" hidden>With no early signal from the top, the tech lead objected, and that made it easier for the next two. 3 of 5 doubts reached the decision and the plan was scaled down. The VP still turned their own doubt into a question about milestones, so the date slipped anyway.</p>
+</article>
+<article class="step" data-step="2">
+<h2>Vote before you talk</h2>
+<p>Before anyone speaks, everyone rates their confidence in the proposal from 1 to 10, anonymously. Then the room sees all seven numbers, not only the average.</p>
+<p class="watch"><b>Watch</b> the numbers land on the table.</p>
+<p class="result" hidden>6 of 7 voted 5 or lower, and the median was 4. The only confident vote came from the person who built the prototype. Once the room saw that, 5 of 5 doubts reached the decision.</p>
+</article>
+<article class="step" data-step="3">
+<h2>Assume it failed</h2>
+<p>A pre-mortem. It’s a year from now and the project failed badly. Everyone writes down why, before anyone discusses it.</p>
+<p>A concern is easier to raise as part of an exercise than as an interruption to momentum.</p>
+<p class="watch"><b>Watch</b> the designer’s note. Not every doubt is right.</p>
+<p class="result" hidden>By minute 20 every doubt was on the table, the designer’s too. Theirs turned out to be wrong, and hearing it cost nothing. A smaller first version took 0.9 months of the team’s time in the first year, against 1.9 after the usual meeting.</p>
+</article>
+<article class="step" data-step="4">
+<h2>Decide what would stop it</h2>
+<p>Back to the usual meeting, with one change. Before approving, the group writes down what would make it pause:</p>
+<p class="rule">“If it takes more than 20% of the team in any month after launch, we pause and decide again.”</p>
+<p class="watch"><b>Watch</b> the monthly reviews.</p>
+<p class="result" hidden>Nobody raised a doubt, so the first six months went exactly as before. In month 6 the plan crossed the line, and the team paused it the next month. Without the criteria, 4 monthly reviews asked how to get back on track before it was finally reduced in month 10. The pause saved 0.6 months of the team’s time.</p>
+</article>
+<article class="step" data-step="5">
+<h2>Your turn</h2>
+<p>Every setting below is yours now. Combine the formats, then change the assumptions: what happens in your team to someone who disagrees, and how finished the proposal looks when it arrives.</p>
+<p>Try a devil’s advocate on its own, or a night to think. Then try your favorite in a team where disagreeing gets punished.</p>
+<p class="watch"><b>Each change</b> reruns the meeting and the year at once. Replay plays it turn by turn.</p>
+</article>
+<div class="nav">
+<button class="btn primary" id="play" type="button">Play</button>
+<button class="btn" id="skip" type="button">Skip ahead</button>
+<button class="btn" id="next" type="button">Next step</button>
+</div>
+<div class="speed"><span id="speedlbl">Speed</span><div class="seg" role="radiogroup" aria-labelledby="speedlbl" id="speed"><button type="button" role="radio" data-v="1">1×</button><button type="button" role="radio" data-v="2">2×</button><button type="button" role="radio" data-v="4">4×</button></div></div>
+<ol class="dots" id="dots" aria-label="Steps"></ol>
+<p class="sr" id="said" aria-live="polite"></p>
+</aside>
+</div>
+
+<div class="wrap settings locked" id="settings">
+<div class="sethead"><h2>How the meeting runs</h2><p id="setnote">Each step sets these for you. In step 6 they’re all yours. <button class="linkbtn" id="tofree" type="button">Skip to free play</button></p></div>
+<div class="setgroup"><h3>The format</h3><div class="sets" id="sets-fmt"></div></div>
+<div class="setgroup"><h3>Assumptions, if you think mine are off</h3><div class="sets" id="sets-asm"></div></div>
+</div>
+</section>
+
+<section class="charts band" id="charts" aria-label="Same people, different meetings"><div class="wrap">
+<h2>Same people, different meetings</h2>
+<p class="phases">Each column is the same seven people with the same doubts. Only the way the meeting runs changes. These are the model’s rules, written down so you can argue with them.</p>
+<figure class="chart" id="ch-matrix"><figcaption><b>What happened to each doubt</b><span class="small" style="color:var(--ink2);font-size:14px">The highlighted column is the meeting above</span></figcaption>
+<div class="scroll"><table class="matrix" id="matrix"></table></div></figure>
+<figure class="chart" id="ch-cost"><figcaption><b>Team time in the first year, by how the meeting ran</b><span class="small" style="color:var(--ink2);font-size:14px">Months of the whole team’s capacity</span></figcaption>
+<div class="plot"><svg tabindex="0" role="img"></svg><div class="tip" hidden></div></div></figure>
+<details id="tablewrap"><summary>Show the numbers, month by month</summary><div class="scroll"><table id="table"><thead><tr><th>Month</th><th>This meeting</th><th>The usual meeting</th><th>Where this meeting’s share went</th></tr></thead><tbody></tbody></table></div></details>
+</div></section>
+
+<section class="lessons band"><div class="wrap">
+<h2>Three things to take back to work</h2>
+<div class="three">
+<article><h3>Unanimous isn’t aligned</h3><p class="big">7 to 0, with 5 doubters</p><p>Fast agreement on a big decision should make you look harder, not end the meeting early. Silence can mean agreement, or that speaking up didn’t feel worth the cost.</p></article>
+<article><h3>Fix the format, not the people</h3><p class="big">From 0 to 5 of 5 doubts</p><p>The same people with the same doubts raised all of them when they voted privately first or ran a pre-mortem. Nobody had to become braver, or the difficult one in the room.</p></article>
+<article><h3>Agree on what would stop it</h3><p class="big">Paused in month 7, not 10</p><p>Reversal criteria didn’t surface a single doubt, and still stopped the plan after one bad month instead of four. Write them down while everyone can still imagine the evidence arriving.</p></article>
+</div>
+</div></section>
+
+<section class="evidence band"><div class="wrap">
+<h2>It’s a game. The research behind it isn’t</h2>
+<div class="three">
+<article><p class="big">1 in 3</p><p>In Solomon Asch’s experiments, people judging which of three lines matched a fourth went along with a clearly wrong majority on about a third of their answers. When one other person gave the right answer, that fell to about 5% to 10%.</p><p class="src">Solomon Asch, <a href="https://gwern.net/doc/psychology/1952-asch.pdf">Effects of Group Pressure upon the Modification and Distortion of Judgments</a>, 1951.</p></article>
+<article><p class="big">Real dissent wins</p><p>In Charlan Nemeth’s experiments, a person who really disagreed stimulated more original thinking than someone assigned to play devil’s advocate. That’s why the game counts an assigned devil’s advocate as half an objection.</p><p class="src">Nemeth, Brown and Rogers, Devil’s Advocate versus Authentic Dissent, European Journal of Social Psychology, 2001. Nemeth explains the findings in <a href="https://behavioralscientist.org/stop-playing-devils-advocate-and-other-advice-for-better-decision-making/">Behavioral Scientist</a>, 2018.</p></article>
+<article><p class="big">30%</p><p>In 1989 research that Gary Klein cites for the pre-mortem, imagining that an event had already happened raised people’s ability to correctly identify reasons for future outcomes by 30%.</p><p class="src">Gary Klein, <a href="https://hbr.org/2007/09/performing-a-project-premortem">Performing a Project Premortem</a>, Harvard Business Review, September 2007.</p></article>
+</div>
+</div></section>
+
+<section class="model band"><div class="wrap">
+<h2>How the game works</h2>
+<ul>
+<li>Six people have a doubt about the proposal, held with a strength from 1 to 3. The staff engineer who built the prototype doesn’t. The designer’s doubt turns out to be wrong, so it costs nothing either way.</li>
+<li>The room pushes back with pressure: 1.5 for weeks of visible prep and a prototype that runs (0.5 for a one-page idea), 1 once the VP has reacted in favor, 0.5 for each person who has already gone along, and 0.3 for each question about how, up to 1.5.</li>
+<li>Courage is the doubt’s strength, plus 0.5 for a lead and 1 for the VP, plus 0.5 for the expert on the topic, plus 1 if disagreeing is welcomed or minus 1 if it’s punished. Courage at least half a point above the pressure becomes an objection. Up to 1.5 below it, the doubt comes out as a follow-up. Further below, the person goes along or asks how.</li>
+<li>Once anyone objects, or a straw poll or pre-mortem shows the doubts, the pressure on everyone after them drops by 1. An assigned devil’s advocate drops it by 0.5. The VP assumes the people closest to the work would object if it mattered, which adds 1 to the VP’s pressure until the tech lead or PM does.</li>
+<li>In a pre-mortem, everyone with a courage of at least 1 writes their doubt down. After a night to think, doubts with a courage of at least 2.5 arrive in writing the next morning.</li>
+<li>Building takes 15% of the team for three months, or 10% for a smaller first version, and slips by two months if nobody questions the date. After launch, running it takes 2%, and each real doubt nobody raised costs more every month: 10% to keep the integration alive, 6% chasing adoption, 5% for partner incidents on call, and 3% for reliability escalations from month 6. Raised in time, they cost 0% to 3%.</li>
+<li>After a month above 20%, the monthly review asks how to get back on track. After four of those the plan is finally reduced to 5%, enough to keep what’s built running. With reversal criteria it pauses after the first.</li>
+</ul>
+<p class="note">These are rules of thumb picked to make the essay’s argument visible, not measurements. Real meetings are messier, and the minority isn’t always right: the designer was wrong. What holds up is the pattern: how a meeting runs decides how much of what the room knows reaches the decision.</p>
+</div></section>
+
+<section class="next band"><div class="wrap">
+<h2>Keep going</h2>
+<div class="three">
+<article><h3>Read the essays</h3><p>The meeting behind this game, and what fear does to engineering judgment.</p><a class="cta" href="https://blog.drinkbird.com/false-consensus/">The decision everyone agreed with and no one believed</a><a class="cta" href="https://blog.drinkbird.com/psychological-safety/">You can’t threaten your way to effective engineering</a><a class="cta" href="https://blog.drinkbird.com/organizational-behavior/">The $2M bug that wasn’t in the code</a></article>
+<article><h3>Play another one</h3><p>Watch AI coding assistants pile work in front of two reviewers, cut the juniors and watch a senior bench drain, or tap a song nobody can name.</p><a class="cta" href="https://blog.drinkbird.com/play/bottleneck/">The bottleneck AI just moved</a><a class="cta" href="https://blog.drinkbird.com/play/senior-pipeline/">Senior engineers aren’t a renewable resource</a><a class="cta" href="https://blog.drinkbird.com/play/curse-of-knowledge/">The song in your head</a></article>
+<article><h3>Get the next essay by email</h3><p>One email a month, on the second Wednesday: a new essay on engineering and leadership, plus any new free course or book.</p><a class="cta" href="https://blog.drinkbird.com/#mc_embed_signup">Become a DrinkBird Insider</a></article>
+</div>
+</div></section>
+</main>
+<footer class="foot band"><div class="wrap">
+<p>A playable essay by <a href="https://blog.drinkbird.com/about/">Tasos Piotopoulos</a> for <a href="https://blog.drinkbird.com/">DrinkBird</a>. No tracking and no cookies: the game runs in your browser.</p>
+</div></footer>
+<noscript><div class="band"><p class="nojs">The game needs JavaScript. The steps above describe each meeting, and the sections below explain the rules.</p></div></noscript>
+<script>
+{
+// The meeting where everyone agreed: who says what in a fifty-minute decision meeting,
+// and what the decision costs the team over the next twelve months.
+// Deterministic, so the build can bake the story's numbers into the page.
+
+// The rules of thumb. Each person weighs their doubt against the pressure in the room.
+const K = {
+  prep: 1.5,       // weeks of visible prep and a prototype that already runs
+  prepIdea: 0.5,   // the same proposal as a one-page idea
+  anchor: 1,       // the most senior person has already reacted, in favor
+  how: 0.3,        // each question about how so far turns the meeting toward delivery...
+  howCap: 1.5,     // ...up to this much
+  approved: 0.5,   // each person who has already gone along with it
+  dissent: 1,      // once anyone objects, or the room has seen the doubts, it gets easier for the next person
+  devil: 0.5,      // an assigned devil's advocate counts for half of that, because everyone knows it's a role
+  defer: 1,        // the VP assumes the people closest to the work would object if it were serious
+  object: 0.5,     // courage this far above the pressure becomes an objection
+  soften: 1.5,     // up to this far below it, the doubt comes out as a follow-up
+  write: 1,        // in a pre-mortem, anyone with at least this much courage writes their doubt down
+  overnight: 2.5   // after a night to think, doubts with this much courage arrive in writing
+};
+const SAFETY = { low: -1, medium: 0, high: 1 };
+const MIN = { present: 10, poll: 3, premortem: 10, object: 5, devil: 5, soft: 5, how: 4, nod: 1 };
+const LENGTH = 50;
+
+const PROPOSAL = 'Build the partner integration and ship it in Q3';
+// rank: 5 VP, 3 lead or senior, 2 mid-level, 1 newest. sev: how strongly they hold the doubt. conf: private confidence out of 10.
+const PEOPLE = [
+  { id: 'staff', role: 'Staff engineer', short: 'Staff engineer', ini: 'SE', note: 'built the prototype', rank: 3, conf: 8,
+    present: 'Here’s the prototype. It already runs end to end, so we can ship in Q3.', think: 'This is the right call.' },
+  { id: 'vp', role: 'VP of Engineering', short: 'VP', ini: 'VP', rank: 5, conf: 5, sev: 1.5, key: 'timeline', real: true, quietKind: 'nod',
+    doubt: 'The timeline', think: 'The timeline looks optimistic.',
+    object: 'I don’t believe the Q3 date. Let’s cut the scope to fit, or not commit to a date today.',
+    soft: 'I like this. Could tighter milestones get us to Q3?', follow: 'Tighter milestones',
+    quiet: 'Sounds good to me.',
+    premortem: 'The date slipped and took the roadmap with it.' },
+  { id: 'tl', role: 'Tech lead', short: 'Tech lead', ini: 'TL', rank: 3, conf: 3, sev: 3, expert: true, key: 'integration', real: true, quietKind: 'nod',
+    doubt: 'The integration’s upkeep', think: 'We’ll be maintaining this integration for years.',
+    object: 'We’d be maintaining this integration for years. I’d like to look at alternatives before we commit.',
+    soft: 'The integration is complex, but it’s manageable.', follow: 'Keep an eye on the integration’s complexity',
+    quiet: 'Fine by me.',
+    premortem: 'Keeping the integration alive ate our capacity.' },
+  { id: 'pm', role: 'Product manager', short: 'PM', ini: 'PM', rank: 3, conf: 4, sev: 3, key: 'demand', real: true, quietKind: 'nod',
+    doubt: 'Customer demand', think: 'I’m not sure customers asked for this.',
+    object: 'I’m not sure customers asked for this. Can we test demand before we build all of it?',
+    soft: 'We can validate demand after launch.', follow: 'Validate demand after launch',
+    quiet: 'No concerns from product.',
+    premortem: 'Customers never used it.' },
+  { id: 'sre', role: 'Site reliability engineer', short: 'SRE', ini: 'SR', rank: 2, conf: 4, sev: 2, key: 'oncall', real: true, quietKind: 'how',
+    doubt: 'The on-call load', think: 'Nobody has planned for the on-call load.',
+    object: 'Nobody has planned the on-call load. I’d want a plan before we commit.',
+    soft: 'We’ll need an on-call plan at some point.', follow: 'An on-call plan, later',
+    quiet: 'Which dashboards will we need for launch?',
+    premortem: 'The partner’s outages buried the on-call rotation.' },
+  { id: 'des', role: 'Designer', short: 'Designer', ini: 'DE', rank: 2, conf: 5, sev: 1, key: 'screens', real: false, quietKind: 'nod',
+    doubt: 'The partner’s screens', think: 'The partner’s screens won’t match ours.',
+    object: 'The partner’s screens won’t match ours. Users will notice.',
+    soft: 'We can sort out the partner’s screens later.', follow: 'Sort out the partner’s screens',
+    quiet: '(nods)',
+    premortem: 'The partner’s screens confused our users.' },
+  { id: 'eng', role: 'Engineer', short: 'Engineer', ini: 'EN', note: 'joined last year', rank: 1, conf: 3, sev: 2, key: 'reliability', real: true, quietKind: 'how',
+    doubt: 'Reliability work', think: 'Customers keep asking us for reliability fixes, not this.',
+    object: 'Our customers keep asking for reliability fixes. Is this really the priority?',
+    soft: 'Can we keep some time for reliability fixes?', follow: 'Keep time for reliability fixes',
+    quiet: 'Which repo will the integration live in?',
+    devil: 'Here’s the case against. Customers keep asking us for reliability fixes, not this. And the prototype is the only option we looked at.',
+    premortem: 'Reliability got worse while we built this.' }
+];
+const byId = id => PEOPLE.find(p => p.id === id);
+const CONCERNS = PEOPLE.filter(p => p.key);
+const REAL = CONCERNS.filter(p => p.real);
+const courageOf = (p, safety) => p.sev + safety + (p.rank >= 3 ? 0.5 : 0) + (p.rank >= 5 ? 0.5 : 0) + (p.expert ? 0.5 : 0);
+const DEF = { vpLast: false, poll: false, devil: false, premortem: false, reversal: false, overnight: false, safety: 'medium', prep: true };
+
+// settings: vpLast, poll, devil, premortem, reversal, overnight, safety ('low' | 'medium' | 'high'), prep
+function meeting(set) {
+  const s = Object.assign({}, DEF, set);
+  const ids = s.vpLast ? ['staff', 'tl', 'pm', 'sre', 'des', 'eng', 'vp'] : ['staff', 'vp', 'tl', 'pm', 'sre', 'des', 'eng'];
+  const order = s.devil ? ['staff', 'eng', ...ids.filter(x => x !== 'staff' && x !== 'eng')] : ids;
+  const safety = SAFETY[s.safety];
+  const turns = [], surfaced = new Map();   // doubt -> how it reached the decision: 'objection' | 'devil' | 'premortem' | 'overnight'
+  const follows = [];
+  let how = 0, approved = 1, dissent = 0, dissentFrom = null, vpFor = false, minute = 0;
+  const add = t => { t.at = minute; minute += t.min; turns.push(t); };
+  add({ id: 'staff', kind: 'present', line: byId('staff').present, min: MIN.present, cat: 'other' });
+  if (s.poll) {
+    add({ id: 'poll', kind: 'poll', votes: PEOPLE.map(p => ({ id: p.id, conf: p.conf })), min: MIN.poll, cat: 'whether' });
+    dissent = K.dissent; dissentFrom = 'poll';
+  }
+  if (s.premortem) {
+    const notes = CONCERNS.filter(p => courageOf(p, safety) >= K.write).map(p => ({ id: p.id, line: p.premortem }));
+    notes.forEach(n => surfaced.set(byId(n.id).key, 'premortem'));
+    add({ id: 'premortem', kind: 'premortem', notes, min: MIN.premortem, cat: 'whether' });
+    if (notes.length) { dissent = K.dissent; dissentFrom = dissentFrom || 'premortem'; }
+  }
+  for (const id of order) {
+    if (id === 'staff') continue;
+    const p = byId(id);
+    if (s.devil && id === 'eng') {
+      add({ id, kind: 'devil', line: p.devil, min: MIN.devil, cat: 'whether' });
+      if (!surfaced.has(p.key)) surfaced.set(p.key, 'devil');
+      if (dissent < K.devil) { dissent = K.devil; dissentFrom = 'devil'; }
+      continue;
+    }
+    const parts = {
+      anchor: vpFor && id !== 'vp' ? K.anchor * (s.poll ? 0.5 : 1) : 0,
+      how: Math.min(K.howCap, K.how * how),
+      approved: K.approved * (s.poll ? 1 : approved),
+      prep: s.prep ? K.prep : K.prepIdea,
+      defer: id === 'vp' && !turns.some(t => (t.id === 'tl' || t.id === 'pm') && t.kind === 'object') ? K.defer : 0,
+      dissent: -dissent
+    };
+    const pressure = Object.values(parts).reduce((a, b) => a + b, 0);
+    const courage = courageOf(p, safety);
+    const kind = courage >= pressure + K.object ? 'object' : courage >= pressure - K.soften ? 'soft' : 'quiet';
+    // why: what made it easier to speak, or the biggest weight on them if they held back
+    let why;
+    if (kind === 'object') why = dissent >= K.dissent ? dissentFrom : dissent > 0 ? 'devil' : parts.anchor ? 'strong' : 'free';
+    else why = Object.entries(parts).filter(([k, v]) => v > 0).sort((a, b) => b[1] - a[1])[0][0];
+    const cat = kind === 'object' ? 'whether' : kind === 'soft' || p.quietKind === 'how' ? 'how' : 'other';
+    const min = kind === 'quiet' ? MIN[p.quietKind] : MIN[kind];
+    add({ id, kind, line: p[kind], pressure, courage, parts, why, min, cat });
+    if (kind === 'object') {
+      if (!surfaced.has(p.key)) surfaced.set(p.key, 'objection');
+      if (dissent < K.dissent) { dissent = K.dissent; dissentFrom = id; }
+    } else {
+      approved++;
+      if (kind === 'soft') { how++; follows.push({ id, text: p.follow }); }
+      else if (p.quietKind === 'how') how++;
+    }
+    if (id === 'vp') vpFor = kind !== 'object';
+  }
+  // a night to think: the strongest doubts nobody said arrive in writing the next morning
+  const morning = [];
+  if (s.overnight) CONCERNS.forEach(p => {
+    if (!surfaced.has(p.key) && courageOf(p, safety) >= K.overnight) { surfaced.set(p.key, 'overnight'); morning.push(p.id); }
+  });
+  const objections = turns.filter(t => t.kind === 'object' || t.kind === 'devil').length;
+  const realIn = REAL.filter(p => surfaced.has(p.key)).map(p => p.key);
+  const softened = CONCERNS.filter(p => !surfaced.has(p.key) && turns.some(t => t.id === p.id && t.kind === 'soft')).map(p => p.key);
+  const unanimous = !surfaced.size;
+  const has = k => surfaced.has(k);
+  const outcome = unanimous ? 'Approved, 7 to 0' : has('demand') ? 'Scaled down' : 'Approved with changes';
+  const decision = [
+    has('demand') ? 'A smaller first version, to test demand' : 'The full integration',
+    has('timeline') ? 'Scope cut to fit the date' : 'Ship it in Q3',
+    has('integration') ? 'The integration’s upkeep planned and staffed' : null,
+    has('oncall') ? 'An on-call plan before launch' : null,
+    has('reliability') ? 'Time kept for reliability fixes' : null,
+    s.reversal ? 'Pause if it takes more than 20% of the team in any month after launch' : null
+  ].filter(Boolean);
+  const mins = { whether: 0, how: 0, other: 0 };
+  turns.forEach(t => { mins[t.cat] += t.min; });
+  return { s, order, turns, surfaced, realIn, softened, follows, morning, objections, unanimous, outcome, decision, minutes: minute, mins };
+}
+
+// What the decision costs: share of the team's capacity each month for twelve months.
+const COST = {
+  build: 15, buildSmall: 10, months: 3, slip: 2, run: 2,
+  late: { integration: 10, demand: 6, oncall: 5, reliability: 3 },     // a real doubt nobody raised, every month after launch
+  early: { integration: 3, demand: 0, oncall: 2, reliability: 0 },     // the same doubt raised and planned for
+  reliabilityFrom: 6,   // escalations about reliability start in month 6
+  line: 20,             // a month above this is a month over the line
+  giveUp: 4,            // without reversal criteria, the plan is finally reduced after this many months over the line
+  reduced: 5            // what a paused or reduced plan still costs: keeping what's built running
+};
+const PARTS = [
+  ['build', 'Building it'], ['run', 'Running it'], ['integration', 'Keeping the integration alive'], ['demand', 'Chasing adoption'],
+  ['oncall', 'Partner incidents on call'], ['reliability', 'Reliability escalations'], ['reduced', 'Keeping what’s built running']
+];
+function costs(m) {
+  const s = m.s, has = k => m.surfaced.has(k);
+  const build = has('demand') ? COST.buildSmall : COST.build;
+  const buildMonths = COST.months + (has('timeline') ? 0 : COST.slip);
+  const months = [null], over = [];
+  let reducedFrom = 0;
+  for (let mo = 1; mo <= 12; mo++) {
+    const b = {};
+    if (reducedFrom && mo >= reducedFrom) b.reduced = COST.reduced;
+    else if (mo <= buildMonths) b.build = build;
+    else {
+      b.run = COST.run;
+      for (const k of ['integration', 'demand', 'oncall']) b[k] = has(k) ? COST.early[k] : COST.late[k];
+      if (mo >= COST.reliabilityFrom) b.reliability = has('reliability') ? COST.early.reliability : COST.late.reliability;
+    }
+    const total = Object.values(b).reduce((a, v) => a + v, 0);
+    months.push({ mo, total, parts: b });
+    if (!reducedFrom && total > COST.line) {
+      over.push(mo);
+      if (s.reversal || over.length >= COST.giveUp) reducedFrom = mo + 1;
+    }
+  }
+  const total = months.slice(1).reduce((a, x) => a + x.total, 0) / 100;
+  // the people who went along with a real doubt they never raised, once the plan is over the line
+  const regret = over.length ? REAL.filter(p => !has(p.key)).map(p => p.id) : [];
+  return { months, total, over, reducedFrom, paused: s.reversal && reducedFrom ? reducedFrom : 0, buildMonths, launch: buildMonths + 1,
+    slipped: !has('timeline'), regret };
+}
+function run(s) { const m = meeting(s); return Object.assign(m, { cost: costs(m) }); }
+
+const XSIM = { K, SAFETY, MIN, LENGTH, PROPOSAL, PEOPLE, byId, CONCERNS, REAL, DEF, COST, PARTS, courageOf, meeting, costs, run };
+if (typeof module !== 'undefined') module.exports = XSIM; else window.XSIM = XSIM;
+
+}
+</script>
+<script>
+{
+const X = window.XSIM;
+const $ = (s, el) => (el || document).querySelector(s);
+const $$ = (s, el) => [...(el || document).querySelectorAll(s)];
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const f1 = v => (Math.round(v * 10) / 10).toFixed(1);
+const NUM = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'];
+
+const THE = { staff: 'the staff engineer', vp: 'the VP', tl: 'the tech lead', pm: 'the PM', sre: 'the SRE', des: 'the designer', eng: 'the engineer' };
+const DOUBT = { timeline: 'the timeline', integration: 'the integration’s upkeep', demand: 'customer demand', oncall: 'the on-call load', reliability: 'reliability work', screens: 'the partner’s screens' };
+const STEPS = [
+  { set: {}, changed: [] },
+  { set: { vpLast: true }, changed: ['vpLast'] },
+  { set: { poll: true }, changed: ['poll'] },
+  { set: { premortem: true }, changed: ['premortem'] },
+  { set: { reversal: true }, changed: ['reversal'] },
+  { set: {}, changed: [] }
+];
+const NAMES = ['The fifty-minute meeting', 'The VP speaks last', 'Vote before you talk', 'Assume it failed', 'Decide what would stop it', 'Your turn'];
+const LAST = STEPS.length - 1;
+const FORMATS = [
+  ['The usual meeting', {}], ['The VP speaks last', { vpLast: true }], ['Straw poll first', { poll: true }], ['A devil’s advocate', { devil: true }],
+  ['A pre-mortem', { premortem: true }], ['Sleep on it', { overnight: true }], ['Reversal criteria', { reversal: true }]
+];
+const keyOf = s => JSON.stringify(Object.keys(X.DEF).map(k => s[k]));
+const cache = new Map();
+function runOf(s) { const full = Object.assign({}, X.DEF, s), k = keyOf(full); if (!cache.has(k)) cache.set(k, X.run(full)); return cache.get(k); }
+const USUAL = runOf({});
+
+// ---------- playback: the run becomes a list of beats ----------
+const BEAT = { present: 1900, poll: 2800, premortem: 3000, turn: 2100, night: 1500, morning: 1700, decide: 1700, month: 430, event: 900 };
+function beatsOf(R) {
+  const b = [];
+  R.turns.forEach((t, i) => b.push({ k: 'turn', i, d: BEAT[t.kind] || BEAT.turn }));
+  if (R.s.overnight) { b.push({ k: 'night', d: BEAT.night }); R.morning.forEach((id, i) => b.push({ k: 'morning', id, i, d: BEAT.morning })); }
+  b.push({ k: 'decide', d: BEAT.decide });
+  const c = R.cost, ev = new Set([c.launch, c.over[0], c.reducedFrom, c.slipped ? X.COST.months + 1 : 0]);
+  for (let mo = 1; mo <= 12; mo++) b.push({ k: 'month', mo, d: BEAT.month + (ev.has(mo) ? BEAT.event : 0) });
+  b.push({ k: 'end', d: 0 });
+  return b;
+}
+
+let cur = 0, set = Object.assign({}, X.DEF), free = null, R = USUAL, B = [], bi = -1, acc = 0, playing = false, finished = false, speed = 1;
+const doneSteps = new Set();
+let shownLog = -1;
+const isUsual = s => keyOf(Object.assign({}, X.DEF, s)) === keyOf(X.DEF);
+
+function settingsFor(i) { return i === LAST && free ? free : Object.assign({}, X.DEF, STEPS[i].set); }
+function load(s) { set = s; R = runOf(s); B = beatsOf(R); }
+function goto(i, auto) {
+  cur = i; finished = false; playing = false; acc = 0; bi = -1;
+  if (i === LAST && !free) free = Object.assign({}, X.DEF);
+  load(settingsFor(i));
+  hoverMo = null;
+  renderStory(); renderSettings(); resetView();
+  if (i === LAST) { toEnd(); return; }
+  if (auto) play(); else renderButtons();
+}
+function resetView() { shownLog = -1; $('#log').innerHTML = ''; $$('.result').forEach(r => { r.hidden = true; }); render(); }
+function play() {
+  if (finished) { finished = false; bi = -1; acc = 0; resetView(); }
+  if (RM.matches) { toEnd(); if (cur < LAST) stepDone(); return; }
+  playing = true;
+  if (bi < 0) { bi = 0; acc = 0; render(); }
+  renderButtons(); kick();
+}
+function pause() { playing = false; renderButtons(); }
+function toEnd() { bi = B.length - 1; acc = 0; playing = false; finished = true; render(); renderButtons(); renderDots(); }
+function stepDone() {
+  playing = false; finished = true; doneSteps.add(cur);
+  const r = $('.step[data-step="' + cur + '"] .result');
+  if (r) { r.hidden = false; say(r.textContent); }
+  renderButtons(); renderDots();
+}
+const narrow = () => innerWidth < 980;
+function inView(el, frac) { const r = el.getBoundingClientRect(); const vis = Math.min(innerHeight, r.bottom) - Math.max(0, r.top); return vis >= r.height * (frac || 0.5); }
+function next() {
+  goto(cur >= LAST ? 0 : cur + 1, !RM.matches);
+  if (RM.matches && cur < LAST) { toEnd(); stepDone(); }
+}
+function say(t) { $('#said').textContent = t; }
+
+let lastT = 0, running = false;
+function kick() { if (!running) { running = true; lastT = 0; requestAnimationFrame(frame); } }
+function frame(ts) {
+  const dt = lastT ? Math.min(0.1, (ts - lastT) / 1000) : 0.016; lastT = ts;
+  if (playing) {
+    acc += dt * 1000 * speed;
+    let moved = false;
+    while (bi < B.length - 1 && acc >= B[bi].d) { acc -= B[bi].d; bi++; moved = true; onBeat(); }
+    if (bi >= B.length - 1) { acc = 0; render(); if (cur === LAST) { finished = true; playing = false; renderButtons(); } else stepDone(); }
+    else if (moved) render(); else animate();
+  }
+  if (playing) requestAnimationFrame(frame); else running = false;
+}
+function onBeat() {
+  const b = B[bi];
+  if (b.k === 'decide') say('Decision ' + decAt() + ': ' + R.outcome + '.');
+  if (b.k === 'month' && R.cost.regret.length && b.mo === R.cost.over[0]) say('Month ' + b.mo + ': ' + NUM[R.cost.regret.length] + ' people say, separately, that they never thought it was the right call.');
+}
+
+// ---------- the story panel ----------
+function renderStory() {
+  $$('.step').forEach(a => { a.hidden = +a.dataset.step !== cur; });
+  $('#count span').textContent = 'Step ' + (cur + 1) + ' of ' + STEPS.length;
+  renderDots(); renderButtons();
+}
+function renderDots() {
+  $('#dots').innerHTML = NAMES.map((n, i) => '<li><button type="button" data-i="' + i + '" aria-label="Step ' + (i + 1) + ': ' + esc(n) + '"' +
+    (i === cur ? ' aria-current="step"' : '') + (doneSteps.has(i) && i !== cur ? ' class="done"' : '') + '>' + (i + 1) + '</button></li>').join('');
+}
+function renderButtons() {
+  const pb = $('#play');
+  pb.textContent = playing ? 'Pause' : finished ? 'Replay' : RM.matches ? 'Run this step' : bi >= 0 ? 'Resume' : 'Play';
+  $('#skip').disabled = finished;
+  const nb = $('#next'), glow = finished && cur < LAST;
+  nb.textContent = cur === LAST ? 'Back to step 1' : 'Next step';
+  nb.classList.toggle('glow', glow); nb.classList.toggle('primary', glow); pb.classList.toggle('primary', !glow);
+  $('#next2').textContent = cur === LAST ? 'Back to step 1' : 'Next step';
+  $$('#speed button').forEach(b => b.setAttribute('aria-checked', String(+b.dataset.v === speed)));
+}
+$('#play').addEventListener('click', () => { playing ? pause() : play(); });
+$('#skip').addEventListener('click', () => { toEnd(); if (cur < LAST) stepDone(); if (document.activeElement === document.body || document.activeElement === $('#skip')) $('#next').focus(); });
+$('#next').addEventListener('click', next);
+$('#next2').addEventListener('click', () => { next(); $('#story').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' }); });
+$('#speed').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; speed = +b.dataset.v; renderButtons(); });
+$('#dots').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (!b) return; const i = +b.dataset.i; goto(i, !RM.matches); if (RM.matches && i < LAST) { toEnd(); stepDone(); } });
+$('#tofree').addEventListener('click', () => { goto(LAST, false); $('#settings').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' }); });
+
+// ---------- settings ----------
+const SETS = [
+  { k: 'vpLast', g: 'fmt', name: 'The VP speaks last', sw: true, hint: 'The most senior person asks questions, and gives their own view after everyone else.' },
+  { k: 'poll', g: 'fmt', name: 'Anonymous straw poll', sw: true, hint: 'Everyone rates their confidence from 1 to 10 before the discussion, and the room sees every number.' },
+  { k: 'devil', g: 'fmt', name: 'A devil’s advocate', sw: true, hint: 'This week it’s the engineer’s turn to make the case against, right after the presentation. Everyone knows it’s a role.' },
+  { k: 'premortem', g: 'fmt', name: 'A pre-mortem', sw: true, hint: 'Assume it failed a year from now. Everyone writes down why before anyone discusses it.' },
+  { k: 'reversal', g: 'fmt', name: 'Reversal criteria', sw: true, hint: 'Before approving, agree to pause if it takes more than 20% of the team in any month after launch.' },
+  { k: 'overnight', g: 'fmt', name: 'Sleep on it', sw: true, hint: 'Nobody decides in the room. Doubts nobody said can arrive in writing the next morning.' },
+  { k: 'safety', g: 'asm', name: 'Disagreeing with a favored plan gets you', opts: [['low', 'Punished'], ['medium', 'Tolerated'], ['high', 'Welcomed']], hint: 'Tolerated is the default: nobody gets punished for it, and nobody gets thanked.' },
+  { k: 'prep', g: 'asm', name: 'The proposal arrives as', opts: [[true, 'A prototype'], [false, 'A one-page idea']], hint: 'Weeks of visible work make saying no feel like moving the goalposts.' }
+];
+function renderSettings() {
+  const lock = cur < LAST, ch = STEPS[cur].changed;
+  $('#settings').classList.toggle('locked', lock);
+  $('#setnote').hidden = !lock;
+  for (const g of ['fmt', 'asm']) {
+    $('#sets-' + g).innerHTML = SETS.filter(x => x.g === g).map(x => {
+      const dis = lock ? ' disabled' : '';
+      let ctl;
+      if (x.sw) ctl = '<button type="button" class="sw" role="switch" data-k="' + x.k + '" aria-checked="' + !!set[x.k] + '" aria-label="' + esc(x.name) + '"' + dis + '><span class="tr" aria-hidden="true"></span><span>' + (set[x.k] ? 'On' : 'Off') + '</span></button>';
+      else ctl = '<div class="seg" role="radiogroup" aria-label="' + esc(x.name) + '">' + x.opts.map(([v, l]) =>
+        '<button type="button" role="radio" data-k="' + x.k + '" data-v="' + String(v) + '" aria-checked="' + (set[x.k] === v) + '"' + dis + '>' + l + '</button>').join('') + '</div>';
+      const isNew = ch.includes(x.k);
+      return '<div class="set' + (isNew ? ' changed' : '') + '"><div class="nm2"><span>' + esc(x.name) + '</span>' + (isNew ? '<em>New in this step</em>' : '') + '</div>' + ctl + '<p>' + esc(x.hint) + '</p></div>';
+    }).join('');
+  }
+}
+$('#settings').addEventListener('click', e => {
+  if (cur < LAST) return;
+  const b = e.target.closest('button[data-k]'); if (!b || b.disabled) return;
+  const k = b.dataset.k, sw = b.getAttribute('role') === 'switch';
+  if (sw) free[k] = !free[k];
+  else { const v = b.dataset.v; free[k] = v === 'true' ? true : v === 'false' ? false : v; }
+  load(Object.assign({}, free));
+  renderSettings(); resetView(); toEnd();
+  const again = $(sw ? '[data-k="' + k + '"][role=switch]' : '[data-k="' + k + '"][data-v="' + b.dataset.v + '"]', $('#settings'));
+  if (again) again.focus();
+  say(R.realIn.length + ' of 5 real doubts reached the decision. ' + f1(R.cost.total) + ' months of the team’s time in the first year.');
+});
+
+// ---------- what is visible at the current beat ----------
+function view() {
+  const v = { turns: -1, night: false, morning: 0, decided: false, mo: 0, grow: 1, minute: 0, reveal: 1 };
+  for (let i = 0; i <= bi && i < B.length; i++) {
+    const b = B[i];
+    if (b.k === 'turn') v.turns = b.i;
+    else if (b.k === 'night') v.night = true;
+    else if (b.k === 'morning') v.morning = b.i + 1;
+    else if (b.k === 'decide') v.decided = true;
+    else if (b.k === 'month') v.mo = b.mo;
+  }
+  const b = B[bi], f = b && b.d ? Math.min(1, acc / b.d) : 1;
+  if (b && b.k === 'month') v.grow = playing ? Math.min(1, f * 2.2) : 1;
+  if (b && b.k === 'turn' && (R.turns[b.i].kind === 'poll' || R.turns[b.i].kind === 'premortem')) v.reveal = playing ? Math.min(1, f * 1.6) : 1;
+  if (v.turns >= 0) {
+    const t = R.turns[v.turns], done = bi > B.findIndex(x => x.k === 'turn' && x.i === v.turns);
+    v.minute = Math.round(t.at + t.min * (done || !playing ? 1 : f));
+  }
+  if (bi >= B.length - 1) v.minute = R.minutes;
+  return v;
+}
+// which doubts have reached the decision by now
+function inSoFar(v) {
+  const keys = new Set();
+  for (let i = 0; i <= v.turns; i++) {
+    const t = R.turns[i];
+    if (t.kind === 'premortem') t.notes.forEach(n => keys.add(X.byId(n.id).key));
+    if (t.kind === 'object' || t.kind === 'devil') keys.add(X.byId(t.id).key);
+  }
+  R.morning.slice(0, v.morning).forEach(id => keys.add(X.byId(id).key));
+  return keys;
+}
+
+// ---------- render ----------
+function render() {
+  const v = view();
+  renderLog(v); renderRoom(v); renderClock(v); renderDecision(v); renderYear(v); renderTiles(v);
+  $('#phase').textContent = v.mo ? 'Month ' + v.mo + ' of 12' : v.decided ? 'Decided' : v.night ? 'The next morning' : 'The meeting';
+  $('#prog').style.width = (bi < 0 ? 0 : Math.min(100, (bi + 1) / B.length * 100)) + '%';
+  if ($('#tablewrap').open) table();
+  matrix(); costChart();
+}
+function animate() { const v = view(); renderClock(v); renderYear(v); renderTiles(v); if (v.reveal < 1) renderRoom(v); }
+
+const TAG = { present: 'Presented', object: 'Objected', soft: 'Follow-up', devil: 'Case against', poll: 'Straw poll', premortem: 'Pre-mortem', morning: 'Next morning', night: 'Sleep on it' };
+const tagOf = t => t.kind === 'quiet' ? (X.byId(t.id).quietKind === 'how' ? 'Asked how' : 'Went along') : TAG[t.kind];
+const WHY = {
+  prep: 'Weeks of work went into this, so saying no feels like moving the goalposts.',
+  anchor: 'The VP already sounds keen.',
+  defer: 'The people closest to the work would object if it were serious.',
+  approved: 'Everyone so far has gone along with it.',
+  how: 'The room is already talking about how, not whether.'
+};
+const PRI = ['prep', 'anchor', 'defer', 'approved', 'how'];
+const WHY_OBJ = { free: 'Nobody senior has taken a side yet.', strong: 'They feel strongly enough to say it anyway.', poll: 'The poll showed they weren’t alone.', premortem: 'The pre-mortem asked for exactly this.', devil: 'The devil’s advocate already made the case against.' };
+function whyText(t) {
+  if (t.kind === 'object') return 'Why they said it: ' + (WHY_OBJ[t.why] || cap(THE[t.why]) + ' already disagreed, so it’s easier to say.');
+  const top = Object.entries(t.parts).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1] || PRI.indexOf(a[0]) - PRI.indexOf(b[0])).slice(0, 2).map(([k]) => k === 'approved' && t.parts.dissent < 0 ? 'Some have already gone along with it.' : WHY[k]);
+  return (t.kind === 'soft' ? 'Why it came out soft: ' : 'Why they held back: ') + top.join(' ');
+}
+const lineOf = (p, t) => p.id === 'vp' && R.turns.slice(0, R.turns.indexOf(t)).some(x => x.kind === 'object') ? (t.kind === 'soft' ? 'Good points. Let’s scale it down. Could tighter milestones still get us to Q3?' : t.kind === 'quiet' ? 'All right, a smaller version it is.' : t.line) : t.line;
+function entry(t) {
+  const p = X.byId(t.id);
+  if (t.kind === 'poll') {
+    const votes = t.votes.map(x => x.conf).sort((a, b) => a - b), med = votes[3], low = votes.filter(x => x <= 5).length;
+    return '<li data-k="poll"><span class="av" aria-hidden="true">1–10</span><div class="body"><p class="who"><b>Everyone, anonymously</b><span class="tag poll">' + TAG.poll + '</span><span>minute ' + t.at + '</span></p>' +
+      '<p class="said">How confident are you that we should do this?</p><div class="votes" role="img" aria-label="Votes: ' + votes.join(', ') + '">' + votes.map(x => '<span' + (x > 5 ? ' class="hi"' : '') + '>' + x + '</span>').join('') + '</div>' +
+      '<p class="why">' + cap(NUM[low]) + ' of 7 at 5 or below. Median ' + med + '. The room sees every number, not who gave it.</p></div></li>';
+  }
+  if (t.kind === 'premortem') {
+    return '<li data-k="premortem"><span class="av" aria-hidden="true">All</span><div class="body"><p class="who"><b>Everyone writes first</b><span class="tag premortem">' + TAG.premortem + '</span><span>minute ' + t.at + '</span></p>' +
+      '<p class="said">It’s a year from now and this failed badly. Why?</p><ul class="notes">' + t.notes.map(n => { const q = X.byId(n.id); return '<li>' + esc(n.line) + ' <span style="font-weight:800;opacity:.7">(' + esc(q.short) + (q.real ? '' : ', wrong as it turns out') + ')</span></li>'; }).join('') + '</ul></div></li>';
+  }
+  const said = lineOf(p, t);
+  return '<li data-id="' + t.id + '"><span class="av" aria-hidden="true">' + p.ini + '</span><div class="body"><p class="who"><b>' + esc(p.role) + '</b><span class="tag ' + t.kind + '">' + tagOf(t) + '</span><span>minute ' + t.at + '</span></p>' +
+    '<p class="said">“' + esc(said) + '”</p>' + (t.kind === 'devil' ? '<p class="why">An assigned role, so it counts for half of a real objection.</p>' : '<p class="thought">' + esc(p.think) + '</p>' + (t.kind === 'present' ? '' : '<p class="why">' + esc(whyText(t)) + '</p>')) + '</div></li>';
+}
+function renderLog(v) {
+  const log = $('#log');
+  const items = [];
+  for (let i = 0; i <= v.turns; i++) items.push(entry(R.turns[i]));
+  if (v.night) items.push('<li data-k="night"><span class="av" aria-hidden="true">VP</span><div class="body"><p class="who"><b>VP of Engineering</b><span class="tag morning">' + TAG.night + '</span><span>minute ' + R.minutes + '</span></p><p class="said">“Let’s sleep on it and decide in the morning. Send me anything you didn’t say today.”</p></div></li>');
+  R.morning.slice(0, v.morning).forEach(id => { const p = X.byId(id); items.push('<li data-id="' + id + '"><span class="av" aria-hidden="true">' + p.ini + '</span><div class="body"><p class="who"><b>' + esc(p.role) + '</b><span class="tag morning">' + TAG.morning + '</span><span>in writing</span></p><p class="said">“' + esc(p.object) + '”</p></div></li>'); });
+  if (items.length === shownLog) return;
+  const grew = items.length > shownLog;
+  shownLog = items.length;
+  log.innerHTML = items.length ? items.join('') : '<li class="quiet" style="display:block;background:none;color:var(--ink2)">Press Play to start the meeting.</li>';
+  const last = log.lastElementChild;
+  if (playing && last && items.length) last.classList.add('now');
+  if (grew && playing) log.scrollTop = log.scrollHeight;
+  else if (!playing) log.scrollTop = 0;
+}
+function renderClock(v) {
+  const c = $('#clock'), m = v.minute, done = bi >= B.length - 1 || B.slice(0, bi + 1).some(b => b.k === 'decide' || b.k === 'night');
+  c.classList.toggle('over', m > X.LENGTH);
+  c.textContent = bi < 0 ? 'Minute 0 of ' + X.LENGTH : done ? (R.minutes === X.LENGTH ? 'Ended right on time' : R.minutes < X.LENGTH ? 'Ended at minute ' + R.minutes + ', ' + (X.LENGTH - R.minutes) + ' early' : 'Ended at minute ' + R.minutes + ', ' + (R.minutes - X.LENGTH) + ' over') :
+    m > X.LENGTH ? 'Minute ' + m + ', ' + (m - X.LENGTH) + ' over' : 'Minute ' + m + ' of ' + X.LENGTH;
+}
+
+// the room: seats around a table
+const SEATS = ['staff', 'tl', 'pm', 'sre', 'des', 'eng', 'vp'];
+function seatPos(W) {
+  const x0 = W * 0.16, x1 = W * 0.84, y0 = 86, y1 = 150, r = W < 420 ? 16 : 19, tw = x1 - x0;
+  return {
+    x0, x1, y0, y1, r,
+    staff: { x: x0 - r - 8, y: (y0 + y1) / 2, row: 'end' }, vp: { x: x1 + r + 8, y: (y0 + y1) / 2, row: 'end' },
+    tl: { x: x0 + tw / 6, y: y0 - r - 10, row: 'top' }, pm: { x: x0 + tw / 2, y: y0 - r - 10, row: 'top' }, sre: { x: x0 + tw * 5 / 6, y: y0 - r - 10, row: 'top' },
+    des: { x: x0 + tw / 3, y: y1 + r + 10, row: 'bot' }, eng: { x: x0 + tw * 2 / 3, y: y1 + r + 10, row: 'bot' }
+  };
+}
+const BADGE = { object: ['Objected', 'var(--blue)'], soft: ['Follow-up', 'var(--orange)'], quiet: ['Went along', 'var(--ink2)'], how: ['Asked how', 'var(--ink2)'], devil: ['Case against', 'var(--violet)'], present: ['Presented', 'var(--head)'], morning: ['Next day', 'var(--blue)'] };
+function badge(x, y, kind, W) {
+  const c = BADGE[kind][1], t = W < 420 && kind === 'devil' ? 'Against' : BADGE[kind][0], w = t.length * (W < 420 ? 5.9 : 6.3) + 12;
+  x = Math.max(w / 2 + 1, Math.min(W - w / 2 - 1, x));
+  return '<g class="bdg"><rect x="' + (x - w / 2).toFixed(1) + '" y="' + (y - 9) + '" width="' + w.toFixed(1) + '" height="18" rx="9" fill="' + c + '"/><text x="' + x.toFixed(1) + '" y="' + (y + 4) + '" text-anchor="middle"' + (kind === 'quiet' || kind === 'how' || kind === 'present' ? ' style="fill:var(--bg)"' : '') + '>' + t + '</text></g>';
+}
+function renderRoom(v) {
+  const svg = $('#roomsvg'), W = svg.clientWidth || 400, H = 232, P = seatPos(W), r = P.r;
+  let g = '<rect class="tbl" x="' + P.x0.toFixed(1) + '" y="' + P.y0 + '" width="' + (P.x1 - P.x0).toFixed(1) + '" height="' + (P.y1 - P.y0) + '" rx="32"/>';
+  const spoken = new Map(), nowId = (() => { const b = B[bi]; if (!playing || !b) return null; if (b.k === 'turn') return R.turns[b.i].id; if (b.k === 'morning') return b.id; if (b.k === 'night') return 'vp'; return null; })();
+  for (let i = 0; i <= v.turns; i++) { const t = R.turns[i]; if (X.byId(t.id)) spoken.set(t.id, t.kind === 'quiet' && X.byId(t.id).quietKind === 'how' ? 'how' : t.kind); }
+  R.morning.slice(0, v.morning).forEach(id => spoken.set(id, 'morning'));
+  // pre-mortem notes in front of their writers, and the straw poll as a stack of cards in the middle
+  const pm = R.turns.findIndex(t => t.kind === 'premortem'), poll = R.turns.findIndex(t => t.kind === 'poll');
+  if (pm >= 0 && v.turns >= pm) {
+    const notes = R.turns[pm].notes, shown = v.turns > pm ? notes.length : Math.ceil(notes.length * v.reveal);
+    notes.slice(0, shown).forEach(n => {
+      const s = P[n.id], nx = s.row === 'end' ? (n.id === 'staff' ? P.x0 + 16 : P.x1 - 30) : s.x + 8, ny = s.row === 'top' ? P.y0 + 22 : s.row === 'bot' ? P.y1 - 38 : (P.y0 + P.y1) / 2 - 8;
+      g += '<rect class="stick" x="' + nx.toFixed(1) + '" y="' + ny.toFixed(1) + '" width="15" height="15" rx="1.5" transform="rotate(-6 ' + (nx + 7).toFixed(1) + ' ' + (ny + 7).toFixed(1) + ')"/>';
+    });
+  }
+  if (poll >= 0 && v.turns >= poll) {
+    const votes = R.turns[poll].votes.map(x => x.conf).sort((a, b) => a - b), shown = v.turns > poll ? 7 : Math.ceil(7 * v.reveal);
+    const cw = W < 420 ? 18 : 22, gap = 3, tot = 7 * cw + 6 * gap, sx = (P.x0 + P.x1) / 2 - tot / 2, cy = (P.y0 + P.y1) / 2 - 12;
+    votes.slice(0, shown).forEach((n, i) => { const x = sx + i * (cw + gap); g += '<g class="vote' + (n > 5 ? ' hi' : '') + '"><rect x="' + x.toFixed(1) + '" y="' + cy + '" width="' + cw + '" height="24" rx="4"/><text x="' + (x + cw / 2).toFixed(1) + '" y="' + (cy + 17) + '" text-anchor="middle">' + n + '</text></g>'; });
+  }
+  for (const id of SEATS) {
+    const p = X.byId(id), s = P[id], on = nowId === id;
+    g += '<circle class="seat' + (on ? ' on' : '') + '" cx="' + s.x.toFixed(1) + '" cy="' + s.y.toFixed(1) + '" r="' + r + '"/>';
+    g += '<text class="ini" x="' + s.x.toFixed(1) + '" y="' + (s.y + 4.5).toFixed(1) + '" text-anchor="middle">' + p.ini + '</text>';
+    const lines = id === 'staff' ? ['Staff', 'engineer'] : [p.short];
+    const ly = s.row === 'top' ? s.y - r - 8 : s.y + r + 15;
+    lines.forEach((l, k) => { g += '<text class="nm" x="' + s.x.toFixed(1) + '" y="' + (s.row === 'top' ? ly - (lines.length - 1 - k) * 13 : ly + k * 13).toFixed(1) + '" text-anchor="middle">' + l + '</text>'; });
+    const k = spoken.get(id);
+    if (k) {
+      const by = s.row === 'top' ? s.y + r + 4 : s.row === 'bot' ? s.y - r - 4 : s.y + r + 15 + lines.length * 13 + 2;
+      g += badge(s.x, by, k, W);
+    }
+  }
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  svg.innerHTML = g;
+  const said = SEATS.filter(id => spoken.has(id)).map(id => X.byId(id).role + ': ' + BADGE[spoken.get(id)][0].toLowerCase());
+  svg.setAttribute('aria-label', 'The meeting room. ' + (said.length ? said.join('. ') + '.' : 'Nobody has spoken yet.'));
+  $('#k-dev').hidden = !R.s.devil;
+}
+
+// the decision
+const decAt = () => R.s.overnight ? 'the next morning' : 'at minute ' + R.minutes;
+function renderDecision(v) {
+  const body = $('#decbody');
+  $('#decat').textContent = v.decided ? cap(decAt()) : '';
+  if (!v.decided) { body.innerHTML = '<p style="color:var(--ink2);font-size:15px">' + (R.s.overnight && v.night ? 'Decided tomorrow, after a night to think.' : 'Not decided yet.') + '</p>'; return; }
+  const fol = R.follows.filter(f => !R.surfaced.has(X.byId(f.id).key));
+  let h = '<div class="dec"><p class="out">' + esc(R.outcome) + '</p><ul>' + R.decision.map(d => '<li>' + esc(d) + '</li>').join('') + '</ul>' +
+    (fol.length ? '<p class="fol"><b>Follow-ups:</b> ' + fol.map((f, i) => esc(i ? f.text.charAt(0).toLowerCase() + f.text.slice(1) : f.text)).join('; ') + '.</p>' : '') + '</div>';
+  h += '<ul class="doubts" aria-label="What happened to each doubt">' + X.CONCERNS.map(p => {
+    const how = R.surfaced.get(p.key), soft = R.softened.includes(p.key);
+    const st = how === 'objection' ? 'Raised in the meeting' : how === 'devil' ? 'Raised by the devil’s advocate' : how === 'premortem' ? 'Written in the pre-mortem' : how === 'overnight' ? 'Sent the next morning' : soft ? 'Softened into a follow-up' : 'Never said';
+    return '<li class="' + (how ? 'in' : soft ? 'soft' : '') + '"><b>' + cap(DOUBT[p.key]) + ' <em>· ' + esc(/^[A-Z]{2,}$/.test(p.short) ? p.short : p.short.toLowerCase()) + (p.real ? '' : ', wrong as it turns out') + '</em></b><span>' + st + '</span></li>';
+  }).join('') + '</ul>';
+  body.innerHTML = h;
+}
+
+// the year: bars by month
+let hoverMo = null;
+const ghost = () => !isUsual(set);
+function renderYear(v) {
+  const fig = $('#year'), svg = $('#yearsvg'), tip = $('.tip', fig), W = svg.clientWidth || 400, H = 230;
+  const m = { l: 36, r: 8, t: 30, b: 26 }, top = 30, pw = W - m.l - m.r, slot = pw / 12, bw = Math.min(26, slot * 0.62);
+  const Y = val => H - m.b - val / top * (H - m.t - m.b), cx = mo => m.l + (mo - 0.5) * slot;
+  const c = R.cost, gh = ghost();
+  let g = '';
+  for (let t = 0; t <= top; t += 10) g += '<line class="grid-l" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + Y(t).toFixed(1) + '" y2="' + Y(t).toFixed(1) + '"/><text class="tick" x="' + (m.l - 6) + '" y="' + (Y(t) + 4).toFixed(1) + '" text-anchor="end">' + t + '%</text>';
+  for (let mo = 1; mo <= 12; mo++) if (slot >= 24 || mo % 2 === 0 || mo === 1) g += '<text class="tick" x="' + cx(mo).toFixed(1) + '" y="' + (H - 7) + '" text-anchor="middle">' + mo + '</text>';
+  if (R.s.reversal) g += '<line class="refl" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + Y(X.COST.line).toFixed(1) + '" y2="' + Y(X.COST.line).toFixed(1) + '"/><text class="reft halo" x="' + (W - m.r) + '" y="' + (Y(X.COST.line) - 6).toFixed(1) + '" text-anchor="end">Pause line, 20%</text>';
+  const bar = (x, y0, h, cls, fill) => { const r = Math.min(4, h / 2); if (h <= 0.5) return ''; return '<path class="' + cls + '" d="M' + (x - bw / 2).toFixed(1) + ' ' + y0.toFixed(1) + 'V' + (y0 - h + r).toFixed(1) + 'Q' + (x - bw / 2).toFixed(1) + ' ' + (y0 - h).toFixed(1) + ' ' + (x - bw / 2 + r).toFixed(1) + ' ' + (y0 - h).toFixed(1) + 'H' + (x + bw / 2 - r).toFixed(1) + 'Q' + (x + bw / 2).toFixed(1) + ' ' + (y0 - h).toFixed(1) + ' ' + (x + bw / 2).toFixed(1) + ' ' + (y0 - h + r).toFixed(1) + 'V' + y0.toFixed(1) + 'Z"' + (fill ? ' fill="' + fill + '"' : '') + '/>'; };
+  const base = Y(0);
+  for (let mo = 1; mo <= 12; mo++) {
+    const x = cx(mo);
+    if (gh) g += bar(x, base, base - Y(USUAL.cost.months[mo].total), 'ghostb');
+    if (mo <= v.mo) {
+      const val = c.months[mo].total * (mo === v.mo ? v.grow : 1), hv = hoverMo === mo;
+      g += bar(x, base, base - Y(val), 'b', hv ? 'var(--orange)' : 'var(--blue)');
+      if (c.over.includes(mo)) g += '<text class="mark halo" x="' + x.toFixed(1) + '" y="' + (Y(val) - 6).toFixed(1) + '" text-anchor="middle">' + (mo === c.over[0] ? c.months[mo].total + '%' : '?') + '</text>';
+      if (mo === c.reducedFrom) g += '<text class="reft halo" x="' + (x - bw / 2).toFixed(1) + '" y="' + (Y(val) - 6).toFixed(1) + '">' + (c.paused ? 'Paused' : 'Reduced') + '</text>';
+    }
+  }
+  if (!c.over.length && v.mo === 12) { const mx = Math.max(...c.months.slice(1).map(x => x.total)); g += '<text class="reft" x="' + (W - m.r) + '" y="' + (m.t - 12) + '" text-anchor="end">Never above ' + mx + '%</text>'; }
+  if (gh) g += '<text class="reft" x="' + m.l + '" y="' + (m.t - 12) + '">Dashed: the usual meeting</text>';
+  if (hoverMo != null && hoverMo <= Math.max(v.mo, 0)) g += '<line class="xh" x1="' + cx(hoverMo).toFixed(1) + '" x2="' + cx(hoverMo).toFixed(1) + '" y1="' + m.t + '" y2="' + base + '"/>';
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.innerHTML = g;
+  svg._m = { m, slot };
+  svg.setAttribute('aria-label', 'Share of the team’s capacity by month. ' + (v.mo ? c.months.slice(1, v.mo + 1).map(x => 'Month ' + x.mo + ': ' + x.total + '%').join(', ') + '.' : 'The year hasn’t started.') + ' Use the arrow keys to read each month.');
+  if (hoverMo != null && hoverMo <= v.mo && hoverMo >= 1) {
+    const x = c.months[hoverMo], u = USUAL.cost.months[hoverMo];
+    let h = '<div><b>Month ' + hoverMo + '</b></div><div><i style="background:var(--blue)"></i><b>' + x.total + '%</b> of the team</div>';
+    h += X.PARTS.filter(([k]) => x.parts[k]).map(([k, n]) => '<div>' + esc(n) + ': ' + x.parts[k] + '%</div>').join('');
+    if (gh) h += '<div><i class="dash"></i><b>' + u.total + '%</b> after the usual meeting</div>';
+    tip.hidden = false; tip.innerHTML = h;
+    const tw = tip.offsetWidth, px = cx(hoverMo);
+    tip.style.left = Math.max(0, Math.min(W - tw, px + (px > W / 2 ? -tw - 14 : 14))) + 'px';
+  } else tip.hidden = true;
+  renderEvents(v);
+}
+function renderEvents(v) {
+  const c = R.cost, ev = [];
+  const planned = X.COST.months + 1;
+  if (c.slipped && v.mo >= planned) ev.push(['Month ' + planned, 'the Q3 date slips by two months']);
+  if (v.mo >= c.launch) ev.push(['Month ' + c.launch, 'launch' + (R.surfaced.has('demand') ? ', a smaller first version' : '')]);
+  const seen = c.over.filter(mo => mo <= v.mo);
+  if (seen.length) ev.push(['Month ' + seen[0], c.months[seen[0]].total + '% of the team']);
+  if (seen.length && !c.paused) ev.push([seen.length === 1 ? 'Month ' + seen[0] : 'Months ' + seen[0] + ' to ' + seen[seen.length - 1], (seen.length === 1 ? 'the review asks' : NUM[seen.length] + ' reviews ask') + ' how to get back on track (?)']);
+  if (c.reducedFrom && v.mo >= c.reducedFrom) ev.push(['Month ' + c.reducedFrom, c.paused ? 'paused, as agreed, and decided again' : 'finally reduced']);
+  if (v.mo === 12 && !c.over.length) ev.push(['All year', 'no month above 20%']);
+  const el = $('#events');
+  el.innerHTML = ev.length ? ev.map(([a, b]) => '<li' + (/paused|no month/.test(b) ? ' class="good"' : '') + '><b>' + a + ':</b>' + esc(b) + '</li>').join('') : '<li class="quiet">' + (v.decided ? 'The year starts.' : 'The year starts after the decision.') + '</li>';
+  const rg = $('#regret'), show = c.regret.length && v.mo >= c.over[0];
+  rg.hidden = !show;
+  if (show) {
+    const names = c.regret.map(id => THE[id]);
+    rg.innerHTML = '<q>I never thought it was the right call.</q><p>Said in separate conversations after month ' + c.over[0] + ', by ' + names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] + ': ' + NUM[c.regret.length] + ' of the seven who approved it.</p>';
+  }
+}
+{
+  const svg = $('#yearsvg');
+  const vmo = () => view().mo;
+  const at = e => { const r = svg.getBoundingClientRect(), k = svg._m; if (!k) return null; const mo = Math.floor((e.clientX - r.left - k.m.l) / k.slot) + 1; return mo >= 1 && mo <= vmo() ? mo : null; };
+  svg.addEventListener('pointermove', e => { const mo = at(e); if (mo !== hoverMo) { hoverMo = mo; renderYear(view()); } });
+  svg.addEventListener('pointerleave', () => { hoverMo = null; renderYear(view()); });
+  svg.addEventListener('focus', () => { const n = vmo(); hoverMo = n ? Math.min(n, 6) : null; renderYear(view()); });
+  svg.addEventListener('blur', () => { hoverMo = null; renderYear(view()); });
+  svg.addEventListener('keydown', e => {
+    const n = vmo(); if (!n) return;
+    let h = hoverMo == null ? 1 : hoverMo;
+    if (e.key === 'ArrowLeft') h--; else if (e.key === 'ArrowRight') h++; else if (e.key === 'Home') h = 1; else if (e.key === 'End') h = n;
+    else if (e.key === 'Escape') { hoverMo = null; renderYear(view()); return; } else return;
+    e.preventDefault(); hoverMo = Math.max(1, Math.min(n, h)); renderYear(view());
+  });
+}
+
+// tiles, against the usual meeting
+function tile(id, html, delta) { $('#t-' + id).innerHTML = html; const d = $('#d-' + id); d.innerHTML = delta ? delta[0] : '&nbsp;'; d.className = delta ? delta[1] : ''; }
+function renderTiles(v) {
+  const gh = ghost(), U = USUAL, uc = U.cost, end = bi >= B.length - 1;
+  const cmp = (val, ref, better, txt) => !gh || !end ? null : [txt, val === ref ? '' : better ? 'up' : 'down'];
+  if (bi < 0) { ['in', 'wh', 'm6', 'yr'].forEach(id => tile(id, '–', null)); return; }
+  const keys = inSoFar(v), real = X.REAL.filter(p => keys.has(p.key)).length;
+  tile('in', real + ' <small>of 5</small>', cmp(real, 0, real > 0, 'usual meeting: 0 of 5'));
+  let wh = 0;
+  for (let i = 0; i <= v.turns; i++) { const t = R.turns[i]; if (t.cat === 'whether') wh += i === v.turns && !end ? Math.min(t.min, Math.max(0, v.minute - t.at)) : t.min; }
+  tile('wh', wh + ' <small>of ' + v.minute + '</small>', cmp(wh, U.mins.whether, wh > U.mins.whether, 'usual meeting: ' + U.mins.whether + ' of ' + U.minutes));
+  const m6 = R.cost.months[6].total;
+  tile('m6', v.mo >= 6 ? m6 + '%' : '–', v.mo >= 6 ? cmp(m6, uc.months[6].total, m6 < uc.months[6].total, 'usual meeting: ' + uc.months[6].total + '%') : null);
+  const sum = R.cost.months.slice(1, v.mo + 1).reduce((a, x, i) => a + x.total * (i + 1 === v.mo ? v.grow : 1), 0) / 100;
+  tile('yr', v.mo ? f1(sum) + ' <small>months</small>' : '–', v.mo === 12 ? cmp(f1(sum), f1(uc.total), sum < uc.total, 'usual meeting: ' + f1(uc.total) + ' months') : null);
+}
+
+// ---------- charts below ----------
+const cellOf = (r, p) => {
+  const how = r.surfaced.get(p.key);
+  if (how === 'premortem') return ['premortem', 'Wrote it down'];
+  if (how === 'overnight') return ['overnight', 'Next morning'];
+  const t = r.turns.find(x => x.id === p.id);
+  if (t.kind === 'devil') return ['devil', 'Case against'];
+  if (t.kind === 'object') return ['object', 'Objected'];
+  if (t.kind === 'soft') return ['soft', 'Follow-up'];
+  return ['quiet', p.quietKind === 'how' ? 'Asked how' : 'Went along'];
+};
+function columns() {
+  const cols = FORMATS.map(([n, s]) => [n, runOf(s), isUsual(s) ? isUsual(set) : keyOf(Object.assign({}, X.DEF, s)) === keyOf(set)]);
+  if (!cols.some(c => c[2])) cols.push(['This meeting', R, true]);
+  return cols;
+}
+let lastMatrix = '';
+function matrix() {
+  const cols = columns(), k = keyOf(set);
+  if (k === lastMatrix) return; lastMatrix = k;
+  const order = ['vp', 'tl', 'pm', 'sre', 'eng', 'des'];
+  let h = '<thead><tr><th scope="col">Whose doubt</th>' + cols.map(c => '<th scope="col"' + (c[2] ? ' class="cur"' : '') + '>' + esc(c[0]) + '</th>').join('') + '</tr></thead><tbody>';
+  order.forEach(id => {
+    const p = X.byId(id);
+    h += '<tr><th scope="row">' + esc(p.role) + '<span class="k">' + cap(DOUBT[p.key]) + (p.real ? '' : ', wrong') + '</span></th>' + cols.map(c => { const [cl, t] = cellOf(c[1], p); return '<td class="' + cl + (c[2] ? ' cur' : '') + '">' + t + '</td>'; }).join('') + '</tr>';
+  });
+  h += '<tr class="sum"><th scope="row">Real doubts in the decision</th>' + cols.map(c => '<td' + (c[2] ? ' class="cur"' : '') + '>' + c[1].realIn.length + ' of 5</td>').join('') + '</tr>';
+  h += '<tr class="sum"><th scope="row">Team time, first year</th>' + cols.map(c => '<td' + (c[2] ? ' class="cur"' : '') + '>' + f1(c[1].cost.total) + ' months</td>').join('') + '</tr></tbody>';
+  $('#matrix').innerHTML = h;
+}
+let hoverBar = null, lastCost = '';
+function costChart(force) {
+  const fig = $('#ch-cost'), svg = $('svg', fig), tip = $('.tip', fig), cols = columns();
+  const W = svg.clientWidth || 600, side = W >= 640, rowH = side ? 38 : 50;
+  const sig = keyOf(set) + W + ':' + hoverBar;
+  if (!force && sig === lastCost) return; lastCost = sig;
+  const m = { l: side ? 190 : 4, r: 230, t: 10, b: 28 }, H = m.t + cols.length * rowH + m.b, max = 2.5;
+  const x = val => m.l + val / max * (W - m.l - m.r);
+  let g = '';
+  for (let t = 0; t <= max + 1e-9; t += 0.5) g += '<line class="grid-l" x1="' + x(t).toFixed(1) + '" x2="' + x(t).toFixed(1) + '" y1="' + m.t + '" y2="' + (H - m.b) + '"/><text class="tick" x="' + x(t).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + t.toFixed(1) + '</text>';
+  cols.forEach((c, i) => {
+    const y = m.t + i * rowH, by = side ? y + 11 : y + 22, bh = 16, val = c[1].cost.total, x1 = x(val), r = 4;
+    g += '<text class="barl" x="' + (side ? m.l - 12 : m.l) + '" y="' + (side ? by + 13 : y + 15) + '"' + (side ? ' text-anchor="end"' : '') + (c[2] ? ' style="font-weight:900"' : '') + '>' + esc(c[0]) + '</text>';
+    g += '<path d="M' + m.l + ' ' + by + 'H' + (x1 - r).toFixed(1) + 'Q' + x1.toFixed(1) + ' ' + by + ' ' + x1.toFixed(1) + ' ' + (by + r) + 'V' + (by + bh - r) + 'Q' + x1.toFixed(1) + ' ' + (by + bh) + ' ' + (x1 - r).toFixed(1) + ' ' + (by + bh) + 'H' + m.l + 'Z" fill="' + (c[2] ? 'var(--orange)' : 'var(--blue)') + '"' + (hoverBar === i || c[2] ? '' : ' opacity=".85"') + '/>';
+    g += '<text class="barv" x="' + (x1 + 8).toFixed(1) + '" y="' + (by + 13) + '">' + f1(val) + ' months · ' + c[1].realIn.length + ' of 5 doubts heard' + (c[2] && c[0] !== 'This meeting' ? ' · above' : '') + '</text>';
+  });
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.style.height = H + 'px'; svg.innerHTML = g;
+  svg.setAttribute('aria-label', 'Team time in the first year, in months of the whole team, and how many of the 5 real doubts reached the decision. ' + cols.map(c => c[0] + ': ' + f1(c[1].cost.total) + ' months, ' + c[1].realIn.length + ' of 5').join('. ') + '. Use the arrow keys to read each row.');
+  if (hoverBar != null && cols[hoverBar]) {
+    const c = cols[hoverBar], rr = c[1];
+    tip.hidden = false;
+    tip.innerHTML = '<div><b>' + esc(c[0]) + '</b></div><div>' + f1(rr.cost.total) + ' months of the team in the first year</div><div>' + rr.realIn.length + ' of 5 real doubts in the decision</div><div>Month 6: ' + rr.cost.months[6].total + '% of the team</div><div>' + esc(rr.outcome) + (rr.cost.paused ? ', paused in month ' + rr.cost.paused : rr.cost.reducedFrom ? ', reduced in month ' + rr.cost.reducedFrom : '') + '</div>';
+    tip.style.left = Math.max(0, Math.min(W - tip.offsetWidth, x(rr.cost.total) - tip.offsetWidth / 2)) + 'px';
+    tip.style.top = (m.t + hoverBar * rowH + (side ? 32 : 42)) + 'px';
+  } else tip.hidden = true;
+  svg._m = { m, rowH, n: cols.length };
+}
+{
+  const svg = $('#ch-cost svg');
+  const at = e => { const r = svg.getBoundingClientRect(), k = svg._m; if (!k) return null; const i = Math.floor((e.clientY - r.top - k.m.t) / k.rowH); return i >= 0 && i < k.n ? i : null; };
+  svg.addEventListener('pointermove', e => { const i = at(e); if (i !== hoverBar) { hoverBar = i; costChart(); } });
+  svg.addEventListener('pointerleave', () => { hoverBar = null; costChart(); });
+  svg.addEventListener('focus', () => { hoverBar = 0; costChart(); });
+  svg.addEventListener('blur', () => { hoverBar = null; costChart(); });
+  svg.addEventListener('keydown', e => {
+    const n = svg._m ? svg._m.n : 0; let h = hoverBar == null ? 0 : hoverBar;
+    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') h--; else if (e.key === 'ArrowDown' || e.key === 'ArrowRight') h++;
+    else if (e.key === 'Home') h = 0; else if (e.key === 'End') h = n - 1;
+    else if (e.key === 'Escape') { hoverBar = null; costChart(); return; } else return;
+    e.preventDefault(); hoverBar = Math.max(0, Math.min(n - 1, h)); costChart();
+  });
+}
+function table() {
+  const c = R.cost, u = USUAL.cost;
+  $('#table tbody').innerHTML = c.months.slice(1).map(x => '<tr><td>' + x.mo + '</td><td>' + x.total + '%</td><td>' + u.months[x.mo].total + '%</td><td class="wide">' +
+    X.PARTS.filter(([k]) => x.parts[k]).map(([k, n]) => esc(n) + ' ' + x.parts[k] + '%').join(', ') + '</td></tr>').join('');
+}
+$('#tablewrap').addEventListener('toggle', () => { if ($('#tablewrap').open) table(); });
+
+// ---------- resize and start ----------
+let lastW = 0;
+new ResizeObserver(() => { const w = $('#roomsvg').clientWidth + 'x' + $('#yearsvg').clientWidth; if (w === String(lastW)) return; lastW = w; const v = view(); renderRoom(v); renderYear(v); costChart(true); }).observe($('#sim'));
+new ResizeObserver(() => costChart(true)).observe($('#ch-cost svg'));
+RM.addEventListener('change', renderButtons);
+goto(0, false);
+if (RM.matches) { toEnd(); stepDone(); }
+else if (!narrow()) setTimeout(() => { if (!playing && cur === 0 && !finished && bi < 0 && inView($('#room'), 0.5)) play(); }, 900);
+}
+
+</script>
+</body>
+</html>

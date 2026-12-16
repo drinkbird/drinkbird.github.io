@@ -6,11 +6,11 @@
       "question": "Which Liquid expression groups posts by year for a year-grouped archive page?",
       "choices": [
         "`site.posts | sort: \"date\" | year`",
-        "`site.posts | group_by: \"post.date.year\"`",
         "`site.posts | group_by_exp: \"post\", \"post.date | date: '%Y'\"`",
+        "`site.posts | group_by: \"post.date.year\"`",
         "`site.posts | partition_by_year`"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "`group_by_exp` takes the item variable name and a Liquid expression evaluated per item. Formatting the date with `'%Y'` yields the year as the group key. `group_by` only accepts a property path, not an expression."
     },
     {
@@ -18,11 +18,11 @@
       "question": "Your blog has 60 posts and readers complain they can't find anything on the archive page. Which change addresses the root cause?",
       "choices": [
         "Add `paginate: 10` to `_config.yml` so posts are split into pages",
-        "Group the archive by year, one section per year with one line per post",
+        "Sort posts alphabetically by title",
         "Hide the archive and link to the RSS feed instead",
-        "Sort posts alphabetically by title"
+        "Group the archive by year, one section per year with one line per post"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Year-grouped archives let readers scan or Cmd-F in a single page. Pagination hides content behind clicks and makes scanning harder, not easier - exactly the wrong response for an archive a reader is searching."
     },
     {

@@ -38,7 +38,7 @@ The **Quarterly Business Review (QBR)** is the most regular strategic conversati
 - Key risks and asks
 - Strategic learnings from the quarter
 
-QBRs run 1-3 days, typically with the leadership team and senior managers. Pre-reads are distributed in advance - sometimes 6-pagers, sometimes deck-form. The discussion is supposed to be *strategic*, not operational. (When it slides into operational, that's a sign the company is in trouble.)
+QBRs run 1-3 days, typically with the leadership team and senior managers. Pre-reads are distributed in advance, typically 1-3 days ahead - sometimes 6-pagers, sometimes deck-form. The discussion is supposed to be *strategic*, not operational. (When it slides into operational, that's a sign the company is in trouble.)
 
 Engineering at QBR: present roadmap progress and outcomes, flag strategic risks (e.g. a major architectural concern), make asks (capital, time, prioritisation). The most senior engineers attending QBR usually represent a specific business unit or product area.
 
@@ -59,7 +59,7 @@ Engineering at MBR: usually a slide on uptime, incident summary, and roadmap pro
 For private companies, the board meets quarterly. The board pre-read (a "board deck") goes out 5-7 days before the meeting. It covers:
 
 - CEO's strategic update
-- Financial performance (the metric tree from [Chapter 4.1](/courses/engineers-mba/04-operating-a-software-business/01-saas-metric-tree/))
+- Financial performance (the metric tree from [The SaaS metric tree](/courses/engineers-mba/04-operating-a-software-business/01-saas-metric-tree/))
 - Functional updates (product, sales, marketing, customer success)
 - Major risks and asks
 - Specific board decisions required
@@ -143,7 +143,7 @@ Same work, completely different impact. The frame is:
 - Asks and risks in business terms, not technical terms
 - Calibrated to the audience's mental model
 
-This is the translation skill that [Module 6 Chapter 1](/courses/engineers-mba/06-technical-leaders-playbook/01-translating-engineering-to-business/) covers in depth. It's the difference between engineering work being valued at the exec table and being invisible.
+This is the translation skill that [Translating engineering work into business value](/courses/engineers-mba/06-technical-leaders-playbook/01-translating-engineering-to-business/) covers in depth. It's the difference between engineering work being valued at the exec table and being invisible.
 
 ## How it fits together
 
@@ -173,7 +173,7 @@ flowchart TB
 
 1. Find your company's operating cadence calendar. If you can't find it, ask your manager to walk you through the annual rhythm. Many engineers have never seen it laid out.
 2. Read the last board deck (or annual plan, if accessible). Identify the engineering asks and commitments. Note any gaps between what your team is doing and what the company committed externally.
-3. For your own team's OKRs, classify each KR as "actual change goal" or "steady-state KPI in disguise." Most teams find 30-50% are disguised KPIs. Rewrite at least one to be a genuine change goal.
+3. For your own team's OKRs, classify each KR as "actual change goal" or "steady-state KPI in disguise." Many teams find a large share are disguised KPIs. Rewrite at least one to be a genuine change goal.
 
 ## Recap & next
 

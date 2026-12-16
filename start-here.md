@@ -43,4 +43,4 @@ DrinkBird is a blog about engineering leadership: the craft of building software
 
 ---
 
-*If any of this resonates, consider [subscribing](/#mc_embed_signup). You'll get an email when there's a new essay. No fixed cadence, no spam.*
+*If any of this resonates, consider [subscribing](/#mc_embed_signup). You'll get one email a month, on the second Wednesday, with the new essay. No spam.*

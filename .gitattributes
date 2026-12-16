@@ -1,0 +1,3 @@
+# Book downloads are binary, whatever their first bytes look like.
+*.pdf binary
+*.epub binary

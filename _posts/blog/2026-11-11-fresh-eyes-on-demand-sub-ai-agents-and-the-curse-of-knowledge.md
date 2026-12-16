@@ -43,6 +43,8 @@ reads:
 
 Three years ago I wrote about [the curse of knowledge](https://blog.drinkbird.com/the-curse-of-knowledge/), a cognitive bias that affects the way we communicate and work. Once we know something, we struggle to imagine not knowing it.
 
+> **Play it:** [The song in your head, a playable essay]({{ site.baseurl }}/play/curse-of-knowledge/){:target="_blank" rel="noopener"}. Tap a song and guess how many people would name it, then find the song hiding in a runbook. Six steps, about five minutes, with sound.
+
 In Elizabeth Newton's 1990 Stanford experiment, people tapped out well-known songs for others to identify. They expected listeners to name the tune half the time, but listeners managed 1 song in 40. The tappers could hear the melody in their heads and could not switch it off.
 
 ![A man taps a tune on a table, hearing a full melody in his mind, while the listener hears only isolated beats.]({{ site.baseurl }}/images/curse-ai-1.png)

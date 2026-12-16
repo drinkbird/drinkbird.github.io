@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The song in your head, a playable essay on the curse of knowledge</title>
+<meta name="description" content="Tap a song and guess how many people would name it from the knocks alone. Then find the song hiding in a five-line runbook, with a colleague, an AI sub-agent and a 3 am on-call test.">
+<link rel="canonical" href="https://blog.drinkbird.com/play/curse-of-knowledge/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DrinkBird">
+<meta property="og:title" content="The song in your head, a playable essay">
+<meta property="og:description" content="Tap a song and guess how many people would name it from the knocks alone. Then find the song hiding in a five-line runbook.">
+<meta property="og:url" content="https://blog.drinkbird.com/play/curse-of-knowledge/">
+<meta property="og:image" content="https://blog.drinkbird.com/play/curse-of-knowledge/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@thedrinkbird">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;800;900&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16120e);--paper:light-dark(#fbf6ee,#1f1a14);--line:light-dark(#e6dccd,#3a3027);
+--ink:light-dark(#2b2118,#f3ece2);--ink2:light-dark(#6b5d50,#b9ab9b);--head:light-dark(#3f2808,#ffe3c7);
+--blue:light-dark(#0078d7,#3d8fe0);--orange:light-dark(#c8640f,#e88a3c);--brand:light-dark(#e67e22,#f0954a);
+--green:light-dark(#2f8a4c,#3fa865);--red:light-dark(#d6342c,#e5534b);--bar:light-dark(#0078d7,#0f3157);--violet:light-dark(#6a4ce2,#9887ef);
+--btn:light-dark(#d9711c,#e67e22);--btnh:light-dark(#8b5220,#f0954a);--chip:light-dark(#f4ece0,#2a231b);--focus:light-dark(#0078d7,#7cc0ff);
+--wood1:light-dark(#ecd0a4,#5b4431);--wood2:light-dark(#dcb37e,#47331f);--woodink:light-dark(#5a3a17,#f6e4c8);--grain:light-dark(rgba(90,58,23,.07),rgba(0,0,0,.18))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Nunito Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+h1,h2,h3{color:var(--head);line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5.2vw,50px);font-weight:900;line-height:1.05;letter-spacing:-.01em}
+h2{font-size:clamp(23px,2.6vw,30px);font-weight:900}
+h3{font-size:19px;font-weight:800}
+p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.band{padding-block:clamp(26px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-60px;background:var(--head);color:var(--bg);padding:10px 14px;z-index:9;font-weight:800}
+.skip:focus{top:8px}
+.top{background:var(--bar);color:#fff;padding:12px max(5vw,16px)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.top a{color:#fff;text-decoration:none;font-weight:800}
+.top a:hover{text-decoration:underline}
+.brand{font-size:20px;font-weight:900!important}
+.hero{padding-bottom:12px}
+.hero .wrap{display:grid;gap:10px}
+.kick{color:var(--orange);font-weight:800}
+.lede{font-size:clamp(18px,2vw,21px);max-width:62ch}
+.by{color:var(--ink2);font-size:15px}
+.stage{padding-top:14px}
+.grid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);grid-template-areas:"story" "left"}
+@media(min-width:980px){.grid{grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"left story";align-items:start}}
+.left{grid-area:left;display:grid;gap:18px}
+@media(max-width:979px){#tiles{order:2}.nav2{order:3}}
+.panel{background:var(--paper);border-radius:14px;padding:14px;display:grid;gap:14px}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap;font-weight:800;color:var(--ink2);font-size:14.5px}
+.phead b{color:var(--ink);font-size:16px}
+.strip svg{display:block;width:100%;height:150px}
+@media(max-width:620px){.strip svg{height:132px}}
+.lbl{fill:var(--ink2);font-size:12.5px;font-weight:800}
+.hint{fill:var(--ink2);font-size:13.5px;font-weight:700}
+.baseln{stroke:var(--line);stroke-width:2}
+.sep{stroke:var(--line);stroke-width:1;stroke-dasharray:3 4}
+.nt{fill:var(--brand);opacity:.45}
+.nt.on{opacity:1}
+.nt.ghost{fill:none;stroke:var(--orange);stroke-width:1.6;stroke-dasharray:4 3;opacity:.9}
+.kn{fill:var(--bg);stroke:var(--ink2);stroke-width:1.6}
+.kn.on{fill:var(--ink);stroke:var(--ink)}
+.kn.mine{stroke:var(--blue)}
+.kn.mine.on{fill:var(--blue);stroke:var(--blue)}
+.playhead{stroke:var(--blue);stroke-width:2}
+.table{position:relative;display:grid;place-items:center;align-content:center;gap:2px;width:100%;min-height:132px;border:0;border-radius:16px;cursor:pointer;overflow:hidden;
+background:repeating-linear-gradient(94deg,var(--grain) 0 2px,transparent 2px 19px,var(--grain) 19px 20px,transparent 20px 47px),linear-gradient(180deg,var(--wood1),var(--wood2));
+box-shadow:inset 0 -7px 0 rgba(0,0,0,.09);color:var(--woodink);user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .08s}
+.table b{font-size:20px;font-weight:900}
+.table span{font-size:14px;font-weight:700;opacity:.85}
+.table::after{content:"";position:absolute;left:50%;top:50%;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;border:3px solid var(--woodink);opacity:0;pointer-events:none}
+.table.hit{transform:scale(.985)}
+.table.hit::after{animation:rip .45s ease-out}
+.table[aria-disabled=true]{cursor:default}
+.table.low{min-height:84px}
+.table.rec{box-shadow:inset 0 -7px 0 rgba(0,0,0,.09),0 0 0 4px color-mix(in srgb,var(--blue) 45%,transparent)}
+@keyframes rip{from{opacity:.6;transform:scale(.35)}to{opacity:0;transform:scale(1.9)}}
+.mctl{display:grid;gap:12px}
+.mctl > p{font-size:16px}
+.mctl > p.q{font-weight:800;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:8px}
+.choice{min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-weight:800;font-size:15px;text-align:left;padding:8px 12px;cursor:pointer;line-height:1.25}
+.choice:hover{border-color:var(--ink2)}
+.choice[aria-pressed=true]{border-color:var(--btn);background:color-mix(in srgb,var(--btn) 14%,var(--bg))}
+.choice[disabled]{opacity:.5;cursor:default}
+.waf{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:6px 4px;max-width:560px}
+@media(max-width:620px){.waf{grid-template-columns:repeat(10,minmax(0,1fr));max-width:260px}}
+@media(min-width:1100px){.waf.wide{grid-template-columns:repeat(40,minmax(0,1fr));max-width:none;gap:3px}}
+.waf i{display:block;aspect-ratio:5/8;color:var(--line);background:radial-gradient(circle at 50% 21%,currentColor 0 19%,transparent 20.5%),radial-gradient(ellipse 46% 40% at 50% 100%,currentColor 0 98%,transparent 100%)}
+.waf i.on{color:var(--brand)}
+.waf.study i.on{color:var(--blue)}
+.waf.named i.on{color:var(--ink)}
+.wrow{display:grid;gap:6px}
+.wrow p{font-size:15px;color:var(--ink2);font-weight:700}
+.wrow p b{color:var(--ink);font-size:18px}
+.range{display:grid;gap:6px;max-width:560px}
+.range input{width:100%;min-height:44px;accent-color:var(--btn)}
+.ans{display:grid;gap:8px;list-style:none;margin:0;padding:0}
+.ans li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;background:var(--bg);border-radius:10px;padding:8px 12px;border:2px solid transparent}
+.ans li.cur{border-color:var(--blue)}
+.ans .who{display:grid;gap:0}
+.ans .who b{font-size:16px}
+.ans .who span{font-size:14px;color:var(--ink2)}
+.ic{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:4px}
+.ic.ok{color:var(--green)}.ic.no{color:var(--red)}
+.share{display:grid;gap:8px}
+.share input{width:100%;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 10px;font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.small{font-size:14px;color:var(--ink2)}
+.story{grid-area:story;background:var(--paper);border-radius:14px;padding:18px;display:grid;gap:12px;align-content:start}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:620px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{border-top:3px solid var(--line);padding-top:8px;display:grid;gap:2px;align-content:start}
+.tile span{font-size:14px;color:var(--ink2);font-weight:700;line-height:1.3}
+.tile b{font-size:clamp(26px,3vw,36px);font-weight:900;line-height:1.05;color:var(--ink)}
+.tile b small{font-size:.5em;color:var(--ink2);font-weight:800}
+.tile small{font-size:13px;color:var(--ink2)}
+.count{font-weight:800;color:var(--orange);font-size:15px;display:flex;justify-content:space-between;gap:8px}
+.count span:last-child{color:var(--ink2);font-weight:700}
+.step{display:grid;gap:10px}
+.step p{font-size:16.5px}
+.watch{color:var(--ink2)}
+.watch b{color:var(--ink)}
+.result{background:var(--bg);border-radius:10px;padding:12px 14px;font-weight:700;border-left:4px solid var(--brand)}
+.nav{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-weight:800;cursor:pointer;font-size:15px;line-height:1.25}
+.btn:hover{border-color:var(--ink2)}
+.btn.primary{background:var(--btn);border-color:var(--btn);color:#fff}
+.btn.primary:hover{background:var(--btnh);border-color:var(--btnh)}
+.btn[disabled]{opacity:.45;cursor:default}
+.btn.glow{box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 35%,transparent)}
+.btn.sm{min-height:40px;padding:6px 12px;font-size:14.5px}
+a.btn{color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}
+.prog{height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--brand);transition:width .3s}
+.dots{display:flex;gap:6px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.dots button{min-width:44px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-weight:800;cursor:pointer;font-size:15px}
+.dots button[aria-current=step]{background:var(--head);color:var(--bg);border-color:var(--head)}
+.dots button.done{border-color:var(--brand)}
+.nav2{display:flex;justify-content:flex-end}
+@media(min-width:980px){.nav2{display:none}}
+.dots li.part{display:flex;align-items:center;padding-left:4px;color:var(--ink2);font-size:13px;font-weight:800}
+/* the runbook */
+.dochead{display:flex;justify-content:space-between;align-items:center;gap:6px 14px;flex-wrap:wrap}
+.path{font:13.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink2);word-break:break-all}
+.sw{display:flex;align-items:center;gap:10px;min-height:44px;background:none;border:0;padding:0;cursor:pointer;font-weight:800;font-size:15px;text-align:left}
+.sw .tr{width:46px;height:26px;border-radius:13px;background:var(--line);position:relative;flex:none;transition:background .2s}
+.sw .tr::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .2s}
+.sw[aria-checked=true] .tr{background:var(--btn)}
+.sw[aria-checked=true] .tr::after{transform:translateX(20px)}
+.doc{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;gap:12px}
+.doc h3{font-size:20px}
+.doc ol{margin:0;padding-left:24px;display:grid;gap:12px}
+.doc li::marker{font-weight:900;color:var(--ink2)}
+.dl{display:grid;gap:6px}
+.doc ol > li{padding-left:2px}
+.dl .orig{font-weight:800;font-size:16.5px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.added{font-size:15px;background:color-mix(in srgb,var(--green) 11%,var(--bg));border-left:3px solid var(--green);padding:4px 10px;border-radius:0 8px 8px 0}
+.added b{color:var(--green);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;margin-right:6px}
+.inhead{font-size:15px;font-style:italic;color:var(--orange);font-weight:700;padding-left:2px}
+.inhead::before{content:"♪ ";font-style:normal}
+.cmt{font-size:15px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
+.cmt > div{display:grid;gap:4px;flex:1 1 260px}
+.cmt .inhead{font-size:14.5px}
+.cmt.assume{border-color:color-mix(in srgb,var(--orange) 60%,var(--line))}
+.cmt p b{font-size:13px;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em;margin-right:6px}
+.cmt .btn{flex:none}
+.nb{font-size:13px;font-weight:800;border-radius:999px;padding:1px 9px;background:var(--chip);color:var(--ink2);white-space:nowrap}
+.nb.slow{background:color-mix(in srgb,var(--brand) 20%,var(--bg));color:var(--ink)}
+.nb.bad{background:var(--red);color:#fff}
+.night-hit{font-size:14.5px;color:var(--ink);padding-left:10px;border-left:3px solid var(--brand)}
+.night-hit.bad{border-left-color:var(--red)}
+.night-hit b{color:var(--red)}
+.revs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+.rev{background:var(--bg);border-radius:12px;padding:10px 12px;display:grid;gap:8px;align-content:start;border:2px solid transparent}
+.rev.new{border-color:var(--brand)}
+.rev p{font-size:14px;color:var(--ink2);line-height:1.45}
+.rev blockquote{margin:0;font-size:14px;line-height:1.45;border-left:3px solid var(--line);padding:2px 0 2px 10px;color:var(--ink)}
+.rev .btn{justify-self:start}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.log{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.log li{font-size:15px;background:var(--bg);border-radius:10px;padding:8px 12px}
+.log li b{font-weight:900}
+.log li span{color:var(--ink2)}
+.nightbox{background:var(--bg);border-radius:12px;padding:12px 14px;display:grid;gap:8px;border-left:4px solid var(--blue)}
+.nightbox .clock{font-size:clamp(26px,3vw,34px);font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.1}
+.nightbox p{font-size:15.5px}
+/* charts */
+.charts{background:var(--paper)}
+.charts .wrap{display:grid;gap:16px}
+.phases{color:var(--ink2);font-size:15px;max-width:75ch}
+.chart{margin:0;background:var(--bg);border-radius:12px;padding:14px 14px 8px;display:grid;gap:8px}
+.chart figcaption{display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;align-items:baseline}
+.chart figcaption b{font-size:17px;color:var(--ink)}
+.plot{position:relative}
+.plot svg{display:block;width:100%;overflow:visible}
+.plot svg:focus-visible{outline-offset:4px}
+.grid-l{stroke:var(--line);stroke-width:1}
+.tick{fill:var(--ink2);font-size:13px;font-variant-numeric:tabular-nums}
+.barl{fill:var(--ink);font-size:13.5px;font-weight:700}
+.barv{fill:var(--ink);font-size:13.5px;font-weight:800}
+.refl{stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:4 4}
+.reft{fill:var(--ink2);font-size:12.5px;font-weight:800}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--bg);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.12);border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.45;white-space:nowrap;z-index:2}
+.tip b{font-size:15px}
+.matrix td,.matrix th{text-align:center}
+.matrix thead th{white-space:normal;min-width:86px;vertical-align:bottom;line-height:1.3}
+.matrix th:first-child,.matrix td:first-child{text-align:left}
+.matrix tbody th,.matrix thead th:first-child{position:sticky;left:0;background:var(--bg);z-index:1}
+.matrix td.y{font-weight:800;color:var(--ink)}
+.matrix td.n{color:var(--ink2)}
+.matrix .k{display:block;font-size:12.5px;color:var(--ink2);font-weight:700}
+.mk{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--blue);margin-right:6px;vertical-align:0}
+.mk.as{background:none;border:2px solid var(--orange);border-radius:2px;transform:rotate(45deg);width:9px;height:9px}
+details{background:var(--bg);border-radius:12px;padding:4px 14px}
+summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;width:100%;font-variant-numeric:tabular-nums;margin-bottom:10px}
+th,td{padding:6px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:800}
+.lessons .wrap,.evidence .wrap,.model .wrap,.next .wrap{display:grid;gap:18px}
+.three{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.three article{display:grid;gap:8px;align-content:start;border-top:3px solid var(--brand);padding-top:12px}
+.three article p{font-size:16.5px}
+.three article p.big{font-size:clamp(28px,3.2vw,40px);font-weight:900;color:var(--ink);line-height:1.08}
+.evidence{background:var(--paper)}
+.evidence .three article{border-top-color:var(--line)}
+.src{font-size:14px;color:var(--ink2)}
+.model ul{margin:0;padding-left:20px;display:grid;gap:6px;max-width:75ch}
+.model li{font-size:16px}
+.note{color:var(--ink2);font-size:15px;max-width:75ch}
+.next .three article{border-top-color:var(--blue)}
+.cta{display:inline-flex;align-items:center;min-height:44px;font-weight:800}
+.foot{border-top:1px solid var(--line);color:var(--ink2);font-size:14px}
+.foot .wrap{display:grid;gap:6px}
+.foot em{font-size:13px}
+.nojs{background:var(--paper);border-radius:12px;padding:14px}
+.challenge{background:var(--paper);border-block:3px solid var(--brand)}
+.challenge .wrap{display:grid;gap:12px;max-width:900px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{.stage,.top,.challenge{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#sim">Skip to the game</a>
+<header class="top"><div class="wrap"><a class="brand" href="https://blog.drinkbird.com/">DrinkBird</a><a href="https://blog.drinkbird.com/fresh-eyes-on-demand-ai-sub-agents-and-the-curse-of-knowledge/">Read the essay</a></div></header>
+<main>
+<section class="hero band"><div class="wrap">
+<p class="kick">A playable essay</p>
+<h1>The song in your head</h1>
+<p class="lede">Tap out a song and guess how many people would name it. Then sit in the listener’s seat, and find the song hiding in a five-line runbook. Six short steps, about five minutes. Turn your sound on.</p>
+<p class="by">By <a href="https://blog.drinkbird.com/about/">Tasos Piotopoulos</a>. A companion to the essays <a href="https://blog.drinkbird.com/the-curse-of-knowledge/">Breaking the Curse of Knowledge</a> and <a href="https://blog.drinkbird.com/fresh-eyes-on-demand-ai-sub-agents-and-the-curse-of-knowledge/">Fresh eyes on demand</a>.</p>
+</div></section>
+
+<section class="challenge band" id="challenge" aria-label="A song someone tapped for you" hidden><div class="wrap">
+<p class="kick">Someone tapped a song for you</p>
+<h2>Can you name it?</h2>
+<p>They heard the whole tune in their head while they tapped. You get the knocks.</p>
+<div class="panel">
+<div class="strip"><svg id="cstrip" role="img" aria-label="The knocks someone tapped for you"></svg></div>
+<div class="mctl" id="cctl"></div>
+</div>
+</div></section>
+
+<section id="sim" class="stage band" aria-label="The game"><div class="wrap grid">
+<div class="left">
+<div class="tiles" id="tiles">
+<div class="tile"><span id="l0"></span><b id="t0">–</b><small id="s0">&nbsp;</small></div>
+<div class="tile"><span id="l1"></span><b id="t1">–</b><small id="s1">&nbsp;</small></div>
+<div class="tile"><span id="l2"></span><b id="t2">–</b><small id="s2">&nbsp;</small></div>
+<div class="tile"><span id="l3"></span><b id="t3">–</b><small id="s3">&nbsp;</small></div>
+</div>
+<div class="panel" id="music">
+<div class="phead"><b id="mtitle">Tap a song</b><span id="mstate"></span></div>
+<div class="strip"><svg id="strip" role="img" aria-label="Rhythm strip"></svg></div>
+<button class="table" id="pad" type="button" aria-describedby="padhint"><b id="padb">The table</b><span id="padhint">Knocks play here</span></button>
+<div class="mctl" id="mctl"></div>
+</div>
+<div class="panel" id="docs" hidden>
+<div class="dochead"><span class="path" id="docpath"></span><button class="sw" id="view" type="button" role="switch" aria-checked="false"><span class="tr" aria-hidden="true"></span>Author’s view</button></div>
+<div class="revs" id="revs"></div>
+<div class="acts" id="acts"></div>
+<ol class="log" id="log" aria-label="What the reviewers said"></ol>
+<div class="nightbox" id="night" hidden></div>
+<article class="doc" aria-label="The runbook"><h3 id="doctitle"></h3><ol id="doclines"></ol></article>
+</div>
+<div class="nav2"><button class="btn" id="next2" type="button">Next step</button></div>
+</div>
+
+<aside class="story" id="story">
+<p class="count" id="count"><span>Step 1 of 6</span><span id="part">Part one</span></p>
+<div class="prog" aria-hidden="true"><i id="prog"></i></div>
+<article class="step" data-step="0">
+<h2>Tap a song</h2>
+<p>Pick a song you know well and tap its rhythm on the table, one knock per note, with the tune playing in your head.</p>
+<p>Then guess how many people out of 40 would name it from your knocks alone.</p>
+<p class="watch"><b>Watch</b> the strip above the table. Your knocks are all a listener gets.</p>
+<p class="result" hidden></p>
+</article>
+<article class="step" data-step="1">
+<h2>Now be the listener</h2>
+<p>Here are three more well-known songs, each tapped on a table. You get the knocks and nothing else. Name each one.</p>
+<p class="watch"><b>Watch</b> the top of the strip. That’s where the tune would be.</p>
+<p class="result" hidden></p>
+</article>
+<article class="step" data-step="2">
+<h2>You can’t unhear it</h2>
+<p>Here are the answers, with your own song at the end. Play each one with its tune, then the knocks alone again.</p>
+<p>Once you know the song, the knocks sound like it, and you can’t switch that off. That’s where every tapper sits.</p>
+<p class="watch"><b>Watch</b> your guess next to the study’s.</p>
+<p class="result" hidden></p>
+</article>
+<article class="step" data-step="3">
+<h2>Read it as the author</h2>
+<p>Every runbook, design doc and ticket has a tune only its author hears. You’re the staff engineer who wrote this five-line runbook, and it looks complete to you.</p>
+<p>Switch on the author’s view to hear it. Then re-read it yourself, and ask a colleague from another team. Ask them twice.</p>
+<p class="watch"><b>Watch</b> which lines get questions.</p>
+<p class="result" hidden>You found nothing, because you hear the song. The colleague asked 4 questions, all about names local to the payments team. Asked again the next day, they found nothing new: they’re only fresh once.</p>
+</article>
+<article class="step" data-step="4">
+<h2>Fresh eyes on demand</h2>
+<p>An AI sub-agent starts with an empty context and gets only the brief you write. That makes it a fresh reader whenever you want one.</p>
+<p>Brief A hands over your conclusion. Brief B gives it only what the real reader will have, and asks for questions before a verdict. Try both.</p>
+<p class="watch"><b>Watch</b> for the gap it can’t see.</p>
+<p class="result" hidden>Brief A said the runbook looks correct and suggested a rollback section. Brief B raised 6 questions and 1 wrong assumption, 7 of the 8 gaps. It never asked what “bounce” means, because it knows. Your newest engineer might not.</p>
+</article>
+<article class="step" data-step="5">
+<h2>The 3 am test</h2>
+<p>A year from now, at 3 am, the provider says the key has leaked. The engineer on call joined two months ago and has never rotated it.</p>
+<p>Pick your reviewers, add what they find to the runbook, then run the test. Your newest engineer is the reader this runbook is for, and they’ll tell you what’s missing only if it’s safe to say “I don’t follow”.</p>
+<p class="watch"><b>The author</b> would be done by 3:10 am.</p>
+<p class="result" hidden></p>
+</article>
+<div class="nav">
+<button class="btn" id="back" type="button">Back</button>
+<button class="btn" id="next" type="button">Next step</button>
+</div>
+<ol class="dots" id="dots" aria-label="Steps"></ol>
+<p class="sr" id="said" aria-live="polite"></p>
+</aside>
+</div></section>
+
+<section class="charts band" id="charts" aria-label="Who catches what"><div class="wrap">
+<h2>Who catches what</h2>
+<p class="phases">The same five-line runbook, checked by each reader on its own and then tested at 3 am. These are the model’s rules, written down so you can argue with them.</p>
+<figure class="chart" id="ch-matrix"><figcaption><b>Which reader raises which gap</b><span class="legend small"><span><i class="mk"></i>asks about it</span> &nbsp; <span><i class="mk as"></i>lists it as an assumption</span></span></figcaption>
+<div class="scroll"><table class="matrix" id="matrix"></table></div></figure>
+<figure class="chart" id="ch-night"><figcaption><b>When the 3 am rotation is done, by who checked the runbook first</b><span class="small">Each reader’s findings added to the runbook</span></figcaption>
+<div class="plot"><svg tabindex="0" role="img"></svg><div class="tip" hidden></div></div></figure>
+<details id="tablewrap"><summary>Show the numbers</summary><div class="scroll"><table id="table"><thead><tr><th>Who checked it</th><th>Gaps found</th><th>Done at</th><th>Minutes</th><th>Incidents</th></tr></thead><tbody></tbody></table></div></details>
+</div></section>
+
+<section class="lessons band"><div class="wrap">
+<h2>Three things to take back to work</h2>
+<div class="three">
+<article><h3>Trying harder doesn’t help</h3><p class="big">0 gaps found by the author</p><p>Knowing about the bias doesn’t switch it off, and in the 1989 study that named it, incentives and feedback didn’t either. Every fix that works brings in a reader who doesn’t hear the song.</p></article>
+<article><h3>Fresh eyes are cheap now</h3><p class="big">7 of 8 gaps from one clean brief</p><p>A colleague is busy, and only fresh once. A sub-agent with a clean brief is fresh every time, so you can fix the doc and check it again in minutes.</p></article>
+<article><h3>Write the brief for a stranger</h3><p class="big">0 gaps from a leading brief</p><p>Give the sub-agent only what the real reader will have, leave your conclusions out, and ask for questions and assumptions before a verdict. Then let the real reader have the last word: your newest engineer caught the gap the agent knew too well to see.</p></article>
+</div>
+</div></section>
+
+<section class="evidence band"><div class="wrap">
+<h2>It’s a game. The research behind it isn’t</h2>
+<div class="three">
+<article><p class="big">1 song in 40</p><p>In Elizabeth Newton’s 1990 study at Stanford, tappers tapped out 120 well-known songs. Before the listeners guessed, the tappers predicted they would name half. The listeners named three.</p><p class="src">Chip Heath and Dan Heath, <a href="https://hbr.org/2006/12/the-curse-of-knowledge">The Curse of Knowledge</a>, Harvard Business Review, December 2006.</p></article>
+<article><p class="big">About half</p><p>Better-informed people couldn’t set aside what they knew, even when it cost them money. Incentives and feedback didn’t reduce the bias. Trading in a market cut it by about half, and didn’t remove it.</p><p class="src">Camerer, Loewenstein and Weber, <a href="https://www.cmu.edu/dietrich/sds/docs/loewenstein/CurseknowledgeEconSet.pdf">The Curse of Knowledge in Economic Settings</a>, Journal of Political Economy, 1989.</p></article>
+<article><p class="big">Short briefs, wasted work</p><p>When Anthropic’s lead research agent gave its sub-agents short instructions, they misread the task or repeated each other’s searches. Each one needed an objective, an output format, guidance on tools and sources, and clear boundaries.</p><p class="src">Hadfield and others, Anthropic, <a href="https://www.anthropic.com/engineering/built-multi-agent-research-system">How we built our multi-agent research system</a>, June 2025.</p></article>
+</div>
+</div></section>
+
+<section class="model band"><div class="wrap">
+<h2>How the game works</h2>
+<ul>
+<li>The tapped songs aren’t recordings. Each one is the song’s rhythm with the wobble of a human hand: the tempo off by up to 6%, each knock a little early or late, and long notes rushed.</li>
+<li>The tunes are in the public domain and play from your browser. Nothing you tap leaves your device unless you send the link, which carries your knocks and a scrambled song number.</li>
+<li>The runbook has 8 gaps of four kinds: names local to the payments team, habits everyone at the company shares, jargon every engineer knows, and one wrong assumption about how the workers stop.</li>
+<li>A reader asks about the kinds of gap it can’t fill from its own head. A colleague from another team asks about the payments team’s names, on the first read only. A sub-agent with brief A approves the runbook. With brief B it asks about local names and company habits, and lists its assumptions, which exposes the wrong one. It never asks about jargon it knows.</li>
+<li>Your newest engineer asks about everything except the assumption, if it’s safe to say “I don’t follow”. If it isn’t, they say it looks good.</li>
+<li>At 3 am each line takes three minutes once nothing is missing. Each gap left in costs ten to thirty minutes more, and three of them cause an incident.</li>
+</ul>
+<p class="note">These are rules of thumb picked to make the essays’ argument visible, not measurements. Real sub-agents vary from run to run, and a real newcomer will find gaps nobody predicted. The pattern holds up: the author finds the fewest, and fresh readers find the most.</p>
+</div></section>
+
+<section class="next band"><div class="wrap">
+<h2>Keep going</h2>
+<div class="three">
+<article><h3>Read the essays</h3><p>Where the curse of knowledge comes from, and how a fresh sub-agent can help you test for it.</p><a class="cta" href="https://blog.drinkbird.com/the-curse-of-knowledge/">Breaking the Curse of Knowledge</a><a class="cta" href="https://blog.drinkbird.com/fresh-eyes-on-demand-ai-sub-agents-and-the-curse-of-knowledge/">Fresh eyes on demand</a></article>
+<article><h3>Play another one</h3><p>Watch AI coding assistants pile work in front of two reviewers, or cut the juniors and watch a team’s senior bench drain.</p><a class="cta" href="https://blog.drinkbird.com/play/bottleneck/">The bottleneck AI just moved</a><a class="cta" href="https://blog.drinkbird.com/play/senior-pipeline/">Senior engineers aren’t a renewable resource</a></article>
+<article><h3>Get the next essay by email</h3><p>One email a month, on the second Wednesday: a new essay on engineering and leadership, plus any new free course or book.</p><a class="cta" href="https://blog.drinkbird.com/#mc_embed_signup">Become a DrinkBird Insider</a></article>
+</div>
+</div></section>
+</main>
+<footer class="foot band"><div class="wrap">
+<p>A playable essay by <a href="https://blog.drinkbird.com/about/">Tasos Piotopoulos</a> for <a href="https://blog.drinkbird.com/">DrinkBird</a>. No tracking and no cookies: the game runs in your browser.</p>
+</div></footer>
+<noscript><div class="band"><p class="nojs">The game needs JavaScript. The steps above describe each part, and the sections below explain the rules.</p></div></noscript>
+<script>
+{
+// The song in your head: the songs, their tapped rhythms, and the runbook model.
+// Everything here is deterministic, so the build can bake the story's numbers into the page.
+
+// Public-domain tunes. Each note is [MIDI pitch, length in beats]; beat is seconds per beat.
+// clip is how many notes the tapped version and the first listen use.
+const SONGS = [
+  { id: 'jacques', name: 'Frère Jacques', beat: 0.5, clip: 14, notes: [
+    [60,1],[62,1],[64,1],[60,1],[60,1],[62,1],[64,1],[60,1],[64,1],[65,1],[67,2],[64,1],[65,1],[67,2],
+    [67,.5],[69,.5],[67,.5],[65,.5],[64,1],[60,1],[67,.5],[69,.5],[67,.5],[65,.5],[64,1],[60,1],
+    [60,1],[55,1],[60,2],[60,1],[55,1],[60,2]] },
+  { id: 'birthday', name: 'Happy Birthday to You', beat: 0.55, clip: 12, notes: [
+    [67,.75],[67,.25],[69,1],[67,1],[72,1],[71,2],[67,.75],[67,.25],[69,1],[67,1],[74,1],[72,2],
+    [67,.75],[67,.25],[79,1],[76,1],[72,1],[71,1],[69,2],[77,.75],[77,.25],[76,1],[72,1],[74,1],[72,3]] },
+  { id: 'jingle', name: 'Jingle Bells', beat: 0.42, clip: 11, notes: [
+    [64,1],[64,1],[64,2],[64,1],[64,1],[64,2],[64,1],[67,1],[60,1.5],[62,.5],[64,4],
+    [65,1],[65,1],[65,1.5],[65,.5],[65,1],[64,1],[64,1],[64,.5],[64,.5],[64,1],[62,1],[62,1],[64,1],[62,2],[67,2]] },
+  { id: 'mary', name: 'Mary Had a Little Lamb', beat: 0.48, clip: 13, notes: [
+    [64,1],[62,1],[60,1],[62,1],[64,1],[64,1],[64,2],[62,1],[62,1],[62,2],[64,1],[67,1],[67,2],
+    [64,1],[62,1],[60,1],[62,1],[64,1],[64,1],[64,1],[64,1],[62,1],[62,1],[64,1],[62,1],[60,4]] },
+  { id: 'ode', name: 'Ode to Joy', beat: 0.5, clip: 15, notes: [
+    [64,1],[64,1],[65,1],[67,1],[67,1],[65,1],[64,1],[62,1],[60,1],[60,1],[62,1],[64,1],[64,1.5],[62,.5],[62,2],
+    [64,1],[64,1],[65,1],[67,1],[67,1],[65,1],[64,1],[62,1],[60,1],[60,1],[62,1],[64,1],[62,1.5],[60,.5],[60,2]] },
+  { id: 'farm', name: 'Old MacDonald Had a Farm', beat: 0.45, clip: 13, notes: [
+    [67,1],[67,1],[67,1],[62,1],[64,1],[64,1],[62,2],[71,1],[71,1],[69,1],[69,1],[67,3],[62,1],
+    [67,1],[67,1],[67,1],[62,1],[64,1],[64,1],[62,2],[71,1],[71,1],[69,1],[69,1],[67,4]] },
+  { id: 'row', name: 'Row, Row, Row Your Boat', beat: 0.25, clip: 10, notes: [
+    [60,3],[60,3],[60,2],[62,1],[64,3],[64,2],[62,1],[64,2],[65,1],[67,6],
+    [72,1],[72,1],[72,1],[67,1],[67,1],[67,1],[64,1],[64,1],[64,1],[60,1],[60,1],[60,1],[67,2],[65,1],[64,2],[62,1],[60,6]] },
+  { id: 'twinkle', name: 'Twinkle, Twinkle, Little Star', beat: 0.5, clip: 14, notes: [
+    [60,1],[60,1],[67,1],[67,1],[69,1],[69,1],[67,2],[65,1],[65,1],[64,1],[64,1],[62,1],[62,1],[60,2],
+    [67,1],[67,1],[65,1],[65,1],[64,1],[64,1],[62,2],[67,1],[67,1],[65,1],[65,1],[64,1],[64,1],[62,2]] }
+];
+const ROUNDS = ['twinkle', 'jingle', 'ode'];   // the three songs the listener gets in step 1
+const songById = id => SONGS.find(s => s.id === id);
+
+// The tune as timed notes: [{t, d, p}] in seconds.
+function melody(song, n) {
+  const out = []; let t = 0;
+  song.notes.slice(0, n || song.notes.length).forEach(([p, b]) => { out.push({ t, d: b * song.beat, p }); t += b * song.beat; });
+  return out;
+}
+
+// A small seeded random generator, so the tapped versions are the same for everyone.
+function rng(seed) {
+  let s = seed >>> 0;
+  return () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+function gauss(r) { const u = Math.max(1e-9, r()), v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+
+// A tapped version of the tune: the rhythm with the wobble of a human hand.
+// The tempo is off by up to 6%, each knock lands a little early or late (about 18 ms either way),
+// and long notes get rushed, because nobody holds a silence on a table.
+const TAP = { tempo: 0.06, jitter: 0.018, rush: 0.15 };
+function tapsFor(song, seed) {
+  const r = rng(seed), notes = song.notes.slice(0, song.clip);
+  const tempo = 1 + (r() * 2 - 1) * TAP.tempo;
+  const out = []; let t = 0;
+  notes.forEach(([, b]) => {
+    out.push(t + Math.max(-2.5, Math.min(2.5, gauss(r))) * TAP.jitter);
+    let d = b * song.beat * tempo;
+    if (b * song.beat >= 0.9) d *= 1 - TAP.rush * (0.5 + r() * 0.5);
+    t += d;
+  });
+  const t0 = out[0];
+  return out.map(x => Math.round((x - t0) * 1000) / 1000).sort((a, b) => a - b);
+}
+
+// ---------- The runbook ----------
+// Five lines, as the staff engineer who wrote it would. Each gap is something the author hears
+// when reading a line, and the page doesn't say.
+const RUNBOOK = {
+  path: 'runbooks/rotate-provider-key.md',
+  title: "Rotate the payment provider's API key",
+  lines: ['Get the new key from the vault.', 'Put it in the blue secret.', 'Bounce the workers.', 'Check the dashboard is green.', 'Revoke the old key after the cutoff.']
+};
+// kind: team = names local to the payments team; company = habits everyone at the company shares;
+// jargon = words every engineer knows; assumption = something the author believes about the system.
+const GAPS = [
+  { id: 'vpn', line: 0, kind: 'company', short: 'Connect to the VPN first',
+    head: 'Connect to the VPN first. The vault only answers from inside it.',
+    ask: 'How do I reach the vault? Do I need special access or a particular network?',
+    fix: 'Connect to the VPN first. The vault only answers from inside it.',
+    night: 'The vault times out. Twenty minutes pass before someone in chat mentions the VPN.', min: 20 },
+  { id: 'path', line: 0, kind: 'team', short: 'Where the key lives',
+    head: 'It’s at payments/provider/live, and only the payments on-call role can read it.',
+    ask: 'Which vault path holds the new key, and who can read it?',
+    fix: 'The new key is at payments/provider/live. You need the payments on-call role to read it.',
+    night: 'Searches the vault and old chat threads for the right path.', min: 25 },
+  { id: 'blue', line: 1, kind: 'company', short: 'Blue means production',
+    head: 'Blue is the production cluster. Green is staging.',
+    ask: 'What is “blue”? A cluster, an environment, a team?',
+    fix: 'Blue is the production cluster. Green is staging.',
+    night: 'Updates the secret on green, which is staging. Nothing changes, and it takes half an hour to notice.', min: 30 },
+  { id: 'secret', line: 1, kind: 'team', short: 'Which secret',
+    head: 'The secret is provider-key, in the payments namespace.',
+    ask: 'What is the secret called, and where does it live?',
+    fix: 'The secret is provider-key, in the payments namespace.',
+    night: 'Hunts for the right secret among dozens with similar names.', min: 10 },
+  { id: 'bounce', line: 2, kind: 'jargon', short: 'What “bounce” means',
+    head: 'Bounce means a rolling restart, one worker at a time.',
+    ask: 'What does “bounce” mean here? Restart all of them?',
+    fix: 'Bounce means a rolling restart: one worker at a time, never all at once.',
+    night: 'Restarts every worker at once. Payments fail for six minutes.', min: 10, incident: true },
+  { id: 'drain', line: 2, kind: 'assumption', short: 'The workers don’t drain',
+    head: 'These workers drop in-flight payments when they stop, so pause the queue first.',
+    assume: 'The workers finish their in-flight payments before they stop.',
+    fix: 'Pause the payments queue and wait for it to empty first. These workers drop in-flight payments when they stop.',
+    night: 'In-flight payments fail during the restart and have to be retried by hand.', min: 15, incident: true },
+  { id: 'dash', line: 3, kind: 'team', short: 'Which dashboard',
+    head: 'Payments / Provider health. Green means errors under 0.5% for ten minutes.',
+    ask: 'Which dashboard, and what counts as green?',
+    fix: 'Use the Payments / Provider health dashboard. Green means errors below 0.5% for ten minutes.',
+    night: 'Can’t tell which dashboard counts or what green means, so watches three of them.', min: 15 },
+  { id: 'cutoff', line: 4, kind: 'team', short: 'The 04:00 cutoff',
+    head: 'The cutoff is the 04:00 UTC settlement batch, which still uses the old key.',
+    ask: 'Which cutoff? When is it?',
+    fix: 'Wait until the 04:00 UTC settlement batch finishes. It still uses the old key.',
+    night: 'Revokes the old key right away. The 04:00 settlement batch fails and has to be rerun.', min: 20, incident: true }
+];
+const NIGHT = { start: 180, perLine: 3, author: 10 };   // 3:00 am in minutes; minutes per line once nothing's missing
+
+// Who finds what. A reader raises a question about the kinds of gap it can't fill from its own head,
+// and lists an assumption only when the brief asks for them.
+const READERS = {
+  author:    { name: 'You, the author', asks: [] },
+  colleague: { name: 'A colleague from another team', asks: ['team'], once: true },
+  briefA:    { name: 'Sub-agent, brief A', asks: [] },
+  briefB:    { name: 'Sub-agent, brief B', asks: ['company', 'team'], assumes: ['assumption'] },
+  newest:    { name: 'Your newest engineer', asks: ['company', 'team', 'jargon'], once: true, needsSafety: true }
+};
+const BRIEFS = {
+  briefA: 'Check that my runbook for rotating the provider key is correct.',
+  briefB: 'You’re an engineer in your first month on call. Follow this runbook to rotate the payment provider’s key. Before any verdict, list every question you’d need answered and every assumption you made.'
+};
+
+// One review. fixed: ids already in the runbook; used: how many times this reader has read it; safe: can people say "I don't follow"?
+function review(who, fixed, used, safe) {
+  const r = READERS[who];
+  if (r.once && used > 0) return { asks: [], assumes: [], stale: true };
+  if (r.needsSafety && !safe) return { asks: [], assumes: [], silent: true };
+  const open = GAPS.filter(g => !fixed.has(g.id));
+  return {
+    asks: open.filter(g => r.asks.includes(g.kind)).map(g => g.id),
+    assumes: open.filter(g => (r.assumes || []).includes(g.kind)).map(g => g.id)
+  };
+}
+
+// The 3 am test: the engineer on call follows the runbook as written.
+function night(fixed) {
+  let min = 0, incidents = 0; const lines = [];
+  RUNBOOK.lines.forEach((text, i) => {
+    const hits = GAPS.filter(g => g.line === i && !fixed.has(g.id));
+    const m = NIGHT.perLine + hits.reduce((a, g) => a + g.min, 0);
+    hits.forEach(g => { if (g.incident) incidents++; });
+    min += m; lines.push({ line: i, min: m, hits: hits.map(g => g.id) });
+  });
+  return { min, incidents, lines, doneAt: NIGHT.start + min };
+}
+const clock = m => Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0');
+
+// The fixed comparisons the charts and the story use.
+function scenario(steps) {
+  const fixed = new Set(); const used = {};
+  steps.forEach(([who, safe]) => { const r = review(who, fixed, used[who] || 0, safe !== false); used[who] = (used[who] || 0) + 1; r.asks.concat(r.assumes).forEach(id => fixed.add(id)); });
+  return { fixed, ...night(fixed) };
+}
+const SCENARIOS = [
+  { id: 'none', name: 'Nobody, or only you', steps: [['author']] },
+  { id: 'colleague', name: 'A colleague, once', steps: [['colleague']] },
+  { id: 'briefA', name: 'Sub-agent, brief A', steps: [['briefA']] },
+  { id: 'briefB', name: 'Sub-agent, brief B', steps: [['briefB']] },
+  { id: 'newest', name: 'Your newest engineer', steps: [['newest', true]] },
+  { id: 'both', name: 'Brief B, then your newest engineer', steps: [['briefB'], ['newest', true]] }
+].map(s => ({ ...s, ...scenario(s.steps) }));
+
+const XSIM = { SONGS, ROUNDS, songById, melody, tapsFor, rng, RUNBOOK, GAPS, NIGHT, READERS, BRIEFS, review, night, clock, SCENARIOS, TAP };
+if (typeof module !== 'undefined') module.exports = XSIM; else window.XSIM = XSIM;
+
+}
+</script>
+<script>
+{
+const X = window.XSIM;
+const $ = (s, el) => (el || document).querySelector(s);
+const $$ = (s, el) => [...(el || document).querySelectorAll(s)];
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+const narrow = () => innerWidth < 980;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const SONGS = X.SONGS;
+const NSTEP = 6;
+const NAMES = ['Tap a song', 'Now be the listener', 'You can’t unhear it', 'Read it as the author', 'Fresh eyes on demand', 'The 3 am test'];
+const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
+const say = t => { $('#said').textContent = t; };
+const OK = '<svg class="ic ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const NO = '<svg class="ic no" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
+
+// ---------- sound ----------
+let ac = null, master = null, noise = null, unlocked = false;
+function audio() {
+  if (!ac) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try {
+      try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* not supported */ }
+      ac = new AC();
+      master = ac.createGain(); master.gain.value = 0.9;
+      const comp = ac.createDynamicsCompressor(); master.connect(comp); comp.connect(ac.destination);
+      noise = ac.createBuffer(1, Math.floor(ac.sampleRate * 0.06), ac.sampleRate);
+      const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
+    } catch (e) { ac = null; return null; }
+  }
+  if (ac.state === 'suspended') ac.resume();
+  return ac;
+}
+// iOS only lets a page start sound from a tap, so wake the audio on the first one
+function unlock() {
+  if (unlocked) return;
+  const a = audio(); if (!a) return;
+  try { const s = a.createBufferSource(); s.buffer = a.createBuffer(1, 1, 22050); s.connect(a.destination); s.start(0); unlocked = true; } catch (e) { /* try again next time */ }
+}
+['pointerdown', 'touchend', 'keydown'].forEach(ev => document.addEventListener(ev, unlock, { passive: true }));
+function knock(t, bus, vel) {
+  const v = vel || 1;
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = 'sine'; o.frequency.setValueAtTime(210, t); o.frequency.exponentialRampToValueAtTime(75, t + 0.08);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.85 * v, t + 0.003); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.15);
+  o.connect(g); g.connect(bus); o.start(t); o.stop(t + 0.17);
+  const n = ac.createBufferSource(), f = ac.createBiquadFilter(), g2 = ac.createGain();
+  n.buffer = noise; f.type = 'bandpass'; f.frequency.value = 1500; f.Q.value = 1.4;
+  g2.gain.setValueAtTime(0.0001, t); g2.gain.exponentialRampToValueAtTime(0.55 * v, t + 0.002); g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.045);
+  n.connect(f); f.connect(g2); g2.connect(bus); n.start(t); n.stop(t + 0.06);
+}
+function tone(t, p, d, bus) {
+  const f = 440 * Math.pow(2, (p - 69) / 12), end = t + Math.max(0.22, Math.min(d * 0.95, 1.3));
+  const g = ac.createGain(), o1 = ac.createOscillator(), o2 = ac.createOscillator(), g2 = ac.createGain();
+  o1.type = 'triangle'; o1.frequency.value = f; o2.type = 'sine'; o2.frequency.value = f * 2; g2.gain.value = 0.15;
+  o1.connect(g); o2.connect(g2); g2.connect(g); g.connect(bus);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.3, t + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.13, t + Math.min(0.2, d * 0.5)); g.gain.exponentialRampToValueAtTime(0.0001, end);
+  o1.start(t); o2.start(t); o1.stop(end + 0.03); o2.stop(end + 0.03);
+}
+
+// ---------- the rhythm strip: the tune on top, the knocks below ----------
+function Strip(svg) {
+  let st = null, e = null;
+  function draw() {
+    if (!st) return;
+    const W = svg.clientWidth || 600, H = svg.clientHeight || 150;
+    const gut = W < 420 ? 52 : 66, pr = 14, T = st.T;
+    const x = t => gut + Math.min(t, T) / T * (W - gut - pr);
+    const baseY = H - 22, topY = 14, botY = H - 52;
+    let g = '<text class="lbl" x="4" y="' + (topY + 13) + '">Tune</text><text class="lbl" x="4" y="' + (baseY + 4) + '">Knocks</text>';
+    g += '<line class="sep" x1="' + gut + '" x2="' + (W - pr) + '" y1="' + (botY + 14) + '" y2="' + (botY + 14) + '"/>';
+    g += '<line class="baseln" x1="' + gut + '" x2="' + (W - pr) + '" y1="' + baseY + '" y2="' + baseY + '"/>';
+    if (st.mode === 'hidden' || !st.notes.length) {
+      g += '<text class="hint" x="' + ((gut + W - pr) / 2).toFixed(1) + '" y="' + ((topY + botY) / 2 + 9).toFixed(1) + '" text-anchor="middle">' + esc(st.hint || '') + '</text>';
+    } else {
+      const ps = st.notes.map(n => n.p), lo = Math.min(...ps) - 1, hi = Math.max(...ps) + 1;
+      const y = p => botY - (p - lo) / Math.max(1, hi - lo) * (botY - topY);
+      for (const n of st.notes) {
+        if (n.t > T) break;
+        const x0 = x(n.t), w = Math.max(6, x(n.t + n.d) - x0 - 3), on = e == null ? st.lit : n.t <= e;
+        g += '<rect class="nt' + (st.mode === 'ghost' ? ' ghost' : on ? ' on' : '') + '" x="' + x0.toFixed(1) + '" y="' + (y(n.p) - 5).toFixed(1) + '" width="' + w.toFixed(1) + '" height="10" rx="5"/>';
+      }
+    }
+    for (const t of st.taps) {
+      const on = e == null ? st.allOn : t <= e;
+      g += '<circle class="kn' + (st.mine ? ' mine' : '') + (on ? ' on' : '') + '" cx="' + x(t).toFixed(1) + '" cy="' + baseY + '" r="' + (W < 480 ? 4.5 : 6.5) + '"/>';
+    }
+    if (e != null && !RM.matches) g += '<line class="playhead" x1="' + x(e).toFixed(1) + '" x2="' + x(e).toFixed(1) + '" y1="' + (topY - 6) + '" y2="' + (baseY + 12) + '"/>';
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.innerHTML = g;
+    svg.setAttribute('aria-label', st.label || 'Rhythm strip');
+  }
+  const api = {
+    set(o) {
+      st = Object.assign({ taps: [], notes: [], mode: 'hidden', mine: false, hint: '', allOn: true, lit: true, minT: 6, label: '' }, o);
+      const end = Math.max(0, ...st.taps, ...st.notes.map(n => n.t + n.d));
+      st.T = Math.max(st.minT, end + 0.4); e = null; draw();
+    },
+    head(v) { e = v; draw(); },
+    draw
+  };
+  new ResizeObserver(() => draw()).observe(svg);
+  return api;
+}
+function pulse(el) {
+  if (RM.matches) return;
+  el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit');
+  clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('hit'), 450);
+}
+
+// ---------- playback ----------
+let cur = null;
+function stopPlay() {
+  if (!cur) return;
+  const c = cur; cur = null;
+  cancelAnimationFrame(c.raf);
+  if (c.bus) { try { const t = ac.currentTime; c.bus.gain.setValueAtTime(1, t); c.bus.gain.linearRampToValueAtTime(0, t + 0.04); setTimeout(() => c.bus.disconnect(), 120); } catch (e) { /* already gone */ } }
+  c.strip.head(null);
+  if (c.done) c.done(false);
+}
+function play(strip, spec, done) {
+  stopPlay();
+  const a = audio(), lead = 0.15;
+  const c = { strip, done, total: Math.max(0, ...(spec.knocks ? spec.taps : []), ...(spec.tune ? spec.notes.map(n => n.t + n.d) : [])) + 0.35 };
+  if (a) {
+    c.bus = a.createGain(); c.bus.connect(master);
+    const t0 = a.currentTime + lead;
+    if (spec.knocks) spec.taps.forEach((t, i) => knock(t0 + t, c.bus, 0.82 + 0.18 * ((i * 7) % 5) / 4));
+    if (spec.tune) spec.notes.forEach(n => tone(t0 + n.t, n.p, n.d, c.bus));
+    c.now = () => a.currentTime - t0;
+  } else {
+    const t0 = performance.now() / 1000 + lead;
+    c.now = () => performance.now() / 1000 - t0;
+  }
+  cur = c;
+  let k = -1;
+  const frame = () => {
+    if (cur !== c) return;
+    const el = c.now();
+    strip.head(el);
+    if (spec.knocks && spec.pad) { let j = k; while (j + 1 < spec.taps.length && spec.taps[j + 1] <= el) j++; if (j > k) { k = j; pulse(spec.pad); } }
+    if (el >= c.total) { cur = null; strip.head(null); if (done) done(true); return; }
+    c.raf = requestAnimationFrame(frame);
+  };
+  c.raf = requestAnimationFrame(frame);
+}
+const tuneOf = (song, n) => X.melody(song, n);
+// the tune fitted to your own knocks: note i plays at knock i
+function fitted(song, taps) {
+  const out = [];
+  for (let i = 0; i < taps.length && i < song.notes.length; i++) {
+    const nxt = i + 1 < taps.length ? taps[i + 1] : taps[i] + song.notes[i][1] * song.beat;
+    out.push({ t: taps[i], d: Math.max(0.12, Math.min(nxt - taps[i], 1.6)), p: song.notes[i][0] });
+  }
+  return out;
+}
+
+// ---------- the share link: your knocks and a scrambled song number ----------
+function encodeTaps(idx, taps) {
+  const iv = [];
+  for (let i = 1; i < taps.length && i < 80; i++) iv.push(Math.max(1, Math.min(1295, Math.round((taps[i] - taps[i - 1]) * 100))));
+  const sum = iv.reduce((a, b) => a + b, 0);
+  return ((idx + sum) % 8).toString(36) + iv.map(v => v.toString(36).padStart(2, '0')).join('');
+}
+function decodeTaps(code) {
+  if (!/^[0-7](?:[0-9a-z]{2}){3,79}$/.test(code)) return null;
+  const iv = [];
+  for (let i = 1; i < code.length; i += 2) iv.push(parseInt(code.slice(i, i + 2), 36));
+  const sum = iv.reduce((a, b) => a + b, 0);
+  const taps = [0]; iv.forEach(v => taps.push(Math.round((taps[taps.length - 1] + v / 100) * 1000) / 1000));
+  return { song: ((parseInt(code[0], 36) - sum) % 8 + 8) % 8, taps };
+}
+
+// ---------- state ----------
+const S = {
+  step: 0, done: new Set(),
+  mySong: null, myTaps: null, rec: null, recTimer: 0, phase: 'pick', guess: 0, moved: false, locked: false,
+  round: 0, rounds: X.ROUNDS.map((id, i) => ({ song: SONGS.findIndex(s => s.id === id), taps: X.tapsFor(X.songById(id), 11 + i), pick: undefined, heard: false })),
+  sel: 0, view: false, D: null, link: ''
+};
+const named = () => S.rounds.filter(r => r.pick === r.song).length;
+const allPicked = () => S.rounds.every(r => r.pick !== undefined);
+const strip = Strip($('#strip')), pad = $('#pad'), mctl = $('#mctl');
+const canTap = () => S.step === 0 && (S.phase === 'ready' || S.phase === 'rec');
+const touchy = matchMedia('(pointer: coarse)').matches;
+
+function waffle(n, cls) { let h = '<div class="waf' + (cls ? ' ' + cls : '') + '" aria-hidden="true">'; for (let i = 0; i < 40; i++) h += '<i' + (i < n ? ' class="on"' : '') + '></i>'; return h + '</div>'; }
+function choices(act, sel, dis) {
+  return '<div class="choices" role="group" aria-label="Songs">' + SONGS.map((s, i) => '<button class="choice" type="button" data-act="' + act + '" data-v="' + i + '" aria-pressed="' + (sel === i) + '"' + (dis ? ' disabled' : '') + '>' + esc(s.name) + '</button>').join('') +
+    (act === 'guess' || act === 'cguess' ? '<button class="choice" type="button" data-act="' + act + '" data-v="-1"' + (dis ? ' disabled' : '') + '>No idea</button>' : '') + '</div>';
+}
+
+// ---------- part one ----------
+function padText(b, s, disabled, show) {
+  pad.hidden = show === 'none'; pad.classList.toggle('low', show === 'low');
+  $('#padb').textContent = b; $('#padhint').textContent = s;
+  pad.setAttribute('aria-disabled', disabled ? 'true' : 'false');
+  pad.classList.toggle('rec', S.step === 0 && S.phase === 'rec');
+}
+function renderMusic() {
+  const st = S.step;
+  if (st === 0) {
+    const song = S.mySong != null ? SONGS[S.mySong] : null;
+    $('#mtitle').textContent = song ? song.name : 'Tap a song';
+    $('#mstate').textContent = S.phase === 'rec' ? plural(S.rec.length, 'knock', 'knocks') : S.myTaps ? plural(S.myTaps.length, 'knock', 'knocks') : '';
+    let h = '';
+    if (S.phase === 'pick') {
+      strip.set({ hint: 'Your knocks will show up here', label: 'Empty rhythm strip. Pick a song to start.' });
+      padText('The table', 'Pick a song first', true, 'none');
+      h = '<p class="q">Pick a song you know well.</p>' + choices('pick', null);
+    } else if (S.phase === 'ready') {
+      strip.set({ notes: tuneOf(song, song.clip), mode: 'tune', lit: false, hint: '', label: 'The tune of ' + song.name + ', the notes you will tap.' });
+      padText('Tap here', touchy ? 'One tap per note' : 'One knock per note. Space works too while the table has focus.', false);
+      h = '<p class="q">' + esc(song.name) + '</p><p>Tap its rhythm on the table, one knock per note. Tap as much of it as you like.</p>' +
+        '<div class="row"><button class="btn" type="button" data-act="hear">Hear it first</button><button class="btn" type="button" data-act="other">Pick another song</button></div>';
+    } else if (S.phase === 'rec') {
+      padText('Keep tapping', 'Pause for two seconds, or press Done', false);
+      h = '<p class="q">Keep going. Pause for two seconds when you’re done.</p><div class="row"><button class="btn primary" type="button" data-act="done"' + (S.rec.length < 4 ? ' disabled' : '') + ' id="donebtn">Done</button><button class="btn" type="button" data-act="restart">Start again</button></div>';
+    } else {
+      const mine = { taps: S.myTaps, mine: true, hint: S.locked ? 'Listeners get only the knocks' : 'The tune is still playing in your head', label: 'Your ' + S.myTaps.length + ' knocks for ' + song.name + '.' };
+      strip.set(mine);
+      padText('The table', 'Done tapping', true, 'none');
+      if (!S.locked) {
+        h = '<p class="q">Out of 40 people who hear only your knocks, how many would name ' + esc(song.name) + '?</p>' +
+          '<div class="range"><label class="small" for="guess">Drag to set your guess</label><input type="range" id="guess" min="0" max="40" step="1" value="' + S.guess + '" aria-describedby="gval"><p class="small" id="gval">' + (S.moved ? S.guess + ' of 40' : 'Not set yet') + '</p></div>' +
+          waffle(S.moved ? S.guess : 0) +
+          '<div class="row"><button class="btn primary" type="button" data-act="lock" id="lockbtn"' + (S.moved ? '' : ' disabled') + '>Lock in my guess</button><button class="btn" type="button" data-act="retap">Tap it again</button></div>';
+      } else {
+        h = '<div class="wrow"><p>You expect <b>' + S.guess + ' of 40</b> people to name ' + esc(song.name) + ' from your knocks.</p>' + waffle(S.guess) + '</div>' +
+          '<p>Hold that number. Next, sit in the listener’s seat.</p>' +
+          '<div class="row"><button class="btn" type="button" data-act="retap">Tap another song</button></div>';
+      }
+    }
+    mctl.innerHTML = h;
+  } else if (st === 1) {
+    const r = S.rounds[Math.min(S.round, 2)], fin = allPicked();
+    $('#mtitle').textContent = fin ? 'All three heard' : 'Song ' + (S.round + 1) + ' of 3';
+    $('#mstate').textContent = fin ? '' : r.heard ? 'Which song is it?' : 'Play the knocks first';
+    strip.set({ taps: r.taps, allOn: r.heard, hint: 'The tune plays in the tapper’s head. You get the knocks.', label: 'Mystery song ' + (Math.min(S.round, 2) + 1) + ': ' + r.taps.length + ' knocks, no tune.' });
+    padText('The table', 'Knocks play here', true, 'low');
+    let h = '';
+    if (!fin) {
+      h = '<div class="row"><button class="btn primary" type="button" data-act="listen">' + (r.heard ? 'Play the knocks again' : 'Play the knocks') + '</button></div>' +
+        '<p class="q">Which song is it?</p>' + choices('guess', null, !r.heard);
+    } else {
+      h = '<p class="q">Your guesses</p><ol class="ans">' + S.rounds.map((x, i) => '<li><span class="who"><b>Song ' + (i + 1) + '</b><span>You said ' + (x.pick >= 0 ? esc(SONGS[x.pick].name) : 'no idea') + '</span></span></li>').join('') + '</ol>' +
+        '<p>The answers are in the next step. <button class="btn sm" type="button" data-act="again">Listen to all three again</button></p>';
+    }
+    mctl.innerHTML = h;
+  } else if (st === 2) {
+    const items = revealItems(), it = items[Math.min(S.sel, items.length - 1)];
+    $('#mtitle').textContent = 'The answers';
+    $('#mstate').textContent = it ? it.title : '';
+    if (it && !cur) strip.set({ taps: it.taps, notes: it.notes, mode: 'ghost', mine: it.mine, label: it.title + ': the knocks, with the tune shown as outlines.' });
+    padText('The table', 'Knocks play here', true, 'none');
+    let h = '<ol class="ans">' + items.map((x, i) => '<li' + (i === S.sel ? ' class="cur"' : '') + '><span class="who"><b>' + esc(x.title) + '</b><span>' + x.sub + '</span></span><span class="row">' +
+      '<button class="btn sm" type="button" data-act="tune" data-v="' + i + '">With the tune</button><button class="btn sm" type="button" data-act="knocks" data-v="' + i + '">Knocks only</button></span></li>').join('') + '</ol>';
+    h += '<div class="wrow">' + (S.locked ? '<p>You expected <b>' + S.guess + ' of 40</b> to name ' + esc(SONGS[S.mySong].name) + '</p>' + waffle(S.guess, 'wide') : '<p>You didn’t lock in a guess for your own song. You can go back to step 1.</p>') + '</div>' +
+      '<div class="wrow"><p>Newton’s tappers expected <b>20 of 40</b></p>' + waffle(20, 'wide') + '</div>' +
+      '<div class="wrow"><p>Newton’s listeners named <b>1 of 40</b></p>' + waffle(1, 'wide named') + '</div>';
+    if (S.myTaps) {
+      h += '<div class="share"><p class="q">Send your knocks to a colleague</p><p class="small">They get the knocks and a list of titles, and you find out whether your song comes through. The link carries your knocks and a scrambled song number, nothing else.</p>' +
+        '<div class="row"><button class="btn" type="button" data-act="share">Make the link</button>' + (S.link && navigator.share ? '<button class="btn" type="button" data-act="sheet">Share…</button>' : '') + '</div>' +
+        (S.link ? '<input type="text" readonly value="' + esc(S.link) + '" aria-label="Link to your knocks" id="linkbox"><p class="small" id="linkmsg" aria-live="polite"></p>' : '') + '</div>';
+    }
+    mctl.innerHTML = h;
+  }
+}
+function revealItems() {
+  const out = S.rounds.map((r, i) => {
+    const song = SONGS[r.song], ok = r.pick === r.song;
+    const sub = r.pick === undefined ? 'You didn’t guess this one' : r.pick < 0 ? NO + 'You had no idea' : (ok ? OK + 'You named it' : NO + 'You said ' + esc(SONGS[r.pick].name));
+    return { title: 'Song ' + (i + 1) + ': ' + song.name, sub, taps: r.taps, notes: tuneOf(song, song.clip), mine: false };
+  });
+  if (S.myTaps) { const song = SONGS[S.mySong]; out.push({ title: 'Your song: ' + song.name, sub: 'Your knocks, with the tune fitted to them', taps: S.myTaps, notes: fitted(song, S.myTaps), mine: true }); }
+  return out;
+}
+function tapNow() {
+  if (!canTap()) return;
+  if (document.activeElement !== pad) pad.focus({ preventScroll: true });
+  const a = audio(); if (a) knock(a.currentTime + 0.003, master, 1);
+  pulse(pad);
+  const t = performance.now() / 1000;
+  if (S.phase === 'ready') { stopPlay(); S.phase = 'rec'; S.rec = [t]; renderMusic(); }
+  else S.rec.push(t);
+  const taps = S.rec.map(x => x - S.rec[0]);
+  strip.set({ taps, mine: true, hint: 'The tune is playing in your head', minT: 8, label: plural(taps.length, 'knock', 'knocks') + ' so far.' });
+  $('#mstate').textContent = plural(S.rec.length, 'knock', 'knocks');
+  const db = $('#donebtn'); if (db) db.disabled = S.rec.length < 4;
+  clearTimeout(S.recTimer);
+  if (S.rec.length >= 80) { finishRec(); return; }
+  S.recTimer = setTimeout(() => { if (S.phase === 'rec' && S.rec.length >= 4) finishRec(); }, 2000);
+}
+function finishRec() {
+  clearTimeout(S.recTimer);
+  if (!S.rec || S.rec.length < 4) return;
+  S.myTaps = S.rec.map(x => Math.round((x - S.rec[0]) * 1000) / 1000);
+  S.rec = null; S.phase = 'predict'; S.moved = false; S.guess = 0; S.locked = false; S.link = '';
+  renderMusic(); renderTiles();
+  say('Recorded ' + S.myTaps.length + ' knocks. Now guess how many of 40 people would name the song.');
+  const g = $('#guess'); if (g) g.focus({ preventScroll: true });
+}
+function act(a, v) {
+  const n = +v;
+  if (a === 'pick') { S.mySong = n; S.phase = 'ready'; S.myTaps = null; S.locked = false; S.link = ''; renderMusic(); pad.focus({ preventScroll: true }); }
+  else if (a === 'hear') { const song = SONGS[S.mySong]; play(strip, { notes: tuneOf(song, song.clip), tune: true, taps: [] }); }
+  else if (a === 'other') { stopPlay(); S.phase = 'pick'; S.mySong = null; renderMusic(); }
+  else if (a === 'done') finishRec();
+  else if (a === 'restart') { clearTimeout(S.recTimer); S.rec = null; S.phase = 'ready'; renderMusic(); pad.focus({ preventScroll: true }); }
+  else if (a === 'retap') { stopPlay(); S.phase = 'ready'; S.myTaps = null; S.locked = false; S.link = ''; S.done.delete(0); renderMusic(); renderResult(); renderTiles(); renderNav(); pad.focus({ preventScroll: true }); }
+  else if (a === 'lock') { S.locked = true; S.phase = 'locked'; complete(0); renderMusic(); }
+  else if (a === 'listen') {
+    const r = S.rounds[S.round]; r.heard = true;
+    play(strip, { taps: r.taps, knocks: true, pad }, () => {});
+    renderMusic();
+    strip.head(0);
+  }
+  else if (a === 'guess') {
+    stopPlay();
+    S.rounds[S.round].pick = n;
+    if (S.round < 2) {
+      S.round++; renderMusic(); say('Got it. Song ' + (S.round + 1) + ' of 3.');
+      setTimeout(() => { if (S.step === 1 && !S.rounds[S.round].heard) act('listen'); }, 700);
+    } else { S.round = 3; complete(1); renderMusic(); }
+  }
+  else if (a === 'again') { S.rounds.forEach(r => { r.pick = undefined; r.heard = false; }); S.round = 0; S.done.delete(1); renderMusic(); renderResult(); renderTiles(); renderNav(); }
+  else if (a === 'tune' || a === 'knocks') {
+    S.sel = n; const it = revealItems()[n];
+    renderMusic();
+    strip.set({ taps: it.taps, notes: it.notes, mode: a === 'tune' ? 'tune' : 'ghost', mine: it.mine, lit: false, label: it.title + (a === 'tune' ? ', with the tune.' : ', knocks only.') });
+    play(strip, { taps: it.taps, notes: it.notes, knocks: true, tune: a === 'tune', pad }, () => { strip.set({ taps: it.taps, notes: it.notes, mode: a === 'tune' ? 'tune' : 'ghost', mine: it.mine }); });
+    strip.head(0);
+  }
+  else if (a === 'share') {
+    S.link = location.href.split('#')[0] + '#tap=' + encodeTaps(S.mySong, S.myTaps);
+    renderMusic();
+    const box = $('#linkbox'); box.focus(); box.select();
+    const msg = $('#linkmsg');
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(S.link).then(() => { msg.textContent = 'Copied. Paste it into a chat with a colleague.'; }, () => { msg.textContent = 'Copy the link above and send it to a colleague.'; });
+    else msg.textContent = 'Copy the link above and send it to a colleague.';
+  }
+  else if (a === 'sheet') { if (navigator.share) navigator.share({ title: 'Can you name this song?', text: 'I tapped a song. Can you name it from the knocks?', url: S.link }).catch(() => {}); }
+}
+mctl.addEventListener('click', e => { const b = e.target.closest('button[data-act]'); if (b && !b.disabled) act(b.dataset.act, b.dataset.v); });
+mctl.addEventListener('input', e => {
+  if (e.target.id !== 'guess') return;
+  S.guess = +e.target.value; S.moved = true;
+  $('#gval').textContent = S.guess + ' of 40';
+  $$('.waf i', mctl).forEach((el, i) => el.classList.toggle('on', i < S.guess));
+  $('#lockbtn').disabled = false;
+});
+pad.addEventListener('pointerdown', e => { if (e.button > 0 || !canTap()) return; e.preventDefault(); tapNow(); });
+pad.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && canTap()) { e.preventDefault(); if (!e.repeat) tapNow(); } });
+pad.addEventListener('click', e => e.preventDefault());
+
+// ---------- part two: the runbook ----------
+const G = X.GAPS, RB = X.RUNBOOK;
+const freshDoc = () => ({ found: new Map(), ever: new Set(), fixed: new Set(), used: { author: 0, colleague: 0, briefA: 0, briefB: 0, newest: 0 }, safe: true, log: [], night: null, nightK: 0, timer: 0 });
+const CARDS = {
+  author: { t: 'Re-read it yourself', d: 'You wrote it, so you know what every line means.', b: 'Re-read it' },
+  colleague: { t: 'A colleague from another team', d: 'Busy, and fresh only once. They know the company, not the payments team.', b: 'Ask them', b2: 'Ask them again' },
+  briefA: { t: 'Sub-agent, brief A', q: X.BRIEFS.briefA, b: 'Send brief A', b2: 'Send it again' },
+  briefB: { t: 'Sub-agent, brief B', q: X.BRIEFS.briefB, b: 'Send brief B', b2: 'Send it again' },
+  newest: { t: 'Your newest engineer', d: 'Joined two months ago. Fresh once, and the reader this runbook is for.', b: 'Ask them', b2: 'Ask them again' }
+};
+const STEP_REVS = { 3: ['author', 'colleague'], 4: ['briefA', 'briefB'], 5: ['author', 'colleague', 'briefA', 'briefB', 'newest'] };
+const WHO = { author: 'You', colleague: 'Your colleague', briefA: 'The sub-agent', briefB: 'The sub-agent', newest: 'Your newest engineer' };
+$('#docpath').textContent = RB.path;
+$('#doctitle').textContent = RB.title;
+
+function logLine(who, r) {
+  const D = S.D, q = r.asks.length, a = r.assumes.length;
+  if (who === 'author') return '<b>You:</b> “Looks clear to me.” <span>You hear the song, so nothing looks missing.</span>';
+  if (who === 'colleague') {
+    if (r.stale) return '<b>Your colleague, again:</b> “Looks clear to me now.” <span>They learned the system on the first read, so they aren’t fresh any more.</span>';
+    if (!q) return '<b>Your colleague:</b> “Looks clear to me.”';
+    return '<b>Your colleague:</b> ' + plural(q, 'question', 'questions') + '. <span>All about the payments team’s own names. They know about the VPN, blue and green, and what “bounce” means, because everyone here does.</span>';
+  }
+  if (who === 'briefA') return '<b>Sub-agent, brief A:</b> “The runbook looks correct and covers the main steps. You could add a rollback section.” <span>It filled every gap with a plausible guess, and agreed with the framing you gave it.</span>';
+  if (who === 'briefB') {
+    if (!q && !a) return '<b>Sub-agent, brief B:</b> “No questions. I could follow this.”' + (!D.fixed.has('bounce') ? ' <span>It still can’t tell which words a newcomer won’t know.</span>' : '');
+    return '<b>Sub-agent, brief B:</b> ' + plural(q, 'question', 'questions') + (a ? ' and ' + plural(a, 'assumption', 'assumptions') : '') + ' before any verdict. <span>It’s fresh every time, so you can run it again after each fix.</span>';
+  }
+  if (r.silent) return '<b>Your newest engineer:</b> “Looks good to me!” <span>They were lost by line two, and didn’t want to say so to a staff engineer.</span>';
+  if (r.stale) return '<b>Your newest engineer, again:</b> “Looks good now.” <span>They learned the system on the first read.</span>';
+  if (!q) return '<b>Your newest engineer:</b> “Looks good to me.”';
+  return '<b>Your newest engineer:</b> ' + plural(q, 'question', 'questions') + (r.asks.includes('bounce') ? ', including what “bounce” means' : '') + '. <span>Fresh once: after this read, they know the system.</span>';
+}
+function doReview(who) {
+  const D = S.D, r = X.review(who, D.fixed, D.used[who], D.safe);
+  if (!r.silent) D.used[who]++;
+  r.asks.forEach(id => { D.found.set(id, { by: who, type: 'ask' }); D.ever.add(id); });
+  r.assumes.forEach(id => { D.found.set(id, { by: who, type: 'assume' }); D.ever.add(id); });
+  D.log.unshift(logLine(who, r));
+  clearNight();
+  if ((S.step === 3 && D.used.colleague > 0) || (S.step === 4 && D.used.briefB > 0)) complete(S.step);
+  renderDocs(); renderTiles();
+  say(D.log[0].replace(/<[^>]+>/g, ''));
+}
+function clearNight() { const D = S.D; clearInterval(D.timer); D.night = null; D.nightK = 0; }
+function fix(ids) { const D = S.D; ids.forEach(id => D.fixed.add(id)); clearNight(); renderDocs(); renderTiles(); }
+function runNight() {
+  const D = S.D; clearNight();
+  D.night = X.night(D.fixed); D.nightK = 0;
+  const finish = () => { clearInterval(D.timer); D.nightK = RB.lines.length; complete(5); renderDocs(); renderTiles(); };
+  if (RM.matches) { finish(); return; }
+  renderDocs();
+  D.timer = setInterval(() => { if (S.D !== D) { clearInterval(D.timer); return; } D.nightK++; if (D.nightK >= RB.lines.length) finish(); else renderDocs(); }, 650);
+}
+function nightAt(k) { const n = S.D.night; let m = X.NIGHT.start; for (let i = 0; i < k; i++) m += n.lines[i].min; return m; }
+function renderDocs() {
+  const D = S.D, view = S.view, n = D.night;
+  $('#view').setAttribute('aria-checked', String(view));
+  $('#doclines').innerHTML = RB.lines.map((txt, i) => {
+    const gaps = G.filter(g => g.line === i);
+    let badge = '';
+    if (n && i < D.nightK) { const L = n.lines[i], bad = L.hits.some(id => G.find(g => g.id === id).incident); badge = '<span class="nb' + (bad ? ' bad' : L.hits.length ? ' slow' : '') + '">' + (bad ? 'Incident, ' : '') + L.min + ' min</span>'; }
+    let h = '<li><div class="dl"><p class="orig"><span>' + esc(txt) + '</span>' + badge + '</p>';
+    gaps.forEach(g => {
+      const f = D.found.get(g.id), know = view ? '<p class="inhead">' + esc(g.head) + '</p>' : '';
+      if (D.fixed.has(g.id)) h += '<p class="added"><b>Added</b>' + esc(g.fix) + '</p>';
+      else if (f && f.type === 'assume') h += '<div class="cmt assume"><div><p><b>' + esc(WHO[f.by]) + ' assumed</b>' + esc(g.assume) + '</p>' + know + '</div><button class="btn sm" type="button" data-fix="' + g.id + '">That’s wrong: fix it</button></div>';
+      else if (f) h += '<div class="cmt"><div><p><b>' + esc(WHO[f.by]) + ' asks</b>' + esc(g.ask) + '</p>' + know + '</div><button class="btn sm" type="button" data-fix="' + g.id + '">Add the answer</button></div>';
+      else h += know;
+    });
+    if (n && i < D.nightK) n.lines[i].hits.forEach(id => { const g = G.find(x => x.id === id); h += '<p class="night-hit' + (g.incident ? ' bad' : '') + '">' + (g.incident ? '<b>Incident.</b> ' : '') + esc(g.night) + '</p>'; });
+    return h + '</div></li>';
+  }).join('');
+  const nb = $('#night');
+  if (n) {
+    const fin = D.nightK >= RB.lines.length, at = nightAt(D.nightK);
+    nb.hidden = false;
+    nb.innerHTML = '<p class="clock">' + X.clock(at) + ' am</p>' + (fin
+      ? '<p>Done at ' + X.clock(n.doneAt) + ' am, with ' + plural(n.incidents, 'incident', 'incidents') + '. The author would have been done by ' + X.clock(X.NIGHT.start + X.NIGHT.author) + '.</p>'
+      : '<p>3 am. The provider says the key has leaked. Your engineer on call opens the runbook…</p>');
+  } else nb.hidden = true;
+  const ids = STEP_REVS[S.step] || [];
+  $('#revs').innerHTML = ids.map(id => {
+    const c = CARDS[id], used = D.used[id];
+    return '<div class="rev"><h3>' + esc(c.t) + '</h3>' + (c.q ? '<blockquote>“' + esc(c.q) + '”</blockquote>' : '<p>' + esc(c.d) + '</p>') +
+      (id === 'newest' ? '<button class="sw" type="button" role="switch" id="safe" aria-checked="' + D.safe + '"><span class="tr" aria-hidden="true"></span>Safe to say “I don’t follow”</button>' : '') +
+      '<button class="btn" type="button" data-rev="' + id + '">' + esc(used && c.b2 ? c.b2 : c.b) + '</button></div>';
+  }).join('');
+  const open = [...D.found.keys()].filter(id => !D.fixed.has(id));
+  $('#acts').innerHTML = S.step === 5
+    ? '<button class="btn primary" type="button" data-do="night">' + (n ? 'Run the 3 am test again' : 'Run the 3 am test') + '</button>' +
+      (open.length > 1 ? '<button class="btn" type="button" data-do="fixall">Add all ' + open.length + ' answers</button>' : '') +
+      '<button class="btn" type="button" data-do="reset">Start over</button>'
+    : (open.length > 1 ? '<button class="btn" type="button" data-do="fixall">Add all ' + open.length + ' answers</button>' : '');
+  $('#log').innerHTML = D.log.slice(0, 3).map(l => '<li>' + l + '</li>').join('');
+}
+$('#docs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  if (b.id === 'view') { S.view = !S.view; renderDocs(); return; }
+  if (b.id === 'safe') { S.D.safe = !S.D.safe; renderDocs(); $('#safe').focus(); return; }
+  if (b.dataset.rev) { doReview(b.dataset.rev); const f = $('[data-rev="' + b.dataset.rev + '"]'); if (f) f.focus({ preventScroll: true }); return; }
+  if (b.dataset.fix) { fix([b.dataset.fix]); return; }
+  if (b.dataset.do === 'fixall') fix([...S.D.found.keys()].filter(id => !S.D.fixed.has(id)));
+  else if (b.dataset.do === 'night') { runNight(); if (narrow()) $('#night').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'center' }); }
+  else if (b.dataset.do === 'reset') { clearNight(); S.D = freshDoc(); S.done.delete(5); renderDocs(); renderTiles(); renderResult(); renderNav(); }
+});
+
+// ---------- tiles, story and navigation ----------
+function tile(i, label, val, small) { $('#l' + i).textContent = label; $('#t' + i).innerHTML = val; $('#s' + i).innerHTML = small || '&nbsp;'; }
+function renderTiles() {
+  if (S.step < 3) {
+    const shown = S.step >= 2;
+    tile(0, 'Your guess for your song', S.locked ? S.guess + ' <small>of 40</small>' : '–', S.locked ? esc(SONGS[S.mySong].name) : 'step 1');
+    tile(1, 'Songs you named', allPicked() ? named() + ' <small>of 3</small>' : '–', 'with a list of eight');
+    tile(2, 'Newton’s tappers expected', shown ? '20 <small>of 40</small>' : '?', 'for their own songs, 1990');
+    tile(3, 'Newton’s listeners named', shown ? '1 <small>of 40</small>' : '?', '3 of 120 songs');
+  } else {
+    const D = S.D, n = D.night, fin = n && D.nightK >= RB.lines.length;
+    tile(0, 'Gaps found', D.ever.size + ' <small>of ' + G.length + '</small>', 'by any reader');
+    tile(1, 'Written into the runbook', D.fixed.size + ' <small>of ' + G.length + '</small>');
+    tile(2, '3 am test: done at', fin ? X.clock(n.doneAt) + ' <small>am</small>' : '–', 'the author: ' + X.clock(X.NIGHT.start + X.NIGHT.author) + ' am');
+    tile(3, '3 am incidents', fin ? String(n.incidents) : '–', fin ? (n.incidents ? 'payments broke' : 'nothing broke') : 'run the test');
+  }
+}
+function resultText() {
+  const st = S.step;
+  if (st === 0 && S.locked) return 'You expect ' + S.guess + ' of 40 people to name ' + SONGS[S.mySong].name + ' from your knocks. Hold that number.';
+  if (st === 1 && allPicked()) return 'You named ' + named() + ' of 3, and you had a list of eight titles to pick from.';
+  if (st === 2) return (S.locked ? 'You expected ' + S.guess + ' of 40 to name ' + SONGS[S.mySong].name + '. ' : '') + 'Newton’s tappers expected listeners to name half their songs. The listeners named 3 of 120, or 1 in 40.' + (allPicked() ? ' With a list of eight to pick from, you named ' + named() + ' of 3.' : '');
+  if (st === 5 && S.D.night && S.D.nightK >= RB.lines.length) {
+    const n = S.D.night, left = G.filter(g => !S.D.fixed.has(g.id));
+    return 'Done at ' + X.clock(n.doneAt) + ' am with ' + plural(n.incidents, 'incident', 'incidents') + '. ' + (left.length
+      ? 'Still only in the author’s head: ' + left.map(g => g.short.charAt(0).toLowerCase() + g.short.slice(1)).join('; ') + '.'
+      : 'Every gap made it into the runbook, and it took two kinds of fresh reader to find them all.');
+  }
+  return null;
+}
+function renderResult() {
+  const el = $('.step[data-step="' + S.step + '"] .result');
+  const dyn = S.step <= 2 || S.step === 5;
+  let show = S.done.has(S.step) || S.step === 2;
+  if (dyn) { const t = resultText(); show = !!t; if (t) el.textContent = t; }
+  const was = !el.hidden;
+  el.hidden = !show;
+  if (show && !was) say(el.textContent);
+}
+function renderNav() {
+  $('#back').disabled = S.step === 0;
+  const last = S.step === NSTEP - 1, done = S.done.has(S.step) || S.step === 2;
+  for (const b of [$('#next'), $('#next2')]) {
+    b.textContent = last ? 'Back to step 1' : 'Next step';
+    b.classList.toggle('glow', done && !last);
+    b.classList.toggle('primary', done && !last);
+  }
+  $('#dots').innerHTML = NAMES.map((n, i) => '<li><button type="button" data-i="' + i + '" aria-label="Step ' + (i + 1) + ': ' + esc(n) + '"' +
+    (i === S.step ? ' aria-current="step"' : '') + (S.done.has(i) && i !== S.step ? ' class="done"' : '') + '>' + (i + 1) + '</button></li>').join('');
+}
+function complete(i) { S.done.add(i); renderResult(); renderNav(); renderTiles(); }
+function render() {
+  const p2 = S.step >= 3;
+  $('#music').hidden = p2; $('#docs').hidden = !p2;
+  $$('.step').forEach(a => { a.hidden = +a.dataset.step !== S.step; });
+  $('#count span').textContent = 'Step ' + (S.step + 1) + ' of ' + NSTEP;
+  $('#part').textContent = p2 ? 'Part two: your docs' : 'Part one: the song';
+  $('#prog').style.width = ((S.step + 1) / NSTEP * 100) + '%';
+  if (p2) renderDocs(); else renderMusic();
+  renderTiles(); renderResult(); renderNav();
+}
+function goto(i) {
+  stopPlay(); clearTimeout(S.recTimer);
+  if (S.phase === 'rec') { S.rec = null; S.phase = 'ready'; }
+  if (S.D) clearInterval(S.D.timer);
+  S.step = i;
+  if (i >= 3) S.D = freshDoc();
+  if (i === 1 && S.round > 2 && !allPicked()) S.round = 0;
+  if (i === 2) S.sel = 0;
+  render();
+  say('Step ' + (i + 1) + ': ' + NAMES[i]);
+}
+function nextStep() { goto(S.step === NSTEP - 1 ? 0 : S.step + 1); }
+$('#next').addEventListener('click', nextStep);
+$('#next2').addEventListener('click', () => { nextStep(); $('#story').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' }); });
+$('#back').addEventListener('click', () => { if (S.step > 0) goto(S.step - 1); });
+$('#dots').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) goto(+b.dataset.i); });
+
+// ---------- the charts ----------
+const KIND = { team: 'payments team name', company: 'company habit', jargon: 'jargon', assumption: 'wrong assumption' };
+function matrix() {
+  const none = new Set();
+  const cols = [
+    ['You, the author', X.review('author', none, 0, true)],
+    ['Colleague, 1st read', X.review('colleague', none, 0, true)],
+    ['Colleague, 2nd read', X.review('colleague', none, 1, true)],
+    ['Brief A', X.review('briefA', none, 0, true)],
+    ['Brief B', X.review('briefB', none, 0, true)],
+    ['Newest, safe to ask', X.review('newest', none, 0, true)],
+    ['Newest, not safe', X.review('newest', none, 0, false)]
+  ];
+  let h = '<thead><tr><th scope="col">Gap in the runbook</th>' + cols.map(c => '<th scope="col">' + esc(c[0]) + '</th>').join('') + '</tr></thead><tbody>';
+  G.forEach(g => {
+    h += '<tr><th scope="row">' + esc(g.short) + '<span class="k">' + KIND[g.kind] + ', line ' + (g.line + 1) + '</span></th>' + cols.map(([, r]) =>
+      r.asks.includes(g.id) ? '<td class="y"><i class="mk"></i>asks</td>' : r.assumes.includes(g.id) ? '<td class="y"><i class="mk as"></i>lists it</td>' : '<td class="n">–</td>').join('') + '</tr>';
+  });
+  h += '<tr><th scope="row">Gaps raised</th>' + cols.map(([, r]) => '<td class="y">' + (r.asks.length + r.assumes.length) + ' of ' + G.length + '</td>').join('') + '</tr></tbody>';
+  $('#matrix').innerHTML = h;
+}
+const SC = X.SCENARIOS;
+let hoverBar = null;
+function bars() {
+  const fig = $('#ch-night'), svg = $('svg', fig), tip = $('.tip', fig);
+  const W = svg.clientWidth || 600, side = W >= 640, rowH = side ? 40 : 52;
+  const m = { l: side ? 260 : 4, r: 130, t: 28, b: 26 }, H = m.t + SC.length * rowH + m.b;
+  const max = 160, X0 = m.l, X1 = W - m.r, x = v => X0 + v / max * (X1 - X0);
+  let g = '';
+  for (let v = 0; v <= max; v += 30) {
+    g += '<line class="grid-l" x1="' + x(v).toFixed(1) + '" x2="' + x(v).toFixed(1) + '" y1="' + (m.t - 6) + '" y2="' + (H - m.b) + '"/>';
+    if (W >= 480 || v % 60 === 0) g += '<text class="tick" x="' + x(v).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle">' + X.clock(180 + v) + '</text>';
+  }
+  SC.forEach((s, i) => {
+    const y = m.t + i * rowH, by = side ? y + 12 : y + 22, bh = 16, x1 = x(s.min), r = 4;
+    g += '<text class="barl" x="' + (side ? X0 - 12 : X0) + '" y="' + (side ? by + 13 : y + 14) + '"' + (side ? ' text-anchor="end"' : '') + '>' + esc(s.name) + '</text>';
+    g += '<path d="M' + X0 + ' ' + by + 'H' + (x1 - r).toFixed(1) + 'Q' + x1.toFixed(1) + ' ' + by + ' ' + x1.toFixed(1) + ' ' + (by + r) + 'V' + (by + bh - r) + 'Q' + x1.toFixed(1) + ' ' + (by + bh) + ' ' + (x1 - r).toFixed(1) + ' ' + (by + bh) + 'H' + X0 + 'Z" fill="var(--blue)"' + (hoverBar === i ? '' : ' opacity=".88"') + '/>';
+    g += '<text class="barv" x="' + (x1 + 8).toFixed(1) + '" y="' + (by + 13) + '">' + X.clock(s.doneAt) + (s.incidents ? ', ' + plural(s.incidents, 'incident', 'incidents') : '') + '</text>';
+  });
+  const ax = x(X.NIGHT.author);
+  SC.forEach((s, i) => { const by = m.t + i * rowH + (side ? 12 : 22); g += '<line class="refl" x1="' + ax.toFixed(1) + '" x2="' + ax.toFixed(1) + '" y1="' + (by - 5) + '" y2="' + (by + 21) + '"/>'; });
+  g += '<line class="refl" x1="' + ax.toFixed(1) + '" x2="' + ax.toFixed(1) + '" y1="' + (m.t - 18) + '" y2="' + (m.t - 4) + '"/>';
+  g += '<text class="reft" x="' + (ax + 6).toFixed(1) + '" y="' + (m.t - 8) + '">The author, at ' + X.clock(180 + X.NIGHT.author) + '</text>';
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.style.height = H + 'px'; svg.innerHTML = g;
+  svg.setAttribute('aria-label', 'When the 3 am rotation is done, by who checked the runbook first. ' + SC.map(s => s.name + ': ' + X.clock(s.doneAt) + ' am, ' + plural(s.incidents, 'incident', 'incidents')).join('. ') + '. Use the arrow keys to read each row.');
+  if (hoverBar != null) {
+    const s = SC[hoverBar];
+    tip.hidden = false;
+    tip.innerHTML = '<div><b>' + esc(s.name) + '</b></div><div>Found ' + s.fixed.size + ' of ' + G.length + ' gaps</div><div>Done at ' + X.clock(s.doneAt) + ' am, ' + s.min + ' minutes</div><div>' + plural(s.incidents, 'incident', 'incidents') + '</div>';
+    tip.style.left = Math.max(0, Math.min(W - tip.offsetWidth, x(s.min) - tip.offsetWidth / 2)) + 'px';
+    tip.style.top = (m.t + hoverBar * rowH + (side ? 34 : 44)) + 'px';
+  } else tip.hidden = true;
+  svg._m = { m, rowH };
+}
+{
+  const svg = $('#ch-night svg');
+  const at = e => { const r = svg.getBoundingClientRect(), k = svg._m; const i = Math.floor((e.clientY - r.top - k.m.t) / k.rowH); return i >= 0 && i < SC.length ? i : null; };
+  svg.addEventListener('pointermove', e => { const i = at(e); if (i !== hoverBar) { hoverBar = i; bars(); } });
+  svg.addEventListener('pointerleave', () => { hoverBar = null; bars(); });
+  svg.addEventListener('focus', () => { hoverBar = 0; bars(); });
+  svg.addEventListener('blur', () => { hoverBar = null; bars(); });
+  svg.addEventListener('keydown', e => {
+    let h = hoverBar == null ? 0 : hoverBar;
+    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') h--; else if (e.key === 'ArrowDown' || e.key === 'ArrowRight') h++;
+    else if (e.key === 'Home') h = 0; else if (e.key === 'End') h = SC.length - 1;
+    else if (e.key === 'Escape') { hoverBar = null; bars(); return; } else return;
+    e.preventDefault(); hoverBar = Math.max(0, Math.min(SC.length - 1, h)); bars();
+  });
+  new ResizeObserver(() => bars()).observe(svg);
+}
+$('#table tbody').innerHTML = SC.map(s => '<tr><td>' + esc(s.name) + '</td><td>' + s.fixed.size + ' of ' + G.length + '</td><td>' + X.clock(s.doneAt) + ' am</td><td>' + s.min + '</td><td>' + s.incidents + '</td></tr>').join('');
+matrix(); bars();
+
+// ---------- a song someone sent you ----------
+{
+  const m = location.hash.match(/^#tap=([0-9a-z]+)$/), d = m && decodeTaps(m[1]);
+  if (d) {
+    const box = $('#challenge'), cs = Strip($('#cstrip')), cc = $('#cctl'), song = SONGS[d.song];
+    const C = { heard: false, pick: undefined };
+    box.hidden = false;
+    const draw = () => {
+      if (C.pick === undefined) {
+        cs.set({ taps: d.taps, allOn: C.heard, hint: 'The tune played in their head. You get the knocks.', label: d.taps.length + ' knocks, no tune.' });
+        cc.innerHTML = '<div class="row"><button class="btn primary" type="button" data-c="play">' + (C.heard ? 'Play the knocks again' : 'Play the knocks') + '</button></div><p class="q">Which song is it?</p>' + choices('cguess', null, !C.heard);
+      } else {
+        const ok = C.pick === d.song;
+        cs.set({ taps: d.taps, notes: fitted(song, d.taps), mode: 'ghost', label: 'The knocks, with the tune of ' + song.name + ' shown as outlines.' });
+        cc.innerHTML = '<p class="q">' + (ok ? OK + 'Yes, it was ' + esc(song.name) + '.' : NO + 'It was ' + esc(song.name) + '.') + '</p>' +
+          '<p>Whoever sent this heard the tune the whole time. Play it with the tune, then the knocks alone, and you’ll hear it too.</p>' +
+          '<div class="row"><button class="btn" type="button" data-c="tune">With the tune</button><button class="btn" type="button" data-c="knocks">Knocks only</button><a class="btn" href="#sim">Now tap one yourself</a></div>';
+      }
+    };
+    cc.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b || b.disabled) return;
+      if (b.dataset.c === 'play') { C.heard = true; draw(); play(cs, { taps: d.taps, knocks: true }); cs.head(0); }
+      else if (b.dataset.act === 'cguess') { stopPlay(); C.pick = +b.dataset.v; draw(); say(cc.querySelector('.q').textContent); }
+      else if (b.dataset.c === 'tune' || b.dataset.c === 'knocks') { const notes = fitted(song, d.taps); cs.set({ taps: d.taps, notes, mode: b.dataset.c === 'tune' ? 'tune' : 'ghost', lit: false }); play(cs, { taps: d.taps, notes, knocks: true, tune: b.dataset.c === 'tune' }, () => cs.set({ taps: d.taps, notes, mode: b.dataset.c === 'tune' ? 'tune' : 'ghost' })); cs.head(0); }
+    });
+    draw();
+  }
+}
+
+render();
+}
+
+</script>
+</body>
+</html>

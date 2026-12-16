@@ -1,0 +1,263 @@
+/* DrinkBird cheat sheets: the shared print template.
+ *
+ * Every sheet in the series links this file and follows the same markup:
+ *   <div class="page">            one printed page
+ *     <header class="band">       dark title band (page 1) or .band.slim (later pages)
+ *     <div class="cols">          three hand-balanced columns of <section>s
+ *     <footer class="foot">       URL, notice, page number
+ * build.mjs sets --page-h and @page for A4 or US Letter, and data-os on <html>
+ * for the macOS or Windows & Linux edition. See cheatsheets-src/README.md.
+ */
+
+/* Static instances of Nunito Sans (opsz 12) from Google Fonts, Latin subset.
+ * Static fonts embed as real fonts in the PDF; variable ones turn into Type 3. */
+@font-face { font-family: "Nunito Sans"; font-weight: 300; src: url("fonts/NunitoSans-300.woff2") format("woff2"); }
+@font-face { font-family: "Nunito Sans"; font-weight: 400; src: url("fonts/NunitoSans-400.woff2") format("woff2"); }
+@font-face { font-family: "Nunito Sans"; font-weight: 600; src: url("fonts/NunitoSans-600.woff2") format("woff2"); }
+@font-face { font-family: "Nunito Sans"; font-weight: 700; src: url("fonts/NunitoSans-700.woff2") format("woff2"); }
+@font-face { font-family: "Nunito Sans"; font-weight: 800; src: url("fonts/NunitoSans-800.woff2") format("woff2"); }
+@font-face { font-family: "Nunito Sans"; font-weight: 900; src: url("fonts/NunitoSans-900.woff2") format("woff2"); }
+@font-face { font-family: "Nunito Sans"; font-style: italic; font-weight: 400; src: url("fonts/NunitoSans-Italic-400.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 500; src: url("fonts/JetBrainsMono-Medium.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 700; src: url("fonts/JetBrainsMono-Bold.woff2") format("woff2"); }
+
+:root {
+  /* DrinkBird brand, as on the Field Guides covers */
+  --ink: #2B1B09;          /* cover background */
+  --brown: #3F2808;        /* headings, the blog's $brand-primary-dark */
+  --text: #2E2418;
+  --muted: #7A6650;
+  --accent: #E77E23;       /* the steam and the underline */
+  --accent-dark: #A84F0A;  /* orange that reads as text on white */
+  --cream: #F5EFE6;
+  --cream-2: #EDE3D4;
+  --hair: #E3D6C3;
+  --brace: #48300F;        /* the big braces on the cover */
+
+  --page-w: 210mm;         /* A4 width; Letter adds a few mm of side margin */
+  --page-h: 297mm;         /* build.mjs overrides this for Letter */
+  --pad-x: 9mm;
+  --gap: 4.2mm;
+  --fs: 7.55pt;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: "Nunito Sans", sans-serif;
+  font-size: var(--fs);
+  line-height: 1.32;
+  color: var(--text);
+  background: #d9d2c7;
+  font-variant-ligatures: none;
+}
+@media print { body { background: none; } }
+
+.page {
+  position: relative;
+  width: var(--page-w);
+  height: var(--page-h);
+  margin: 0 auto;
+  background: #fff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  break-after: page;
+  page-break-after: always;
+}
+.page:last-child { break-after: auto; page-break-after: auto; }
+@media screen { .page { margin: 8mm auto; box-shadow: 0 2mm 8mm rgba(0,0,0,.18); } }
+
+/* ── Title band ───────────────────────────────────────────── */
+
+.band {
+  position: relative;
+  background: var(--ink);
+  color: var(--cream);
+  padding: 7mm var(--pad-x) 6.2mm;
+  overflow: hidden;
+  flex: none;
+}
+.band .braces {
+  position: absolute; right: 44mm; top: 50%; transform: translateY(-53%);
+  font-family: "Nunito Sans"; font-weight: 300; font-size: 128pt; line-height: 1;
+  letter-spacing: -8pt; color: var(--brace); pointer-events: none;
+}
+.band .brand { position: relative; display: flex; align-items: center; gap: 3.2mm; }
+.band .logo { height: 15mm; width: auto; flex: none; }
+.band .series {
+  font-weight: 800; font-size: 7.4pt; letter-spacing: .3em; color: var(--accent);
+  text-transform: uppercase;
+}
+.band h1 {
+  position: relative;
+  font-weight: 900; font-size: 30pt; line-height: 1; letter-spacing: -.01em;
+  margin: 3.2mm 0 0; color: var(--cream);
+}
+.band .rule { position: relative; width: 17mm; height: 1.1mm; background: var(--accent); margin: 3mm 0 2.6mm; }
+.band .sub { position: relative; font-size: 10pt; line-height: 1.3; color: #E8DCCB; max-width: 118mm; }
+.band .meta {
+  position: absolute; right: var(--pad-x); bottom: 6.2mm; text-align: right;
+  font-size: 7.4pt; line-height: 1.5; color: #E8DCCB;
+}
+.band .meta b { color: var(--cream); font-weight: 800; }
+.edition {
+  display: inline-block; border: .3mm solid var(--accent); color: var(--accent);
+  border-radius: 1mm; padding: .5mm 2mm; margin-bottom: 1.6mm;
+  font-weight: 900; font-size: 7pt; letter-spacing: .2em; text-transform: uppercase;
+}
+
+/* Slim band for pages after the first */
+.band.slim { padding: 4.2mm var(--pad-x) 4mm; }
+.band.slim .braces { font-size: 58pt; right: 80mm; letter-spacing: -3pt; }
+.band.slim .logo { height: 9mm; }
+.band.slim h1 { font-size: 16pt; margin: 0; }
+.band.slim .title { display: flex; flex-direction: column; gap: .6mm; }
+.band.slim .meta { bottom: 4.6mm; }
+
+/* ── Columns and sections ─────────────────────────────────── */
+
+.cols {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: minmax(0, 1fr);
+  column-gap: var(--gap);
+  padding: 4.6mm var(--pad-x) 0;
+  min-height: 0;
+}
+.col { display: flex; flex-direction: column; justify-content: space-between; gap: 3.4mm; min-height: 0; }
+.col.top { justify-content: flex-start; }
+
+section { break-inside: avoid; }
+section h2 {
+  font-weight: 900; font-size: 9.6pt; line-height: 1.1; color: var(--brown);
+  margin: 0 0 1.6mm; padding-bottom: 1.1mm;
+  border-bottom: .5mm solid var(--accent);
+  display: flex; align-items: baseline; gap: 1.6mm;
+}
+section h2 .num {
+  font-size: 7pt; font-weight: 900; color: var(--accent); letter-spacing: .05em;
+}
+section h3 {
+  font-weight: 900; font-size: 6.6pt; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--accent-dark); margin: 2mm 0 .8mm;
+}
+section h3:first-of-type { margin-top: .6mm; }
+section p { margin: 0 0 1.2mm; }
+section p:last-child { margin-bottom: 0; }
+section ul { margin: 0; padding: 0 0 0 3.2mm; }
+section li { margin: 0 0 .9mm; }
+section li::marker { color: var(--accent); }
+b, strong { font-weight: 800; color: var(--brown); }
+em { font-style: italic; }
+
+/* Shortcut and reference tables */
+table.t { width: 100%; border-collapse: collapse; }
+table.t td { padding: .62mm 0; vertical-align: top; border-bottom: .2mm solid var(--hair); }
+table.t tr:last-child td { border-bottom: none; }
+table.t td.k { text-align: right; white-space: nowrap; padding-left: 2mm; }
+table.t td.c { white-space: nowrap; padding-right: 2mm; }
+table.t td .d { color: var(--muted); }
+
+/* Definition rows: a bold term, then what it does */
+.dl { margin: 0; }
+.dl > div { padding: .65mm 0; border-bottom: .2mm solid var(--hair); }
+.dl > div:last-child { border-bottom: none; }
+.dl dt { display: inline; font-weight: 800; color: var(--brown); }
+.dl dt::after { content: "  "; white-space: pre; }
+.dl dd { display: inline; margin: 0; }
+
+/* Keys. build.mjs turns <k>Cmd+Shift+D</k> into one chip per edition. */
+kbd, .kbd {
+  display: inline-block;
+  font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 6.5pt; line-height: 1.25;
+  color: var(--brown); background: #fff;
+  border: .22mm solid #CBB89E; border-bottom-width: .55mm; border-radius: .7mm;
+  padding: .05mm .9mm 0;
+  white-space: nowrap;
+}
+kbd + kbd { margin-left: .5mm; }
+.or { color: var(--muted); font-size: 6.4pt; margin: 0 .5mm; }
+
+/* Commands, paths, settings keys */
+code, .cmd {
+  font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 6.55pt;
+  color: var(--accent-dark);
+}
+code.p { color: var(--brown); font-weight: 500; }
+
+/* Little labels */
+.tag {
+  display: inline-block; font-weight: 900; font-size: 5.4pt; letter-spacing: .12em; text-transform: uppercase;
+  color: #fff; background: var(--accent); border-radius: .6mm; padding: .2mm .9mm 0; vertical-align: .25mm;
+}
+.tag.soft { background: var(--cream-2); color: var(--brown); }
+.path { font-weight: 800; color: var(--brown); }
+.path .sep { color: var(--accent); font-weight: 900; margin: 0 .4mm; }
+
+/* A callout box for the single most useful tip in a column */
+.tip {
+  background: var(--cream); border-left: .9mm solid var(--accent);
+  padding: 1.6mm 2mm; border-radius: 0 1mm 1mm 0;
+}
+.tip b { color: var(--brown); }
+
+/* Numbered steps */
+ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; }
+ol.steps li { counter-increment: s; position: relative; padding-left: 4.6mm; margin-bottom: 1mm; }
+ol.steps li::before {
+  content: counter(s); position: absolute; left: 0; top: .1mm;
+  width: 3.2mm; height: 3.2mm; border-radius: 50%; background: var(--ink); color: var(--cream);
+  font-weight: 900; font-size: 5.6pt; line-height: 3.3mm; text-align: center;
+}
+
+/* Edition switches */
+html[data-os="mac"] .win-only, html[data-os="win"] .mac-only { display: none !important; }
+
+/* A full-width strip above the footer: the author's own advice */
+.strip {
+  flex: none;
+  margin: 3.6mm var(--pad-x) 0;
+  background: var(--cream); border-radius: 1.2mm;
+  padding: 2.4mm 3mm 2.6mm;
+  display: grid; grid-template-columns: 27mm 1fr; column-gap: 3mm; align-items: start;
+}
+.strip h2 {
+  margin: 0; font-weight: 900; font-size: 10pt; line-height: 1.1; color: var(--brown);
+  border-left: 1mm solid var(--accent); padding-left: 2mm;
+}
+.strip ol {
+  margin: 0; padding: 0; list-style: none; counter-reset: h;
+  display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 3.2mm;
+}
+.strip li { counter-increment: h; position: relative; padding-left: 4.4mm; }
+.strip li::before {
+  content: counter(h); position: absolute; left: 0; top: 0;
+  font-weight: 900; font-size: 10pt; line-height: 1; color: var(--accent);
+}
+
+/* ── Footer ───────────────────────────────────────────────── */
+
+.foot {
+  flex: none;
+  display: flex; align-items: center; justify-content: space-between; gap: 4mm;
+  margin: 3.4mm var(--pad-x) 0; padding: 2mm 0 5.4mm;
+  border-top: .3mm solid var(--hair);
+  font-size: 6.1pt; color: var(--muted);
+}
+.foot .url { font-weight: 900; color: var(--brown); letter-spacing: .02em; white-space: nowrap; }
+.foot .url span { color: var(--accent); }
+.foot .note { text-align: center; flex: 1 1 auto; }
+.foot .pg { white-space: nowrap; font-weight: 800; color: var(--brown); }
+/* The last page ends with how the sheet was made, on a row of its own. That
+   footer sits closer to the strip above it, so the columns keep their room. */
+.foot:has(.byline) {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center;
+  column-gap: 4mm; row-gap: .5mm; margin-top: 1.4mm;
+}
+.foot .byline { grid-column: 2; text-align: center; }
+
+/* Keep a command, value or URL part on one line. */
+.nw { white-space: nowrap; }

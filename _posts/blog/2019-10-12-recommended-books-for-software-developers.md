@@ -9,7 +9,7 @@ tags:
   - books
 featured: true
 date: 2015-08-07
-updated: 2026-05-26
+updated: 2026-12-16
 image:
   feature: books2.png
 # creditlink: http://www.freepik.com/free-vector/book-collection-in-flat-design_764791.htm
@@ -56,6 +56,18 @@ I update this list every so often. To get notified of future updates, <a href="#
     {{ intro | markdownify }}
   </div>
 </div>
+
+-----
+
+<div class="collection-anchor" id="collection-field-guides"></div>
+
+## DrinkBird Field Guides
+
+These are my own books: practical guides, most of them built from a free course on this blog. Once a book is out, its page has the ebook as a free PDF and EPUB. While a book is in progress, you can sign up there to hear when it's out.
+
+{% include field-guides.html %}
+
+<a href="#collection-top">Back to top</a>
 
 {% if page.start_here %}
 -----

@@ -5,37 +5,37 @@
       "id": 1,
       "question": "A SaaS company reports 50% gross margin. Why is this typically a red flag for a pure-SaaS business?",
       "choices": [
-        "50% gross margin is normal for SaaS; nothing unusual.",
-        "Typical SaaS gross margins are 70–85%; 50% suggests significant infrastructure costs, hidden services revenue, or a non-SaaS business model masquerading as SaaS.",
-        "Gross margin should always be near 100% for software companies.",
-        "It indicates the company is over-investing in R&D."
+        "50% is within the normal range for SaaS at most stages, so on its own the figure tells you very little.",
+        "Software gross margins should sit close to 100%, so a figure as low as 50% usually signals an accounting error.",
+        "It shows the company is over-investing in R&D, because engineering salaries are counted in cost of revenue.",
+        "SaaS gross margins usually run 70–85%; 50% points to heavy hosting, services revenue, or a non-SaaS model."
       ],
-      "correct": 1,
-      "explanation": "Pure-software SaaS at scale is typically 70–85% gross margin because the marginal cost of serving another customer is mostly cloud infrastructure plus support. A 50% gross margin usually means: lots of professional services revenue (people-cost), significant pass-through hosting, hardware involvement, or the model isn't really SaaS. Gross margin is also a strategic constraint - it caps how much you can spend on R&D and S&M."
+      "correct": 3,
+      "explanation": "Pure-software SaaS at scale typically runs 70–85% gross margin because the marginal cost of serving another customer is mostly cloud infrastructure plus support. A 50% gross margin usually means lots of professional-services revenue, significant pass-through hosting, hardware, or a model that isn't really SaaS. AI-heavy products are a newer exception: inference costs can push margins well below the classic range. R&D sits below gross profit, in operating expenses."
     },
     {
       "id": 2,
-      "question": "Atlassian's FY24 P&L shows R&D at 47% of revenue and S&M at only 20%, while Salesforce shows R&D at ~15% and S&M at ~36%. Both are SaaS companies. What does this tell you?",
+      "question": "Atlassian's FY24 P&L shows R&D at about 50% of revenue and sales and marketing at about 20%, while Salesforce spends roughly 14% on R&D and 37% on S&M. Both are SaaS companies. What does this tell you?",
       "choices": [
-        "Atlassian is more profitable than Salesforce.",
-        "Salesforce has weaker engineering than Atlassian.",
-        "The two companies have very different go-to-market strategies - Atlassian is product-led and self-service-heavy; Salesforce is sales-led and enterprise.",
-        "Atlassian's expenses are misclassified."
+        "Atlassian is more profitable than Salesforce, because a lower S&M ratio flows straight through to operating margin.",
+        "Different go-to-market strategies: Atlassian is product-led and self-serve heavy; Salesforce is sales-led.",
+        "Salesforce under-invests in engineering, so its products are likely to fall behind Atlassian's within a few years.",
+        "One of the two companies classifies its expenses differently, so their ratios cannot usefully be compared."
       ],
-      "correct": 2,
-      "explanation": "The P&L ratios are the visible footprint of GTM strategy. A high R&D / low S&M ratio is the signature of a product-led, self-service motion: you invest in product to make sales unnecessary. A low R&D / high S&M ratio is the signature of a sales-led enterprise motion: you invest in account executives, marketing programs, and channel partners to win complex deals. Same industry, different strategies."
+      "correct": 1,
+      "explanation": "P&L ratios are the visible footprint of GTM strategy. High R&D and low S&M is the signature of a product-led motion: invest in product so fewer deals need a salesperson. Low R&D and high S&M is the signature of a sales-led enterprise motion. The ratios don't tell you who is more profitable: Atlassian posted a small GAAP operating loss in FY24, which its roughly $1.1B of stock-based compensation more than accounts for."
     },
     {
       "id": 3,
-      "question": "A platform engineer building internal developer tools is reclassified from R&D to COGS by the finance team. Which is most likely to happen to the P&L?",
+      "question": "Finance reclassifies the cost of an SRE team that runs production infrastructure from R&D to cost of revenue (COGS). What happens to the P&L?",
       "choices": [
-        "Gross margin falls (because COGS goes up); R&D ratio improves.",
-        "Gross margin rises; R&D ratio worsens.",
-        "Operating income changes but no ratios are affected.",
-        "Revenue falls."
+        "Gross margin rises because R&D falls, while the R&D ratio and operating income stay the same.",
+        "Gross margin falls because COGS rises, the R&D ratio falls, and operating income stays the same.",
+        "Operating income falls by the whole team's cost, while gross margin and the R&D ratio stay the same.",
+        "Revenue falls by the team's cost, because cost of revenue is netted against reported revenue."
       ],
-      "correct": 0,
-      "explanation": "Moving headcount cost from R&D into COGS increases COGS, which reduces gross profit and therefore gross margin. R&D-as-%-of-revenue drops, which can look like better R&D efficiency. The total operating income is unchanged (it's the same dollar of cost), but the *ratios* shift - which matters because investors and execs benchmark companies by those ratios. Finance teams sometimes argue over these classifications because they materially affect how the business is perceived."
+      "correct": 1,
+      "explanation": "Moving headcount cost from R&D into COGS increases COGS, which reduces gross profit and gross margin. R&D as a share of revenue drops, which can look like better R&D efficiency. Operating income is unchanged (it's the same dollar of cost), but the ratios shift - and investors and execs benchmark companies by those ratios. That is why finance teams argue over these classifications."
     }
   ]
 }

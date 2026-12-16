@@ -5,37 +5,37 @@
       "id": 1,
       "question": "A company has 100 open opportunities, $50k average ACV, 25% win rate, and 90-day sales cycles. What's the sales velocity?",
       "choices": [
-        "$1.4M per day",
-        "~$14k per day, or roughly $1.25-1.3M per quarter from current opportunities",
-        "$250k per quarter",
-        "$5M per year"
+        "About $1.4k per day, or roughly $125k per quarter",
+        "About $3.5k per day, or roughly $310k per quarter",
+        "About $14k per day, or roughly $1.25M per quarter",
+        "About $56k per day, or roughly $5M per quarter"
       ],
-      "correct": 1,
-      "explanation": "Sales Velocity = (Opportunities × ACV × Win Rate) / Sales Cycle = (100 × $50k × 0.25) / 90 = ~$14k per day. Over a 90-day quarter, that's ~$1.25-1.3M. The formula's value is in exposing the four levers: increasing any single one of (opportunity count, ACV, win rate) by 25%, or decreasing sales cycle by 25%, has the same impact on velocity. Engineers usually focus on win-rate via features; cycle-length is often the easier lever."
+      "correct": 2,
+      "explanation": "Sales velocity = (opportunities × ACV × win rate) / sales cycle = (100 × $50k × 0.25) / 90 days ≈ $13.9k per day, or about $1.25M over a 90-day quarter. Leaving out the win rate gives the $5M figure. The formula exposes four levers: raising opportunities, ACV or win rate by 25% lifts velocity by 25%, while cutting the sales cycle by 25% lifts it by 33%, because the cycle is the divisor. Engineers usually focus on win rate via features; cycle length is often the easier lever."
     },
     {
       "id": 2,
-      "question": "A B2B SaaS company has pipeline coverage of 2.5x quota at quarter start. What's the practical implication?",
+      "question": "A B2B SaaS company has unweighted pipeline coverage of 2.5x quota at quarter start. What's the practical implication?",
       "choices": [
-        "Coverage is healthy; nothing to worry about.",
-        "Coverage is below the standard 3x minimum. Given typical conversion rates of ~30% from opportunity to closed-won, the company likely lacks enough pipeline to hit quota. The quarter is at risk before it starts, regardless of execution quality.",
-        "It means the company is over-investing in marketing.",
-        "Coverage ratios are made up; ignore them."
+        "It's healthy: anything above 2x coverage means the team can hit quota with normal, steady execution and focus.",
+        "It shows marketing is over-investing, since pipeline is growing faster than the sales quota.",
+        "It's fine if the pipeline is weighted, because weighted coverage targets are always above 3x.",
+        "It's below the 3x minimum: at a ~30% close rate the pipeline can't cover quota, so the quarter is at risk."
       ],
-      "correct": 1,
-      "explanation": "The 3x coverage rule comes from typical conversion math: if your win rate at the opportunity stage is ~30%, you need at least $30M of pipeline to close $10M. Below 3x, the math doesn't add up - even perfect execution won't close enough. When coverage drops below 3x, sales scrambles to add pipeline, marketing gets pressured, and product gets pulled into 'ship something this week to unblock this deal.' Engineers feel this pressure through the chain quickly."
+      "correct": 3,
+      "explanation": "The 3x rule comes from typical conversion: at a ~30% close rate, closing $10M takes about $33M of pipeline. Below 3x, even good execution won't close enough. The rule applies to unweighted pipeline; on a weighted basis (each deal multiplied by its stage probability) the target is closer to 1x-1.5x, so always ask which one a number uses. When coverage drops, sales scrambles for pipeline and product gets pulled into 'ship something this week to unblock this deal'."
     },
     {
       "id": 3,
       "question": "An engineering team ships a major feature this quarter. Revenue doesn't change. Three months later, leadership questions whether the feature mattered. What's the most reasonable engineering response?",
       "choices": [
-        "Admit the feature didn't work.",
-        "Point to *leading* indicators that the feature should have moved - signup activation, time-to-first-value, demo-request volume, deal velocity, win rate against named competitors - and show whether those moved. Revenue is a lagging indicator that typically takes 2-4 quarters to reflect product investments.",
-        "Claim the feature was about technical excellence and shouldn't be measured.",
-        "Suggest ripping the feature out."
+        "Accept that the feature failed, since flat revenue after a full quarter is the clearest signal there is.",
+        "Argue that the feature was about technical excellence, so business metrics are the wrong measure.",
+        "Show whether the leading indicators it targeted have moved; revenue lags product work by 2-4 quarters.",
+        "Propose removing the feature, so the team stops paying to maintain something with no impact."
       ],
-      "correct": 1,
-      "explanation": "Engineering work primarily affects leading indicators - signup-to-activation, engagement depth, demo requests, win rate. Those move within weeks. Revenue is the lagging indicator that aggregates them, and it typically lags by 2-4 quarters. The mistake is to evaluate engineering on the lagging indicator at a 3-month interval. The correct pattern: identify the leading indicator the feature was *intended* to move, measure it, and use that to evaluate the work. If no leading indicator was named upfront, that's the deeper problem to fix going forward."
+      "correct": 2,
+      "explanation": "Engineering work mostly moves leading indicators - signup-to-activation, time to first value, engagement depth, demo requests, win rate against named competitors. Those move within weeks. Revenue aggregates them and typically lags by 2-4 quarters, so judging the feature on revenue after three months is the mistake. Identify the leading indicator the feature was meant to move and measure it. If none was named upfront, fix that for next time."
     }
   ]
 }

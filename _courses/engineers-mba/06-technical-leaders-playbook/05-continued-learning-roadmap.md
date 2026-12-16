@@ -20,7 +20,7 @@ This chapter is the map for going deeper. The recommendations below are biased t
 
 ### The canonical books
 
-These are the works most-cited by senior operators across software and venture. Read in approximately this order:
+These are works senior operators across software and venture cite again and again. Read in approximately this order:
 
 **Strategy (the foundation)**
 
@@ -32,16 +32,16 @@ These are the works most-cited by senior operators across software and venture. 
 **Operating**
 
 5. **[*The Hard Thing About Hard Things* <small>(Amazon affiliate link)</small>](https://www.amazon.com/Hard-Thing-About-Things-Building/dp/0062273205?tag=drin04-20) - Ben Horowitz (2014).** Operator wisdom from the trenches. Particularly good on hiring, firing, and leadership.
-6. **[*Working Backwards* <small>(Amazon affiliate link)</small>](https://www.amazon.com/Working-Backwards-Insights-Stories-Secrets/dp/1250267595?tag=drin04-20) - Colin Bryar & Bill Carr (2021).** Amazon's operating playbook: PRFAQs, 6-pagers, OPI, working backwards.
+6. **[*Working Backwards* <small>(Amazon affiliate link)</small>](https://www.amazon.com/Working-Backwards-Insights-Stories-Secrets/dp/1250267595?tag=drin04-20) - Colin Bryar & Bill Carr (2021).** Amazon's operating playbook: PRFAQs, 6-pagers, OP1/OP2 planning, single-threaded leaders, working backwards.
 7. **[*High Output Management* <small>(Amazon affiliate link)</small>](https://www.amazon.com/High-Output-Management-Andrew-Grove/dp/0679762884?tag=drin04-20) - Andy Grove (1983).** Still the best book on management. From Intel's CEO who set the template.
 8. **[*Measure What Matters* <small>(Amazon affiliate link)</small>](https://www.amazon.com/Measure-What-Matters-Google-Foundation/dp/0525536221?tag=drin04-20) - John Doerr (2018).** OKRs in detail; not a glamorous topic but the canonical reference.
 
 **Markets and customers**
 
-9. **[*Obviously Awesome*](https://www.aprildunford.com/obviously-awesome) - April Dunford (2019).** The positioning canvas, in 200 readable pages.
+9. **[*Obviously Awesome*](https://www.aprildunford.com/books) - April Dunford (2019).** The positioning canvas, in 200 readable pages.
 10. **[*Crossing the Chasm* <small>(Amazon affiliate link)</small>](https://www.amazon.com/Crossing-Chasm-3rd-Disruptive-Mainstream/dp/0062292986?tag=drin04-20) - Geoffrey Moore (1991, updated 2014).** The classic on technology-product adoption curves. Slightly dated but the framing still works.
 11. **[*The Mom Test* <small>(Amazon affiliate link)</small>](https://www.amazon.com/Mom-Test-customers-business-everyone/dp/1492180742?tag=drin04-20) - Rob Fitzpatrick (2013).** Customer discovery without leading questions. Short and practical.
-12. **[*Competing Against Luck* <small>(Amazon affiliate link)</small>](https://www.amazon.co.uk/dp/0062435612?tag=drin04-20) - Clayton Christensen et al. (2016).** Jobs-to-be-Done in depth.
+12. **[*Competing Against Luck* <small>(Amazon affiliate link)</small>](https://www.amazon.com/Competing-Against-Luck-Innovation-Customer/dp/0062435612?tag=drin04-20) - Clayton Christensen et al. (2016).** Jobs-to-be-Done in depth.
 
 **Finance for non-finance people**
 
@@ -52,7 +52,7 @@ These are the works most-cited by senior operators across software and venture. 
 **Adjacent / specialty**
 
 16. **[*Zero to One* <small>(Amazon affiliate link)</small>](https://www.amazon.com/Zero-One-Notes-Startups-Future/dp/0804139296?tag=drin04-20) - Peter Thiel (2014).** Contrarian, opinionated, useful as a counterweight to default thinking.
-17. **[*Amp It Up* <small>(Amazon affiliate link)</small>](https://www.amazon.com/Amp-Up-Leading-Hyper-Growth-Customers/dp/1119836115?tag=drin04-20) - Frank Slootman (2022).** Snowflake/ServiceNow CEO. Direct, no-nonsense operating philosophy.
+17. **[*Amp It Up* <small>(Amazon affiliate link)</small>](https://www.amazon.com/Amp-Up-Leading-Hyper-Growth-Customers/dp/1119836115?tag=drin04-20) - Frank Slootman (2022).** Former CEO of ServiceNow and Snowflake. Direct, no-nonsense operating philosophy.
 18. **[*The Strategy of Conflict* <small>(Amazon affiliate link)</small>](https://www.amazon.com/Strategy-Conflict-Thomas-C-Schelling/dp/0674840313?tag=drin04-20) - Thomas Schelling (1960).** Game theory and strategic thinking. Dense; not for everyone, but every chapter rewards the work.
 
 ### Newsletters and ongoing reading
@@ -70,7 +70,7 @@ The half-life of business-strategy thinking is shorter than you'd think. Books c
 | [Reforge](https://www.reforge.com/blog) | Variable | Growth, retention, product strategy |
 | [Benedict Evans](https://www.ben-evans.com/newsletter) | Weekly | Strategy and macro tech trends |
 
-Stratechery alone is worth more than any single book on this list. Ben Thompson has been writing daily strategy analysis since 2013; the archive is a master class.
+For many readers, Stratechery is worth more than any single book on this list. Ben Thompson has been writing daily strategy analysis since 2013; the archive is a master class.
 
 ### Podcasts
 
@@ -86,16 +86,16 @@ If you commute or run, podcasts are an efficient way to absorb operator thinking
 
 This is the highest-quality, lowest-cost business education available, and almost no engineer reads them.
 
-When a company goes public, it files an [S-1](https://www.sec.gov/cgi-bin/srqsb?text=form-type%3DS-1) (sometimes S-1/A for amendments) with the SEC. This is a 200-400 page document that lays out the business, financials, strategy, risks, and capital structure in detail. It's audited; it's signed by the executives; everything in it is legally relevant.
+When a company goes public in the US, it files an [S-1](https://www.sec.gov/edgar/search/) (sometimes S-1/A for amendments) with the SEC; a foreign company files the equivalent F-1. This is a 200-400 page document that lays out the business, financials, strategy, risks, and capital structure in detail. Its financial statements are audited, its executives and directors sign it, and the company is legally liable for what it says.
 
-Quarterly, public companies file [10-Qs](https://www.sec.gov/page/searchedgar-form-types-explanation); annually, [10-Ks](https://www.sec.gov/page/searchedgar-form-types-explanation). These contain the canonical financial data plus management discussion and analysis (MD&A) - exec-team commentary on results.
+Quarterly, public companies file 10-Qs; annually, 10-Ks (the SEC's [guide to reading a 10-K](https://www.sec.gov/files/reada10k.pdf) is a good start). These contain the canonical financial data plus management discussion and analysis (MD&A) - exec-team commentary on results.
 
 Recommended reading list:
 
-- [Snowflake S-1 (2020)](https://www.sec.gov/Archives/edgar/data/1640147/000162828020013010/snowflakes-1.htm) - usage-based pricing strategy, NRR-led growth narrative.
-- [HashiCorp S-1 (2021)](https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001783029) - open-source-to-commercial business model.
+- [Snowflake S-1 (2020)](https://www.sec.gov/Archives/edgar/data/1640147/000162828020013010/snowflakes-1.htm) - consumption pricing with capacity commitments, NRR-led growth narrative.
+- [HashiCorp S-1 (2021)](https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001720671&type=S-1) - open-source-to-commercial business model (IBM acquired HashiCorp in 2025).
 - [Stripe (not public yet, but their annual letters are public)](https://stripe.com/annual-updates/2025).
-- [Atlassian S-1 (2015)](https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001650372) - self-service/PLG enterprise narrative.
+- [Atlassian F-1 (2015)](https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001650372) - self-service/PLG enterprise narrative. Atlassian was then a UK company, so it filed an F-1 rather than an S-1.
 - [GitLab S-1 (2021)](https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001653482) - open-source plus enterprise tier.
 
 For any company you work for or aspire to work for, read their last 10-K. You'll learn more about how the business actually runs than any internal document will tell you.
@@ -105,8 +105,8 @@ For any company you work for or aspire to work for, read their last 10-K. You'll
 A few are essential reading:
 
 - **[Jeff Bezos' annual shareholder letters](https://www.aboutamazon.com/about-us/shareholder-letters)** (1997-2020). The collected version is its own book ([*Invent and Wander* <small>(Amazon affiliate link)</small>](https://www.amazon.com/Invent-Wander-Collected-Writings-Introduction/dp/1647820715?tag=drin04-20)).
-- **[Buffett's letters](https://www.berkshirehathaway.com/letters/letters.html)** (1965-present). The capital-allocation master class.
-- **[Stripe's annual letters](https://stripe.com/annual-updates/2025)** (2019-present). Patrick Collison's writing is exceptional.
+- **[Buffett's letters](https://www.berkshirehathaway.com/letters/letters.html)** (1965-2024; Buffett stepped down as CEO at the end of 2025). The capital-allocation master class.
+- **[Stripe's annual letters](https://stripe.com/annual-updates/2025)** (published since 2022). Patrick Collison's writing is exceptional.
 
 Reading 5-10 of these gives you a feel for how operators think and communicate. The writing style alone is worth absorbing.
 
@@ -131,18 +131,18 @@ Quarterly:
   - Notice which beliefs from a year ago you now disagree with
 
 Annually:
-  - Read a long-form business biography (The Snowball, Steve Jobs, Bill Walsh)
+  - Read a long-form business biography (The Snowball, Walter Isaacson's Steve Jobs, Bill Walsh's The Score Takes Care of Itself)
   - Re-read one book from the canonical list (Porter, Christensen, Helmer)
   - Look at what your company committed to a year ago vs what it did
 ```
 
-The compounding is striking. After two years of this cadence, you'll have read 20+ canonical books, hundreds of newsletters, dozens of podcasts, and several S-1s. The vocabulary, frameworks, and intuitions accumulate. Strategic conversations that used to feel foreign become legible.
+The compounding is striking. After two years of this cadence, you'll have read 20+ books, hundreds of newsletters, dozens of podcasts, and several S-1s. The vocabulary, frameworks, and intuitions accumulate. Strategic conversations that used to feel foreign become legible.
 
 ### What this course doesn't cover
 
 For honesty: this course is *introductory*. Deeper areas worth specialised study:
 
-- **Pricing science.** Specialised firms (ProfitWell, Stax, Simon-Kucher) and books ([Tom Nagle's *The Strategy and Tactics of Pricing* <small>(Amazon affiliate link)</small>](https://www.amazon.com/Strategy-Tactics-Pricing-Implementing-Profitable/dp/0136106811?tag=drin04-20)).
+- **Pricing science.** Specialist firms such as Simon-Kucher, and books ([Tom Nagle's *The Strategy and Tactics of Pricing* <small>(Amazon affiliate link)</small>](https://www.amazon.com/Strategy-Tactics-Pricing-Implementing-Profitable/dp/0136106811?tag=drin04-20)).
 - **Org and management.** [*The Effective Executive* <small>(Amazon affiliate link)</small>](https://www.amazon.com/Effective-Executive-Definitive-Harperbusiness-Essentials/dp/0060833459?tag=drin04-20) (Drucker), [*Multipliers* <small>(Amazon affiliate link)</small>](https://www.amazon.com/Multipliers-Best-Leaders-Everyone-Smarter/dp/0061964395?tag=drin04-20) (Wiseman), [*An Elegant Puzzle* <small>(Amazon affiliate link)</small>](https://www.amazon.com/Elegant-Puzzle-Systems-Engineering-Management/dp/1732265186?tag=drin04-20) (Larson) for engineering specifically.
 - **Sales and GTM.** [*The Challenger Sale* <small>(Amazon affiliate link)</small>](https://www.amazon.com/Challenger-Sale-Customer-Conversation-Control/dp/1591844355?tag=drin04-20) (Dixon & Adamson) for the sales-led motion.
 - **Finance and accounting.** Beyond Berman/Knight, [*Damodaran on Valuation* <small>(Amazon affiliate link)</small>](https://www.amazon.com/Damodaran-Valuation-Security-Analysis-Investment/dp/0471751219?tag=drin04-20) for the deep version.
@@ -151,7 +151,7 @@ For honesty: this course is *introductory*. Deeper areas worth specialised study
 
 ### One closing thought
 
-The course's title - "The Engineer's MBA" - is intentionally provocative. A real MBA is two years of full-time work with case studies, group projects, and a network. This course is 30 chapters and 20-30 hours of your time.
+The course's title - "The Engineer's MBA" - is intentionally provocative. A real MBA is one or two years of full-time study with case studies, group projects, and a network. This course is 30 chapters and 20-30 hours of your time.
 
 What it offers is the *fluency layer* - enough business vocabulary and structural understanding that the strategic conversations in your company become legible. That's worth a lot. The MBA-only crowd would tell you it's not enough; that's true if your goal is to become a CFO or a private-equity investor. If your goal is to be a more effective senior engineer, tech lead, or staff+ engineer who can hold their own in exec conversations and influence strategic decisions, this course is most of what you need.
 
@@ -159,17 +159,7 @@ The compound benefit comes from sustaining the learning cadence over years. Star
 
 ## How it fits together
 
-```mermaid
-flowchart TD
-  course[This course: foundation] --> canon[Canonical books: Porter, Christensen, Helmer, Grove]
-  course --> ongoing[Newsletters: Stratechery, The Diff, Lenny]
-  course --> filings[S-1s, 10-Ks, shareholder letters]
-  canon --> intuition[Built-up intuition]
-  ongoing --> intuition
-  filings --> intuition
-  intuition --> apply[Apply at work]
-  apply --> compound[Compound benefit over years]
-```
+The three streams do different jobs. Books give you the frameworks; newsletters and podcasts show those frameworks applied to this year's events; filings and shareholder letters show what companies actually did, in their own numbers. None of it turns into fluency until you apply it at work - which is where the compounding starts.
 
 ## Common pitfalls
 

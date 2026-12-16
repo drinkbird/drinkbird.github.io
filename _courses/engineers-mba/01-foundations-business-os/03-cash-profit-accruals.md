@@ -35,13 +35,13 @@ Now flip it. The same customer signs a $1.2M annual contract on December 31st wi
 | | Jan | Feb | Mar | ... | Dec | Total |
 |---|---|---|---|---|---|---|
 | Revenue (P&L) | $100k | $100k | $100k | ... | $100k | $1.2M |
-| Cash | $0 | $1.2M | $0 | ... | $0 | $1.2M |
+| Cash | $0 | $0 | $1.2M | ... | $0 | $1.2M |
 
 January's revenue is real - the service was delivered. The cash comes later. The gap shows up on the balance sheet as *accounts receivable*: money owed to the company that it has earned but not yet collected.
 
-### Why a profitable company can run out of cash
+### Why profit and cash can point in opposite directions
 
-Consider a startup with the following pattern: it signs annual contracts billed annually upfront, has gross margin of 80%, and is growing. Its P&L looks ugly:
+Start with the case SaaS engineers meet most: an *unprofitable* company that is cash-rich. Consider a startup with the following pattern: it signs annual contracts billed annually upfront, has gross margin of 80%, and is growing. Its P&L looks ugly:
 
 ```text
 Revenue        $20M       100%
@@ -56,14 +56,26 @@ Operating loss $(15M)      (75)%
 But here's what the bank balance looks like:
 
 ```text
-Cash from ops:   $20M revenue + $30M deferred revenue from new annual deals
+Cash from ops:   $20M revenue + $30M rise in deferred revenue (fast growth;
+                 new annual and multi-year deals billed upfront)
                − $4M COGS − $31M opex
                = $15M positive cash flow
 ```
 
 It's losing $15M on the P&L and *generating* $15M in cash. The reason: customers pay annually upfront. The deferred-revenue float effectively finances the burn.
 
-This is the structural reason high-growth SaaS companies can run "unprofitable" for years and not raise emergency capital. Their cash dynamics are healthier than their accrual P&L suggests. The reverse - a company with a profitable P&L and negative cash flow - is much rarer in SaaS and is usually a sign of revenue-recognition shenanigans or massive accounts receivable. WeWork's pre-IPO disclosures showed flavours of this dynamic and were one of the things investors choked on.
+This is the structural reason high-growth SaaS companies can run "unprofitable" for years and not raise emergency capital. Their cash dynamics are healthier than their accrual P&L suggests.
+
+Now the reverse, which is how a *profitable* company runs out of cash. Picture an enterprise software vendor growing fast on government contracts billed in arrears with 90-day payment terms:
+
+```text
+Revenue (recognised)           $40M
+Operating profit                $4M    10% margin
+Increase in receivables       $(12M)   invoiced, not yet paid
+Cash from operations           $(8M)   ignoring non-cash items
+```
+
+Every new contract adds revenue and profit now but cash a quarter later, so the faster it grows, the more cash sits in receivables. If growth outruns its cash reserves and credit line, a profitable company can miss payroll - the classic way profitable small businesses fail, and the origin of the finance saying "growth eats cash". In software it shows up with billing in arrears, long payment terms for large enterprises and governments, and slow-paying resellers. It is rarer in SaaS than the opposite case, and a profitable P&L next to a fast-growing receivables balance is also a red flag for aggressive revenue recognition.
 
 ### Runway and burn
 
@@ -71,19 +83,19 @@ This is the structural reason high-growth SaaS companies can run "unprofitable" 
 
 **Runway** = (Cash on hand) / (Monthly burn). The number of months until you hit zero.
 
-These two are the single most important numbers in any private company. The CEO of any startup knows their runway to the week. Public companies talk about it less because they have access to capital markets, but it still matters during downturns.
+These two are the single most important numbers in any private company. A well-run startup's CEO can quote runway to the month without looking it up. Public companies talk about it less because they have access to capital markets, but it still matters during downturns.
 
-The formula breaks down when burn is volatile - for example, when a quarterly bill (e.g. annual subscription renewal *outflow*) skews the month. So real boards usually look at *trailing-12-month average burn* in addition to the latest month.
+The formula breaks down when burn is volatile - for example, when a large annual payment (an insurance premium, a prepaid vendor contract) lands in a single month. So real boards usually look at *trailing-12-month average burn* in addition to the latest month.
 
 ### The cash conversion cycle
 
 In SaaS the cycle is unusually friendly to the company. The standard cash conversion cycle is:
 
 ```text
-Days Sales Outstanding (DSO)  +  Days Inventory Outstanding  −  Days Payable Outstanding (DPO)
+Days Sales Outstanding (DSO)  +  Days Inventory Outstanding (DIO)  −  Days Payable Outstanding (DPO)
 ```
 
-Software has no inventory, so DIO is zero. For an annual-billing-upfront SaaS, DSO is *negative* - customers pay before you've delivered the service. Combined with DPO of 30–60 days (the company pays its bills on standard terms), the result is a *negative* cash conversion cycle. The company is, in effect, being financed by its customers. This is one of the structural reasons SaaS is such a beloved business model.
+Software has no inventory, so DIO is zero. For an annual-billing-upfront SaaS, customers pay before you've delivered the service, so the effective collection period is *negative*. (Strictly, DSO only measures receivables and stays small and positive; the prepayment shows up as deferred revenue instead.) Combined with DPO of 30–60 days (the company pays its bills on standard terms), the effective result is a *negative* cash conversion cycle. The company is, in effect, being financed by its customers. This is one of the structural reasons SaaS is such a beloved business model.
 
 ### The three statements at a glance
 

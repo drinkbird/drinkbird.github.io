@@ -47,7 +47,7 @@ $link-base-color: #2c5282;    // body link color, kept in sync
 
 Two things are doing the work. The empty front-matter block (the `---` fence with nothing inside) is what tells Jekyll to run the file through Sass at build time; without it, the file is copied verbatim. The variable assignments happen *before* `@import "minima";` so when the theme's partial reads `$brand-color`, it sees your value. Rules below the import are last-wins overrides for selectors the variables don't expose.
 
-This filename matters: `main.scss` is what `minima` (and most starter themes) reference from their default `<head>`, so naming yours `main.scss` lets you override the theme's stylesheet by file precedence - the same mechanic that overrides `_includes/head.html`. Pick a different name and you have to update the `<link>` tag to match.
+The path matters. Minima's default `<head>` links `/assets/main.css`, built from the theme's `assets/main.scss`. A file at that exact path in your repo would shadow the theme's by file precedence, with no other change. This course keeps styles in their own folder at `assets/css/main.scss` instead, which compiles to `/assets/css/main.css`, so the `<link>` tag has to change to match.
 
 Point the site at the new stylesheet by overriding `_includes/head.html`. Copy the gem's version into your repo first:
 
@@ -76,7 +76,7 @@ Then edit the copy:
 ```
 {% endraw %}
 
-Note `/assets/css/main.css` - Jekyll compiles `main.scss` to `main.css`, and the URL drops the leading underscore conventions. The Liquid tags `{% raw %}{%- seo -%}{% endraw %}` and `{% raw %}{%- feed_meta -%}{% endraw %}` come from gems we'll add in Module 4; leave them in even if you haven't installed those plugins yet - they'll no-op silently until you do.
+Note `/assets/css/main.css` - Jekyll compiles `main.scss` to `main.css` next to it. The Liquid tags `{% raw %}{%- seo -%}{% endraw %}` and `{% raw %}{%- feed_meta -%}{% endraw %}` come from the `jekyll-seo-tag` and `jekyll-feed` plugins. They work already because minima depends on both gems, and Jekyll loads a theme's dependencies for you. Module 4 adds them to your `Gemfile` explicitly, so that a later theme change can't take them away: without the plugin, the build fails with `Liquid syntax error: Unknown tag 'seo'`.
 
 Pin the theme so this all keeps working:
 
@@ -84,9 +84,21 @@ Pin the theme so this all keeps working:
 # Gemfile - pin the major version; minor bumps still arrive via `bundle update`.
 source "https://rubygems.org"
 
-gem "jekyll", "~> 4.3"
+gem "jekyll", "~> 4.4"
 gem "minima", "~> 2.5"
 ```
+
+### Quieting Sass deprecation warnings
+
+Jekyll 4.4 compiles Sass with Dart Sass, and the first build after this override prints a screen of `DEPRECATION WARNING` lines. Most come from minima 2.5 itself, which still uses `@import` and older functions such as `lighten()`; two come from your own `@import "minima";`. Dart Sass plans to remove `@import` in version 3.0, but today these are only warnings. Until minima (or the theme you move to) switches to `@use`, silence them in `_config.yml`:
+
+```yaml
+sass:
+  quiet_deps: true                # hide warnings from the theme's own Sass files
+  silence_deprecations: [import]  # hide the warning for your @import "minima" line
+```
+
+Restart `jekyll serve` after the change, since `_config.yml` is only read at startup. The CSS output is the same either way; you just get your build log back.
 
 ## How it fits together
 
@@ -107,6 +119,7 @@ The resolver is path-by-path. Files you haven't overridden continue to come from
 | Sass overrides don't apply. | Variables were placed *after* `@import "minima";`. | Put variable assignments above the import; rules can go below. |
 | Stylesheet 404s after override. | The copy of `head.html` still points at a path that doesn't match your entrypoint filename. | Update the `<link rel="stylesheet">` to `/assets/css/main.css` (or whatever you named your entrypoint). |
 | Override stops working after `bundle update`. | A major theme version renamed or removed the file you'd copied. | Pin the theme major version in `Gemfile`; treat major bumps as a project. |
+| The build log fills with Sass `DEPRECATION WARNING` lines. | Dart Sass warns about `@import` and global functions that minima 2.5 still uses. | Set `sass: quiet_deps: true` and `silence_deprecations: [import]` in `_config.yml`. |
 | Sass file ships as-is, unprocessed. | The front-matter `---` fence is missing. | Add an empty front-matter block at the top of `.scss` files you want Jekyll to compile. |
 | Override drifts far from upstream and updates become painful. | The reader copied many files "just in case", then changed a few lines in each. | Only copy a file when you actually need to edit it; revert files you didn't end up changing. |
 
@@ -124,4 +137,3 @@ The resolver is path-by-path. Files you haven't overridden continue to come from
 - Keep the override surface small enough that you could explain every file in your repo in one sentence.
 
 Next, **Designing the homepage, post page, and archive** - apply these overrides to the three pages every blog has.
-

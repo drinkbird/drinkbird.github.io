@@ -48,7 +48,7 @@ subscribe_source: index
 			</div>
 			{% endif %}
 
-			{% assign course_indexes = site.courses | where_exp: "p", "p.chapter_id == nil" %}
+			{% assign course_indexes = site.courses | where_exp: "p", "p.chapter_id == nil" | where_exp: "p", "p.upcoming != true" %}
 			{% assign latest_course = course_indexes | sort: "last_updated" | reverse | first %}
 			{% if latest_course %}
 			<div class="col-md-6">
@@ -73,7 +73,7 @@ subscribe_source: index
 		<p class="text-center see-all">
 			<a href="{{ site.baseurl }}/start-here/">Start here</a>
 			<span class="see-all-sep">&middot;</span>
-			<a href="{{ site.baseurl }}/posts/">All stories</a>
+			<a href="{{ site.baseurl }}/posts/">All essays</a>
 			<span class="see-all-sep">&middot;</span>
 			<a href="{{ site.baseurl }}/courses/">All courses</a>
 			<span class="see-all-sep">&middot;</span>

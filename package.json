@@ -16,7 +16,9 @@
     "new-post": "node scripts/new-post.js",
     "publish": "node scripts/publish-draft.js",
     "cover": "node scripts/cover-image.js",
+    "cheatsheets": "node cheatsheets-src/build.mjs",
     "import-course": "node scripts/import-course.js",
+    "export-course": "node scripts/export-course.js",
     "retrofit-course-workload": "node scripts/retrofit-course-workload.js"
   },
   "repository": {
@@ -30,6 +32,7 @@
   },
   "homepage": "https://github.com/drinkbird/drinkbird.github.io#readme",
   "devDependencies": {
+    "playwright-core": "^1.66.0",
     "sharp": "^0.35.4",
     "uglify-js": "^2.7.0"
   }

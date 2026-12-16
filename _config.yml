@@ -2,7 +2,7 @@
 title: DrinkBird
 email: tasos@drinkbird.com
 description: "Transforming engineers into leaders"
-longdescription: "Transforming engineers into leaders. An engineering leadership blog by Tasos Piotopoulos: articles, courses, and resources on the craft of building software and leading the people who build it."
+longdescription: "Transforming engineers into leaders. Essays, free courses, cheat sheets and playable essays by Tasos Piotopoulos on building software and the teams that deliver it."
 baseurl: ""
 url: "https://blog.drinkbird.com"
 locale: en_US
@@ -14,6 +14,9 @@ collections:
   courses:
     output: true
     permalink: /courses/:path/
+  cheatsheets:
+    output: true
+    permalink: /cheatsheets/:name/
 
 defaults:
   -
@@ -35,6 +38,13 @@ defaults:
       layout: "course-chapter"
       page-key: "courses"
       excerpt: ""
+  -
+    scope:
+      path: ""
+      type: "cheatsheets"
+    values:
+      layout: "cheatsheet"
+      page-key: "cheatsheets"
 
 # Build settings
 markdown: kramdown
@@ -48,7 +58,7 @@ plugins:
   - jekyll-redirect-from
   - jekyll-feed
 
-exclude: [node_modules, vendor, .bundle, Gemfile, Gemfile.lock]
+exclude: [node_modules, vendor, .bundle, Gemfile, Gemfile.lock, cheatsheets-src]
 include: [.well-known]
 
 # Preserve the Pagefind index across Jekyll rebuilds. CI rebuilds it
@@ -59,15 +69,21 @@ include: [.well-known]
 keep_files: [.git, .svn, pagefind]
 
 links:
-  - title: Stories
+  - title: Essays
     url: /posts/
     page-key: posts
   - title: Courses
     url: /courses/
     page-key: courses
+  - title: Play
+    url: /play/
+    page-key: play
   - title: Books
     url: /books/
     page-key: books
+  - title: Cheat sheets
+    url: /cheatsheets/
+    page-key: cheatsheets
   - title: Projects
     url: /projects/
     page-key: projects

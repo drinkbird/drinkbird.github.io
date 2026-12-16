@@ -27,6 +27,8 @@ reads:
 
 It always starts quietly enough. One team takes on the customer portal, another handles authentication, and somewhere a platform group builds tools that nobody explicitly requested, but everyone will eventually need. As time passes, these boundaries between teams harden and become visible seams in the system itself. Communication flows smoothly within each unit, but it slows and sometimes stalls at the edges. The evidence appears in duplicated integrations, mismatched naming, critical paths that wind through multiple teams, and a growing backlog of cross-team handoffs that never seems to shrink.
 
+> **Play it:** [Where conversations stop, a playable essay]({{ site.baseurl }}/play/conways-law/){:target="_blank" rel="noopener"}. Draw the teams that build an online store and watch the system take the shape of the org chart. Six steps, about five minutes.
+
 This is not the result of poor planning or a lack of engineering skill. Even when teams are working in good faith, the architecture inevitably reflects the ways the organization communicates. Interfaces form exactly where conversations stop. In my [previous article]({{ site.baseurl }}/organizational-behavior/), I introduced Organizational Behavior, the study of how human factors shape technical outcomes. Here, I continue that exploration by examining why your system architecture so often ends up as a mirror of your org chart.
 
 ![conway's law]({{ site.baseurl }}/images/conway-1.jpg)

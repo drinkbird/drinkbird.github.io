@@ -10,7 +10,7 @@ chapter_summary: "Compares PLG, sales-led, and hybrid GTM motions across CAC, S&
 - The three dominant B2B SaaS go-to-market motions - product-led growth, sales-led, and hybrid - and what each looks like in numbers.
 - When each motion works, what it costs, and what fails when it's applied to the wrong market.
 - How engineering's product surface shapes what motions are even possible.
-- The "PLG to enterprise" transition, the most common (and painful) GTM change in software.
+- The "PLG to enterprise" transition, one of the most common (and painful) GTM changes in software.
 
 ## Concepts
 
@@ -29,7 +29,7 @@ The product itself drives acquisition, conversion, and expansion. Marketing brin
 - Many small customers; expansion via seat/usage growth.
 - Word-of-mouth and individual buyers, not committee buyers.
 
-**Examples:** Atlassian, Notion, Figma, Linear, Datadog (early days), HashiCorp Cloud Platform.
+**Examples:** Atlassian, Notion, Figma, Linear, Vercel, Datadog (early days).
 
 **Why it works:** Users adopt the product before the company is even aware of them. The CAC is low because acquisition happens via product utility, not paid acquisition. The product *is* the marketing.
 
@@ -47,7 +47,7 @@ A sales team drives acquisition. Inbound or outbound prospecting → qualificati
 - Long sales cycles (3–12 months).
 - High S&M ratio (often 40–60% of revenue).
 
-**Examples:** Salesforce, Workday, ServiceNow, Snowflake, Workato, Palantir.
+**Examples:** Salesforce, Workday, ServiceNow, Workato, Palantir.
 
 **Why it works:** Enterprise customers want to be sold to. They have complex requirements, multiple stakeholders, security reviews, procurement processes. A salesperson navigates this; a self-serve product can't.
 
@@ -55,7 +55,7 @@ A sales team drives acquisition. Inbound or outbound prospecting → qualificati
 
 ### 3. Hybrid (PLG + sales overlay)
 
-Start with PLG to acquire users; layer sales onto accounts when they grow. Most successful modern SaaS companies use a hybrid.
+Start with PLG to acquire users; layer sales onto accounts when they grow. Many successful modern SaaS companies end up here.
 
 **Hallmarks:**
 - Free tier and self-serve for low-end and individual users.
@@ -63,7 +63,7 @@ Start with PLG to acquire users; layer sales onto accounts when they grow. Most 
 - Pricing transparent up to a point; "contact sales" above a threshold.
 - PLG-flavoured marketing for top-of-funnel; sales-flavoured for enterprise.
 
-**Examples:** Datadog (started PLG, layered sales), Snowflake (sales-led with PLG hooks), HashiCorp (open-source → cloud product → enterprise).
+**Examples:** Datadog (started PLG, layered sales), Snowflake (sales-led with PLG hooks such as a self-serve trial), HashiCorp (open source → cloud product → enterprise, before its 2023 switch to a source-available licence and its 2025 sale to IBM).
 
 The hybrid is hard to operate but compounds. The PLG motion provides cheap top-of-funnel; the sales motion captures large deals; usage signals from PLG identify which accounts to prioritise for outbound.
 
@@ -113,7 +113,7 @@ What changes:
 6. **Finance** - invoicing, custom payment terms, multi-year deals.
 7. **Engineering** - entirely new feature surface area for enterprise.
 
-Companies that do this well include Atlassian (slow, patient, never lost the SMB), Figma (added enterprise without abandoning individuals), HashiCorp (open source → cloud → enterprise). Companies that did this badly are more numerous but more politely unnamed.
+Companies that do this well include Atlassian (slow, patient, never lost the SMB), Figma (added enterprise without abandoning individuals), and Slack (bottom-up team adoption, then Enterprise Grid for whole companies). Companies that did this badly are more numerous but more politely unnamed.
 
 The opposite transition - enterprise to PLG - is even harder because the engineering and sales habits are deeply ingrained. Workday adding a free tier would be culturally unthinkable.
 
@@ -146,12 +146,11 @@ A worked example. Consider two competitors in the API platform space.
 
 **Kong (open source + sales-led):**
 - Open-source API gateway.
-- Commercial product is sales-led.
-- "Schedule a demo" rather than "sign up."
+- Commercial product built for enterprise sales; its cloud platform, Konnect, has since added self-serve sign-up, but the large contracts still come through sales.
 - Long sales cycles; large enterprise contracts.
-- Time-to-value (commercial product): depends on the deployment engagement.
+- Time-to-value (enterprise deployment): depends on the deployment engagement.
 
-Both compete in the API space. Their GTM motions are completely different, driven by product nature (developer tool vs. infrastructure component) and customer (individual developer vs. platform team). Both can succeed; neither motion would work for the other product without restructuring.
+Both compete in the API space. Their GTM motions started at opposite ends, driven by product nature (developer tool vs. infrastructure component) and customer (individual developer vs. platform team). Both can succeed; neither motion would work for the other product without restructuring. Both have also drifted towards hybrid over time - Postman by adding enterprise sales, Kong by adding self-serve - which is the usual direction of travel.
 
 The lesson: GTM motion is a strategic choice, but it's heavily constrained by product nature. The motion that works depends on whether the product is *developer-bought* or *committee-bought*; whether time-to-value is *seconds* or *quarters*; whether the deployment is *self-contained* or *integrated with enterprise systems*.
 
@@ -188,8 +187,8 @@ flowchart LR
 
 - Three dominant motions: PLG, sales-led, hybrid. Each has distinct hallmarks, costs, and engineering requirements.
 - The motion is constrained by product nature - time-to-value, buying motion, deployment complexity.
-- Hybrid is the modern default but requires investing in *both* sets of capabilities.
-- The PLG-to-enterprise transition is the most common and most painful GTM change in modern software.
+- Hybrid is a common modern destination but requires investing in *both* sets of capabilities.
+- The PLG-to-enterprise transition is one of the most common and most painful GTM changes in modern software.
 
 Next, **The funnel & pipeline math** - once the motion is chosen, what numbers does the company watch to know if it's working?
 {% endraw %}

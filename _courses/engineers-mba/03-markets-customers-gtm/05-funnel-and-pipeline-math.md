@@ -26,34 +26,32 @@ Marketing and sales teams divide the funnel into stages. There's no universal na
 
 ```text
 TOFU (top of funnel)
-  Visitors / Anonymous traffic
-       ↓ ~2-5%
+  Visitors / anonymous traffic
+       ↓ ~1-5%
   Leads (gave email, signed up)
-       ↓ ~10-30%
+       ↓ ~5-25%
   Marketing-Qualified Leads (MQLs)
-       ↓ ~20-30%
+       ↓ ~20-60%
 MOFU (middle of funnel)
-  Sales-Accepted Leads (SALs)
-       ↓ ~40-60%
-  Sales-Qualified Leads (SQLs)
-       ↓ ~25-40%
+  Sales-Qualified Leads (SQLs)   (some teams add a Sales-Accepted stage first)
+       ↓ ~30-80%
   Opportunities (sales has accepted the deal as real)
-       ↓ ~15-30%
+       ↓ ~40-60%
 BOFU (bottom of funnel)
   Proposal sent
-       ↓ ~50-70%
-  Closed-Won
+       ↓ ~50-60%
+  Closed-Won                     (Opportunity → Closed-won overall: ~20-35%)
 ```
 
-The exact percentages vary by motion. PLG has high TOFU volumes and low average deal size; sales-led has lower volumes and higher average deal size. The *shape* is consistent - narrowing through the funnel as deals get qualified out.
+From lead onwards, the ranges match the sales-led columns of the conversion table below; the visitor-to-lead step is a typical website figure rather than a table row. The exact percentages vary by motion. PLG has high TOFU volumes and low average deal size; sales-led has lower volumes and higher average deal size. The *shape* is consistent - narrowing through the funnel as deals get qualified out.
 
 Across the entire funnel, the rough industry conversions:
 
-- **PLG** - 100 visitors → 1-2 paying customers ($)
-- **Mid-market sales-led** - 100 MQLs → 5-10 closed-won ($$)
-- **Enterprise sales-led** - 100 SQLs → 15-30 closed-won ($$$)
+- **PLG** - 10,000 visitors → from under 1 to about 8 paying customers ($)
+- **SMB sales-led** - 100 MQLs → roughly 1-7 closed-won ($$)
+- **Enterprise sales-led** - 100 SQLs → roughly 12-28 closed-won ($$$)
 
-The numbers drop fast, which is why the only sustainable strategy is to *narrow the funnel* (better qualification) rather than *widen the top* (more leads). Most companies do the latter when they should do the former.
+(Each line is the product of the stage rates in the table below.) The numbers drop fast, which is why better qualification - *narrowing the funnel* - usually beats *widening the top* with more leads. Many companies do the latter when they should do the former.
 
 ### Conversion rates
 
@@ -82,7 +80,7 @@ The standard formula:
 Sales Velocity = (Number of Opportunities × Average Deal Size × Win Rate) / Sales Cycle Length
 ```
 
-A company with 100 open opportunities, $50k average ACV, 25% win rate, and 90-day sales cycles has sales velocity = (100 × $50k × 0.25) / 90 = $14k/day, or ~$1.3M per quarter from those opportunities.
+A company with 100 open opportunities, $50k average ACV, 25% win rate, and 90-day sales cycles has sales velocity = (100 × $50k × 0.25) / 90 = ~$14k/day, or ~$1.25M per quarter from those opportunities.
 
 The formula reveals four levers:
 
@@ -93,17 +91,17 @@ The formula reveals four levers:
 | Win rate | Conversion at the bottom | Direct - product quality, demos, technical credibility |
 | Sales cycle length | Speed | Direct - onboarding, integration speed, technical decision support |
 
-Notice the asymmetry: shortening sales cycles by 25% has the *same* revenue impact as raising win rate by 25%. Engineers usually focus on win-rate via features; cycle-length is often the easier lever.
+Notice the asymmetry. A 25% higher win rate lifts velocity by 25%. A 25% *shorter* cycle lifts it by a third (1 / 0.75 ≈ 1.33), because cycle length sits in the denominator. Engineers usually focus on win rate via features; cycle length is often the bigger and easier lever.
 
 ### Pipeline coverage
 
 The forecasting metric. The question: do we have *enough* pipeline to hit our quota?
 
 ```text
-Pipeline Coverage = (Total weighted pipeline) / (Quota)
+Pipeline Coverage = (Total open pipeline, unweighted) / (Quota)
 ```
 
-The rule of thumb: 3x coverage is the minimum, 4x is healthy, 5x+ is comfortable. The 3x comes from typical conversion: if you need $10M in closed revenue and your closing rate is ~30%, you need at least $33M of pipeline.
+The rule of thumb: 3x coverage is the minimum, 4x is healthy, 5x+ is comfortable. The 3x comes from typical conversion: if you need $10M in closed revenue and your closing rate is ~30%, you need at least $33M of pipeline. Some teams compute coverage on *weighted* pipeline instead (each deal multiplied by its stage probability); on that basis the target is closer to 1x-1.5x. Always ask which one a number uses.
 
 When coverage drops below 3x, the quarter is at risk. Sales scrambles to generate pipeline. Marketing gets pressured. Product gets pulled into "what can we ship this week to unblock this deal?" The chain reaches engineering quickly.
 
@@ -126,7 +124,7 @@ A common engineering frustration: "We're working on the right things, but the re
 
 ### The funnel as a feedback loop
 
-Every funnel stage produces information about earlier stages. If 90% of opportunities that include a security review fail at the SQL stage, marketing should pre-qualify on security maturity. If 60% of demos in a vertical lose to a specific competitor, product should look at differentiation in that vertical.
+Every funnel stage produces information about earlier stages. If 90% of deals that hit a security review stall before becoming opportunities, marketing should pre-qualify on security maturity. If 60% of demos in a vertical lose to a specific competitor, product should look at differentiation in that vertical.
 
 The information flow:
 
@@ -148,21 +146,22 @@ A worked example. A hypothetical SaaS company reports the following quarterly:
 Visitors:                    50,000
 Signups:                     2,000        (4.0% conversion)
 Active free users:           600          (30%)
-Free → paid:                 18           (3%)
-Pipeline (mid-market):       80 deals × $25k ACV × 30% win = $600k expected
-Pipeline (enterprise):       20 deals × $200k ACV × 35% win = $1.4M expected
-Total expected close:        $2M from sales-led + $450k ARR from PLG = $2.45M
+Free → paid:                 18           (3%) × $5k ACV = $90k new ARR
 
-Quota for the quarter:       $3.0M
-Pipeline coverage:           ~$8M / $3M quota = 2.67x  ← low
+Pipeline (mid-market):       80 deals × $25k ACV  = $2.0M  × 30% win = $600k expected
+Pipeline (enterprise):       20 deals × $200k ACV = $4.0M  × 35% win = $1.4M expected
+Total open pipeline:         $6.0M                          $2.0M expected
+
+Sales quota for the quarter: $3.0M  (sales-led new ARR; PLG is tracked separately)
+Pipeline coverage:           $6.0M / $3.0M quota = 2.0x  ← low
 ```
 
 The diagnostic conversation that should follow:
 
-1. **Pipeline coverage is 2.67x, below the 3x threshold.** The quarter is at risk before it starts.
-2. **Free-to-paid is 3%.** Industry standard for PLG is 1-5%; this is fine but watch the trend.
+1. **Pipeline coverage is 2.0x, below the 3x threshold.** The weighted view agrees: $2.0M expected against a $3.0M quota. The quarter is at risk before it starts.
+2. **Free-to-paid is 3%.** The PLG range in the table above is 1-5%; this is fine but watch the trend. At $5k ACV, PLG adds only ~$90k of new ARR this quarter - at this scale it's a lead source more than a revenue line.
 3. **Win rates are healthy** (30% mid-market, 35% enterprise) - the issue is upstream.
-4. **Enterprise deal count is 20.** For 35% win rate at $200k average, that's only 7 closed deals. If quota requires more, the sales team needs more enterprise pipeline *now* - not better win rates.
+4. **Enterprise deal count is 20.** For 35% win rate at $200k average, that's only 7 closed deals. Closing the $1M gap through enterprise alone would take ~14 more qualified enterprise opportunities (14 × $200k × 35% ≈ $1M) - and with 3-12 month sales cycles, those needed to exist last quarter. The sales team needs more enterprise pipeline *now*, not better win rates.
 5. **What's the leading indicator?** Demo requests in the last month - if they're up, pipeline will recover next quarter. If flat, marketing needs help.
 
 This is the kind of analysis that happens in every QBR. Engineers attending these meetings often have surprising insight into the leading indicators (especially for PLG: free-tier activation, in-product engagement, time-to-first-value).
@@ -194,7 +193,7 @@ flowchart LR
 
 ## Exercises
 
-1. Pull your company's funnel data for the last 4 quarters. Compute sales velocity. Note which of the four levers is most movable. Most of the time it's sales cycle length, but engineers default to thinking win rate.
+1. Pull your company's funnel data for the last 4 quarters. Compute sales velocity. Note which of the four levers is most movable. Often it's sales cycle length, but engineers default to thinking win rate.
 2. List the top 3 reasons your company lost deals last quarter. For each, identify whether engineering work would have changed the outcome. Then check if those items are on the roadmap.
 3. For your team's last shipped feature, identify which funnel-stage leading indicator it should have moved. If you can't name one, the feature didn't have a measurable business case - which is sometimes fine, but worth knowing.
 

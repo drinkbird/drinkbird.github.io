@@ -93,7 +93,7 @@ Flags:
 - `--size WxH` - override the **2x** dimensions, e.g. `--size 1200x627` (LinkedIn's exact ratio). The 1x is half each axis.
 - `--no-2x` - skip the retina file when the source is already small enough that upscaling would just bloat bytes without adding detail.
 
-For courses, set the resulting filename as the `image:` value in `_courses/<slug>/course.json` and re-run `ruby scripts/sync-courses-data.rb` so Liquid picks it up.
+For courses, set the resulting filename as the `image:` value in `_courses/<slug>/index.md`.
 
 ## Writing posts
 
@@ -118,19 +118,90 @@ Override the display text by passing `title="…"`. For non-book links, use `url
 
 ## Writing courses
 
-Courses live under `_courses/<course-slug>/`:
+The master copy of each course lives in the courses repo (the ai-tutor
+courses folder), in the authoring format: `course.json`, then
+`<NN-module>/<NN-chapter>.md` and `<NN-chapter>.quiz.json` per chapter. The
+blog is a published copy. Edit and refresh a course there, then publish it
+here; changes only flow in that direction.
 
-- `course.json` - course metadata (modules + chapters)
-- `<NN-module-slug>/<NN-chapter-slug>.md` - chapter content (each must have YAML front matter; if it teaches Liquid, wrap the body in `{% raw %}…{% endraw %}`)
-- `<NN-module-slug>/<NN-chapter-slug>.quiz.json` - quiz for that chapter
+In the blog a course is:
 
-After editing `course.json` or any `.quiz.json`, regenerate the Liquid-readable mirror under `_data/`:
+- `_courses/<course-slug>/index.md` - the landing page (`layout: course-index`, `permalink: /courses/<slug>/`) with course metadata and the `modules:` list
+- `_courses/<course-slug>/<NN-module>/<NN-chapter>.md` - one page per chapter, with lean front matter and the body wrapped in `{% raw %}` (chapters that teach Liquid carry their own raw tags instead)
+- `_data/quizzes/<course-slug>/<NN-module>/<NN-chapter>.json` - the chapter quiz
+
+The `/courses/` page lists every `index.md` in the collection, sorted by `course_order`.
+
+Publish a course from its source folder:
 
 ```sh
-ruby scripts/sync-courses-data.rb
+# first import: writes chapters, quizzes and a placeholder index.md
+npm run import-course -- /absolute/path/to/courses/<slug>
+
+# later updates: preview, then overwrite changed chapters and quizzes,
+# rewrite the course keys and modules: list in index.md, and remove
+# chapters the source no longer has
+npm run import-course -- --update --prune --dry-run /absolute/path/to/courses/<slug>
+npm run import-course -- --update --prune /absolute/path/to/courses/<slug>
 ```
 
-The course landing page lives at `_courses/<course-slug>/index.md` (overrides the layout to `course-index` and sets an explicit `permalink: /courses/<slug>/`). The top-level `/courses/` listing reads from `site.data.courses` - anything synced into `_data/courses/` shows up there automatically.
+`--update` leaves the blog-only parts of `index.md` alone: `course_order`,
+`image`, `description`, the permalink and the intro text. `last_updated` comes
+from `updated_at` in `course.json`.
+
+To move a course that only exists in the blog into the courses repo, export it
+once:
+
+```sh
+npm run export-course -- <slug> /absolute/path/to/courses
+```
+
+## Cheat sheets
+
+Free printable cheat sheets live at `/cheatsheets/`. Each one has a page in
+`_cheatsheets/<slug>.md` (layout `cheatsheet`) and PDFs, page previews and a
+card image built from `cheatsheets-src/<slug>/sheet.html`:
+
+```sh
+npm run cheatsheets -- claude-desktop   # or no argument for every sheet
+```
+
+The build uses an installed Edge or Chrome through `playwright-core`. Commit the
+PDFs and images it writes; CI doesn't rebuild them. See
+[`cheatsheets-src/README.md`](cheatsheets-src/README.md) for the template and
+how to add a sheet.
+
+## llms.txt
+
+`llms.txt` at the repo root builds [`/llms.txt`](https://blog.drinkbird.com/llms.txt),
+a Markdown index of the site for language models and coding agents (format:
+[llmstxt.org](https://llmstxt.org/)). It is generated on every build from the
+essays, courses, `_data/play.yml`, books, cheat sheets and projects, in the
+order of the top navigation, followed by every course chapter, so new content
+shows up without editing it. Archived posts are left out, as on `/posts/`, and
+posts tagged `books` are listed under Books instead of Essays.
+
+## Books (`/kit/`)
+
+Each DrinkBird Field Guide has a page under `/kit/<name>/`; the address is
+printed in the book, so it has to work before the book is out. While a book is
+in progress its page sets `book:` (subtitle, description, optional
+`course_url`) and includes `book-upcoming.html`, which takes sign-ups. Once the
+book is out, the companion page from the ai-tutor book build replaces it
+(`companion:` front matter and `companion.html`): copy `companion/companion.json`
+to `_data/companions/<slug>.json` and the cover and files to
+`assets/kit/<kit>/`. Keep `book.course_url` on the page when that happens.
+
+A companion page can also list `downloads` (the free PDF and EPUB, kept in
+`assets/kit/<kit>/`) and `stores` (a name and URL for each store edition, such
+as the paperback on Amazon). See `kit/jekyll-blog.md`.
+
+The pages show up in three places without further edits:
+
+- `/books/` lists them at the top in `series_order` (`_includes/field-guides.html`).
+- A course page whose URL matches a book's `book.course_url` gets a card for
+  that book under its cheat sheets.
+- `llms.txt` lists them under Books.
 
 ## Deployment
 

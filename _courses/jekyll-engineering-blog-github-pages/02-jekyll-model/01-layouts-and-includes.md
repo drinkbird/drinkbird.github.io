@@ -147,4 +147,3 @@ The post climbs up the layout chain, gathering chrome at each level. Includes ar
 - Path resolution for includes is from `_includes/`, not the caller; URLs need `relative_url`.
 
 Next, **Liquid templating - variables, filters, tags, and the data flow** - the template language those layouts and includes are written in, end to end.
-
