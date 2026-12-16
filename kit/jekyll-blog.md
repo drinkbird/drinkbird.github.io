@@ -18,7 +18,9 @@ downloads:
 # Add each store edition as it goes live, for example:
 #   - name: "Paperback on Amazon"
 #     url: "https://www.amazon.com/dp/..."
-stores: []
+stores:
+  - name: "Free on Apple Books"
+    url: "https://books.apple.com/us/book/build-an-engineering-blog-with-jekyll-and-github-pages/id6848128611"
 updates: []
 book:
   course_url: /courses/jekyll-engineering-blog-github-pages/
