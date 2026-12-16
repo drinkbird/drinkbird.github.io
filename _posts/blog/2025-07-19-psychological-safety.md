@@ -27,6 +27,8 @@ reads:
 
 Think of an engineer spotting a design flaw during code review but choosing silence to avoid pushback from a stressed manager. Or a team member withholding concerns about integration risks in a sprint planning, fearing it might label them as negative. Or an engineer who knowingly cuts corners to hit an estimate, instead of raising the issue and proposing tradeoffs. Such behaviors point to how fear shapes decisions.
 
+> **Play it:** [Fear works for a quarter, a playable essay]({{ site.baseurl }}/play/psychological-safety/){:target="_blank" rel="noopener"}. Run an engineering team for a year and answer six moments, then look under the waterline at what fear costs. Six steps, about five minutes.
+
 In my last post we covered [Conway's Law]({{ site.baseurl }}/conways-law/), describing how organizational structure influences system design. Yet the behaviors within that structure determine the outcome.
 
 Engineering depends on steady judgment. That means surfacing ambiguity, weighing tradeoffs, challenging plans, offering feedback that redirects work before it derails. Fear blocks it all. Leaders may aim to reinforce accountability and spark urgency, but fear often strips away the very conditions that allow effective engineering to happen.

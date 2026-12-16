@@ -5,12 +5,12 @@
       "id": 1,
       "question": "What does the `sizes` attribute on an `<img srcset>` tag describe?",
       "choices": [
-        "The intrinsic pixel width of each candidate file",
         "The rendered width of the image in CSS pixels at various viewport breakpoints",
+        "The intrinsic pixel width of each candidate file",
         "The total disk size of each candidate file in bytes",
         "The display density (DPR) for each candidate"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "`sizes` tells the browser how wide the image will *display* (in CSS pixels) at various viewports. Combined with `srcset` (intrinsic widths) and the device pixel ratio, the browser picks the smallest candidate that still hits the target resolution."
     },
     {
@@ -27,14 +27,14 @@
     },
     {
       "id": 3,
-      "question": "Your blog publishes posts with one hero image each. Should you reach for the `jekyll-picture-tag` plugin or hand-roll the responsive `<img>` markup?",
+      "question": "Your blog publishes posts with one hero image each. Should you reach for the `jekyll_picture_tag` plugin or hand-roll the responsive `<img>` markup?",
       "choices": [
         "Always use the plugin - hand-rolled markup is incorrect for responsive images",
-        "Manual is simpler and adequate at this volume; the plugin pays for itself when you regularly include several images per post",
+        "Use neither; modern browsers handle responsive image selection automatically without `srcset`",
         "Hand-roll always - plugins break GitHub Pages builds entirely",
-        "Use neither; modern browsers handle responsive image selection automatically without `srcset`"
+        "Manual is simpler and adequate at this volume; the plugin pays for itself when you regularly include several images per post"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "The plugin's value scales with image count - it spares you handwriting many `<picture>` blocks but adds build-time and a libvips/ImageMagick dependency. For one hero per post, a small `_includes/figure.html` and three manual exports is less infrastructure for the same result."
     }
   ]

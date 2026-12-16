@@ -5,6 +5,7 @@ chapter_title: "Front matter, Markdown, and writing your first post"
 chapter_summary: "Covers YAML front matter, the `YYYY-MM-DD-slug.md` filename convention for posts, the kramdown dialect (attribute lists, footnotes, intra-word underscore gotchas), and the `_drafts/` plus `--drafts` workflow. Reader writes a real draft post, previews it, and publishes it via `git mv` into `_posts/`."
 ---
 
+{% raw %}
 ## What you'll learn
 - What YAML front matter is, the keys you'll set on every post, and what they control.
 - The filename convention `YYYY-MM-DD-slug.md` and what Jekyll does with each part.
@@ -17,7 +18,7 @@ Every Markdown or HTML file Jekyll processes begins with **front matter** - a sm
 
 The filename convention for posts is non-negotiable: `_posts/YYYY-MM-DD-some-slug.md`. Jekyll parses the date out of the filename and the slug out of the remaining text. A file like `welcome.md` or `2026-1-15-welcome.md` (single-digit month, no leading zero) is silently skipped - there's no warning. The date controls publication: posts dated in the future are excluded unless you pass `--future`. The slug is used in the URL according to your `permalink` setting. This means you can reorder, retitle, or move a post by changing the filename - but it also means the filename is part of the URL contract once you publish, so think before renaming.
 
-Jekyll's Markdown engine is [kramdown](https://kramdown.gettalong.org/syntax.html), which is mostly CommonMark-compatible but has a few extensions and a few divergences worth knowing. Fenced code blocks with language tags work as you'd expect: ` ```ruby ` opens a Ruby block, rendered with the Rouge syntax highlighter we'll style in Module 3. Footnotes use `[^1]` and a definition `[^1]: text`. Tables use the GitHub pipe syntax. The kramdown-specific gift is **attribute lists** - appending `{: .callout #intro }` to a paragraph adds a class and id, which is how you style a callout box without dropping into raw HTML. The divergence from CommonMark to watch for: indented lists need a blank line before nested code blocks, and some `_underscore_` constructs inside words behave differently. When in doubt, render it and check.
+Jekyll's Markdown engine is [kramdown](https://kramdown.gettalong.org/syntax.html), which is mostly CommonMark-compatible but has a few extensions and a few divergences worth knowing. Fenced code blocks with language tags work as you'd expect: three backticks followed by `ruby` open a Ruby block, rendered with the Rouge syntax highlighter we'll style in Module 3. Footnotes use `[^1]` and a definition `[^1]: text`. Tables use the GitHub pipe syntax. The kramdown-specific gift is **attribute lists** - appending `{: .callout #intro }` to a paragraph adds a class and id, which is how you style a callout box without dropping into raw HTML. The divergence from CommonMark to watch for: indented lists need a blank line before nested code blocks, and some `_underscore_` constructs inside words behave differently. When in doubt, render it and check.
 
 `_drafts/` is where unfinished posts live. They have no date in the filename - just `_drafts/some-slug.md` - because they're not published yet. Normal `jekyll serve` and `jekyll build` ignore them; `jekyll serve --drafts` includes them, giving them today's date for sorting. The discipline is: write in `_drafts/`, preview with `--drafts`, then `git mv _drafts/some-slug.md _posts/2026-01-15-some-slug.md` to publish. That move is the entire publish workflow on a Jekyll blog.
 
@@ -31,9 +32,9 @@ mkdir -p _drafts
 $EDITOR _drafts/profiling-go-with-pprof.md
 ```
 
-Write the file:
+Write the file. The outer fence below uses four backticks because the post itself contains fenced code; a three-backtick fence would end at the first inner one.
 
-```markdown
+````markdown
 ---
 layout: post
 title: "Profiling Go services with pprof, by way of a real outage"
@@ -80,7 +81,7 @@ it's that `pprof` finds these in minutes if you've wired it in
 
 [^1]: See the [pprof tour](https://go.dev/blog/pprof) on the Go blog
       for the wiring details.
-```
+````
 
 Preview the draft:
 
@@ -115,16 +116,17 @@ A footnote reference[^note], and the body below.
 
 And, because it's the most common kramdown surprise, fenced code inside a list item:
 
-```markdown
+````markdown
 1. First step.
 
    ```bash
-   # The blank line above and the four-space indent matter.
+   # The blank line above and the indent matter: line the fence
+   # up with the list item's text (three spaces after "1. ").
    echo "indented under the list item"
    ```
 
 2. Second step.
-```
+````
 
 ## Common pitfalls
 
@@ -133,7 +135,8 @@ And, because it's the most common kramdown surprise, fenced code inside a list i
 | A new post in `_posts/` never appears. | Filename doesn't match `YYYY-MM-DD-slug.ext` (missing leading zero, wrong separator). | Rename to `2026-01-15-slug.md` with hyphens between the date parts. |
 | A draft is invisible even with `--drafts`. | The file is missing front matter or the YAML is malformed. | Add `---` fences with at least `layout` and `title`; YAML errors print on build. |
 | `_italic_` rendering breaks inside a word like `foo_bar_baz`. | kramdown's emphasis rules differ from CommonMark on intra-word underscores. | Use asterisks (`*italic*`) for emphasis, or wrap snippets in backticks. |
-| Future-dated post doesn't publish. | Jekyll excludes future dates by default. | Pass `--future` for local previews; on GitHub Pages, set `future: true` in `_config.yml`. |
+| Future-dated post doesn't publish. | Jekyll excludes future dates by default. | Pass `--future` for local previews. To publish on the date, rebuild on a schedule (Module 5 adds a cron trigger); `future: true` would publish it immediately. |
+| A code block inside a post swallows the rest of the page. | A Markdown example contains its own triple-backtick fence, and the first inner fence closes the outer block. | Open the outer block with four backticks and close it with four, as the walkthrough does. |
 | YAML front matter parse error: `did not find expected key`. | Unquoted colon in a value, e.g. `title: Profiling Go: by way of an outage`. | Quote the value: `title: "Profiling Go: by way of an outage"`. |
 
 ## Exercises
@@ -151,4 +154,4 @@ And, because it's the most common kramdown surprise, fenced code inside a list i
 - Quote YAML values that contain colons to avoid the most common front-matter parse error.
 
 Next, **The build pipeline: `jekyll build` vs `jekyll serve`, and what ends up in `_site`** - the two commands you'll run thousands of times, and how to read their errors.
-
+{% endraw %}

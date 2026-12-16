@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The bottleneck AI just moved, playable</title>
+<meta name="description" content="Give a team AI coding assistants and watch where the work goes. A playable companion to the essay The bottleneck AI just moved.">
+<link rel="canonical" href="https://blog.drinkbird.com/play/bottleneck/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DrinkBird">
+<meta property="og:title" content="The bottleneck AI just moved, a playable essay">
+<meta property="og:description" content="Give a team AI coding assistants and watch where the work goes. Six short steps, about two minutes.">
+<meta property="og:url" content="https://blog.drinkbird.com/play/bottleneck/">
+<meta property="og:image" content="https://blog.drinkbird.com/play/bottleneck/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@thedrinkbird">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;800;900&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16120e);--paper:light-dark(#fbf6ee,#1f1a14);--line:light-dark(#e6dccd,#3a3027);
+--ink:light-dark(#2b2118,#f3ece2);--ink2:light-dark(#6b5d50,#b9ab9b);--head:light-dark(#3f2808,#ffe3c7);
+--blue:light-dark(#0078d7,#3d8fe0);--orange:light-dark(#c8640f,#e88a3c);--brand:light-dark(#e67e22,#f0954a);
+--green:light-dark(#2f8a4c,#3fa865);--red:light-dark(#d6342c,#e5534b);--bar:light-dark(#0078d7,#0f3157);
+--btn:light-dark(#d9711c,#e67e22);--btnh:light-dark(#8b5220,#f0954a);--chip:light-dark(#f4ece0,#2a231b);--focus:light-dark(#0078d7,#7cc0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Nunito Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+h1,h2,h3{color:var(--head);line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5.2vw,50px);font-weight:900;line-height:1.05;letter-spacing:-.01em}
+h2{font-size:clamp(23px,2.6vw,30px);font-weight:900}
+h3{font-size:19px;font-weight:800}
+p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.band{padding-block:clamp(26px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-60px;background:var(--head);color:var(--bg);padding:10px 14px;z-index:9;font-weight:800}
+.skip:focus{top:8px}
+.top{background:var(--bar);color:#fff;padding:12px max(5vw,16px)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.top a{color:#fff;text-decoration:none;font-weight:800}
+.top a:hover{text-decoration:underline}
+.brand{font-size:20px;font-weight:900!important}
+.hero{padding-bottom:12px}
+.hero .wrap{display:grid;gap:10px}
+.kick{color:var(--orange);font-weight:800}
+.lede{font-size:clamp(18px,2vw,21px);max-width:60ch}
+.by{color:var(--ink2);font-size:15px}
+.stage{padding-top:14px}
+.grid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);grid-template-areas:"story" "left" "set"}
+@media(min-width:980px){.grid{grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"left story" "set set";align-items:start}}
+.left{grid-area:left;display:grid;gap:18px}
+.floor{background:var(--paper);border-radius:14px;padding:10px 10px 14px}
+#floor{display:block;width:100%;height:380px}
+.story{grid-area:story;background:var(--paper);border-radius:14px;padding:18px;display:grid;gap:12px;align-content:start}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:620px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{border-top:3px solid var(--line);padding-top:8px;display:grid;gap:2px}
+.tile span{font-size:14px;color:var(--ink2);font-weight:700}
+.tile b{font-size:clamp(28px,3.2vw,38px);font-weight:900;line-height:1.05;color:var(--ink)}
+.tile small{font-size:13px;color:var(--ink2)}
+.tile small.up{color:var(--green)}.tile small.down{color:var(--red)}
+.count{font-weight:800;color:var(--orange);font-size:15px;display:flex;justify-content:space-between;gap:8px}
+.count span:last-child{color:var(--ink2);font-weight:700}
+.step{display:grid;gap:10px}
+.step p{font-size:16.5px}
+.watch{color:var(--ink2)}
+.watch b{color:var(--ink)}
+.result{background:var(--bg);border-radius:10px;padding:12px 14px;font-weight:700;border-left:4px solid var(--brand)}
+.nav{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-weight:800;cursor:pointer;font-size:15px}
+.btn:hover{border-color:var(--ink2)}
+.btn.primary{background:var(--btn);border-color:var(--btn);color:#fff}
+.btn.primary:hover{background:var(--btnh);border-color:var(--btnh)}
+.btn[disabled]{opacity:.45;cursor:default}
+.btn.glow{box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 35%,transparent)}
+.prog{height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--brand)}
+.dots{display:flex;gap:6px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.dots button{min-width:44px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-weight:800;cursor:pointer;font-size:15px}
+.dots button[aria-current=step]{background:var(--head);color:var(--bg);border-color:var(--head)}
+.dots button.done{border-color:var(--brand)}
+.speed{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--ink2);font-weight:700}
+.speed .seg button{min-height:36px;min-width:44px}
+.seg{display:flex;flex-wrap:wrap;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.speed .seg{display:inline-flex}
+.seg button{flex:1 1 auto;border:0;background:transparent;min-height:44px;min-width:44px;padding:6px 8px;font-weight:800;cursor:pointer;font-size:15px;color:var(--ink)}
+.seg button+button{border-left:2px solid var(--line)}
+.seg button[aria-checked=true],.seg button[aria-pressed=true]{background:var(--head);color:var(--bg)}
+.seg button[disabled]{cursor:default}
+.senior{margin-top:10px;display:grid;gap:6px}
+.senior h3{font-size:15px;font-weight:800;color:var(--ink)}
+.sbar{display:flex;gap:2px;height:28px}
+.sbar div{border-radius:4px;display:flex;align-items:center;padding-inline:8px;font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;transition:flex-basis .4s}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--ink2);font-weight:700}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend i.ln{height:3px;width:14px;border-radius:2px;vertical-align:3px}
+.settings{grid-area:set;border-top:3px solid var(--line);padding-top:16px;display:grid;gap:14px}
+.sethead{display:flex;justify-content:space-between;align-items:baseline;gap:10px 20px;flex-wrap:wrap}
+.sethead p{color:var(--ink2);font-size:15px}
+.linkbtn{background:none;border:0;padding:0;color:var(--blue);text-decoration:underline;cursor:pointer;font-weight:700;min-height:0}
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.set{background:var(--paper);border-radius:12px;padding:12px 14px;display:grid;gap:8px;align-content:start;border:2px solid transparent;margin:0}
+.set.changed{border-color:var(--brand)}
+.set .nm{font-weight:800;font-size:16px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.set .nm em{font-style:normal;font-size:13px;color:var(--orange);font-weight:800}
+.set p{font-size:14px;color:var(--ink2);line-height:1.45}
+.sw{display:flex;align-items:center;gap:10px;min-height:44px;background:none;border:0;padding:0;cursor:pointer;font-weight:800;font-size:15px;text-align:left}
+.sw[disabled]{cursor:default}
+.sw .tr{width:46px;height:26px;border-radius:13px;background:var(--line);position:relative;flex:none;transition:background .2s}
+.sw .tr::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .2s}
+.sw[aria-checked=true] .tr{background:var(--btn)}
+.sw[aria-checked=true] .tr::after{transform:translateX(20px)}
+.stepper{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink2);flex-wrap:wrap}
+.stepper button{min-width:44px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-weight:900;font-size:18px;cursor:pointer}
+.stepper b{font-size:18px;color:var(--ink);min-width:2ch;text-align:center}
+.locked .set button{opacity:.75}
+.charts{background:var(--paper)}
+.charts .wrap{display:grid;gap:16px}
+.phases{color:var(--ink2);font-size:15px}
+.cgrid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.chart{margin:0;background:var(--bg);border-radius:12px;padding:14px 14px 8px;display:grid;gap:6px}
+.chart figcaption{display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;align-items:baseline}
+.chart figcaption b{font-size:17px;color:var(--ink)}
+.plot{position:relative}
+.plot svg{display:block;width:100%;height:190px;overflow:visible}
+.plot svg:focus-visible{outline-offset:4px}
+.grid-l{stroke:var(--line);stroke-width:1}
+.tick{fill:var(--ink2);font-size:13px;font-variant-numeric:tabular-nums}
+.ph{fill:var(--ink2);font-size:13px;font-weight:800}
+.phl{stroke:var(--ink2);stroke-width:1;opacity:.45}
+.endv{fill:var(--ink);font-size:13px;font-weight:800}
+.xh{stroke:var(--ink2);stroke-width:1}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--bg);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.12);border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.45;white-space:nowrap;z-index:2}
+.tip b{font-size:15px}
+.tip i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:6px;vertical-align:3px}
+details{background:var(--bg);border-radius:12px;padding:4px 14px}
+summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;width:100%;font-variant-numeric:tabular-nums;margin-bottom:10px}
+th,td{padding:6px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+th{color:var(--ink2);font-weight:800}
+.lessons .wrap,.evidence .wrap,.model .wrap,.next .wrap{display:grid;gap:18px}
+.three{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.three article{display:grid;gap:8px;align-content:start;border-top:3px solid var(--brand);padding-top:12px}
+.three article p{font-size:16.5px}
+.three article p.big{font-size:clamp(28px,3.2vw,40px);font-weight:900;color:var(--ink);line-height:1.08}
+.evidence{background:var(--paper)}
+.evidence .three article{border-top-color:var(--line)}
+.src{font-size:14px;color:var(--ink2)}
+.model ul{margin:0;padding-left:20px;display:grid;gap:6px;max-width:75ch}
+.model li{font-size:16px}
+.note{color:var(--ink2);font-size:15px;max-width:75ch}
+.next .three article{border-top-color:var(--blue)}
+.cta{display:inline-flex;align-items:center;min-height:44px;font-weight:800}
+.foot{border-top:1px solid var(--line);color:var(--ink2);font-size:14px}
+.foot .wrap{display:grid;gap:6px}
+.foot em{font-size:13px}
+.nojs{background:var(--paper);border-radius:12px;padding:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{.stage,.charts .cgrid,.top{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#sim">Skip to the simulator</a>
+<header class="top"><div class="wrap"><a class="brand" href="https://blog.drinkbird.com/">DrinkBird</a><a href="https://blog.drinkbird.com/ai-bottleneck/">Read the essay</a></div></header>
+<main>
+<section class="hero band"><div class="wrap">
+<p class="kick">A playable essay</p>
+<h1>The bottleneck AI just moved</h1>
+<p class="lede">Give a team AI coding assistants and watch where the work goes. Six short steps, about two minutes.</p>
+<p class="by">By <a href="https://blog.drinkbird.com/about/">Tasos Piotopoulos</a>. A companion to the essay <a href="https://blog.drinkbird.com/ai-bottleneck/">The bottleneck AI just moved</a>.</p>
+</div></section>
+
+<section id="sim" class="stage band" aria-label="Simulator"><div class="wrap grid">
+<div class="left">
+<div class="floor">
+<canvas id="floor" role="img" aria-label="The team's delivery pipeline: to do, write code, review, test, production."></canvas>
+<div class="senior" id="senior">
+<h3>Where the seniors' week goes</h3>
+<div class="sbar" id="sbar" role="img" aria-label="Senior time"></div>
+<div class="legend" id="slegend"></div>
+</div>
+</div>
+<div class="tiles" id="tiles">
+<div class="tile"><span>Shipped per week</span><b id="t-ship">–</b><small id="d-ship">&nbsp;</small></div>
+<div class="tile"><span>PRs opened per week</span><b id="t-open">–</b><small id="d-open">&nbsp;</small></div>
+<div class="tile"><span>Lead time, days</span><b id="t-lead">–</b><small id="d-lead">&nbsp;</small></div>
+<div class="tile"><span>Incidents</span><b id="t-inc">–</b><small id="d-inc">last four weeks</small></div>
+</div>
+</div>
+
+<aside class="story" id="story">
+<p class="count" id="count"><span>Step 1 of 6</span><span id="wk">Week 0</span></p>
+<div class="prog" aria-hidden="true"><i id="prog"></i></div>
+<article class="step" data-step="0">
+<h2>Before AI</h2>
+<p>Meet the team: six developers and two senior engineers who review every change. The seniors keep half of their week for reviews and incidents. A fifth goes to toil (status updates, tickets, write-ups) and the rest to design and mentoring.</p>
+<p>The developers are the slowest step, by a little, so they set the pace. That makes them the constraint.</p>
+<p class="watch"><b>Watch</b> the small pile in front of Review. It comes and goes.</p>
+<p class="result" hidden>They ship about 11 changes a week, and a change takes about 4.5 days from first commit to production.</p>
+</article>
+<article class="step" data-step="1">
+<h2>Give every developer an AI assistant</h2>
+<p>Coding gets twice as fast. Every dashboard that counts pull requests lights up. The two reviewers didn't get any faster.</p>
+<p class="watch"><b>Watch</b> the pile in front of Review, and PRs opened against Shipped in the charts below.</p>
+<p class="result" hidden>PRs opened went from 11 to 23 a week. Shipped went from 11 to 13. Lead time is up from 4.5 to 18 days, and 81 changes are waiting for two people. The constraint moved to review.</p>
+</article>
+<article class="step" data-step="2">
+<h2>Ask the reviewers to go faster</h2>
+<p>The pile is in review, so that's where the pressure lands. The seniors skim instead of reading. Reviews take less than half the time and catch less than half of the defects.</p>
+<p class="watch"><b>Watch</b> Shipped jump. Then watch the red squares in Production: missed defects come back two to eight weeks later as incidents, and incidents land on the same two people.</p>
+<p class="result" hidden>Shipped peaked at 35 a week. By the end of the step 7 incidents had landed on the reviewers, and firefighting took 40% of their review time over the last four weeks.</p>
+</article>
+<article class="step" data-step="3">
+<h2>Put AI at the constraint</h2>
+<p>Back to careful reviews. This time AI does a first pass for the reviewers (a summary of the change, missing tests, related code), and it takes over their toil. That gives them a fifth more of their week for reviews. Design and mentoring time stays where it was.</p>
+<p class="watch"><b>Watch</b> the defects shipped while rushing. They keep surfacing for weeks.</p>
+<p class="result" hidden>Review capacity went from about 17 to about 31 changes a week without lowering the bar. Shipped averaged 26 a week over the last four weeks, but 50 changes are still waiting.</p>
+</article>
+<article class="step" data-step="4">
+<h2>Stop starting, start finishing</h2>
+<p>Limit work in progress. Developers start something new only when fewer than four changes are waiting for review. While they wait, they help the constraint: they review each other's changes and write the missing tests, so the senior review goes faster.</p>
+<p class="watch"><b>Watch</b> PRs opened drop for a couple of weeks while the pile drains. Then lead time falls.</p>
+<p class="result" hidden>Lead time went from 17 to 2.3 days, and the team ships about 22 changes a week, twice as many as before AI. The idle developers were fine. As Goldratt put it, an hour lost at the bottleneck is an hour lost for the whole system.</p>
+</article>
+<article class="step" data-step="5">
+<h2>Your turn</h2>
+<p>Every setting below is yours now, and the simulation keeps running. A few things to try:</p>
+<p>Push AI coding to ×4 and find the new constraint. Rush the reviews with the AI first pass on. Let AI write bigger changes. Turn the work-in-progress limit off and watch lead time.</p>
+<p class="watch"><b>New run</b> starts the same team over with your settings and a different run of luck, so you can see how much of it is chance.</p>
+</article>
+<div class="nav">
+<button class="btn primary" id="play" type="button">Play</button>
+<button class="btn" id="skip" type="button">Skip ahead</button>
+<button class="btn" id="next" type="button">Next step</button>
+</div>
+<div class="speed"><span id="speedlbl">Speed</span><div class="seg" role="radiogroup" aria-labelledby="speedlbl" id="speed"><button type="button" role="radio" data-v="1">1×</button><button type="button" role="radio" data-v="2">2×</button><button type="button" role="radio" data-v="4">4×</button></div></div>
+<ol class="dots" id="dots" aria-label="Steps"></ol>
+<p class="sr" id="said" aria-live="polite"></p>
+</aside>
+
+<div class="settings locked" id="settings">
+<div class="sethead"><h2>Settings</h2><p id="setnote">Each step changes these for you. In step 6 they're all yours. <button class="linkbtn" id="tofree" type="button">Skip to free play</button></p></div>
+<div class="sets" id="sets"></div>
+</div>
+</div></section>
+
+<section class="charts band" id="charts" aria-label="Charts"><div class="wrap">
+<h2>Week by week</h2>
+<p class="phases">The numbered lines mark the steps: 1 before AI, 2 AI coding, 3 rushed reviews, 4 AI at the constraint, 5 WIP limit, 6 your turn. Tiles and charts use weekly numbers, so expect some noise.</p>
+<div class="cgrid">
+<figure class="chart" id="ch-flow"><figcaption><b>Changes per week</b><span class="legend"><span><i class="ln" style="background:var(--blue)"></i>PRs opened</span><span><i class="ln" style="background:var(--green)"></i>Shipped</span></span></figcaption><div class="plot"><svg tabindex="0" role="img"></svg><div class="tip" hidden></div></div></figure>
+<figure class="chart" id="ch-lead"><figcaption><b>Lead time, days from first commit to production</b></figcaption><div class="plot"><svg tabindex="0" role="img"></svg><div class="tip" hidden></div></div></figure>
+<figure class="chart" id="ch-wait"><figcaption><b>Changes waiting for review</b></figcaption><div class="plot"><svg tabindex="0" role="img"></svg><div class="tip" hidden></div></div></figure>
+<figure class="chart" id="ch-inc"><figcaption><b>Incidents per week</b></figcaption><div class="plot"><svg tabindex="0" role="img"></svg><div class="tip" hidden></div></div></figure>
+</div>
+<details id="tablewrap"><summary>Show the numbers</summary><div class="scroll"><table id="table"><thead><tr><th>Week</th><th>Step</th><th>PRs opened</th><th>Shipped</th><th>Fixes shipped</th><th>Lead time, days</th><th>Waiting for review</th><th>Incidents</th><th>Firefighting</th></tr></thead><tbody></tbody></table></div></details>
+</div></section>
+
+<section class="lessons band"><div class="wrap">
+<h2>Three things to take back to work</h2>
+<div class="three">
+<article><h3>Find the constraint before you buy speed</h3><p class="big">+120% PRs, +23% shipped</p><p>With AI the team opened 120% more pull requests, but only 23% more changes reached production, and lead time went from 4.5 to 18 days. The work piled up in front of two reviewers. Speeding up a step that isn't the constraint only grows the pile in front of the one that is.</p></article>
+<article><h3>Put AI at the constraint, and on the toil around it</h3><p class="big">17 → 31 reviews a week</p><p>A first pass by AI and less toil took review capacity from about 17 to about 31 changes a week, with the bar where it was. Rushing bought a few good weeks and 7 incidents, which landed on the same reviewers.</p></article>
+<article><h3>Measure what the system delivers</h3><p class="big">4.5 → 2.3 days</p><p>PRs opened measures the keyboard. Lead time, deployment frequency, change failure rate and time to restore (DORA's four keys) measure what reached production and how well it held up. With work in progress limited, this team ended up shipping twice as much as before AI, with a shorter lead time.</p></article>
+</div>
+</div></section>
+
+<section class="evidence band"><div class="wrap">
+<h2>It's a model, and real teams show the same pattern</h2>
+<div class="three">
+<article><p class="big">+98% PRs, +91% review time</p><p>Teams with high AI adoption merged 98% more pull requests, and the time spent reviewing them went up 91%. At the company level, the report found no significant correlation between AI adoption and improvements.</p><p class="src">Faros AI, <a href="https://www.faros.ai/blog/ai-productivity-paradox-report-2025">The AI Productivity Paradox Report 2025</a>. Telemetry from over 10,000 developers in 1,255 teams, July 2025.</p></article>
+<article><p class="big">−1.5% throughput, −7.2% stability</p><p>As AI adoption increased, DORA estimated that delivery throughput fell by 1.5% and delivery stability by 7.2%, even though adoption was also linked to better documentation, code quality and code review speed.</p><p class="src">Google Cloud, <a href="https://cloud.google.com/blog/products/devops-sre/announcing-the-2024-dora-report">Announcing the 2024 DORA report</a>, October 2024.</p></article>
+<article><p class="big">AI is an amplifier</p><p>A year later, AI adoption was linked to higher delivery throughput, and instability kept rising. DORA's reading: AI magnifies the strengths of high-performing organizations and the dysfunctions of struggling ones.</p><p class="src">DORA, <a href="https://www.infoq.com/news/2025/09/dora-state-of-ai-in-dev-2025/">2025 State of AI-assisted Software Development</a>, nearly 5,000 respondents, as summarized by InfoQ, September 2025.</p></article>
+</div>
+</div></section>
+
+<section class="model band"><div class="wrap">
+<h2>How the model works</h2>
+<ul>
+<li>Six developers, two senior engineers who review every change, and two test and integration lanes. Work waits in a queue in front of each step and is pulled in order, with incident fixes first.</li>
+<li>Writing a change takes 2.5 developer-days on average. AI divides that by its speed-up.</li>
+<li>A careful review takes about 2.4 hours of senior time. Rushed, it takes 45% of that. An AI first pass cuts it by 30%, and so does a change a peer has already reviewed. With AI writing bigger changes, reviewing them takes 50% longer.</li>
+<li>Seniors keep half of their week for reviews and incidents, a fifth for toil and the rest for design and mentoring. Taking the toil off them moves that fifth to reviews. Incidents come first.</li>
+<li>One change in five has a defect that a careful review would catch. Careful reviews catch 85% of them (90% with the AI first pass), rushed ones 40% (60% with it). Testing catches 40% of what's left (60% with AI-drafted tests). Caught defects go back to the developer.</li>
+<li>A defect that reaches production becomes an incident two to eight weeks later. Each one costs the seniors 1.5 days and sends a fix through the whole pipeline.</li>
+<li>Work times vary at random around those averages. The story uses a fixed seed, so everyone sees the same run.</li>
+</ul>
+<p class="note">These are rules of thumb picked to make the mechanism visible, not measurements of any team. Change them and the numbers move. The direction doesn't: a faster step in front of the constraint grows the pile, and the system goes as fast as the constraint.</p>
+</div></section>
+
+<section class="next band"><div class="wrap">
+<h2>Keep going</h2>
+<div class="three">
+<article><h3>Read the essay</h3><p>The argument behind this simulation, with what to do at the constraint and what to measure instead of seats and pull requests.</p><a class="cta" href="https://blog.drinkbird.com/ai-bottleneck/">The bottleneck AI just moved</a></article>
+<article><h3>Play the next one</h3><p>Cut the juniors to fund the AI tools, then watch the senior bench over the next ten years.</p><a class="cta" href="https://blog.drinkbird.com/play/senior-pipeline/">Senior engineers aren't a renewable resource</a></article>
+<article><h3>Get the next essay by email</h3><p>One email a month, on the second Wednesday: a new essay on engineering and leadership, plus any new free course or book.</p><a class="cta" href="https://blog.drinkbird.com/#mc_embed_signup">Become a DrinkBird Insider</a></article>
+</div>
+</div></section>
+</main>
+<footer class="foot band"><div class="wrap">
+<p>A playable essay by <a href="https://blog.drinkbird.com/about/">Tasos Piotopoulos</a> for <a href="https://blog.drinkbird.com/">DrinkBird</a>. No tracking and no cookies: the simulation runs in your browser.</p>
+</div></footer>
+<noscript><div class="band"><p class="nojs">The simulator needs JavaScript. The steps above describe what happens in each one, and the sections below explain the model.</p></div></noscript>
+<script>
+{
+// Delivery pipeline model for "The bottleneck AI just moved".
+// Time is in working days; one tick is DT days; a week is five days.
+// Every number in C is a rule of thumb for the model, not a measurement.
+const DT = 0.05;
+const TPW = 100; // ticks per week
+
+const C = {
+  devs: 6, seniors: 2, lanes: 2,
+  code: 2.5,          // developer-days to write a change
+  fixCode: 1,         // developer-days to fix what an incident found
+  review: 0.3,        // senior-days for a careful review (about two and a half hours)
+  fixReview: 0.2,
+  test: 0.29,         // lane-days to test and integrate a change
+  share: 0.5,         // share of senior time for reviews and incidents
+  toil: 0.2,          // share of senior time on toil (status updates, tickets, write-ups)
+  pDefect: 0.2,       // chance a change carries a defect a careful review would catch
+  catchCareful: 0.85, catchRushed: 0.4, aiCatch: 0.05, aiCatchRushed: 0.2,
+  rushedEffort: 0.45, aiReviewEffort: 0.7, preppedEffort: 0.7, bigEffort: 1.5,
+  testCatch: 0.4, aiTestCatch: 0.6, aiTestEffort: 0.7,
+  surfaceMin: 10, surfaceMax: 40, // working days before an escaped defect becomes an incident
+  incidentCost: 1.5,  // senior-days of firefighting per incident
+  reworkCode: 0.35, reworkReview: 0.4,
+  prep: 0.3           // developer-days to prepare a change for review
+};
+
+function makeRng(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function makeSim(seed) {
+  const r = makeRng(seed || 7);
+  let spare = null;
+  const gauss = () => {
+    if (spare !== null) { const g = spare; spare = null; return g; }
+    let u = 0, v = 0;
+    while (u === 0) u = r();
+    v = r();
+    const m = Math.sqrt(-2 * Math.log(u));
+    spare = m * Math.sin(2 * Math.PI * v);
+    return m * Math.cos(2 * Math.PI * v);
+  };
+  const draw = (mean, cv) => {
+    const s = Math.sqrt(Math.log(1 + cv * cv));
+    return Math.exp(Math.log(mean) - s * s / 2 + s * gauss());
+  };
+
+  const p = { ai: 1, big: false, rushed: false, aiReview: false, aiToil: false, wip: false, limit: 4, aiTests: false };
+  const S = {
+    t: 0, tick: 0, nextId: 1, seq: 0, p,
+    devs: [], seniors: [], lanes: [],
+    codeQ: [], reviewQ: [], testQ: [], shipped: [], latent: [],
+    fire: 0, events: [], weeks: [],
+    totals: { opened: 0, shipped: 0, fixes: 0, incidents: 0 }
+  };
+  for (let i = 0; i < C.devs; i++) S.devs.push({ i, item: null, prep: null, idle: 0, busy: 0, prepT: 0 });
+  for (let i = 0; i < C.seniors; i++) S.seniors.push({ i, item: null, busy: 0, fire: 0, idle: 0 });
+  for (let i = 0; i < C.lanes; i++) S.lanes.push({ i, item: null, busy: 0, idle: 0 });
+
+  let wk = null;
+  const newWeek = () => {
+    wk = { opened: 0, shipped: 0, fixes: 0, incidents: 0, lead: 0, leadN: 0, devBusy: 0, devPrep: 0, devIdle: 0,
+           revBusy: 0, revFire: 0, revIdle: 0, testBusy: 0, testIdle: 0, reviewed: 0, prepped: 0 };
+  };
+  newWeek();
+
+  const share = () => p.aiToil ? C.share + C.toil : C.share;
+  const catchRate = (it) => {
+    let c = p.rushed ? (p.aiReview ? C.catchRushed + C.aiCatchRushed : C.catchRushed)
+                     : (p.aiReview ? C.catchCareful + C.aiCatch : C.catchCareful);
+    return Math.min(0.97, c);
+  };
+  const reviewMult = (it) => (p.rushed ? C.rushedEffort : 1) * (p.aiReview ? C.aiReviewEffort : 1) *
+    (it.prepped ? C.preppedEffort : 1) * (it.big ? C.bigEffort : 1);
+
+  function newItem(kind) {
+    const it = {
+      id: S.nextId++, kind, start: S.t, stage: 'code', ai: p.ai,
+      code: kind === 'fix' ? draw(C.fixCode, 0.4) : draw(C.code, 0.4),
+      review: kind === 'fix' ? draw(C.fixReview, 0.4) : draw(C.review, 0.4),
+      test: draw(C.test, 0.4),
+      defect: r() < (kind === 'fix' ? C.pDefect * 0.5 : C.pDefect),
+      reviews: 0, prepped: false, prepping: false, rework: false, rem: 0, opened: false, x: null, y: null,
+      big: kind === 'new' && p.big && p.ai > 1
+    };
+    it.rem = it.code; it.tot = it.rem;
+    return it;
+  }
+
+  function pullCode() {
+    // fixes first, then rework, then anything already queued
+    let k = S.codeQ.findIndex(it => it.kind === 'fix');
+    if (k < 0) k = S.codeQ.findIndex(it => it.rework);
+    if (k < 0 && S.codeQ.length) k = 0;
+    return k < 0 ? null : S.codeQ.splice(k, 1)[0];
+  }
+  function pullReview() {
+    let k = S.reviewQ.findIndex(it => it.kind === 'fix');
+    if (k < 0 && S.reviewQ.length) k = 0;
+    if (k < 0) return null;
+    const it = S.reviewQ.splice(k, 1)[0];
+    // a developer preparing this change stops
+    for (const d of S.devs) if (d.prep === it) d.prep = null;
+    it.prepping = false;
+    it.stage = 'review';
+    const base = it.reviews > 0 ? it.review * C.reworkReview : it.review;
+    it.rem = base * reviewMult(it); it.tot = it.rem;
+    wk.reviewed++;
+    if (it.prepped) wk.prepped++;
+    return it;
+  }
+
+  function toReview(it) {
+    it.stage = 'rq';
+    if (!it.opened) { it.opened = true; if (it.kind === 'new') { wk.opened++; S.totals.opened++; } }
+    S.reviewQ.push(it);
+  }
+  function finishReview(it) {
+    it.reviews++;
+    if (it.defect && r() < catchRate(it)) {
+      it.defect = false; it.rework = true; it.stage = 'code'; it.rem = it.code * C.reworkCode; it.tot = it.rem;
+      S.codeQ.push(it);
+      S.events.push({ t: S.t, type: 'caught', id: it.id });
+    } else {
+      it.stage = 'tq'; S.testQ.push(it);
+    }
+  }
+  function finishTest(it) {
+    if (it.defect && r() < (p.aiTests ? C.aiTestCatch : C.testCatch)) {
+      it.defect = false; it.rework = true; it.stage = 'code'; it.rem = it.code * C.reworkCode * 0.7; it.tot = it.rem;
+      S.codeQ.push(it);
+      return;
+    }
+    it.stage = 'done'; it.done = S.t; it.seq = ++S.seq;
+    S.shipped.push(it);
+    if (it.kind === 'fix') { wk.fixes++; S.totals.fixes++; }
+    else { wk.shipped++; S.totals.shipped++; wk.lead += S.t - it.start; wk.leadN++; }
+    if (it.defect) {
+      it.surface = S.t + C.surfaceMin + r() * (C.surfaceMax - C.surfaceMin);
+      S.latent.push(it);
+    }
+    if (S.shipped.length > 400) S.shipped.splice(0, S.shipped.length - 400);
+  }
+
+  function step() {
+    S.t += DT; S.tick++;
+    // escaped defects surface as incidents
+    for (let i = S.latent.length - 1; i >= 0; i--) {
+      const it = S.latent[i];
+      if (it.surface <= S.t) {
+        S.latent.splice(i, 1);
+        it.burned = true;
+        S.fire += C.incidentCost;
+        wk.incidents++; S.totals.incidents++;
+        const fix = newItem('fix');
+        fix.from = it.id; fix.src = it;
+        S.codeQ.push(fix);
+        S.events.push({ t: S.t, type: 'incident', id: it.id, fix: fix.id });
+      }
+    }
+    // senior engineers: incidents first, then reviews
+    const sh = share();
+    for (const s of S.seniors) {
+      let cap = DT * sh;
+      if (S.fire > 0) {
+        const u = Math.min(cap, S.fire);
+        S.fire -= u; cap -= u; wk.revFire += u; s.fire += u;
+      }
+      while (cap > 1e-9) {
+        if (!s.item) s.item = pullReview();
+        if (!s.item) break;
+        const use = Math.min(cap, s.item.rem);
+        s.item.rem -= use; cap -= use; wk.revBusy += use; s.busy += use;
+        if (s.item.rem <= 1e-9) { const it = s.item; s.item = null; finishReview(it); }
+      }
+      wk.revIdle += cap; s.idle += cap;
+    }
+    // test and integration lanes
+    const tMult = p.aiTests ? C.aiTestEffort : 1;
+    for (const l of S.lanes) {
+      let cap = DT;
+      while (cap > 1e-9) {
+        if (!l.item) {
+          l.item = S.testQ.shift() || null;
+          if (!l.item) break;
+          l.item.stage = 'test'; l.item.rem = l.item.test * tMult; l.item.tot = l.item.rem;
+        }
+        const use = Math.min(cap, l.item.rem);
+        l.item.rem -= use; cap -= use; wk.testBusy += use; l.busy += use;
+        if (l.item.rem <= 1e-9) { const it = l.item; l.item = null; finishTest(it); }
+      }
+      wk.testIdle += cap; l.idle += cap;
+    }
+    // developers
+    for (const d of S.devs) {
+      let cap = DT; // share of a developer-day this tick
+      while (cap > 1e-9) {
+        if (!d.item) {
+          d.item = pullCode();
+          if (!d.item) {
+            const blocked = p.wip && S.reviewQ.length >= p.limit;
+            if (!blocked) { d.item = newItem('new'); }
+          }
+          if (d.item) { d.item.stage = 'coding'; d.prep = null; }
+        }
+        if (d.item) {
+          const speed = p.ai; // AI multiplies coding speed
+          const use = Math.min(cap, d.item.rem / speed);
+          d.item.rem -= use * speed; cap -= use; wk.devBusy += use; d.busy += use;
+          if (d.item.rem <= 1e-9) { const it = d.item; d.item = null; it.rework = false; toReview(it); }
+          continue;
+        }
+        // blocked by the WIP limit: help the constraint by preparing waiting changes
+        if (!d.prep || d.prep.stage !== 'rq') {
+          d.prep = S.reviewQ.find(it => !it.prepped && !it.prepping && it.kind === 'new') || null;
+          if (d.prep) { d.prep.prepping = true; d.prep.prepLeft = C.prep; }
+        }
+        if (d.prep) {
+          const use = Math.min(cap, d.prep.prepLeft);
+          d.prep.prepLeft -= use; cap -= use; wk.devPrep += use; d.prepT += use;
+          if (d.prep.prepLeft <= 1e-9) { d.prep.prepped = true; d.prep.prepping = false; d.prep = null; }
+          continue;
+        }
+        wk.devIdle += cap; d.idle += cap; cap = 0;
+      }
+    }
+    if (S.tick % TPW === 0) closeWeek();
+  }
+
+  function closeWeek() {
+    const prev = S.weeks[S.weeks.length - 1];
+    const senTime = (wk.revBusy + wk.revFire + wk.revIdle) || 1;
+    const rec = {
+      week: S.weeks.length + 1,
+      opened: wk.opened, shipped: wk.shipped, fixes: wk.fixes, incidents: wk.incidents,
+      lead: wk.leadN ? wk.lead / wk.leadN : (prev ? prev.lead : 0),
+      waiting: S.reviewQ.length,
+      wip: S.codeQ.length + S.reviewQ.length + S.testQ.length + S.devs.filter(d => d.item).length +
+           S.seniors.filter(s => s.item).length + S.lanes.filter(l => l.item).length,
+      fireShare: wk.revFire / senTime,
+      revUtil: (wk.revBusy + wk.revFire) / senTime,
+      devUtil: wk.devBusy / ((wk.devBusy + wk.devPrep + wk.devIdle) || 1),
+      testUtil: wk.testBusy / ((wk.testBusy + wk.testIdle) || 1),
+      preppedShare: wk.reviewed ? wk.prepped / wk.reviewed : 0,
+      latent: S.latent.length,
+      p: Object.assign({}, p)
+    };
+    S.weeks.push(rec);
+    newWeek();
+  }
+
+  // Capacity of each step in changes per week, with the current settings
+  function capacity() {
+    const last = S.weeks.slice(-3);
+    const fire = last.length ? last.reduce((a, w) => a + w.fireShare, 0) / last.length : 0;
+    const prepped = p.wip ? Math.max(0.5, last.length ? last[last.length - 1].preppedShare : 0) : 0;
+    const big = p.big && p.ai > 1 ? C.bigEffort : 1;
+    const revEff = C.review * (p.rushed ? C.rushedEffort : 1) * (p.aiReview ? C.aiReviewEffort : 1) * big *
+      (1 - prepped * (1 - C.preppedEffort));
+    const code = C.devs * p.ai / C.code * 5;
+    const review = C.seniors * share() * Math.max(0, 1 - fire) / revEff * 5;
+    const test = C.lanes / (C.test * (p.aiTests ? C.aiTestEffort : 1)) * 5;
+    const caps = { code, review, test };
+    let min = 'code';
+    for (const k of ['review', 'test']) if (caps[k] < caps[min]) min = k;
+    caps.constraint = min;
+    caps.fire = fire;
+    return caps;
+  }
+
+  function warmup(n) {
+    for (let i = 0; i < n * TPW; i++) step();
+    S.weeks.length = 0; S.events.length = 0;
+    S.totals = { opened: 0, shipped: 0, fixes: 0, incidents: 0 };
+    S.t0 = S.t;
+  }
+
+  return { S, p, C, step, capacity, warmup, runWeeks(n) { for (let i = 0; i < n * TPW; i++) step(); }, share };
+}
+
+if (typeof module !== 'undefined') module.exports = { makeSim, C, DT, TPW };
+if (typeof window !== 'undefined') window.BSIM = { makeSim, C, DT, TPW };
+
+}
+</script>
+<script>
+{
+const { makeSim, TPW, C } = window.BSIM;
+const $ = (s, el) => (el || document).querySelector(s);
+const $$ = (s, el) => [...(el || document).querySelectorAll(s)];
+const root = document.documentElement;
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+const DQ = matchMedia('(prefers-color-scheme: dark)');
+const isDark = () => root.dataset.theme === 'dark' || (root.dataset.theme !== 'light' && DQ.matches);
+
+const PAL = {
+  light: { paper: '#fbf6ee', zone: '#f3eadc', zoneEdge: '#e3d5c1', ink: '#2b2118', ink2: '#6b5d50', blue: '#0078d7', orange: '#c8640f', brand: '#e67e22',
+    green: '#2f8a4c', red: '#d6342c', card: '#fffdf8', cardEdge: '#cdbba4', desk: '#c9a27a', deskFront: '#b48a60', laptop: '#3a3f4b', skin: '#f0cba7',
+    robot: '#e9eef3', robotEdge: '#8d99a6', visor: '#2d3a4a', eye: '#5fd0ff', machine: '#dfe5ea', machineEdge: '#9aa6b2', toil: '#9b8f82', design: '#7ea6d8',
+    stack: '#e2d6c4', white: '#ffffff', bar: '#e6dccd' },
+  dark: { paper: '#1f1a14', zone: '#29221a', zoneEdge: '#3d3328', ink: '#f3ece2', ink2: '#b9ab9b', blue: '#3d8fe0', orange: '#e88a3c', brand: '#f0954a',
+    green: '#3fa865', red: '#e5534b', card: '#efe6d8', cardEdge: '#7d6c59', desk: '#8a6747', deskFront: '#765536', laptop: '#0d1015', skin: '#e2bd99',
+    robot: '#d5dde5', robotEdge: '#7d8a96', visor: '#1b2531', eye: '#5fd0ff', machine: '#3a434c', machineEdge: '#5b6773', toil: '#7d7266', design: '#5f86b8',
+    stack: '#3a3128', white: '#ffffff', bar: '#3a3027' }
+};
+let P = isDark() ? PAL.dark : PAL.light;
+
+const SEED = 35, WARM = 3, WPS = 0.5;
+const BASE = { ai: 1, big: false, rushed: false, aiReview: false, aiToil: false, wip: false, limit: 4, aiTests: false };
+const STEPS = [
+  { set: BASE, weeks: 8, changed: [] },
+  { set: { ai: 2 }, weeks: 8, changed: ['ai'] },
+  { set: { rushed: true }, weeks: 8, changed: ['rushed'] },
+  { set: { rushed: false, aiReview: true, aiToil: true }, weeks: 8, changed: ['rushed', 'aiReview', 'aiToil'] },
+  { set: { wip: true, limit: 4 }, weeks: 8, changed: ['wip'] },
+  { set: {}, weeks: Infinity, changed: [] }
+];
+const NAMES = ['Before AI', 'AI coding', 'Rushed reviews', 'AI at the constraint', 'WIP limit', 'Your turn'];
+const avg = (a, k) => a.length ? a.reduce((s, w) => s + w[k], 0) / a.length : 0;
+const sum = (a, k) => a.reduce((s, w) => s + w[k], 0);
+const f1 = v => v < 10 ? v.toFixed(1) : String(Math.round(v));
+
+// before-AI reference for the tiles
+const BASEREF = (() => { const s = makeSim(SEED); s.warmup(WARM); s.runWeeks(8); const w = s.S.weeks; return { shipped: avg(w, 'shipped'), opened: avg(w, 'opened'), lead: avg(w, 'lead') }; })();
+
+let sim = null, marks = [], cur = 0, playing = false, speed = 1, acc = 0, stepEnd = 8, caps = null, evSeen = 0, finished = false, stepTick = 0;
+const doneSteps = new Set();
+
+function build(i) {
+  const s = makeSim(SEED); s.warmup(WARM);
+  const m = [];
+  for (let k = 0; k < i; k++) { Object.assign(s.p, STEPS[k].set); m.push({ w: s.S.weeks.length, n: k + 1 }); s.runWeeks(STEPS[k].weeks); doneSteps.add(k); }
+  return { s, m };
+}
+function goto(i, auto) {
+  const b = build(i); sim = b.s; marks = b.m; evSeen = sim.S.events.length; fx.length = 0;
+  enter(i, auto);
+}
+function newRun() {
+  const p = Object.assign({}, sim.p);
+  sim = makeSim(1 + Math.floor(Math.random() * 1e9));
+  Object.assign(sim.p, p); sim.warmup(WARM);
+  marks = []; evSeen = 0; fx.length = 0;
+  enter(5, !RM.matches);
+}
+function snap() { if (!Z) return; for (const [it, t] of targets()) { it.x = t.x; it.y = t.y; } kick(); }
+function enter(i, auto) {
+  cur = i; finished = false;
+  Object.assign(sim.p, STEPS[i].set);
+  marks = marks.filter(m => m.n <= i); marks.push({ w: sim.S.weeks.length, n: i + 1 });
+  stepEnd = i < 5 ? sim.S.weeks.length + STEPS[i].weeks : Infinity;
+  acc = 0; stepTick = sim.S.tick;
+  caps = sim.capacity();
+  renderStory(); renderSettings(); weekly(); snap();
+  if (auto) play(); else { playing = false; renderButtons(); kick(); }
+}
+function play() {
+  if (finished && cur < 5) { goto(cur, true); return; }
+  if (RM.matches && cur < 5) { fastForward(); return; }
+  playing = true; renderButtons(); kick();
+}
+function pause() { playing = false; renderButtons(); }
+function fastForward() {
+  if (cur >= 5) { for (let i = 0; i < 4 * TPW; i++) tick(); evSeen = sim.S.events.length; weekly(); snap(); return; }
+  while (sim.S.weeks.length < stepEnd) tick();
+  evSeen = sim.S.events.length;
+  weekly(); snap(); stepDone();
+}
+// on phones the story sits above the floor: keep the floor in view while a step plays
+const narrow = () => innerWidth < 980;
+function inView(el, frac) { const r = el.getBoundingClientRect(); const vis = Math.min(innerHeight, r.bottom) - Math.max(0, r.top); return vis >= r.height * (frac || 0.5); }
+function scrollTo(el) { if (narrow()) el.scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' }); }
+function next() {
+  if (cur >= 5) return;
+  if (!finished) fastForward();
+  enter(cur + 1, !RM.matches);
+  if (RM.matches && cur < 5) fastForward();
+}
+function tick() {
+  const before = sim.S.weeks.length;
+  sim.step();
+  if (sim.S.weeks.length !== before) caps = sim.capacity();
+}
+function stepDone() {
+  playing = false; finished = true; doneSteps.add(cur);
+  const r = $('.step[data-step="' + cur + '"] .result');
+  if (r) { r.hidden = false; $('#said').textContent = r.textContent; }
+  renderButtons(); renderDots(); kick();
+  if (r && narrow() && inView(cv, 0.4)) scrollTo(r);
+}
+
+// story panel
+function renderStory() {
+  $$('.step').forEach(a => { a.hidden = +a.dataset.step !== cur; });
+  $$('.result').forEach(r => { r.hidden = true; });
+  $('#count span').textContent = 'Step ' + (cur + 1) + ' of 6';
+  renderDots(); renderButtons();
+}
+function renderDots() {
+  $('#dots').innerHTML = NAMES.map((n, i) => '<li><button type="button" data-i="' + i + '" aria-label="Step ' + (i + 1) + ': ' + n + '"' +
+    (i === cur ? ' aria-current="step"' : '') + (doneSteps.has(i) && i !== cur ? ' class="done"' : '') + '>' + (i + 1) + '</button></li>').join('');
+}
+function renderButtons() {
+  const pb = $('#play');
+  pb.textContent = playing ? 'Pause' : finished && cur < 5 ? 'Replay' : RM.matches && cur < 5 ? 'Run this step' : sim.S.tick > stepTick ? 'Resume' : 'Play';
+  $('#skip').disabled = cur < 5 && finished;
+  $('#skip').textContent = cur === 5 ? 'Four weeks ahead' : 'Skip ahead';
+  const nb = $('#next');
+  nb.textContent = cur === 5 ? 'New run' : 'Next step';
+  nb.classList.toggle('glow', finished && cur < 5);
+  nb.classList.toggle('primary', finished && cur < 5);
+  pb.classList.toggle('primary', !(finished && cur < 5));
+  $$('#speed button').forEach(b => b.setAttribute('aria-checked', String(+b.dataset.v === speed)));
+}
+$('#play').addEventListener('click', () => { const was = playing; was ? pause() : play(); if (!was && playing && !inView(cv, 0.9)) scrollTo($('.nav')); });
+$('#skip').addEventListener('click', () => { fastForward(); });
+$('#next').addEventListener('click', () => { if (cur === 5) newRun(); else next(); if (playing && !inView(cv, 0.9)) scrollTo($('.nav')); });
+$('#speed').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; speed = +b.dataset.v; renderButtons(); });
+$('#dots').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; goto(+b.dataset.i, !RM.matches); });
+$('#tofree').addEventListener('click', () => { goto(5, !RM.matches); $('#settings').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' }); });
+
+// settings
+const SETS = [
+  { k: 'ai', name: 'AI coding speed-up', type: 'seg', opts: [[1, 'Off'], [1.5, '×1.5'], [2, '×2'], [3, '×3'], [4, '×4']], hint: 'How much faster the developers write code.' },
+  { k: 'rushed', name: 'Reviews', type: 'seg', opts: [[false, 'Careful'], [true, 'Rushed']], hint: 'Rushed reviews take 45% of the time and catch fewer than half of the defects.' },
+  { k: 'aiReview', name: 'AI first pass on reviews', type: 'sw', hint: 'Summaries, missing tests, related code. Reviews take 30% less time and catch a little more.' },
+  { k: 'aiToil', name: "AI takes the seniors' toil", type: 'sw', hint: 'Status updates, tickets, write-ups. Frees a fifth of the seniors’ week for reviews.' },
+  { k: 'wip', name: 'Limit work in progress', type: 'wip', hint: 'Developers start new work only when fewer changes than this are waiting for review, and help with reviews and tests meanwhile.' },
+  { k: 'aiTests', name: 'AI drafts the tests', type: 'sw', hint: 'Testing takes 30% less time and catches more of the defects that reviews miss.' },
+  { k: 'big', name: 'AI writes bigger changes', type: 'sw', hint: 'Reviewing an AI-written change takes 50% longer. Only matters with AI coding on.' }
+];
+function renderSettings() {
+  const lock = cur < 5, p = sim.p, ch = STEPS[cur].changed;
+  $('#settings').classList.toggle('locked', lock);
+  $('#setnote').hidden = !lock;
+  $('#sets').innerHTML = SETS.map(s => {
+    const dis = lock ? ' disabled' : '';
+    let ctl = '';
+    if (s.type === 'seg') ctl = '<div class="seg" role="radiogroup" aria-label="' + s.name + '">' + s.opts.map(([v, l]) =>
+      '<button type="button" role="radio" data-k="' + s.k + '" data-v="' + v + '" aria-checked="' + (p[s.k] === v) + '"' + dis + '>' + l + '</button>').join('') + '</div>';
+    else ctl = '<button type="button" class="sw" role="switch" data-k="' + s.k + '" aria-checked="' + !!p[s.k] + '"' + dis + '><span class="tr"></span><span>' + (p[s.k] ? 'On' : 'Off') + '</span></button>';
+    if (s.type === 'wip') ctl += '<div class="stepper"><button type="button" data-lim="-1" aria-label="Fewer"' + dis + '>−</button><b id="lim">' + p.limit + '</b><button type="button" data-lim="1" aria-label="More"' + dis + '>+</button><span>changes waiting</span></div>';
+    const isNew = ch.includes(s.k);
+    return '<div class="set' + (isNew ? ' changed' : '') + '"><div class="nm"><span>' + s.name + '</span>' + (isNew ? '<em>New in this step</em>' : '') + '</div>' + ctl + '<p>' + s.hint + '</p></div>';
+  }).join('');
+}
+$('#sets').addEventListener('click', e => {
+  if (cur < 5) return;
+  const b = e.target.closest('button'); if (!b) return;
+  const p = sim.p;
+  if (b.dataset.lim) { p.limit = Math.max(1, Math.min(20, p.limit + +b.dataset.lim)); }
+  else if (b.getAttribute('role') === 'switch') { p[b.dataset.k] = !p[b.dataset.k]; }
+  else if (b.dataset.k) { const v = b.dataset.v; p[b.dataset.k] = v === 'true' ? true : v === 'false' ? false : +v; }
+  caps = sim.capacity();
+  renderSettings(); weekly();
+  const sel = b.dataset.lim ? '[data-lim="' + b.dataset.lim + '"]' : b.dataset.v ? '[data-k="' + b.dataset.k + '"][data-v="' + b.dataset.v + '"]' : '[data-k="' + b.dataset.k + '"][role=switch]';
+  const again = $(sel, $('#sets'));
+  if (again) again.focus();
+  kick();
+});
+
+// tiles, senior bar, live text
+function delta(el, v, ref, upGood, neutral) {
+  const d = $(el);
+  if (!ref) { d.innerHTML = '&nbsp;'; d.className = ''; return; }
+  const pct = Math.round((v / ref - 1) * 100);
+  if (Math.abs(pct) < 3) { d.textContent = 'same as before AI'; d.className = ''; return; }
+  d.textContent = (pct > 0 ? '+' : '−') + Math.abs(pct) + '% vs before AI';
+  d.className = neutral ? '' : (pct > 0) === upGood ? 'up' : 'down';
+}
+function weekly() {
+  const W = sim.S.weeks, l = W.slice(-4);
+  if (l.length) {
+    const ship = avg(l, 'shipped'), open = avg(l, 'opened');
+    const leadW = l.filter(w => w.shipped > 0);
+    const lead = leadW.length ? avg(leadW, 'lead') : l[l.length - 1].lead;
+    $('#t-ship').textContent = Math.round(ship); delta('#d-ship', ship, BASEREF.shipped, true);
+    $('#t-open').textContent = Math.round(open); delta('#d-open', open, BASEREF.opened, true, true);
+    $('#t-lead').textContent = f1(lead); delta('#d-lead', lead, BASEREF.lead, false);
+    $('#t-inc').textContent = sum(l, 'incidents');
+  }
+  const wk = W.length - (marks.length ? marks[marks.length - 1].w : 0);
+  $('#wk').textContent = 'Week ' + W.length;
+  $('#prog').style.width = cur < 5 ? Math.min(100, wk / STEPS[cur].weeks * 100) + '%' : '100%';
+  seniorBar();
+  drawCharts();
+  if ($('#tablewrap').open) table();
+  const last = W[W.length - 1];
+  $('#floor').setAttribute('aria-label', 'Week ' + W.length + '. ' + sim.S.reviewQ.length + ' changes waiting for review. The constraint is ' +
+    { code: 'writing code', review: 'review', test: 'testing' }[caps.constraint] + '.' + (last ? ' Last week ' + last.shipped + ' changes shipped and ' + last.opened + ' pull requests were opened.' : ''));
+}
+function seniorBar() {
+  const W = sim.S.weeks, w = W[W.length - 1];
+  const sh = sim.p.aiToil ? C.share + C.toil : C.share;
+  const fire = w ? w.fireShare * sh : 0;
+  const parts = [['Reviews', sh - fire, P.orange, '#fff'], ['Firefighting', fire, P.red, '#fff'], ['Toil', sim.p.aiToil ? 0 : C.toil, P.toil, '#fff'],
+    ['Design and mentoring', 1 - C.share - C.toil, P.design, '#14110d']];
+  const bar = $('#sbar'), bw = bar.clientWidth || 300;
+  bar.innerHTML = parts.map(([n, v, c, t]) => {
+    const pct = Math.round(v * 100), px = v * bw;
+    return v <= 0.001 ? '' : '<div style="flex:0 0 calc(' + (v * 100) + '% - 2px);background:' + c + ';color:' + t + '" title="' + n + ' ' + pct + '%">' + (px > 44 ? pct + '%' : '') + '</div>';
+  }).join('');
+  bar.setAttribute('aria-label', 'Senior time last week: ' + parts.filter(p => p[1] > 0.001).map(p => p[0] + ' ' + Math.round(p[1] * 100) + '%').join(', '));
+  $('#slegend').innerHTML = parts.filter(p => p[1] > 0.001).map(p => '<span><i style="background:' + p[2] + '"></i>' + p[0] + '</span>').join('');
+}
+
+// charts
+const CH = [
+  { id: 'flow', s: [{ k: 'opened', label: 'PRs opened', c: 'blue', t: 'line' }, { k: 'shipped', label: 'shipped', c: 'green', t: 'line' }], min: 10 },
+  { id: 'lead', s: [{ k: 'lead', label: 'days', c: 'ink', t: 'line', dec: 1 }], min: 6 },
+  { id: 'wait', s: [{ k: 'waiting', label: 'waiting', c: 'orange', t: 'area' }], min: 10 },
+  { id: 'inc', s: [{ k: 'incidents', label: 'incidents', c: 'red', t: 'col' }], min: 4 }
+];
+const hover = {};
+function nice(v) { const steps = [1, 2, 5, 10]; const e = Math.pow(10, Math.floor(Math.log10(v))); for (const s of steps) if (s * e >= v - 1e-9) return s * e; return 10 * e; }
+function scale(W) {
+  const n = W.length, span = 80;
+  const x0 = Math.max(0, n - span), x1 = Math.max(x0 + 40, n);
+  return { x0, x1 };
+}
+function drawCharts() { for (const c of CH) drawChart(c); }
+function drawChart(c) {
+  const fig = $('#ch-' + c.id), svg = $('svg', fig), Wd = sim.S.weeks;
+  const W = svg.clientWidth || 360, H = 190;
+  const m = { l: 34, r: c.s[0].t === 'col' ? 8 : 34, t: 22, b: 26 };
+  const { x0, x1 } = scale(Wd);
+  const vis = Wd.slice(x0);
+  let mx = c.min;
+  for (const s of c.s) for (const w of vis) mx = Math.max(mx, w[s.k]);
+  const stepv = nice(mx * 1.05 / 5), top = Math.ceil(mx * 1.05 / stepv) * stepv;
+  const X = wk => m.l + (wk - 0.5 - x0) / (x1 - x0) * (W - m.l - m.r);
+  const Y = v => H - m.b - v / top * (H - m.t - m.b);
+  const col = k => P[k] || P.ink;
+  let g = '';
+  for (let t = 0; t <= top + 1e-9; t += stepv) {
+    g += '<line class="grid-l" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + Y(t).toFixed(1) + '" y2="' + Y(t).toFixed(1) + '"/>';
+    g += '<text class="tick" x="' + (m.l - 6) + '" y="' + (Y(t) + 4).toFixed(1) + '" text-anchor="end">' + (Math.round(t * 10) / 10) + '</text>';
+  }
+  const xt = (x1 - x0) > 60 ? 16 : 8;
+  g += '<text class="tick" x="' + (m.l - 6) + '" y="' + (H - 6) + '" text-anchor="end">Wk</text>';
+  for (let t = Math.ceil(x0 / xt) * xt; t <= x1; t += xt) {
+    if (t === 0) continue;
+    const x = m.l + (t - x0) / (x1 - x0) * (W - m.l - m.r);
+    g += '<text class="tick" x="' + x.toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle">' + t + '</text>';
+  }
+  for (const mk of marks) {
+    if (mk.w < x0) continue;
+    const x = m.l + (mk.w - x0) / (x1 - x0) * (W - m.l - m.r);
+    g += '<line class="phl" x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="' + (m.t - 16) + '" y2="' + (H - m.b) + '"/>';
+    g += '<text class="ph" x="' + (x + 4).toFixed(1) + '" y="' + (m.t - 6) + '">' + mk.n + '</text>';
+  }
+  const ends = [];
+  for (const s of c.s) {
+    const pts = vis.map((w, i) => [X(x0 + i + 1), Y(w[s.k])]);
+    if (!pts.length) continue;
+    if (s.t === 'col') {
+      const bw = Math.max(2, Math.min(24, (W - m.l - m.r) / (x1 - x0) * 0.66));
+      for (let i = 0; i < vis.length; i++) {
+        const v = vis[i][s.k]; if (!v) continue;
+        const x = pts[i][0] - bw / 2, y = Y(v), h = H - m.b - y, r = Math.min(4, bw / 2, h);
+        g += '<path fill="' + col(s.c) + '" d="M' + x.toFixed(1) + ' ' + (H - m.b) + 'V' + (y + r).toFixed(1) + 'Q' + x.toFixed(1) + ' ' + y.toFixed(1) + ' ' + (x + r).toFixed(1) + ' ' + y.toFixed(1) +
+          'H' + (x + bw - r).toFixed(1) + 'Q' + (x + bw).toFixed(1) + ' ' + y.toFixed(1) + ' ' + (x + bw).toFixed(1) + ' ' + (y + r).toFixed(1) + 'V' + (H - m.b) + 'Z"/>';
+      }
+      continue;
+    }
+    const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('');
+    if (s.t === 'area') g += '<path d="' + d + 'L' + pts[pts.length - 1][0].toFixed(1) + ' ' + (H - m.b) + 'L' + pts[0][0].toFixed(1) + ' ' + (H - m.b) + 'Z" fill="' + col(s.c) + '" opacity=".12"/>';
+    g += '<path d="' + d + '" fill="none" stroke="' + col(s.c) + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+    const e = pts[pts.length - 1], v = vis[vis.length - 1][s.k];
+    g += '<circle cx="' + e[0].toFixed(1) + '" cy="' + e[1].toFixed(1) + '" r="4" fill="' + col(s.c) + '" stroke="' + (isDark() ? '#16120e' : '#fff') + '" stroke-width="2"/>';
+    ends.push({ y: e[1], x: e[0], t: s.dec ? f1(v) : String(Math.round(v)) });
+  }
+  if (ends.length === 2 && Math.abs(ends[0].y - ends[1].y) < 14) { const up = ends[0].y <= ends[1].y ? 0 : 1; ends[up].y -= (14 - Math.abs(ends[0].y - ends[1].y)) / 2; ends[1 - up].y += (14 - Math.abs(ends[0].y - ends[1].y)) / 2; }
+  for (const e of ends) g += '<text class="endv" x="' + (e.x + 8).toFixed(1) + '" y="' + (e.y + 4).toFixed(1) + '">' + e.t + '</text>';
+  const hv = hover[c.id];
+  if (hv != null && Wd.length) {
+    const wk = Math.max(x0 + 1, Math.min(Wd.length, hv));
+    const x = X(wk);
+    g += '<line class="xh" x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="' + m.t + '" y2="' + (H - m.b) + '"/>';
+    const w = Wd[wk - 1];
+    const tip = $('.tip', fig);
+    tip.hidden = false;
+    tip.innerHTML = '<div>Week ' + wk + ' · step ' + stepOf(wk) + '</div>' + c.s.map(s => '<div><i style="background:' + col(s.c) + '"></i><b>' + (s.dec ? f1(w[s.k]) : Math.round(w[s.k])) + '</b> ' + s.label + '</div>').join('');
+    const tw = tip.offsetWidth;
+    tip.style.left = Math.max(0, Math.min(W - tw, x + (x > W / 2 ? -tw - 12 : 12))) + 'px';
+  } else $('.tip', fig).hidden = true;
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  svg.innerHTML = g;
+  const lw = Wd[Wd.length - 1];
+  svg.setAttribute('aria-label', ({ flow: 'Changes per week', lead: 'Lead time in days', wait: 'Changes waiting for review', inc: 'Incidents per week' })[c.id] +
+    (lw ? ', latest week ' + lw.week + ': ' + c.s.map(s => (s.dec ? f1(lw[s.k]) : Math.round(lw[s.k])) + ' ' + s.label).join(', ') + '. Use the arrow keys to read earlier weeks.' : '.'));
+  svg._m = { m, x0, x1, W };
+}
+function stepOf(wk) { let n = 1; for (const mk of marks) if (wk > mk.w) n = mk.n; return n; }
+for (const c of CH) {
+  const svg = $('#ch-' + c.id + ' svg');
+  const at = e => { const r = svg.getBoundingClientRect(), k = svg._m; if (!k) return null; const fx = (e.clientX - r.left - k.m.l) / (k.W - k.m.l - k.m.r); return Math.round(k.x0 + fx * (k.x1 - k.x0) + 0.5); };
+  svg.addEventListener('pointermove', e => { const w = at(e); if (w == null || w < 1) { hover[c.id] = null; } else hover[c.id] = Math.min(sim.S.weeks.length, w); drawChart(c); });
+  svg.addEventListener('pointerleave', () => { hover[c.id] = null; drawChart(c); });
+  svg.addEventListener('focus', () => { hover[c.id] = sim.S.weeks.length; drawChart(c); });
+  svg.addEventListener('blur', () => { hover[c.id] = null; drawChart(c); });
+  svg.addEventListener('keydown', e => {
+    const n = sim.S.weeks.length; if (!n) return;
+    let h = hover[c.id] || n;
+    if (e.key === 'ArrowLeft') h--; else if (e.key === 'ArrowRight') h++; else if (e.key === 'Home') h = 1; else if (e.key === 'End') h = n; else if (e.key === 'Escape') { hover[c.id] = null; drawChart(c); return; } else return;
+    e.preventDefault(); hover[c.id] = Math.max(1, Math.min(n, h)); drawChart(c);
+  });
+}
+function table() {
+  const rows = sim.S.weeks.map(w => '<tr><td>' + w.week + '</td><td>' + NAMES[stepOf(w.week) - 1] + '</td><td>' + w.opened + '</td><td>' + w.shipped + '</td><td>' + w.fixes + '</td><td>' + f1(w.lead) + '</td><td>' + w.waiting + '</td><td>' + w.incidents + '</td><td>' + Math.round(w.fireShare * 100) + '%</td></tr>');
+  $('#table tbody').innerHTML = rows.reverse().join('');
+}
+$('#tablewrap').addEventListener('toggle', () => { if ($('#tablewrap').open) table(); });
+
+// the floor
+const cv = $('#floor'), ctx = cv.getContext('2d');
+let FW = 0, FH = 0, V = false, Z = null;
+const fx = [];
+function grid(r, cols, rows) {
+  const out = [], cw = r.w / cols, ch = r.h / rows;
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) out.push({ x: r.x + i * cw, y: r.y + j * ch, w: cw, h: ch });
+  return out;
+}
+function layout() {
+  const w = cv.clientWidth || 600;
+  V = w < 560;
+  const h = V ? 414 : Math.round(Math.max(340, Math.min(440, w * 0.5)));
+  FW = w; FH = h;
+  cv.style.height = h + 'px';
+  const d = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = Math.round(w * d); cv.height = Math.round(h * d);
+  ctx.setTransform(d, 0, 0, d, 0, 0);
+  const z = {};
+  if (!V) {
+    const pad = 4, gap = 18, keys = ['back', 'code', 'rev', 'test', 'prod'], fr = [0.075, 0.26, 0.315, 0.165, 0.185];
+    const inner = w - pad * 2 - gap * 4; let x = pad;
+    keys.forEach((k, i) => { const zw = inner * fr[i]; z[k] = { x, y: pad + 12, w: zw, h: h - pad * 2 - 12, head: 48 }; x += zw + gap; });
+    for (const k of keys) { const q = z[k]; q.c = { x: q.x + 8, y: q.y + q.head, w: q.w - 16, h: q.h - q.head - 8 }; }
+    const c = z.code.c;
+    z.code.strip = { x: c.x, y: c.y, w: c.w, h: 16 };
+    z.code.cells = grid({ x: c.x, y: c.y + 20, w: c.w, h: c.h - 20 }, 2, 3);
+    const r = z.rev.c, pw = r.w * 0.52;
+    z.rev.pile = { x: r.x, y: r.y + 22, w: pw, h: r.h - 22 };
+    z.rev.cells = grid({ x: r.x + pw + 6, y: r.y, w: r.w - pw - 6, h: r.h }, 1, 2);
+    const t = z.test.c;
+    z.test.pile = { x: t.x, y: t.y, w: t.w, h: t.h * 0.3 };
+    z.test.cells = grid({ x: t.x, y: t.y + t.h * 0.34, w: t.w, h: t.h * 0.66 }, 1, 2);
+    z.prod.grid = { x: z.prod.c.x, y: z.prod.c.y + 4, w: z.prod.c.w, h: z.prod.c.h - 4 };
+    z.back.spawn = { x: z.back.x + z.back.w / 2 - 9, y: z.back.c.y + 10 };
+  } else {
+    const pad = 4, gap = 12, hs = [112, 128, 64, 60], keys = ['code', 'rev', 'test', 'prod'];
+    let y = pad + 10;
+    keys.forEach((k, i) => { z[k] = { x: pad, y, w: w - pad * 2, h: hs[i], head: 26 }; y += hs[i] + gap; });
+    for (const k of keys) { const q = z[k]; q.c = { x: q.x + 8, y: q.y + q.head, w: q.w - 16, h: q.h - q.head - 6 }; }
+    const c = z.code.c;
+    z.code.strip = { x: c.x, y: c.y, w: c.w, h: 14 };
+    const cols = c.w / 6 >= 46 ? 6 : 3;
+    z.code.cells = grid({ x: c.x, y: c.y + 16, w: c.w, h: c.h - 16 }, cols, 6 / cols);
+    const r = z.rev.c, pw = r.w * 0.5;
+    z.rev.pile = { x: r.x, y: r.y + 18, w: pw, h: r.h - 18 };
+    z.rev.cells = grid({ x: r.x + pw + 6, y: r.y, w: r.w - pw - 6, h: r.h }, 2, 1);
+    const t = z.test.c, tw = t.w * 0.38;
+    z.test.pile = { x: t.x, y: t.y, w: tw, h: t.h };
+    z.test.cells = grid({ x: t.x + tw + 6, y: t.y, w: t.w - tw - 6, h: t.h }, 2, 1);
+    z.prod.grid = { x: z.prod.c.x, y: z.prod.c.y + 2, w: z.prod.c.w, h: z.prod.c.h - 2 };
+    z.back = { spawn: { x: c.x - 20, y: c.y } };
+  }
+  Z = z;
+}
+function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); }
+function font(px, wt) { ctx.font = (wt || 700) + ' ' + px + 'px "Nunito Sans", system-ui, sans-serif'; }
+const CW = () => V ? 14 : 18, CHt = () => V ? 9 : 12;
+function pileDims(p) {
+  const cw = CW(), stepY = V ? 4 : 5, colW = cw + 3;
+  const perCol = Math.max(1, Math.floor((p.h - CHt()) / stepY) + 1), cols = Math.max(1, Math.min(V ? 99 : 4, Math.floor((p.w + 3) / colW)));
+  return { stepY, colW, perCol, cols };
+}
+function pileSlot(p, i) {
+  const d = pileDims(p);
+  if (i >= d.perCol * d.cols) return null;
+  const col = i % d.cols, row = Math.floor(i / d.cols);
+  return { x: p.x + col * d.colW, y: p.y + p.h - CHt() - row * d.stepY };
+}
+function stripSlot(s, i) { const cw = CW() + 3; const per = Math.max(1, Math.floor(s.w / cw)); if (i >= per) return null; return { x: s.x + i * cw, y: s.y + 1 }; }
+function cellR(cell) { return Math.max(4.5, Math.min(11, Math.min(cell.w, cell.h) * 0.11)); }
+function geo(cell) { const r = cellR(cell), cx = cell.x + cell.w * 0.4, hy = cell.y + Math.max(r * 1.6, (cell.h - r * 5.6) / 2 + r * 0.6); return { r, cx, hy, dy: hy + r * 2.4 }; }
+function deskSpot(cell) { const g = geo(cell); return { x: cell.x + cell.w * 0.62, y: g.dy - CHt() - 1 }; }
+function prodSlot(seq, top) {
+  const g = Z.prod.grid, s = V ? 7 : 8, st = s + 2;
+  const cols = Math.max(1, Math.floor((g.w + 2) / st)), rows = Math.max(1, Math.floor((g.h + 2) / st));
+  const capN = cols * rows;
+  if (seq <= top - capN) return null;
+  const k = (seq - 1) % capN;
+  return { x: g.x + (k % cols) * st, y: g.y + g.h - s - Math.floor(k / cols) * st, s };
+}
+// queues keep each card in its own slot until it leaves, so a pile doesn't shuffle when its head moves
+function slotter() {
+  const m = new Map();
+  return list => {
+    const inq = new Set(list);
+    for (const it of m.keys()) if (!inq.has(it)) m.delete(it);
+    const used = new Set(m.values());
+    let n = 0;
+    for (const it of list) if (!m.has(it)) { while (used.has(n)) n++; m.set(it, n); used.add(n); }
+    return m;
+  };
+}
+const QS = { code: slotter(), rev: slotter(), test: slotter() };
+function targets() {
+  const S = sim.S, T = new Map();
+  for (const [it, i] of QS.code(S.codeQ)) { const p = stripSlot(Z.code.strip, i); if (p) T.set(it, p); }
+  S.devs.forEach((d, i) => { if (d.item) T.set(d.item, deskSpot(Z.code.cells[i])); });
+  for (const [it, i] of QS.rev(S.reviewQ)) { const p = pileSlot(Z.rev.pile, i); if (p) T.set(it, p); }
+  S.seniors.forEach((s, i) => { if (s.item) T.set(s.item, deskSpot(Z.rev.cells[i])); });
+  for (const [it, i] of QS.test(S.testQ)) { const p = pileSlot(Z.test.pile, i); if (p) T.set(it, p); }
+  S.lanes.forEach((l, i) => { if (l.item) { const c = Z.test.cells[i]; T.set(l.item, { x: c.x + c.w * 0.5 - CW() / 2, y: c.y + c.h * 0.5 - CHt() / 2 - 2 }); } });
+  for (const it of S.shipped) { const p = prodSlot(it.seq, S.seq); if (p) T.set(it, p); }
+  return T;
+}
+function card(it, x, y, a) {
+  const w = CW(), h = it.big ? CHt() * 1.4 : CHt();
+  ctx.globalAlpha = a == null ? 1 : a;
+  rr(x, y - (h - CHt()), w, h, 2);
+  ctx.fillStyle = it.kind === 'fix' ? P.red : P.card; ctx.fill();
+  ctx.lineWidth = 1; ctx.strokeStyle = it.kind === 'fix' ? P.red : P.cardEdge; ctx.stroke();
+  if (it.kind !== 'fix') { ctx.fillStyle = P.blue; ctx.fillRect(x + 1, y - (h - CHt()) + 1, w - 2, V ? 2 : 3); }
+  else { ctx.fillStyle = '#fff'; ctx.fillRect(x + w / 2 - 1, y + 2, 2, h - 6); ctx.fillRect(x + w / 2 - 1, y + h - 3, 2, 1.5); }
+  if (it.prepped) { ctx.strokeStyle = P.orange; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(x + w - 8, y + h - 5); ctx.lineTo(x + w - 5.5, y + h - 3); ctx.lineTo(x + w - 2, y + h - 8); ctx.stroke(); }
+  if (it.rework) { ctx.fillStyle = P.orange; ctx.beginPath(); ctx.arc(x + w - 3, y + 3, 2.2, 0, 7); ctx.fill(); }
+  ctx.globalAlpha = 1;
+}
+function person(cell, shirt, hair, it, extra) {
+  const { r, cx, hy } = geo(cell);
+  // body
+  ctx.fillStyle = shirt; rr(cx - r * 1.6, hy + r * 0.95, r * 3.2, r * 2.4, r); ctx.fill();
+  // head
+  ctx.fillStyle = P.skin; ctx.beginPath(); ctx.arc(cx, hy, r, 0, 7); ctx.fill();
+  ctx.fillStyle = hair; ctx.beginPath(); ctx.arc(cx, hy - r * 0.15, r * 1.02, Math.PI * 1.05, Math.PI * 1.95); ctx.fill();
+  // desk
+  const dy = hy + r * 2.4, dx = cell.x + cell.w * 0.08, dw = cell.w * 0.84;
+  ctx.fillStyle = P.deskFront; ctx.fillRect(dx + 2, dy + r * 0.5, dw - 4, r * 1.1);
+  ctx.fillStyle = P.desk; rr(dx, dy, dw, r * 0.55, 2); ctx.fill();
+  // laptop
+  ctx.fillStyle = P.laptop; rr(cx - r * 1.25, dy - r * 1.3, r * 2.5, r * 1.32, 2); ctx.fill();
+  ctx.fillStyle = P.robotEdge; ctx.beginPath(); ctx.arc(cx, dy - r * 0.65, r * 0.18, 0, 7); ctx.fill();
+  // progress
+  const by = dy + r * 1.9, bx = dx + 2, bw = dw - 4;
+  ctx.fillStyle = P.bar; rr(bx, by, bw, 4, 2); ctx.fill();
+  if (extra && extra.prog != null) { ctx.fillStyle = extra.pc || shirt; rr(bx, by, Math.max(4, bw * extra.prog), 4, 2); ctx.fill(); }
+  return { cx, hy, r, dy };
+}
+function robot(x, y, r) {
+  ctx.strokeStyle = P.robotEdge; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(x, y - r * 0.9); ctx.lineTo(x, y - r * 1.5); ctx.stroke();
+  ctx.fillStyle = P.brand; ctx.beginPath(); ctx.arc(x, y - r * 1.6, r * 0.28, 0, 7); ctx.fill();
+  ctx.fillStyle = P.robot; rr(x - r, y - r * 0.9, r * 2, r * 1.7, r * 0.6); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = P.visor; rr(x - r * 0.72, y - r * 0.5, r * 1.44, r * 0.8, r * 0.35); ctx.fill();
+  ctx.fillStyle = P.eye; ctx.beginPath(); ctx.arc(x - r * 0.32, y - r * 0.1, r * 0.17, 0, 7); ctx.arc(x + r * 0.32, y - r * 0.1, r * 0.17, 0, 7); ctx.fill();
+  ctx.fillStyle = P.robot; rr(x - r * 0.75, y + r * 0.85, r * 1.5, r * 0.9, r * 0.3); ctx.fill(); ctx.stroke();
+}
+function zoneBox(q, name, sub, isC) {
+  if (!q || q.w == null) return;
+  rr(q.x, q.y, q.w, q.h, 12); ctx.fillStyle = P.zone; ctx.fill();
+  ctx.lineWidth = isC ? 2.5 : 1; ctx.strokeStyle = isC ? P.brand : P.zoneEdge; ctx.stroke();
+  ctx.fillStyle = P.ink; ctx.textBaseline = 'alphabetic';
+  if (!V) {
+    font(15, 900); ctx.textAlign = 'left'; ctx.fillText(name, q.x + 10, q.y + 22, q.w - 16);
+    if (sub) { font(13, 700); ctx.fillStyle = P.ink2; ctx.fillText(sub, q.x + 10, q.y + 39, q.w - 16); }
+  } else {
+    font(14, 900); ctx.textAlign = 'left'; ctx.fillText(name, q.x + 10, q.y + 18);
+    if (sub) { font(13, 700); ctx.fillStyle = P.ink2; ctx.textAlign = 'right'; ctx.fillText(sub, q.x + q.w - 10, q.y + 18); ctx.textAlign = 'left'; }
+  }
+  if (isC) {
+    font(13, 900); const t = 'Constraint', tw = ctx.measureText(t).width + 16;
+    const px = V ? q.x + q.w / 2 - tw / 2 : q.x + q.w / 2 - tw / 2, py = q.y - 11;
+    ctx.fillStyle = P.brand; rr(px, py, tw, 21, 10); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText(t, px + tw / 2, py + 15); ctx.textAlign = 'left';
+  }
+}
+function arrow(x1, y1, x2, y2) {
+  ctx.strokeStyle = P.ink2; ctx.globalAlpha = 0.5; ctx.lineWidth = 2; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - 6 * Math.cos(a - 0.6), y2 - 6 * Math.sin(a - 0.6)); ctx.moveTo(x2, y2); ctx.lineTo(x2 - 6 * Math.cos(a + 0.6), y2 - 6 * Math.sin(a + 0.6)); ctx.stroke();
+  ctx.globalAlpha = 1;
+}
+const HAIR = ['#3b2a20', '#6b4a2b', '#1f1a17', '#b5652f', '#d8b26a', '#4a3a30'], SHAIR = ['#a9a9a9', '#3b2a20'];
+let lastT = 0, running = false;
+function kick() { if (!running) { running = true; lastT = 0; requestAnimationFrame(frame); } }
+function frame(ts) {
+  const dt = lastT ? Math.min(0.1, (ts - lastT) / 1000) : 0.016; lastT = ts;
+  if (playing) {
+    acc += dt * WPS * speed * TPW;
+    let n = Math.floor(acc); acc -= n;
+    let wk = false;
+    while (n-- > 0) {
+      if (sim.S.weeks.length >= stepEnd) break;
+      const b = sim.S.weeks.length; tick(); if (sim.S.weeks.length !== b) wk = true;
+    }
+    if (wk) weekly();
+    if (sim.S.weeks.length >= stepEnd) stepDone();
+  }
+  const moving = drawFloor(dt);
+  if (playing || moving) requestAnimationFrame(frame); else running = false;
+}
+function drawFloor(dt) {
+  if (!Z) layout();
+  const S = sim.S, p = sim.p;
+  ctx.clearRect(0, 0, FW, FH);
+  const cn = caps ? caps.constraint : 'code';
+  const capTxt = v => (V ? '' : 'about ') + Math.round(v) + ' a week';
+  if (!V) {
+    const b = Z.back;
+    zoneBox(b, 'To do', '', false);
+    for (let i = 0; i < 14; i++) { const y = b.c.y + 14 + i * 7; if (y > b.y + b.h - 16) break; ctx.globalAlpha = 0.9; rr(b.x + b.w / 2 - 9 + ((i * 37) % 5) - 2, y, 18, 12, 2); ctx.fillStyle = P.stack; ctx.fill(); ctx.strokeStyle = P.cardEdge; ctx.lineWidth = 1; ctx.stroke(); ctx.globalAlpha = 1; }
+  }
+  zoneBox(Z.code, 'Write code', caps ? capTxt(caps.code) : '', cn === 'code');
+  zoneBox(Z.rev, 'Review', caps ? capTxt(caps.review) : '', cn === 'review');
+  zoneBox(Z.test, 'Test', caps ? capTxt(caps.test) : '', cn === 'test');
+  zoneBox(Z.prod, 'Production', S.totals.shipped + S.totals.fixes + ' shipped', false);
+  if (!V) {
+    const ay = Z.code.y + Z.code.h / 2;
+    arrow(Z.back.x + Z.back.w + 3, ay, Z.code.x - 4, ay); arrow(Z.code.x + Z.code.w + 3, ay, Z.rev.x - 4, ay);
+    arrow(Z.rev.x + Z.rev.w + 3, ay, Z.test.x - 4, ay); arrow(Z.test.x + Z.test.w + 3, ay, Z.prod.x - 4, ay);
+  } else {
+    for (const [a, b] of [['code', 'rev'], ['rev', 'test'], ['test', 'prod']]) { const x = Z[a].x + Z[a].w - 26; arrow(x, Z[a].y + Z[a].h + 1, x, Z[b].y - 2); }
+  }
+  // workers
+  S.devs.forEach((d, i) => {
+    const cell = Z.code.cells[i]; if (!cell) return;
+    const it = d.item, prog = it ? 1 - it.rem / (it.tot || 1) : d.prep ? 1 - d.prep.prepLeft / C.prep : null;
+    const h = person(cell, P.blue, HAIR[i % HAIR.length], it, { prog, pc: d.prep ? P.orange : P.blue });
+    if (p.ai > 1) robot(cell.x + cell.w * 0.12, h.hy + h.r * 0.2, h.r * 0.62);
+    if (!it && d.prep) { // magnifier: helping review
+      ctx.strokeStyle = P.orange; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cell.x + cell.w * 0.68, h.dy - h.r * 0.7, h.r * 0.45, 0, 7); ctx.moveTo(cell.x + cell.w * 0.68 + h.r * 0.32, h.dy - h.r * 0.38); ctx.lineTo(cell.x + cell.w * 0.68 + h.r * 0.75, h.dy); ctx.stroke();
+    } else if (!it) { // mug
+      const mx = cell.x + cell.w * 0.66, my = h.dy - h.r * 0.9;
+      ctx.fillStyle = P.white; ctx.strokeStyle = P.ink2; ctx.lineWidth = 1; rr(mx, my, h.r * 0.8, h.r * 0.9, 1.5); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(mx + h.r * 0.85, my + h.r * 0.45, h.r * 0.22, -1.4, 1.4); ctx.stroke();
+    }
+  });
+  const firing = S.fire > 0.0001;
+  S.seniors.forEach((s, i) => {
+    const cell = Z.rev.cells[i]; if (!cell) return;
+    const it = s.item;
+    const h = person(cell, P.orange, SHAIR[i % 2], it, { prog: it ? 1 - it.rem / (it.tot || 1) : null, pc: P.orange });
+    if (p.aiReview) robot(cell.x + cell.w * 0.12, h.hy + h.r * 0.2, h.r * 0.62);
+    if (firing) {
+      const bx = h.cx + h.r * 1.25, byy = h.hy - h.r * 1.2, br = Math.max(6, h.r * 0.62);
+      ctx.fillStyle = P.red; ctx.beginPath(); ctx.arc(bx, byy, br, 0, 7); ctx.fill();
+      ctx.fillStyle = '#fff'; font(Math.round(br * 1.5), 900); ctx.textAlign = 'center'; ctx.fillText('!', bx, byy + br * 0.52); ctx.textAlign = 'left';
+    }
+  });
+  S.lanes.forEach((l, i) => {
+    const c = Z.test.cells[i]; if (!c) return;
+    const mx = c.x + c.w * 0.12, my = c.y + c.h * 0.18, mw = c.w * 0.76, mh = c.h * 0.64;
+    rr(mx, my, mw, mh, 6); ctx.fillStyle = P.machine; ctx.fill(); ctx.strokeStyle = P.machineEdge; ctx.lineWidth = 1; ctx.stroke();
+    const it = l.item;
+    ctx.fillStyle = P.bar; rr(mx + 6, my + mh - 9, mw - 12, 4, 2); ctx.fill();
+    if (it) { ctx.fillStyle = P.green; rr(mx + 6, my + mh - 9, Math.max(4, (mw - 12) * (1 - it.rem / (it.tot || 1))), 4, 2); ctx.fill(); }
+    if (p.aiTests) robot(mx + mw - 2, my + 4, Math.min(7, mh * 0.18));
+  });
+  // cards and shipped squares
+  const T = targets();
+  const k = 1 - Math.exp(-dt * (RM.matches ? 1000 : 10));
+  let moving = false;
+  const spawn = Z.back.spawn;
+  const draws = [];
+  for (const [it, t] of T) {
+    if (it.x == null) {
+      if (it.src && it.src.x != null) { it.x = it.src.x; it.y = it.src.y; }
+      else { it.x = spawn.x; it.y = spawn.y; }
+    }
+    it.x += (t.x - it.x) * k; it.y += (t.y - it.y) * k;
+    if (Math.abs(t.x - it.x) + Math.abs(t.y - it.y) > 0.4) moving = true; else { it.x = t.x; it.y = t.y; }
+    draws.push([it, t]);
+  }
+  // static first, moving on top
+  draws.sort((a, b) => (Math.abs(a[1].x - a[0].x) + Math.abs(a[1].y - a[0].y)) - (Math.abs(b[1].x - b[0].x) + Math.abs(b[1].y - b[0].y)));
+  for (const [it, t] of draws) {
+    if (it.stage === 'done') {
+      const s = t.s, near = Math.abs(t.x - it.x) + Math.abs(t.y - it.y) < 2;
+      if (!near) { card(it, it.x, it.y); continue; }
+      ctx.fillStyle = it.burned ? P.red : P.green; rr(it.x, it.y, s, s, 2); ctx.fill();
+      if (!it.burned && it.defect && it.surface) { ctx.fillStyle = P.red; ctx.beginPath(); ctx.arc(it.x + s / 2, it.y + s / 2, s * 0.24, 0, 7); ctx.fill(); }
+    } else card(it, it.x, it.y);
+  }
+  // pile labels
+  const lab = (q, n, txt) => { if (!q) return; font(V ? 13 : 15, 900); ctx.fillStyle = P.ink; ctx.textAlign = 'left'; ctx.fillText(n + ' ' + txt, q.x, q.y - (V ? 4 : 6)); };
+  lab(Z.rev.pile, S.reviewQ.length, 'waiting');
+  const hid = S.reviewQ.length - countSlots(Z.rev.pile);
+  if (hid > 0) { font(13, 800); ctx.fillStyle = P.ink2; ctx.textAlign = 'right'; ctx.fillText('+' + hid + ' more', Z.rev.pile.x + Z.rev.pile.w, Z.rev.pile.y - (V ? 4 : 6)); ctx.textAlign = 'left'; }
+  // effects
+  for (let i = S.events.length - 1, n = 0; i >= evSeen && n < 6; i--, n++) {
+    const e = S.events[i];
+    if (e.type === 'incident') {
+      const it = S.shipped.find(x => x.id === e.id);
+      const pt = it && it.x != null ? { x: it.x + 4, y: it.y + 4 } : { x: Z.prod.x + Z.prod.w / 2, y: Z.prod.y + Z.prod.h / 2 };
+      fx.push({ x: pt.x, y: pt.y, t: 0, d: 1.2, c: P.red });
+      const sc = Z.rev.cells[0]; fx.push({ x: sc.x + sc.w * 0.4, y: sc.y + sc.h * 0.3, t: 0, d: 1.2, c: P.red });
+    } else if (e.type === 'caught') {
+      const sc = Z.rev.cells[0]; fx.push({ x: sc.x + sc.w * 0.62, y: sc.y + sc.h * 0.45, t: 0, d: 0.7, c: P.orange });
+    }
+  }
+  evSeen = S.events.length;
+  if (S.events.length > 500) { S.events.splice(0, S.events.length - 100); evSeen = S.events.length; }
+  for (let i = fx.length - 1; i >= 0; i--) {
+    const f = fx[i]; f.t += dt;
+    if (f.t > f.d || RM.matches) { fx.splice(i, 1); continue; }
+    const a = 1 - f.t / f.d;
+    ctx.globalAlpha = a; ctx.strokeStyle = f.c; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(f.x, f.y, 6 + f.t * 30, 0, 7); ctx.stroke(); ctx.globalAlpha = 1;
+    moving = true;
+  }
+  return moving;
+}
+function countSlots(p) { const d = pileDims(p); return d.perCol * d.cols; }
+
+// theme and resize
+function retheme() { P = isDark() ? PAL.dark : PAL.light; weekly(); kick(); }
+DQ.addEventListener('change', retheme);
+new MutationObserver(retheme).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+let lastW = 0;
+const ro = new ResizeObserver(() => { const w = cv.clientWidth; if (w === lastW) return; lastW = w; layout(); snap(); weekly(); });
+RM.addEventListener('change', () => { renderButtons(); kick(); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => kick());
+
+// start
+layout();
+goto(0, false);
+ro.observe(cv);
+if (RM.matches) fastForward();
+else if (!narrow()) setTimeout(() => { if (!playing && cur === 0 && !finished && sim.S.tick === stepTick) play(); }, 900);
+}
+
+</script>
+</body>
+</html>

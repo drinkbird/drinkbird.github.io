@@ -5,37 +5,37 @@
       "id": 1,
       "question": "A product team writes a positioning statement that opens 'We are the leading X platform.' What's the most likely flaw using Dunford's positioning canvas?",
       "choices": [
-        "The word 'leading' is illegal.",
-        "It skips the foundational step of identifying competitive *alternatives* - what the customer does today if they don't buy this product. Without that, the unique attributes, value, best-fit customer, and category claims are all unanchored.",
-        "Platform is too narrow a category.",
-        "X should be replaced by a brand name."
+        "'Leading' is an unverifiable claim, and advertising regulators can treat claims like it as misleading to buyers.",
+        "It skips competitive alternatives - what customers would do without the product - which everything else depends on.",
+        "'Platform' is too narrow a category, which limits the markets the product can expand into later.",
+        "It should open with the founding story, because buyers trust products with a clear origin."
       ],
       "correct": 1,
-      "explanation": "Dunford's framework starts with competitive alternatives precisely because every other element depends on them. Without knowing what the customer currently does (spreadsheets, in-house build, do-nothing, named competitor), you can't define what's *unique* about your offering, what *value* it creates, who finds it valuable, or which category frame fits. 'The leading X platform' is the kind of statement that's true of every B2B SaaS company and informative of none."
+      "explanation": "Dunford's framework starts with competitive alternatives because every other element depends on them. Without knowing what the customer does today (spreadsheets, an in-house build, nothing, a named competitor), you can't define what's unique about your offering, what value it creates, who finds it valuable, or which category frame fits. 'The leading X platform' is true of every B2B SaaS company and informative about none."
     },
     {
       "id": 2,
       "question": "Engineering ships a public API with OAuth and webhooks. Marketing positions the product as 'enterprise-grade with strict access controls.' What does this inconsistency typically produce?",
       "choices": [
-        "Customers ignore the API and the positioning works fine.",
-        "Confusion in the market and a positioning that reflects the engineering reality more than the marketing claim - customers experience the product, not the homepage, and 'platform with permissive integration' will be how the product gets known.",
-        "Higher conversion rates.",
-        "No effect, since marketing and engineering are independent."
+        "Customers experience the product, not the homepage, so it becomes known as an open, integrable platform.",
+        "Customers mostly ignore the API, so the enterprise positioning works without any change.",
+        "Conversion rises, because the strict-access message reassures the enterprise buyers who later adopt the API.",
+        "There's no real effect, since marketing and engineering speak to different audiences."
       ],
-      "correct": 1,
-      "explanation": "Engineering decisions silently encode positioning. A public API + OAuth + webhooks positions the product as a *platform* that participates in ecosystems. The marketing claim of strict access controls reads as inconsistent - and customers experience the product. When there's conflict between engineering reality and marketing rhetoric, the reality almost always wins because that's what customers actually use. Alignment between the two is one of the more under-managed product disciplines."
+      "correct": 0,
+      "explanation": "Engineering decisions silently encode positioning. A public API with OAuth and webhooks positions the product as a platform that participates in ecosystems. A claim of strict access controls reads as inconsistent with what customers actually use. When engineering reality and marketing rhetoric conflict, reality usually wins. Aligning the two is one of the more under-managed product disciplines."
     },
     {
       "id": 3,
-      "question": "A startup considers creating a new market category vs. reframing an existing one (e.g. Slack's 'channels for work' reframe vs. trying to coin a new category from scratch). Which is generally lower-risk and why?",
+      "question": "A startup considers creating a new market category vs. reframing an existing one (e.g. Slack selling workplace chat as a replacement for internal email vs. trying to coin a new category from scratch). Which is generally lower-risk and why?",
       "choices": [
-        "Creating a new category - first-mover advantage.",
-        "Reframing an existing category - the customer already understands the base category and the reframe gives the product a defensible niche within it, without requiring market-education investment to teach customers a new word for a thing they didn't know existed.",
-        "They're equivalent.",
-        "Whichever has more keywords."
+        "Creating a new category, because the first company to name a category usually ends up owning it for years.",
+        "Neither: both carry the same risk, and the outcome depends only on the quality of execution.",
+        "Reframing, because customers already understand the base category and need no education about a new word.",
+        "Creating a category, because reframing invites direct feature comparisons with the incumbents."
       ],
-      "correct": 1,
-      "explanation": "Category creation requires market-education budget, sales-motion patience, and significant air-cover. Most attempts fail because customers won't pay for an 'unknown thing from a new vendor.' Reframing - taking an existing, understood category and giving it new boundaries (Slack: 'channels for work,' Datadog: 'observability' from 'monitoring') - leverages existing customer understanding while still creating differentiation. Reframing is usually the right play unless the existing categories genuinely don't describe what you do."
+      "correct": 2,
+      "explanation": "Category creation needs a market-education budget, a patient sales motion and a lot of air cover, and most attempts fail because customers won't pay for an unknown thing from a new vendor. Reframing takes an understood category and redraws its boundaries - Slack selling channel-based messaging as a replacement for internal email, or Datadog riding the shift from monitoring to observability, a term popularised by Twitter's engineering team and Honeycomb. It builds on existing understanding while still differentiating."
     }
   ]
 }

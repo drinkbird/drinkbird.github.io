@@ -5,37 +5,37 @@
       "id": 1,
       "question": "An engineer is doing a Five Forces analysis of their employer, a vertical SaaS company selling exclusively to dental practices. They draw the industry boundary as 'B2B SaaS.' Why is this likely a critical error?",
       "choices": [
-        "B2B SaaS is fine as a boundary; the analysis will work.",
-        "The industry boundary should be the set of substitutes the *customer* treats as interchangeable - for a dental SaaS, that's other dental practice management tools, not all B2B SaaS. The wrong boundary will produce a useless analysis.",
-        "B2B SaaS is too narrow.",
-        "Porter's framework doesn't apply to vertical SaaS."
+        "B2B SaaS is too narrow; the analysis should cover all of the software that dental practices buy.",
+        "Five Forces applies only to whole industries, so a vertical SaaS company needs a different framework entirely.",
+        "The boundary is fine; the real error is analysing forces before sizing the total addressable market.",
+        "The boundary should be the substitutes customers treat as interchangeable: other dental practice tools."
       ],
-      "correct": 1,
-      "explanation": "The most common Porter mistake is drawing the industry boundary too broadly. The boundary is the set of substitutes the customer considers - a dental practice does not see Salesforce as a substitute for Dentrix. Drawing the boundary as 'B2B SaaS' will produce nonsense forces because the customer's actual decision set is much narrower."
+      "correct": 3,
+      "explanation": "The most common Porter mistake is drawing the industry boundary too broadly. The boundary is the set of substitutes the customer actually considers - a dental practice does not see Salesforce as a substitute for its practice-management system. Drawing it as 'B2B SaaS' produces meaningless forces because the customer's real decision set is much narrower."
     },
     {
       "id": 2,
       "question": "Datadog operates in a market with high rivalry, low capital barriers to entry, and credible open-source substitutes (Prometheus, Grafana). What strategic response do these forces tend to push companies toward?",
       "choices": [
-        "Raise prices to maximise short-term capture.",
-        "Build product *breadth* so customers consolidate on one platform rather than mixing vendors - this raises switching costs and reduces the substitution threat.",
-        "Exit the market.",
-        "Acquire competitors regardless of cost."
+        "Raising prices to capture as much value as possible before competitors close the gap.",
+        "Building product breadth, so customers consolidate on one platform instead of mixing vendors.",
+        "Narrowing to a single best-in-class product and staying out of every adjacent category entirely.",
+        "Open-sourcing the core product, so the free substitutes lose their main advantage."
       ],
       "correct": 1,
-      "explanation": "When entry is easy and substitutes are credible, single-product differentiation gets eroded. Datadog's response has been to expand into APM, infrastructure monitoring, logs, security, and many adjacencies - once a customer uses 4+ Datadog products, the switching cost to a mix of OSS or competitors is enormous. Product breadth is a direct strategic response to the Porter profile."
+      "explanation": "When entry is easy and substitutes are credible, single-product differentiation erodes. Datadog's response has been to expand from infrastructure monitoring into APM, logs, security and many adjacencies. Once a customer uses several Datadog products, switching to a mix of open-source tools and competitors costs far more. Breadth raises switching costs and blunts the substitution threat."
     },
     {
       "id": 3,
       "question": "Cloudflare's industry structure has lower rivalry and higher entry barriers than Datadog's. Which of these structural factors most explains the difference?",
       "choices": [
-        "Cloudflare has better marketing.",
-        "Cloudflare operates its own global edge network - a capital-intensive asset that few competitors can replicate. This raises the barrier to entry and limits the field of credible rivals.",
-        "Cloudflare's product is simpler.",
-        "Cloudflare's customers are larger."
+        "It spends far more on marketing, which makes it hard for smaller rivals to get noticed.",
+        "It runs its own global edge network, a capital-intensive asset that few competitors can replicate.",
+        "Its product is simpler, so customers have fewer reasons to compare it with alternatives.",
+        "Its customers are larger on average, and large customers rarely switch their infrastructure vendors."
       ],
       "correct": 1,
-      "explanation": "Cloudflare's global edge network requires significant capital to build and operate (data centres in 300+ cities, peering relationships, custom hardware). This capital intensity is a structural barrier - it limits how many companies can credibly enter the market. Datadog faces the opposite: an observability startup can be built with $5M and an open-source baseline. The capital requirements are part of the structural profitability difference."
+      "explanation": "Cloudflare's network spans data centres in hundreds of cities, with peering relationships and custom hardware. That capital intensity is a structural barrier: it limits how many companies can credibly enter. Datadog faces the opposite - an observability startup can begin from open-source components and rented cloud capacity. Capital requirements are part of the difference in industry structure."
     }
   ]
 }

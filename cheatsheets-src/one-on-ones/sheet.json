@@ -1,0 +1,9 @@
+{
+  "_comment": "Text for the card image. The landing page reads its own text from _cheatsheets/one-on-ones.md. No keyboard shortcuts, so one edition.",
+  "editions": false,
+  "card": {
+    "label": "Free cheat sheet",
+    "title": "1:1s and feedback",
+    "sub": "One-on-ones, feedback that lands, and career conversations"
+  }
+}

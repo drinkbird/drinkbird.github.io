@@ -18,7 +18,7 @@ Positioning is the act of locating your product in the customer's mind relative 
 
 Most B2B SaaS products are positioned badly. The symptoms: a homepage that lists features instead of value; a sales motion that struggles to qualify; a product roadmap pulled in three directions because no one agrees on the category. The fix is rarely "better copywriting" - it's usually the underlying positioning.
 
-April Dunford's [*Obviously Awesome*](https://www.aprildunford.com/obviously-awesome) gives the cleanest contemporary framework.
+April Dunford's [*Obviously Awesome*](https://www.aprildunford.com/books) gives the cleanest contemporary framework.
 
 ### The Dunford positioning canvas
 
@@ -57,7 +57,7 @@ Three category-level choices:
 
 **1. Win in an established category.** Take an existing category (CRM, observability, payments) and beat incumbents on a specific dimension. Most products take this path. The challenge: you have to be better on a dimension the customer values *and* communicate that quickly.
 
-**2. Reframe an existing category.** Take the category but redefine its boundaries. Slack didn't say "we're a chat tool" - they said "we're channels for work," which reframed the category to include parts of email, IRC, and project management. Datadog reframed "infrastructure monitoring" into "observability." Reframing is hard but often more durable than head-to-head fighting.
+**2. Reframe an existing category.** Take the category but redefine its boundaries. Slack didn't sell itself as another chat tool; it sold channel-based messaging as a replacement for internal email - later "where work happens" - which reframed the category to include parts of email, IRC, and project management. Datadog rode the shift from "infrastructure monitoring" to "observability" - a term popularised by Twitter's engineering team and Honeycomb - and repositioned itself as the unified observability platform. Reframing is hard but often more durable than head-to-head fighting.
 
 **3. Create a new category.** Tell the market that an entirely new category exists and you're the leader. HubSpot did this with "inbound marketing." Figma started by claiming "collaborative design" as a new category distinct from "design tools." Category creation is the highest-risk move - most attempts fail because no one buys "an unknown thing from a new vendor."
 
@@ -77,11 +77,11 @@ This is the part engineers often miss. Many engineering decisions silently expre
 | Public API, OAuth, webhooks | "Platform, ecosystem-friendly" |
 | Open-source core, paid commercial extras | "Developer-friendly, open-core business" |
 
-If engineering builds a public API with a permissive license while marketing positions the company as "enterprise-grade with strict access controls," the inconsistency confuses customers. The product is doing one thing; the page says another. Usually the *engineering reality* wins because customers experience the product, not the page.
+If engineering builds a public API with a permissive licence while marketing positions the company as "enterprise-grade with strict access controls," the inconsistency confuses customers. The product is doing one thing; the page says another. Usually the *engineering reality* wins because customers experience the product, not the page.
 
 ### Positioning is reversible (but expensive)
 
-Many companies reposition over their lifecycle. Slack started as a B2B chat tool, repositioned around "channels for work," and is now repositioning under Salesforce as a "work operating system." Each reposition was driven by a recognised gap between what customers actually valued and what the product was sold as.
+Many companies reposition over their lifecycle. Slack started as a B2B chat tool, repositioned around channels as the place where work happens, and since the Salesforce acquisition has been sold increasingly as part of Salesforce's platform rather than as a standalone chat product. Each reposition was driven by a recognised gap between what customers actually valued and what the product was sold as.
 
 Repositioning costs:
 - Website rewrites and brand work
@@ -156,7 +156,7 @@ flowchart LR
 | Picking the wrong competitive alternatives | Use the in-category set instead of what customers actually do | Talk to recent buyers about what they considered. |
 | Leading with features | Engineers wrote the homepage | Lead with value; relegate features to a section deeper in. |
 | Category creation when reframing would do | Marketing wants to look bold | Only create a category if the existing one is truly inadequate. |
-| Engineering decisions inconsistent with positioning | No one owns the alignment | A weekly check: does the product reality support the positioning? |
+| Engineering decisions inconsistent with positioning | No one owns the alignment | A quarterly check: does the product reality support the positioning? |
 | Repositioning quietly | "We'll update the page" | Treat major repositioning as a 6+ month cross-functional project. |
 
 ## Exercises

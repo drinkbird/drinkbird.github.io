@@ -28,7 +28,7 @@ Variations:
 
 - **Blended CAC** - all S&M spend divided by all new customers (including free signups, organic conversions, paid conversions).
 - **Paid CAC** - only the cost of *paid* channels divided by paid-channel conversions. Higher and more honest.
-- **Fully-loaded CAC** - adds sales team comp, fully-loaded sales-engineering time, and proportional G&A. This is what a rigorous CFO will compute.
+- **Fully-loaded CAC** - adds acquisition costs booked outside S&M, such as pre-sales engineering time and a proportional share of G&A. This is what a rigorous CFO will compute.
 
 The variant matters. "Our CAC is $300" might mean blended CAC including the customer who signed up because their colleague tweeted about you. The paid CAC may be $3,000. Always ask which variant.
 
@@ -47,17 +47,17 @@ For B2B SaaS, common ranges by ACV (Annual Contract Value):
 LTV = (ARPU × Gross Margin %) / Churn Rate
 ```
 
-This is the discounted-cash-flow-flavoured estimate of how much gross profit one customer will produce over their lifetime with the company. The formula assumes a steady-state world: customers pay the same ARPU (average revenue per user) forever, gross margin holds, and a fixed fraction churns each period.
+This is a simple, *undiscounted* estimate of how much gross profit one customer will produce over their lifetime with the company. (A rigorous version discounts future gross profit back to today, the way a DCF would; the simple version is what most decks show.) The formula assumes a steady-state world: customers pay the same ARPU (average revenue per user) forever, gross margin holds, and a fixed fraction churns each period.
 
 The components:
 
 - **ARPU** - annual or monthly average revenue per customer. Watch which.
 - **Gross margin** - the LTV is in *gross-profit* dollars, not revenue dollars. A customer paying $10k with 80% gross margin contributes $8k gross profit per period. Some companies report "revenue LTV" without margin - that's the *most common* manipulation.
-- **Churn** - fraction of customers lost per period (more in [GRR/NRR](/courses/engineers-mba/04-operating-a-software-business/01-saas-metric-tree/)). For B2B SaaS, annual logo churn of 5–7% is healthy, 7–10% is typical, 15%+ is concerning.
+- **Churn** - fraction of customers lost per period (more in [GRR/NRR](/courses/engineers-mba/04-operating-a-software-business/01-saas-metric-tree/)). For B2B SaaS, annual logo churn of 5–7% is healthy, 7–10% is typical, 10–15% needs a plan, and 15%+ is concerning.
 
 Quirks:
 
-- The formula assumes infinite lifetime. For high-churn segments, this overstates LTV badly. Some teams cap "lifetime" at 3 or 5 years for honesty.
+- The formula sums gross profit over an unbounded horizon (expected lifetime = 1 / churn) without discounting. For low-churn segments, where that lifetime runs to decades, this overstates LTV badly. Some teams cap "lifetime" at 3 or 5 years for honesty.
 - Net-revenue retention >100% (existing customers expanding faster than others churn) makes the formula explode toward infinity. Some teams use a more conservative steady-state assumption.
 
 ### Payback period
@@ -134,7 +134,7 @@ The 6x LTV:CAC and 16.7-month payback look good. But notice the levers:
 - If CAC falls from $25k to $20k (e.g. via PLG-style self-serve onboarding), payback drops to 13.3 months.
 - If gross margin improves from 75% to 80% (e.g. via infra optimisation), LTV becomes $160k.
 
-Notice the asymmetry: a 4-point churn improvement moves LTV by $75k; a 5-point margin improvement moves it by only $10k. Retention is the dominant lever. Engineering work on reliability and integrations is usually higher-leverage than infra optimisation in unit-economic terms.
+Notice the asymmetry: a 4-point churn improvement moves LTV by $75k; a 5-point margin improvement moves it by only $10k. The inputs aren't the same size, but the shape holds: LTV moves with 1/churn, so each point of churn is worth more as churn falls. Retention is the dominant lever. Engineering work on reliability and integrations is usually higher-leverage than infra optimisation in unit-economic terms.
 
 ## How it fits together
 
@@ -165,7 +165,7 @@ flowchart LR
 
 1. Take a SaaS company you know well. Estimate (or look up) their ACV, gross margin, churn, and S&M spend. Compute their CAC, LTV, payback, and LTV:CAC. Check your estimate against any disclosed unit-economic numbers in their public reporting.
 2. For your own product, write down three engineering projects from the last six months and which unit-economics metric each was *intended* to move. For each, write down whether the eventual measurement confirmed the intent. Most engineers find this exercise reveals that the metric link wasn't ever measured.
-3. Find a public SaaS company's investor day deck. Search for "payback" - they almost certainly disclose it. Note whether they show "blended" or "by segment" or "for new cohorts only." Each variant tells a different story about efficiency.
+3. Find a public SaaS company's investor day deck. Search for "payback" - many disclose it. Note whether they show "blended" or "by segment" or "for new cohorts only." Each variant tells a different story about efficiency.
 
 ## Recap & next
 

@@ -110,4 +110,3 @@ The push is the same; the deploy source decides whether GitHub builds or you do.
 - Build logs for the built-in build live in the Actions tab as the managed "pages build and deployment" workflow.
 
 Next, **Building with GitHub Actions for full plugin support** - write the workflow that frees you from the safelist.
-

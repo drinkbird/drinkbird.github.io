@@ -5,6 +5,7 @@ chapter_title: "Writing workflow - drafts, scheduled posts, and an editor setup 
 chapter_summary: "A sustainable writing workflow built on `_drafts/`, `jekyll serve --drafts --future`, an editor that doesn't fight you (VS Code Front Matter, Obsidian, iA Writer, Typora), and a `new-post` shell function that stamps out a post with valid front matter and promotes drafts via `git mv` to preserve history."
 ---
 
+{% raw %}
 ## What you'll learn
 - How `_drafts/` differs from `_posts/` and why drafts don't need dates.
 - Serving drafts and future-dated posts locally with `jekyll serve --drafts --future`.
@@ -17,7 +18,7 @@ The single biggest reason a blog goes quiet is friction. If publishing a post me
 
 Files in `_drafts/` use the same Markdown shape as posts but **drop the date from the filename**: `my-half-written-idea.md`, not `2026-05-24-my-half-written-idea.md`. Jekyll treats them as posts with the date set to the file's mtime, but it skips them during a normal build. You see them only when you pass `--drafts`. This is the right place for the messy notebook of ideas that may or may not ship. The [Jekyll drafts docs](https://jekyllrb.com/docs/posts/#drafts) cover the rules.
 
-Future-dated posts are the other half. Set `date:` in front matter (or the filename prefix) to a date in the future, and Jekyll will exclude the post until that date arrives - unless you pass `--future`. Combined with a scheduled build (a cron-style GitHub Actions trigger, covered in Module 5), this gives you a primitive scheduled-publish workflow: commit a post dated next Tuesday, and it goes live next Tuesday.
+Future-dated posts are the other half. Set `date:` in front matter (or the filename prefix) to a date in the future, and Jekyll will exclude the post until that date arrives - unless you pass `--future`. Combined with a scheduled build (the daily `schedule:` trigger in the Chapter 5.3 workflow), this gives you a primitive scheduled-publish workflow: commit a post dated next Tuesday, and it goes live next Tuesday.
 
 Your editor is the surface you spend the most time on, so it should not fight you. VS Code with the [Front Matter CMS extension](https://frontmatter.codes/) gives you a sidebar to manage posts, a form view of front matter, and content-type templates - useful if you write a lot. A lighter setup is the built-in YAML language server plus the [Markdown All in One extension](https://marketplace.visualstudio.com/items?itemName=yzhang.markdown-all-in-one). If VS Code feels too coder-shaped while writing prose, open the `_drafts/` directory in [Obsidian](https://obsidian.md/), [iA Writer](https://ia.net/writer), or [Typora](https://typora.io/) - they all just edit Markdown files on disk, and they each give you a calmer surface for the actual writing.
 
@@ -113,7 +114,7 @@ The file moves through three states - idea, draft, dated post - and the workflow
 | Pitfall | Why it happens | Fix |
 |---|---|---|
 | Draft never shows up in the local server. | `jekyll serve` without `--drafts` skips `_drafts/`. | Run `bundle exec jekyll serve --drafts --future --livereload`; alias it. |
-| Post is "missing" after deploy. | Filename has tomorrow's date and the production build did not pass `--future`. | Either wait, or set `future: true` in `_config.yml` - but understand it will publish things dated ahead. |
+| Post is "missing" after deploy. | Filename has tomorrow's date and the production build did not pass `--future`. | The daily scheduled build from Chapter 5.3 publishes it on its date. Setting `future: true` in `_config.yml` would publish everything dated ahead, immediately. |
 | Editor reformats your Markdown on save. | Prettier or another formatter has opinions about line-wrapping and list markers. | Add a `.prettierignore` line for `_posts/` and `_drafts/`, or configure Prettier to leave Markdown alone. |
 | Promoting a draft loses git history. | `mv` then `git add` looks like delete-plus-create to git's similarity detector if the file changed a lot. | Use `git mv` (as in the script above) and commit the rename in its own commit, separate from content edits. |
 | `tags:` in front matter is a string, not a list. | YAML `tags: queues` is valid but parses as one tag named "queues". | Always use list syntax: `tags: [queues, distributed-systems]` - or the dash-list form. |
@@ -131,4 +132,4 @@ The file moves through three states - idea, draft, dated post - and the workflow
 - Pick a small set of tools and stop tweaking the workflow; you'll write more when the tools stop being interesting.
 
 Next, **Editorial CI - link checking, HTML validation, and spell-check on PRs** - letting CI catch the broken links, invalid markup, and typos you'd rather not ship.
-
+{% endraw %}

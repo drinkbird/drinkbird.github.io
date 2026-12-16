@@ -1,0 +1,49 @@
+---
+layout: default
+page-key: cheatsheets
+permalink: /cheatsheets/
+title: Cheat sheets
+excerpt: "Free, print-ready cheat sheets for engineers and engineering leaders. One double-sided page each, dated and sourced."
+image:
+  feature: cheatsheet-claude-desktop-1x.jpg
+pagefind_ignore: true
+---
+<section class="posts">
+  <div class="container">
+    <div class="skew-between">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="content-headline">
+            <h1 class="posts-header">{{ page.title }}</h1>
+            <p>{{ page.excerpt }} No sign-up needed. New sheets go out in the newsletter.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {% assign sheets = site.cheatsheets | sort: "series_order" %}
+    {% assign count = 0 %}
+    {% for sheet in sheets %}
+      {% assign count = count | plus: 1 %}
+      {% assign result = count | modulo: 2 %}
+      {% if result == 1 %}<div class="row">{% endif %}
+      <div class="col-md-6">
+        <article class="article-list cheatsheet-card">
+          <a href="{{ site.baseurl }}{{ sheet.url }}" title="{{ sheet.title }}">
+            {% assign _img1x = site.baseurl | append: "/images/" | append: sheet.image.feature %}
+            {% assign _img2x = _img1x | replace: '-1x.', '-2x.' %}
+            <figure class="cheatsheet-card-feature">
+              <img src="{{ _img1x }}" srcset="{{ _img1x }} 1x, {{ _img2x }} 2x" alt="{{ sheet.image.alt | default: sheet.title | escape }}" class="img-responsive" width="710" height="360" loading="{% if count <= 2 %}eager{% else %}lazy{% endif %}" decoding="async">
+            </figure>
+            <h2>{{ sheet.title }}</h2>
+          </a>
+          {% assign editions = sheet.downloads | map: "edition" | compact %}
+          <p class="cheatsheet-card-meta">{{ sheet.pages }} pages · {% if editions.size > 1 %}{{ editions | join: " and " }} editions{% else %}A4 and US Letter{% endif %} · Last updated on {{ sheet.last_updated | date: "%B %-d, %Y" }}</p>
+          <p>{{ sheet.excerpt }}</p>
+          <p><a class="btn btn-primary" href="{{ site.baseurl }}{{ sheet.url }}">Get the cheat sheet</a></p>
+        </article>
+      </div>
+      {% if result == 0 or forloop.last %}</div>{% endif %}
+    {% endfor %}
+  </div>
+</section>

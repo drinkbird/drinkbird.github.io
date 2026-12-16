@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fear works for a quarter, a playable essay on psychological safety</title>
+<meta name="description">Run an engineering team for a year and answer six moments. Fear hits the plan for a quarter. Look under the waterline to see what it costs after that.">
+<link rel="canonical" href="https://blog.drinkbird.com/play/psychological-safety/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DrinkBird">
+<meta property="og:title" content="Fear works for a quarter, a playable essay">
+<meta property="og:description" content="Run an engineering team for a year and answer six moments. Fear hits the plan for a quarter. Look under the waterline to see what it costs after that.">
+<meta property="og:url" content="https://blog.drinkbird.com/play/psychological-safety/">
+<meta property="og:image" content="https://blog.drinkbird.com/play/psychological-safety/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@thedrinkbird">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;800;900&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16120e);--paper:light-dark(#fbf6ee,#1f1a14);--line:light-dark(#e6dccd,#3a3027);
+--ink:light-dark(#2b2118,#f3ece2);--ink2:light-dark(#6b5d50,#b9ab9b);--head:light-dark(#3f2808,#ffe3c7);
+--blue:light-dark(#0078d7,#3d8fe0);--orange:light-dark(#c8640f,#e88a3c);--brand:light-dark(#e67e22,#f0954a);
+--green:light-dark(#2f8a4c,#3fa865);--red:light-dark(#d6342c,#e5534b);--bar:light-dark(#0078d7,#0f3157);
+--btn:light-dark(#d9711c,#e67e22);--btnh:light-dark(#8b5220,#f0954a);--chip:light-dark(#f4ece0,#2a231b);--focus:light-dark(#0078d7,#7cc0ff);
+--water:light-dark(#e3f0fa,#10253a);--water2:light-dark(#c4dcef,#0a1a2a);--ice:light-dark(#8fb6d6,#3b6286);--iceline:light-dark(#3d6f99,#8fb9de);--wl:light-dark(#3d8fe0,#5aa7e9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Nunito Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+h1,h2,h3{color:var(--head);line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5.2vw,50px);font-weight:900;line-height:1.05;letter-spacing:-.01em}
+h2{font-size:clamp(23px,2.6vw,30px);font-weight:900}
+h3{font-size:19px;font-weight:800}
+p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.band{padding-block:clamp(26px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-60px;background:var(--head);color:var(--bg);padding:10px 14px;z-index:9;font-weight:800}
+.skip:focus{top:8px}
+.top{background:var(--bar);color:#fff;padding:12px max(5vw,16px)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.top a{color:#fff;text-decoration:none;font-weight:800}
+.top a:hover{text-decoration:underline}
+.brand{font-size:20px;font-weight:900!important}
+.hero{padding-bottom:12px}
+.hero .wrap{display:grid;gap:10px}
+.kick{color:var(--orange);font-weight:800}
+.lede{font-size:clamp(18px,2vw,21px);max-width:62ch}
+.by{color:var(--ink2);font-size:15px}
+.stage{padding-top:14px}
+.grid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);grid-template-areas:"story" "left"}
+@media(min-width:980px){.grid{grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"left story";align-items:start}.story{position:sticky;top:12px}}
+.left{grid-area:left;display:grid;gap:18px}
+@media(max-width:979px){#tiles{order:3}.nav2{order:4}}
+.duo{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:start}
+.panel{background:var(--paper);border-radius:14px;padding:14px;display:grid;gap:12px;align-content:start}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:4px 12px;flex-wrap:wrap;font-weight:800;color:var(--ink2);font-size:14.5px}
+.phead b{color:var(--ink);font-size:16px}
+.wk{font-variant-numeric:tabular-nums}
+/* the switch */
+.sw{display:flex;align-items:center;gap:10px;min-height:44px;background:none;border:0;padding:0;cursor:pointer;font-weight:800;font-size:15px;text-align:left;color:var(--ink)}
+.sw[disabled]{cursor:default}
+.sw .tr{width:46px;height:26px;border-radius:13px;background:var(--line);position:relative;flex:none;transition:background .2s}
+.sw .tr::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .2s}
+.sw[aria-checked=true] .tr{background:var(--btn)}
+.sw[aria-checked=true] .tr::after{transform:translateX(20px)}
+/* the year */
+.plot{position:relative}
+.plot svg{display:block;width:100%;overflow:visible}
+.plot svg:focus-visible{outline-offset:4px}
+#yearsvg{height:340px}
+.grid-l{stroke:var(--line);stroke-width:1}
+.qline{stroke:var(--line);stroke-width:1;stroke-dasharray:2 4}
+.tick{fill:var(--ink2);font-size:12.5px;font-variant-numeric:tabular-nums}
+.qlab{fill:var(--ink2);font-size:12.5px;font-weight:800}
+.ship{fill:none;stroke:var(--blue);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.planl{fill:none;stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:1.5 4;stroke-linecap:round}
+.ghost{fill:none;stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:6 4}
+.lab{fill:var(--ink);font-size:13px;font-weight:800}
+.lab2{fill:var(--ink2);font-size:12.5px;font-weight:800}
+.halo{paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.waterbg{fill:var(--water)}
+.icea{fill:var(--ice);opacity:.85}
+.icel{fill:none;stroke:var(--iceline);stroke-width:2;stroke-linejoin:round}
+.wline{stroke:var(--wl);stroke-width:2}
+.fog{fill:url(#fog)}
+.fogt{fill:var(--iceline);font-size:14px;font-weight:800}
+.fogs{fill:var(--iceline);font-size:12.5px;font-weight:700}
+.inc{fill:var(--red);stroke:var(--paper);stroke-width:2}
+.inc.rep{fill:var(--paper);stroke:var(--red);stroke-width:2.5}
+.mk circle{fill:var(--paper);stroke:var(--ink2);stroke-width:1.5}
+.mk text{fill:var(--ink2);font-size:11px;font-weight:900}
+.mk.on circle{fill:var(--head);stroke:var(--head)}
+.mk.on text{fill:var(--bg)}
+.mk.ask circle{fill:var(--brand);stroke:var(--brand)}
+.mk.ask text{fill:#fff}
+.dot{fill:var(--blue);stroke:var(--paper);stroke-width:2}
+.xh{stroke:var(--ink2);stroke-width:1}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--bg);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.12);border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.45;white-space:nowrap;z-index:2}
+.tip b{font-size:15px}
+.tip i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tip i.line{height:0;width:14px;border-radius:0;border-top:3px solid var(--blue);vertical-align:3px}
+.tip i.dash{height:0;width:14px;border-radius:0;border-top:2px dotted var(--ink2);vertical-align:3px}
+.tip i.ice{background:var(--ice)}
+.tip i.red{background:var(--red);border-radius:50%}
+.ckey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--ink2);font-weight:700}
+.ckey i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;border-radius:50%}
+.ckey .k-inc{background:var(--red)}
+.ckey .k-rep{border:2.5px solid var(--red);background:var(--paper)}
+.ticker{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;min-height:28px;align-items:center}
+.ticker li{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.ticker li b{color:var(--orange);margin-right:4px}
+.ticker li.red b{color:var(--red)}
+.ticker li.good b{color:var(--green)}
+.ticker .quiet{background:none;border:0;padding:0;color:var(--ink2)}
+/* the moments */
+.log{list-style:none;margin:0;padding:0 2px 0 0;display:grid;gap:10px;max-height:470px;overflow:auto;scroll-behavior:smooth;align-content:start}
+.card{background:var(--bg);border-radius:12px;padding:10px 12px;display:grid;gap:7px;border:2px solid transparent}
+.card.now{border-color:var(--brand)}
+.card.ask{border-color:var(--brand);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 25%,transparent)}
+.chead{display:grid;grid-template-columns:34px minmax(0,1fr);gap:2px 10px;align-items:center}
+.av{width:34px;height:34px;border-radius:50%;background:var(--chip);border:2px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:900;color:var(--ink);flex:none}
+.chead p{font-size:13.5px;font-weight:800;color:var(--ink2);line-height:1.3}
+.chead p b{display:block;color:var(--ink);font-size:15px}
+.what{font-size:15.5px;font-weight:700;line-height:1.45}
+.ans{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.ans button{border:0;background:transparent;min-height:44px;padding:6px 8px;font-weight:800;cursor:pointer;font-size:14.5px;line-height:1.25;color:var(--ink);display:grid;gap:1px;align-content:center;text-align:center}
+.ans button+button{border-left:2px solid var(--line)}
+.ans button span{font-size:12.5px;font-weight:700;color:var(--ink2)}
+.ans button[aria-checked=true]{background:var(--head);color:var(--bg)}
+.ans button[aria-checked=true] span{color:var(--bg);opacity:.85}
+.ans button[disabled]{cursor:default}
+.ans button[disabled][aria-checked=false]{opacity:.55}
+.card.ask .ans{border-color:var(--brand)}
+.card.ask .ans button:hover{background:var(--chip)}
+.said{font-size:15px;font-weight:700;color:var(--ink);line-height:1.45}
+.said::before{content:"You: ";color:var(--ink2);font-weight:800}
+.thought{font-size:14.5px;font-style:italic;color:var(--orange);font-weight:700;line-height:1.4}
+.thought b{font-style:normal;color:var(--ink2);font-weight:800}
+.empty{color:var(--ink2);font-size:15px}
+/* the team */
+.team{list-style:none;margin:0;padding:0;display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(min(100%,145px),1fr))}
+.team li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 10px;align-items:center;background:var(--bg);border-radius:10px;padding:6px 8px;border-left:4px solid var(--line)}
+.team li p{font-size:13px;color:var(--ink2);font-weight:700;line-height:1.25}
+.team li p b{display:block;color:var(--ink);font-size:14.5px}
+.team li.speak{border-left-color:var(--green)}
+.team li.quiet{border-left-color:var(--ink2)}
+.team li.gone{opacity:.55;border-left-color:var(--red)}
+.team li.gone .av{text-decoration:line-through}
+.team .st{font-weight:800}
+.team li.speak .st{color:var(--green)}
+.team li.gone .st{color:var(--red)}
+.tfoot{display:grid;gap:2px;font-size:14px;color:var(--ink2);font-weight:700}
+.tfoot b{color:var(--ink)}
+.voices{display:grid;gap:2px}
+.vcap{font-size:13px;color:var(--ink2);font-weight:800}
+#voicesvg{display:block;width:100%;height:86px;overflow:visible}
+.vline{fill:none;stroke:var(--green);stroke-width:2;stroke-linejoin:round}
+.vghost{fill:none;stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:6 4}
+/* tiles and story */
+.story{grid-area:story;background:var(--paper);border-radius:14px;padding:18px;display:grid;gap:12px;align-content:start}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:620px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{border-top:3px solid var(--line);padding-top:8px;display:grid;gap:2px;align-content:start}
+.tile span{font-size:14px;color:var(--ink2);font-weight:700;line-height:1.3}
+.tile b{font-size:clamp(26px,3vw,36px);font-weight:900;line-height:1.05;color:var(--ink)}
+.tile b small{font-size:.5em;color:var(--ink2);font-weight:800}
+.tile small{font-size:13px;color:var(--ink2)}
+.tile small.up{color:var(--green)}.tile small.down{color:var(--red)}
+.count{font-weight:800;color:var(--orange);font-size:15px;display:flex;justify-content:space-between;gap:8px}
+.count span:last-child{color:var(--ink2);font-weight:700}
+.step{display:grid;gap:10px}
+.step p{font-size:16.5px}
+.watch{color:var(--ink2)}
+.watch b{color:var(--ink)}
+.result{background:var(--bg);border-radius:10px;padding:12px 14px;font-weight:700;border-left:4px solid var(--brand)}
+.nav{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-weight:800;cursor:pointer;font-size:15px;line-height:1.25}
+.btn:hover{border-color:var(--ink2)}
+.btn.primary{background:var(--btn);border-color:var(--btn);color:#fff}
+.btn.primary:hover{background:var(--btnh);border-color:var(--btnh)}
+.btn[disabled]{opacity:.45;cursor:default}
+.btn.glow{box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 35%,transparent)}
+.prog{height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--brand)}
+.dots{display:flex;gap:6px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.dots button{min-width:44px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-weight:800;cursor:pointer;font-size:15px}
+.dots button[aria-current=step]{background:var(--head);color:var(--bg);border-color:var(--head)}
+.dots button.done{border-color:var(--brand)}
+.nav2{display:flex;justify-content:flex-end}
+@media(min-width:980px){.nav2{display:none}}
+.speed{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--ink2);font-weight:700}
+.seg{display:flex;flex-wrap:nowrap;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.speed .seg{display:inline-flex}
+.speed .seg button{min-height:36px;min-width:44px}
+.seg button{flex:1 1 auto;border:0;background:transparent;min-height:44px;min-width:44px;padding:6px 6px;font-weight:800;cursor:pointer;font-size:14.5px;color:var(--ink)}
+.seg button+button{border-left:2px solid var(--line)}
+.seg button[aria-checked=true]{background:var(--head);color:var(--bg)}
+.seg button[disabled]{cursor:default}
+.settings{border-top:3px solid var(--line);padding-top:16px;margin-top:24px;display:grid;gap:14px}
+.sethead{display:flex;justify-content:space-between;align-items:baseline;gap:10px 20px;flex-wrap:wrap}
+.sethead p{color:var(--ink2);font-size:15px}
+.linkbtn{background:none;border:0;padding:0;color:var(--blue);text-decoration:underline;cursor:pointer;font-weight:700;min-height:24px}
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
+.set{background:var(--paper);border-radius:12px;padding:12px 14px;display:grid;gap:8px;align-content:start}
+.set .nm2{font-weight:800;font-size:16px}
+.set p{font-size:14px;color:var(--ink2);line-height:1.45}
+.locked .set button{opacity:.75}
+/* charts */
+.charts{background:var(--paper)}
+.charts .wrap{display:grid;gap:16px}
+.phases{color:var(--ink2);font-size:15px;max-width:75ch}
+.chart{margin:0;background:var(--bg);border-radius:12px;padding:14px 14px 8px;display:grid;gap:8px}
+.chart figcaption{display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;align-items:baseline}
+.chart figcaption b{font-size:17px;color:var(--ink)}
+.chart figcaption span{color:var(--ink2);font-size:14px}
+.barl{fill:var(--ink);font-size:13.5px;font-weight:700}
+.barv{fill:var(--ink);font-size:13.5px;font-weight:800}
+.bship{fill:var(--blue)}
+.bowed{fill:var(--orange)}
+.zero{stroke:var(--ink2);stroke-width:1.5}
+.matrix td,.matrix th{text-align:center;white-space:normal}
+.matrix thead th{min-width:104px;vertical-align:bottom;line-height:1.3}
+.matrix th:first-child,.matrix td:first-child{text-align:left}
+.matrix tbody th,.matrix thead th:first-child{position:sticky;left:0;background:var(--bg);z-index:1;min-width:170px}
+.matrix td{font-weight:700}
+.matrix .k{display:block;font-size:12.5px;color:var(--ink2);font-weight:700}
+.matrix th.cur,.matrix td.cur{background:color-mix(in srgb,var(--brand) 12%,var(--bg))}
+.matrix tr.sum th,.matrix tr.sum td{font-weight:900;color:var(--ink)}
+.matrix tr.first th,.matrix tr.first td{border-top:2px solid var(--line)}
+details{background:var(--bg);border-radius:12px;padding:4px 14px}
+summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;width:100%;font-variant-numeric:tabular-nums;margin-bottom:10px}
+th,td{padding:6px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:800}
+td.wide{white-space:normal;text-align:left;min-width:220px}
+.lessons .wrap,.evidence .wrap,.model .wrap,.next .wrap{display:grid;gap:18px}
+.three{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.three article{display:grid;gap:8px;align-content:start;border-top:3px solid var(--brand);padding-top:12px}
+.three article p{font-size:16.5px}
+.three article p.big{font-size:clamp(28px,3.2vw,40px);font-weight:900;color:var(--ink);line-height:1.08}
+.evidence{background:var(--paper)}
+.evidence .three article{border-top-color:var(--line)}
+.src{font-size:14px;color:var(--ink2)}
+.model ul{margin:0;padding-left:20px;display:grid;gap:6px;max-width:75ch}
+.model li{font-size:16px}
+.note{color:var(--ink2);font-size:15px;max-width:75ch}
+.next .three article{border-top-color:var(--blue)}
+.cta{display:inline-flex;align-items:center;min-height:44px;font-weight:800}
+.foot{border-top:1px solid var(--line);color:var(--ink2);font-size:14px}
+.foot .wrap{display:grid;gap:6px}
+.foot em{font-size:13px}
+.nojs{background:var(--paper);border-radius:12px;padding:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{.stage,.top{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#sim">Skip to the game</a>
+<header class="top"><div class="wrap"><a class="brand" href="https://blog.drinkbird.com/">DrinkBird</a><a href="https://blog.drinkbird.com/psychological-safety/">Read the essay</a></div></header>
+<main>
+<section class="hero band"><div class="wrap">
+<p class="kick">A playable essay</p>
+<h1>Fear works for a quarter</h1>
+<p class="lede">You manage a team of eight engineers for a year. Six times, someone brings you a problem, makes a mistake or runs out of time, and you decide what to say. The dashboard shows what ships. Look under the waterline for what doesn’t. Six short steps, about five minutes.</p>
+<p class="by">By <a href="https://blog.drinkbird.com/about/">Tasos Piotopoulos</a>. A companion to the essay <a href="https://blog.drinkbird.com/psychological-safety/">You can’t threaten your way to effective engineering</a>.</p>
+</div></section>
+
+<section id="sim" class="stage band" aria-label="The game"><div class="wrap grid">
+<div class="left">
+<div class="tiles" id="tiles">
+<div class="tile"><span>Features shipped</span><b id="t-ship">–</b><small id="d-ship">&nbsp;</small></div>
+<div class="tile"><span>Problems raised</span><b id="t-raised">–</b><small id="d-raised">&nbsp;</small></div>
+<div class="tile"><span>Incidents</span><b id="t-inc">–</b><small id="d-inc">&nbsp;</small></div>
+<div class="tile"><span>People who left</span><b id="t-left">–</b><small id="d-left">&nbsp;</small></div>
+</div>
+<div class="panel" id="year">
+<div class="phead"><b>The year</b><span class="wk" id="wk">Week 0 of 52</span><button type="button" class="sw" role="switch" id="under" aria-checked="false"><span class="tr" aria-hidden="true"></span><span>Show what’s underneath</span></button></div>
+<div class="plot"><svg id="yearsvg" tabindex="0" role="img" aria-label="Features shipped by week"></svg><div class="tip" hidden></div></div>
+<p class="ckey" aria-hidden="true"><span><i class="k-inc"></i>incident</span><span><i class="k-rep"></i>the same incident again</span><span>1 to 6: the moments below</span></p>
+<ol class="ticker" id="events" aria-label="What happened during the year"></ol>
+</div>
+<div class="duo">
+<div class="panel" id="moments">
+<div class="phead"><b>The moments</b><span id="mcount">0 of 6</span></div>
+<ol class="log" id="log" aria-label="The six moments and your answers"></ol>
+</div>
+<div class="panel" id="teampanel">
+<div class="phead"><b>The team</b><span id="tcount"></span></div>
+<ul class="team" id="team" aria-label="The team"></ul>
+<div class="tfoot" id="tfoot"></div>
+<div class="voices" id="voicewrap"><p class="vcap">Raising what they find, week by week</p><svg id="voicesvg" role="img"></svg></div>
+</div>
+</div>
+<div class="nav2"><button class="btn" id="next2" type="button">Next step</button></div>
+</div>
+
+<aside class="story" id="story">
+<p class="count" id="count"><span>Step 1 of 6</span><span id="phase">Week 0</span></p>
+<div class="prog" aria-hidden="true"><i id="prog"></i></div>
+<article class="step" data-step="0">
+<h2>A great first quarter</h2>
+<p>You manage eight engineers. The roadmap says 36 features this year, and leadership watches one dashboard: what ships, and whether it’s on plan.</p>
+<p>Twice this quarter, someone brings you a problem. You answer the way a manager under pressure often does.</p>
+<p class="watch"><b>Watch</b> the dashboard, and how many problems still reach you.</p>
+<p class="result" hidden>Week 13: 10 features shipped, ahead of the plan’s 9, and a team that stops to fix what people raise would have shipped 9. No incidents. Problems reaching you fell from 1.3 a week to 0.6. On the dashboard, a great quarter.</p>
+</article>
+<article class="step" data-step="1">
+<h2>Under the waterline</h2>
+<p>Same answers, the whole year. This time you can see what no dashboard shows: the problems nobody raised, and what people thought when you answered.</p>
+<p class="watch"><b>Watch</b> the pile under the waterline, and what comes up through it.</p>
+<p class="result" hidden>From week 24, nobody raised anything. 122 problems went under the waterline, about 12 features of work still to do. The year had 13 incidents, 6 of them repeats. Sasha, Jules and Robin left. The last quarter shipped 4 features, less than half of the first, and the year ended at 31 of 36.</p>
+</article>
+<article class="step" data-step="2">
+<h2>Thank the messenger</h2>
+<p>Same team, same six moments. This time you thank whoever brings you a problem, review the system instead of the person, and take the pressure yourself.</p>
+<p>It costs time up front, because problems get fixed when they’re found.</p>
+<p class="watch"><b>Watch</b> the first quarter, then the rest of the year.</p>
+<p class="result" hidden>A slower start: 9 features by week 13, against 10. By week 8, everyone raised what they found: 96 problems in the year, against 13. On a dashboard that counts problems, that looks worse. It came with 2 incidents, nobody leaving, 36 features shipped and nothing left under the waterline.</p>
+</article>
+<article class="step" data-step="3">
+<h2>One bad day</h2>
+<p>The same year of thanks, with one change. When checkout goes down in week 16, you ask who pushed it.</p>
+<p class="watch"><b>Watch</b> who stops talking, and how long it takes them to come back.</p>
+<p class="result" hidden>One question, and 4 of 8 people stopped raising problems. It took 15 weeks and two more thank-yous to win them all back. The outage came back in week 22, because a patch was safer than a close look.</p>
+</article>
+<article class="step" data-step="4">
+<h2>Nobody was blamed</h2>
+<p>Thanks again for the first three moments. Then the last three go the way the essay says fear slips in: a timeline that ignores complexity, praise for a 3 am fix, and a remark about AI replacing engineers, passed on.</p>
+<p class="watch"><b>Watch</b> the dashboard, then the team.</p>
+<p class="result" hidden>The dashboard loved it: 37 features, more than the year of thanks. But from week 40 only 2 of 8 still raised problems, 44 problems went under the waterline, about 4 features of work, and Jules, praised for the 3 am fix, left in week 45. Nobody was blamed for anything.</p>
+</article>
+<article class="step" data-step="5">
+<h2>Your year</h2>
+<p>Now you answer. The year stops at each moment until you choose.</p>
+<p>Then change any answer, or the assumptions below the game: how safe it felt before you arrived, and how hard leadership pushes.</p>
+<p class="watch"><b>Each change</b> reruns the year.</p>
+<p class="result" id="mine" hidden></p>
+</article>
+<div class="nav">
+<button class="btn primary" id="play" type="button">Play</button>
+<button class="btn" id="skip" type="button">Skip ahead</button>
+<button class="btn" id="next" type="button">Next step</button>
+</div>
+<div class="speed"><span id="speedlbl">Speed</span><div class="seg" role="radiogroup" aria-labelledby="speedlbl" id="speed"><button type="button" role="radio" data-v="1">1×</button><button type="button" role="radio" data-v="2">2×</button><button type="button" role="radio" data-v="4">4×</button></div></div>
+<ol class="dots" id="dots" aria-label="Steps"></ol>
+<p class="sr" id="said" aria-live="polite"></p>
+</aside>
+</div>
+
+<div class="wrap settings locked" id="settings">
+<div class="sethead"><h2>Assumptions, if you think mine are off</h2><p id="setnote">Steps 1 to 5 use these defaults. In step 6 they’re yours. <button class="linkbtn" id="tofree" type="button">Skip to your year</button></p></div>
+<div class="sets" id="sets"></div>
+<p id="clearrow" hidden><button class="linkbtn" id="clear" type="button">Clear my answers and start the year again</button></p>
+</div>
+</section>
+
+<section class="charts band" id="charts" aria-label="Same team, different answers"><div class="wrap">
+<h2>Same team, different answers</h2>
+<p class="phases">Each column is the same eight people facing the same six moments. Only the answers change. These are the model’s rules, written down so you can argue with them.</p>
+<figure class="chart" id="ch-matrix"><figcaption><b>Six answers, and the year they made</b><span>The highlighted column is the year above</span></figcaption>
+<div class="scroll"><table class="matrix" id="matrix"></table></div></figure>
+<figure class="chart" id="ch-owed"><figcaption><b>Shipped, and still owed</b><span>Features shipped in the year, and the work left under the waterline, in features</span></figcaption>
+<div class="plot"><svg tabindex="0" role="img"></svg><div class="tip" hidden></div></div></figure>
+<details id="tablewrap"><summary>Show the numbers, every four weeks</summary><div class="scroll"><table id="table"><thead><tr><th>Week</th><th>Shipped</th><th>Plan</th><th>Raised so far</th><th>Under the waterline</th><th>Raising problems</th><th>Incidents so far</th></tr></thead><tbody></tbody></table></div></details>
+</div></section>
+
+<section class="lessons band"><div class="wrap">
+<h2>Three things to take back to work</h2>
+<div class="three">
+<article><h3>Fewer problems raised isn’t fewer problems</h3><p class="big">7 times as many raised</p><p>The year of thanks heard about 7 times as many problems as the year of fear, and had 2 incidents instead of 13. When the problems reaching you dry up, ask whether the problems did.</p></article>
+<article><h3>Review the system, not the person</h3><p class="big">15 weeks to undo one question</p><p>One “Who pushed this?” undid both earlier thank-yous, and then some. The bad day is when it counts, because everyone is watching what happens to the person who made the mistake.</p></article>
+<article><h3>Urgency is fear in a nicer suit</h3><p class="big">2 of 8 still talking</p><p>A squeezed date, praise for a 3 am fix and pressure passed down silenced most of the team without a word of blame. Take the pressure yourself, and thank people for preventing fires, not for fighting them.</p></article>
+</div>
+</div></section>
+
+<section class="evidence band"><div class="wrap">
+<h2>It’s a game. The research behind it isn’t</h2>
+<div class="three">
+<article><p class="big">More errors found</p><p>Amy Edmondson expected better-led hospital units to make fewer medication errors. Their detected error rates were higher instead. Her explanation: people there were more willing to report them.</p><p class="src">Amy Edmondson, Learning from Mistakes Is Easier Said Than Done, Journal of Applied Behavioral Science, 1996. <a href="https://psnet.ahrq.gov/issue/learning-mistakes-easier-said-done-group-and-organizational-influences-detection-and">Summary at PSNet</a>.</p></article>
+<article><p class="big">First of five</p><p>When Google studied 180 of its own teams, 115 of them in engineering, psychological safety came first of the five dynamics of effective teams, in order of importance. People on teams with a stronger culture of it were less likely to leave Google, and executives rated those teams effective twice as often.</p><p class="src">Google re:Work, <a href="https://rework.withgoogle.com/intl/en/guides/understand-team-effectiveness">Understand team effectiveness</a>.</p></article>
+<article><p class="big">Slow up, fast down</p><p>Paul Slovic found that trust is usually created slowly and can be destroyed in an instant, by a single mishap or mistake. When 103 students rated 45 news events, the trust-destroying ones were seen as far more powerful than the trust-building ones.</p><p class="src">Paul Slovic, <a href="https://scholarsbank.uoregon.edu/items/d50d56e1-a110-40c6-81bc-a1178c97bd31">Perceived Risk, Trust, and Democracy</a>, Risk Analysis, 1993.</p></article>
+</div>
+</div></section>
+
+<section class="model band"><div class="wrap">
+<h2>How the game works</h2>
+<ul>
+<li>Eight people. Each runs into a problem about once every five weeks: a design flaw, a risk, a mistake. Under pressure they also get chances to cut a corner, up to one every three weeks or so.</li>
+<li>Each person raises what they find while it feels safe enough. Seniors speak up first and the newest engineer last. Pressure makes speaking up feel riskier.</li>
+<li>A problem raised is fixed when it’s found, which takes two days. A corner cut quietly saves a little over a day. Anything nobody raises goes under the waterline.</li>
+<li>Six weeks later, once other work is built on top of it, each hidden problem slows the whole team by 0.5%, up to 45%, and has a 1 in 400 chance each week of causing an incident. Fixing it then takes a person-week, two and a half times the price of fixing it when found.</li>
+<li>An incident takes a person-week to put out. If it feels safe enough, a blameless review finds the cause and two related problems and fixes them. If not, a quick patch fixes nothing underneath, and the same incident comes back six weeks later.</li>
+<li>Safety starts at 50 out of 100. Each answer that thanks or protects someone adds 8. Shutting someone down or passing pressure on takes 2 to 6, blaming someone for a mistake takes 20, and each strong engineer who leaves takes 5. Pressure adds up to 20% more hours.</li>
+<li>People leave at 10% a year, plus more as it gets less safe (two and a half times more for the two strongest engineers, who have options), more under pressure, and much more for someone praised for heroics. Being shut down at a moment moves a person a fifth of the way to the door. A replacement starts 12 weeks later and takes another 12 to get up to speed.</li>
+<li>A feature is ten person-weeks of work. The plan is 36 features, about what this team ships when nothing is hidden.</li>
+</ul>
+<p class="note">These are rules of thumb picked to make the essay’s argument visible, not measurements. Real teams are messier, and not every problem raised is worth fixing. What holds up is the pattern: what a team stops telling you doesn’t stop happening.</p>
+</div></section>
+
+<section class="next band"><div class="wrap">
+<h2>Keep going</h2>
+<div class="three">
+<article><h3>Read the essays</h3><p>The essay behind this game, what fear does to judgment, and a decision nobody believed.</p><a class="cta" href="https://blog.drinkbird.com/psychological-safety/">You can’t threaten your way to effective engineering</a><a class="cta" href="https://blog.drinkbird.com/organizational-behavior/">The $2M bug that wasn’t in the code</a><a class="cta" href="https://blog.drinkbird.com/false-consensus/">The decision everyone agreed with and no one believed</a></article>
+<article><h3>Play another one</h3><p>Watch seven people approve a plan most of them doubt, pile AI-generated work in front of two reviewers, or tap a song nobody can name.</p><a class="cta" href="https://blog.drinkbird.com/play/false-consensus/">The meeting where everyone agreed</a><a class="cta" href="https://blog.drinkbird.com/play/bottleneck/">The bottleneck AI just moved</a><a class="cta" href="https://blog.drinkbird.com/play/curse-of-knowledge/">The song in your head</a></article>
+<article><h3>Get the next essay by email</h3><p>One email a month, on the second Wednesday: a new essay on engineering and leadership, plus any new free course or book.</p><a class="cta" href="https://blog.drinkbird.com/#mc_embed_signup">Become a DrinkBird Insider</a></article>
+</div>
+</div></section>
+</main>
+<footer class="foot band"><div class="wrap">
+<p>A playable essay by <a href="https://blog.drinkbird.com/about/">Tasos Piotopoulos</a> for <a href="https://blog.drinkbird.com/">DrinkBird</a>. No tracking and no cookies: the game runs in your browser.</p>
+</div></footer>
+<noscript><div class="band"><p class="nojs">The game needs JavaScript. The steps above describe each year, and the sections below explain the rules.</p></div></noscript>
+<script>
+{
+// Fear works for a quarter: one engineering team, one year, six moments where the manager
+// decides how to respond. What ships is on the dashboard. What nobody raised is not.
+// Deterministic, so the build can bake the story's numbers into the page.
+
+// The rules of thumb.
+const K = {
+  find: 0.2,        // problems each person runs into a week: a design flaw, a risk, a mistake
+  corner: 0.3,      // extra chances a week to cut a corner, at full pressure
+  fixNow: 0.4,      // person-weeks to fix a problem that was raised when found (2 days)
+  cutSave: 0.25,    // person-weeks a corner cut quietly saves now
+  age: 6,           // weeks before a hidden problem starts to hurt, once other work is built on it
+  drag: 0.005,      // each hidden problem older than that slows all work by 0.5%...
+  dragMax: 0.45,    // ...up to 45%
+  inc: 0.0025,      // each week, each of those has a 1 in 400 chance of causing an incident
+  fire: 1,          // person-weeks to put out an incident
+  review: 0.4,      // a blameless review...
+  related: 2,       // ...finds the cause and this many related hidden problems, fixed at the later price
+  fixLater: 1,      // person-weeks to fix a hidden problem later: two and a half times the price of fixing it when found
+  patch: 0.2,       // a quick patch fixes nothing underneath
+  repeat: 6,        // a patched incident comes back this many weeks later, once
+  blameless: 0.5,   // incidents get a blameless review when safety is at least this
+  overtime: 0.2,    // full pressure adds 20% of hours
+  pressureVoice: 0.5, // pressure makes speaking up feel riskier by half its size
+  base: 0.1,        // chance a year that anyone leaves anyway
+  fear: 0.6,        // plus this much a year at zero safety, scaled by (1 - safety) squared
+  strong: 2.5,      // strong engineers have options: their fear term is 2.5 times larger
+  burn: 0.5,        // plus this much a year at full pressure
+  hero: 2.4,        // plus this much a year for the person praised for heroics
+  leaveSafety: 0.05, // safety lost when a strong engineer leaves
+  hit: 0.2,         // shutting someone down at a moment pushes them this far toward leaving
+  backfill: 12,     // weeks to hire a replacement...
+  ramp: 12,         // ...and to get them up to speed
+  esc: 0.6,         // decisions escalated to the manager each week, per person who stays quiet
+  escBase: 1,
+  featureSize: 10,  // person-weeks of feature work in a feature
+  plan: 36          // features on the year's roadmap
+};
+const WEEKS = 52;
+const START = { low: 0.3, medium: 0.5, high: 0.7 };
+const PUSH = { calm: 0.05, normal: 0.2, intense: 0.4 };
+const DEF = { start: 'medium', push: 'normal' };
+
+// voice: they raise what they find while safety, less half the pressure, is at least this.
+// go: how readily they leave; juniors and new people less readily.
+const PEOPLE = [
+  { id: 'robin', name: 'Robin', role: 'Tech lead', voice: 0.05, out: 1.0, strong: true, go: 1 },
+  { id: 'sasha', name: 'Sasha', role: 'Senior engineer', voice: 0.1, out: 1.3, strong: true, go: 1.1 },
+  { id: 'kai', name: 'Kai', role: 'Engineer', voice: 0.3, out: 1.0, go: 0.95 },
+  { id: 'ari', name: 'Ari', role: 'Engineer', voice: 0.35, out: 1.0, go: 0.9 },
+  { id: 'jules', name: 'Jules', role: 'Engineer', voice: 0.4, out: 1.0, go: 1 },
+  { id: 'dana', name: 'Dana', role: 'Engineer', voice: 0.45, out: 1.0, go: 0.85 },
+  { id: 'eli', name: 'Eli', role: 'Junior engineer', voice: 0.5, out: 0.7, go: 0.8 },
+  { id: 'noa', name: 'Noa', role: 'Newest engineer', voice: 0.55, out: 0.5, rampTo: 0.8, rampWeeks: 26, go: 0.75 }
+];
+const byId = id => PEOPLE.find(p => p.id === id);
+
+// The six moments. 'learn' and 'fear' are the two answers; each changes safety (dS) and pressure (dP).
+// cost: person-weeks spent now. hidden: problems that go under the waterline now. fix: hidden problems fixed now.
+const MOMENTS = [
+  { id: 'plan', week: 3, who: 'sasha', title: 'Sprint planning',
+    what: 'Sasha says the integration estimate ignores the partner’s rate limits.',
+    first: 'fear',
+    learn: { label: 'Ask what it takes', now: 'Two person-weeks now', say: 'Good catch. What would it take? Let’s put it in the plan.', think: 'Worth saying. I’ll keep doing it.', dS: 0.08, dP: 0, cost: 2 },
+    fear: { label: 'Stay positive', now: 'Costs nothing now', say: 'We’ve committed to the date. Let’s stay positive.', think: 'Noted. Next time I keep the risks to myself.', dS: -0.06, dP: 0, hidden: 3, hit: true } },
+  { id: 'review', week: 8, who: 'ari', title: 'Code review',
+    what: 'Ari flags a design flaw in Robin’s change, two days before the release.',
+    first: 'learn',
+    learn: { label: 'Fix it first', now: 'Two person-weeks, and the release slips', say: 'Thanks for catching it. Let’s fix it before we ship.', think: 'Reviews here actually matter.', dS: 0.08, dP: 0, cost: 2 },
+    fear: { label: 'Ship it anyway', now: 'Ships on time', say: 'Not now. Ship it, we’ll clean it up later.', think: 'Next time I’ll just approve it.', dS: -0.06, dP: 0.05, hidden: 3, hit: true } },
+  { id: 'outage', week: 16, who: 'noa', title: 'The outage', incident: true,
+    what: 'A config change by Noa takes checkout down for 40 minutes.',
+    first: 'fear',
+    learn: { label: 'Review the system', now: 'About four person-weeks to fix the cause', say: 'Blameless review. What in our system let one change do this?', think: 'I can own a mistake here.', dS: 0.08, dP: 0 },
+    fear: { label: 'Find who did it', now: 'A quick patch', say: 'Who pushed this? I want to know exactly how this happened.', think: 'Lesson learned: don’t own up.', dS: -0.2, dP: 0, hit: true } },
+  { id: 'date', week: 24, who: 'kai', title: 'The date',
+    what: 'Kai says the date is four weeks short, and asks: cut scope, or cut corners?',
+    first: 'learn',
+    learn: { label: 'Cut scope', now: 'Less in this release', say: 'Cut scope. I’ll explain the tradeoff upstairs.', think: 'They’ve got our back.', dS: 0.08, dP: -0.05 },
+    fear: { label: 'Find a way', now: 'The date holds', say: 'Find a way. The date is the date.', think: 'Corners, then. Quietly.', dS: -0.04, dP: 0.2, hit: true } },
+  { id: 'hero', week: 31, who: 'jules', title: 'The hero', incident: true,
+    what: 'Jules worked until 3 am to fix a production issue.',
+    first: 'fear',
+    learn: { label: 'Fix why it broke', now: 'About four person-weeks to fix the cause', say: 'Thank you. Now let’s fix why it broke, so nobody has to do that again.', think: 'Good. I never want to do that again.', dS: 0.08, dP: -0.05 },
+    fear: { label: 'Praise the hero', now: 'Costs nothing now', say: 'Shout-out at the all-hands. That’s the commitment we need!', think: 'So that’s what gets noticed.', dS: -0.02, dP: 0.2, hero: true } },
+  { id: 'remark', week: 40, who: 'eli', title: 'The remark',
+    what: 'In a team meeting, a director says that with AI, maybe the team needs fewer engineers.',
+    first: 'learn',
+    learn: { label: 'Shield the team', now: 'Costs nothing now', say: 'AI can take the routine work. Your judgment is the job, and I’ll say so upstairs.', think: 'OK. I’ll keep asking questions.', dS: 0.08, dP: -0.05 },
+    fear: { label: 'Pass it on', now: 'More hours, for a while', say: 'You heard them. Let’s show we’re worth keeping.', think: 'Head down. No questions, no risks.', dS: -0.06, dP: 0.15 } }
+];
+const POLICIES = {
+  fear: ['fear', 'fear', 'fear', 'fear', 'fear', 'fear'],
+  learn: ['learn', 'learn', 'learn', 'learn', 'learn', 'learn'],
+  badDay: ['learn', 'learn', 'fear', 'learn', 'learn', 'learn'],
+  hero: ['learn', 'learn', 'learn', 'learn', 'fear', 'learn'],
+  urgency: ['learn', 'learn', 'learn', 'fear', 'fear', 'fear']
+};
+const clamp = (v, a, b) => Math.max(a, Math.min(b, Math.round(v * 1000) / 1000));
+
+// choices: an array of six 'learn' | 'fear' | null. The year stops at the first null.
+function run(set) {
+  const s = Object.assign({}, DEF, set);
+  const choices = s.choices || POLICIES.fear;
+  let S = START[s.start], P = PUSH[s.push];
+  const team = PEOPLE.map(p => ({ id: p.id, here: true, since: 0, acc: 0, hero: false, hire: false }));
+  const hidden = [];              // problems added to the pile, by week (index 0 = before the year)
+  let H = 0, haz = 0, cum = 0, raisedTot = 0, foundTot = 0, quietTot = 0, cutTot = 0;
+  const weeks = [{ w: 0, cum: 0, plan: 0, H: 0, aged: 0, S, P, speak: [], quiet: [], here: PEOPLE.length, raised: 0, found: 0, esc: 0, drag: 0 }];
+  const incidents = [], left = [], joined = [], moments = [], repeats = [];
+  let pending = null, hires = 0, carry = 0;
+  const addHidden = (w, n) => { hidden[w] = (hidden[w] || 0) + n; H += n; };
+  const fixHidden = n => {            // fix the oldest first
+    let left2 = Math.min(n, H);
+    H -= left2;
+    for (let i = 0; i < hidden.length && left2 > 1e-9; i++) {
+      const t = Math.min(hidden[i] || 0, left2); hidden[i] = (hidden[i] || 0) - t; left2 -= t;
+    }
+  };
+  const agedAt = w => { let a = 0; for (let i = 0; i <= w - K.age && i < hidden.length; i++) a += hidden[i] || 0; return a; };
+  const outOf = (m, w) => {
+    if (m.hire) { const t = w - m.since; return t < K.ramp ? 0.3 + 0.5 * t / K.ramp : 0.8; }
+    const p = byId(m.id);
+    return p.rampTo ? p.out + (p.rampTo - p.out) * Math.min(1, w / p.rampWeeks) : p.out;
+  };
+  const incident = (w, kind, extra) => {
+    // kind: 'outage' | 'fire' | 'repeat' | 'incident'. A moment decides the response; otherwise it follows how safe it feels.
+    const review = extra && extra.review != null ? extra.review : S >= K.blameless;
+    let cost = K.fire;
+    if (review) { const n = Math.min(H, 1 + K.related); fixHidden(n); cost += K.review + n * K.fixLater; }
+    else { cost += K.patch; if (kind !== 'repeat') repeats.push({ w: w + K.repeat, who: extra && extra.who }); }
+    incidents.push({ w, kind, review, cost, who: extra && extra.who });
+    return cost;
+  };
+
+  for (let w = 1; w <= WEEKS; w++) {
+    let spend = 0;
+    // a moment this week?
+    const mi = MOMENTS.findIndex(m => m.week === w);
+    if (mi >= 0) {
+      const c = choices[mi];
+      if (c == null) { pending = mi; break; }
+      const m = MOMENTS[mi], r = m[c];
+      if (m.incident) spend += incident(w, m.id === 'outage' ? 'outage' : 'fire', { review: c === 'learn', who: m.who });
+      if (r.cost) spend += r.cost;
+      if (r.hidden) addHidden(w, r.hidden);
+      S = clamp(S + r.dS, 0, 0.95); P = clamp(P + r.dP, 0, 1);
+      const tm = team.find(x => x.id === m.who);
+      if (r.hero) tm.hero = true;
+      if (r.hit) tm.acc += K.hit;
+      moments.push({ i: mi, w, choice: c, S, P });
+    }
+    // repeats due this week
+    repeats.filter(r => r.w === w).forEach(r => { spend += incident(w, 'repeat', { who: r.who }); });
+    // backfills
+    left.filter(l => l.w + K.backfill === w).forEach(l => { hires++; const m = { id: 'hire' + hires, here: true, since: w, acc: 0, hero: false, hire: true, voice: 0.5, replaces: l.id }; team.push(m); joined.push({ w, id: m.id, replaces: l.id }); });
+
+    // incidents from the pile that other work is already built on
+    const aged = agedAt(w), drag = Math.min(K.dragMax, aged * K.drag);
+    haz += aged * K.inc;
+    while (haz >= 1) { haz -= 1; spend += incident(w, 'incident'); }
+
+    // the week's work
+    const here = team.filter(m => m.here), eff = Math.round((S - K.pressureVoice * P) * 1000) / 1000;
+    const speak = [], quiet = [];
+    let found = 0, raised = 0, quietN = 0, cuts = 0, gross = 0;
+    for (const m of here) {
+      const voice = m.hire ? m.voice : byId(m.id).voice;
+      const f = K.find + K.corner * P;
+      found += f; gross += outOf(m, w);
+      if (eff >= voice) { raised += f; speak.push(m.id); }
+      else { quietN += f; cuts += K.corner * P; quiet.push(m.id); }
+    }
+    addHidden(w, quietN);
+    foundTot += found; raisedTot += raised; quietTot += quietN; cutTot += cuts;
+    // time owed from earlier weeks comes first
+    let work = gross * (1 + K.overtime * P) * (1 - drag) - raised * K.fixNow + cuts * K.cutSave - spend - carry;
+    carry = work < 0 ? -work : 0;
+    work = Math.max(0, work);
+    cum += work / K.featureSize;
+    // people leave
+    for (const m of here) {
+      const strong = !m.hire && byId(m.id).strong, go = m.hire ? 0.75 : byId(m.id).go;
+      const yr = go * (K.base + K.fear * (1 - S) * (1 - S) * (strong ? K.strong : 1) + K.burn * P) + (m.hero ? K.hero : 0);
+      m.acc += yr / 52;
+      if (m.acc >= 1 && m.here) {
+        m.here = false; left.push({ w, id: m.id, strong });
+        if (strong) S = clamp(S - K.leaveSafety, 0, 0.95);
+      }
+    }
+    weeks.push({ w, cum, plan: K.plan * w / WEEKS, H, owed: H * K.fixLater / K.featureSize, aged, S, P, speak, quiet, here: here.length, raised, found, esc: K.escBase + K.esc * quiet.length, drag, work });
+  }
+  const last = weeks[weeks.length - 1];
+  const q = n => { const a = weeks[Math.min(n * 13, weeks.length - 1)], b = weeks[Math.min((n - 1) * 13, weeks.length - 1)]; return a.cum - b.cum; };
+  return {
+    s, choices, weeks, incidents, left, joined, moments, pending,
+    end: last.w, shipped: last.cum, H: last.H, owed: last.H * K.fixLater / K.featureSize, raised: raisedTot, found: foundTot, quietTot, cuts: cutTot,
+    q1: weeks.length > 13 ? weeks[13].cum : null, quarters: [1, 2, 3, 4].map(q),
+    repeats: incidents.filter(x => x.kind === 'repeat').length
+  };
+}
+
+const api = { K, WEEKS, START, PUSH, DEF, PEOPLE, MOMENTS, POLICIES, byId, run };
+if (typeof module !== 'undefined') module.exports = api; else window.XSIM = api;
+
+}
+</script>
+<script>
+{
+const X = window.XSIM;
+const $ = (s, el) => (el || document).querySelector(s);
+const $$ = (s, el) => [...(el || document).querySelectorAll(s)];
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const NUM = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+const num = n => n < 10 ? NUM[n] : String(n);
+const r0 = v => Math.round(v);
+const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+
+const NAMES = ['A great first quarter', 'Under the waterline', 'Thank the messenger', 'One bad day', 'Nobody was blamed', 'Your year'];
+const P = X.POLICIES;
+const STEPS = [
+  { choices: P.fear, under: false, until: 13 },
+  { choices: P.fear, under: true },
+  { choices: P.learn, under: true },
+  { choices: P.badDay, under: true },
+  { choices: P.urgency, under: true },
+  { choices: null, under: true }
+];
+const LAST = STEPS.length - 1;
+const YEARS = [['The fear year', P.fear], ['The year of thanks', P.learn], ['One bad day', P.badDay], ['Nobody was blamed', P.urgency]];
+const cache = new Map();
+function runOf(choices, asm) {
+  const k = JSON.stringify([choices, asm.start, asm.push]);
+  if (!cache.has(k)) cache.set(k, X.run({ choices, start: asm.start, push: asm.push }));
+  return cache.get(k);
+}
+const same = (a, b) => a && b && a.every((x, i) => x === b[i]);
+const nameOf = id => { const p = X.byId(id); return p ? p.name : 'The new hire'; };
+const iniOf = id => { const p = X.byId(id); return p ? p.name.charAt(0) : '+'; };
+
+// ---------- playback: the year becomes a list of beats ----------
+const BEAT = { week: 130, moment: 2600, incident: 350, left: 650 };
+function beatsOf(R, until) {
+  const b = [], n = until ? Math.min(until, R.end) : R.end;
+  for (let w = 1; w <= n; w++) {
+    const m = X.MOMENTS.findIndex(x => x.week === w);
+    let d = BEAT.week + (m >= 0 ? BEAT.moment : 0);
+    if (R.incidents.some(x => x.w === w)) d += BEAT.incident;
+    if (R.left.some(x => x.w === w)) d += BEAT.left;
+    b.push({ k: 'week', w, m, d });
+  }
+  if (!until && R.pending != null) b.push({ k: 'ask', mi: R.pending, w: X.MOMENTS[R.pending].week, d: 0 });
+  else b.push({ k: 'end', w: n, d: 0 });
+  return b;
+}
+
+let cur = 0, asm = Object.assign({}, X.DEF), mine = null, R = null, FEAR = null, B = [], bi = -1, acc = 0;
+let playing = false, finished = false, speed = 1, under = false, justAnswered = -1;
+const doneSteps = new Set();
+const choicesNow = () => cur === LAST ? mine : STEPS[cur].choices;
+const isFear = () => same(R.choices, P.fear);
+function load() {
+  R = runOf(choicesNow(), asm);
+  FEAR = runOf(P.fear, asm);
+  B = beatsOf(R, STEPS[cur].until);
+}
+function goto(i, auto) {
+  cur = i; finished = false; playing = false; acc = 0; bi = -1; justAnswered = -1;
+  if (i === LAST) { if (!mine) mine = [null, null, null, null, null, null]; }
+  else asm = Object.assign({}, X.DEF);
+  under = STEPS[i].under;
+  load();
+  hoverW = null; lastLog = ''; lastTeam = '';
+  renderStory(); renderSettings(); resetView();
+  if (i === LAST) { if (mine.some(x => x)) toEnd(); else renderButtons(); return; }
+  if (auto) play(); else renderButtons();
+}
+function resetView() { $$('.result').forEach(r => { r.hidden = true; }); render(); }
+function play() {
+  if (waitingFor() != null) return;
+  if (finished) { finished = false; bi = -1; acc = 0; lastLog = ''; resetView(); }
+  if (RM.matches) { toEnd(); return; }
+  playing = true;
+  if (bi < 0) { bi = 0; acc = 0; onBeat(); render(); }
+  renderButtons(); kick();
+}
+function pause() { playing = false; renderButtons(); render(); }
+function toEnd() {
+  bi = B.length - 1; acc = 0; playing = false;
+  const b = B[bi];
+  finished = b.k === 'end';
+  render(); renderButtons(); renderDots();
+  if (b.k === 'ask') ask(); else if (finished) stepDone();
+}
+const waitingFor = () => bi >= 0 && B[bi] && B[bi].k === 'ask' ? B[bi].mi : null;
+function stepDone() {
+  playing = false; finished = true; doneSteps.add(cur);
+  if (cur === LAST) renderMine();
+  const r = $('.step[data-step="' + cur + '"] .result');
+  if (r) { r.hidden = false; say(r.textContent); }
+  renderButtons(); renderDots();
+}
+function ask() {
+  const mi = waitingFor(), m = X.MOMENTS[mi];
+  renderButtons();
+  say('Week ' + m.week + ', ' + m.title.toLowerCase() + '. ' + m.what + ' What do you say? ' + m[m.first].label + ', or ' + m[m.first === 'learn' ? 'fear' : 'learn'].label.toLowerCase() + '?');
+  const card = $('.card[data-i="' + mi + '"]');
+  const a = document.activeElement;
+  if (card && (!a || a === document.body || a === $('#play'))) { const first = $('button', $('.ans', card)); if (first) first.focus({ preventScroll: true }); }
+  if (card) {
+    const log = $('#log'); log.scrollTop = card.offsetTop - log.offsetTop - 8;
+    if (inView($('#year'), 0.3) && !inView(card, 0.9)) card.scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'nearest' });
+  }
+}
+function answer(mi, c) {
+  if (cur !== LAST) return;
+  const wasWaiting = waitingFor() === mi;
+  mine = mine.slice(); mine[mi] = c;
+  const keep = bi;
+  load();
+  lastLog = ''; lastTeam = '';
+  if (wasWaiting && !RM.matches) {
+    // carry on from the moment just answered
+    bi = Math.min(keep, B.length - 1); acc = 0; justAnswered = mi; finished = false;
+    playing = true; onBeat(); render(); renderButtons(); kick();
+  } else toEnd();
+  const again = $('.card[data-i="' + mi + '"] button[data-c="' + c + '"]');
+  if (again) again.focus({ preventScroll: true });
+  $('#mine').hidden = !finished;
+}
+const narrow = () => innerWidth < 980;
+function inView(el, frac) { const r = el.getBoundingClientRect(); const vis = Math.min(innerHeight, r.bottom) - Math.max(0, r.top); return vis >= Math.min(r.height, innerHeight) * (frac || 0.5); }
+function next() {
+  goto(cur >= LAST ? 0 : cur + 1, !RM.matches);
+  if (RM.matches && cur < LAST) toEnd();
+}
+function say(t) { $('#said').textContent = t; }
+
+let lastT = 0, running = false;
+function kick() { if (!running) { running = true; lastT = 0; requestAnimationFrame(frame); } }
+function frame(ts) {
+  const dt = lastT ? Math.min(0.1, (ts - lastT) / 1000) : 0.016; lastT = ts;
+  if (playing) {
+    acc += dt * 1000 * speed;
+    let moved = false;
+    while (bi < B.length - 1 && acc >= B[bi].d) { acc -= B[bi].d; bi++; moved = true; justAnswered = -1; onBeat(); }
+    const b = B[bi];
+    if (b.k === 'end') { acc = 0; playing = false; finished = true; render(); stepDone(); }
+    else if (b.k === 'ask') { acc = 0; playing = false; render(); ask(); }
+    else if (moved) render(); else animate();
+  }
+  if (playing) requestAnimationFrame(frame); else running = false;
+}
+function onBeat() {
+  const b = B[bi];
+  if (!b || b.k !== 'week') return;
+  const bits = [];
+  if (b.m >= 0) { const m = X.MOMENTS[b.m], c = R.choices[b.m]; bits.push('Week ' + b.w + '. ' + m.what + ' You: ' + m[c].say); }
+  R.left.filter(l => l.w === b.w).forEach(l => bits.push('Week ' + b.w + ': ' + nameOf(l.id) + ' left.'));
+  if (bits.length) say(bits.join(' '));
+}
+
+// ---------- the story panel ----------
+function renderStory() {
+  $$('.step').forEach(a => { a.hidden = +a.dataset.step !== cur; });
+  $('#count span').textContent = 'Step ' + (cur + 1) + ' of ' + STEPS.length;
+  renderDots(); renderButtons();
+}
+function renderDots() {
+  $('#dots').innerHTML = NAMES.map((n, i) => '<li><button type="button" data-i="' + i + '" aria-label="Step ' + (i + 1) + ': ' + esc(n) + '"' +
+    (i === cur ? ' aria-current="step"' : '') + (doneSteps.has(i) && i !== cur ? ' class="done"' : '') + '>' + (i + 1) + '</button></li>').join('');
+}
+function renderButtons() {
+  const pb = $('#play'), wait = waitingFor() != null;
+  pb.textContent = wait ? 'Answer to go on' : playing ? 'Pause' : finished ? 'Replay' : RM.matches ? (cur === LAST ? 'Run to the next moment' : 'Run this step') : bi >= 0 ? 'Resume' : 'Play';
+  pb.disabled = wait;
+  $('#skip').disabled = finished || wait;
+  const nb = $('#next'), glow = finished && cur < LAST;
+  nb.textContent = cur === LAST ? 'Back to step 1' : 'Next step';
+  nb.classList.toggle('glow', glow); nb.classList.toggle('primary', glow); pb.classList.toggle('primary', !glow && !wait);
+  $('#next2').textContent = cur === LAST ? 'Back to step 1' : 'Next step';
+  $$('#speed button').forEach(b => b.setAttribute('aria-checked', String(+b.dataset.v === speed)));
+  $('#under').setAttribute('aria-checked', String(under));
+  $('#clearrow').hidden = cur !== LAST || !mine || !mine.some(x => x);
+}
+$('#play').addEventListener('click', () => { playing ? pause() : play(); });
+$('#skip').addEventListener('click', () => { toEnd(); const a = document.activeElement; if (a === document.body || a === $('#skip')) { const c = waitingFor() != null ? $('.card.ask button') : $('#next'); if (c) c.focus({ preventScroll: true }); } });
+$('#next').addEventListener('click', next);
+$('#next2').addEventListener('click', () => { next(); $('#story').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' }); });
+$('#speed').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; speed = +b.dataset.v; renderButtons(); });
+$('#dots').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (!b) return; const i = +b.dataset.i; goto(i, !RM.matches); if (RM.matches && i < LAST) toEnd(); });
+$('#tofree').addEventListener('click', () => { goto(LAST, false); $('#story').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' }); });
+$('#under').addEventListener('click', () => { under = !under; lastLog = ''; lastTeam = ''; renderButtons(); render(); say(under ? 'Showing what’s underneath.' : 'Showing only the dashboard.'); });
+$('#log').addEventListener('click', e => { const b = e.target.closest('button[data-c]'); if (!b || b.disabled) return; answer(+b.dataset.i, b.dataset.c); });
+$('#clear').addEventListener('click', () => { mine = [null, null, null, null, null, null]; goto(LAST, false); $('#story').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' }); $('#play').focus({ preventScroll: true }); });
+
+// ---------- assumptions ----------
+const SETS = [
+  { k: 'start', name: 'Before you arrived, the team was', opts: [['low', 'Burned'], ['medium', 'Neutral'], ['high', 'Trusting']], hint: 'Neutral is the default: five of the eight raise what they find on day one. Burned: two do. Trusting: all eight.' },
+  { k: 'push', name: 'Leadership pushes for dates', opts: [['calm', 'Gently'], ['normal', 'Normally'], ['intense', 'Hard']], hint: 'How much pressure arrives from above before your answers add any.' }
+];
+function renderSettings() {
+  const lock = cur < LAST;
+  $('#settings').classList.toggle('locked', lock);
+  $('#setnote').hidden = !lock;
+  $('#sets').innerHTML = SETS.map(x => '<div class="set"><div class="nm2" id="sn-' + x.k + '">' + esc(x.name) + '</div><div class="seg" role="radiogroup" aria-labelledby="sn-' + x.k + '">' + x.opts.map(([v, l]) =>
+    '<button type="button" role="radio" data-k="' + x.k + '" data-v="' + v + '" aria-checked="' + (asm[x.k] === v) + '"' + (lock ? ' disabled' : '') + '>' + l + '</button>').join('') + '</div><p>' + esc(x.hint) + '</p></div>').join('');
+  $('#clearrow').hidden = cur !== LAST || !mine || !mine.some(x => x);
+}
+$('#settings').addEventListener('click', e => {
+  if (cur < LAST) return;
+  const b = e.target.closest('button[data-k]'); if (!b || b.disabled) return;
+  asm = Object.assign({}, asm, { [b.dataset.k]: b.dataset.v });
+  load(); lastLog = ''; lastTeam = '';
+  renderSettings(); toEnd();
+  const again = $('[data-k="' + b.dataset.k + '"][data-v="' + b.dataset.v + '"]', $('#settings'));
+  if (again) again.focus();
+  if (finished) say(r0(R.shipped) + ' features shipped, about ' + r0(R.owed) + ' still owed under the waterline.');
+});
+
+// ---------- what is visible at the current beat ----------
+function view() {
+  const v = { w: 0, wf: 0, reveal: true, ask: null, cur: -1 };
+  if (bi < 0) return v;
+  const b = B[bi];
+  if (b.k === 'week') {
+    const f = b.d ? acc / b.d : 1;
+    v.w = b.w; v.cur = b.m;
+    v.wf = b.w - 1 + (playing ? Math.min(1, acc / BEAT.week) : 1);
+    v.reveal = !playing || b.m < 0 || f >= 0.3 || justAnswered === b.m;
+  } else if (b.k === 'ask') { v.w = b.w - 1; v.wf = v.w; v.ask = b.mi; }
+  else { v.w = b.w; v.wf = b.w; }
+  return v;
+}
+const wk = (v) => R.weeks[Math.min(R.weeks.length - 1, Math.max(0, v.w))];
+function cumAt(run, wf) { const a = Math.floor(wf), t = wf - a, A = run.weeks[Math.min(a, run.weeks.length - 1)], Bw = run.weeks[Math.min(a + 1, run.weeks.length - 1)]; return A.cum + (Bw.cum - A.cum) * t; }
+const sumTo = (run, w, k) => run.weeks.slice(1, w + 1).reduce((a, x) => a + x[k], 0);
+
+// ---------- render ----------
+function render() {
+  const v = view();
+  renderTiles(v); renderYear(v); renderEvents(v); renderLog(v); renderTeam(v);
+  $('#phase').textContent = v.ask != null ? 'Week ' + X.MOMENTS[v.ask].week + ': your answer' : v.w ? 'Week ' + v.w + ', Q' + Math.min(4, Math.ceil(v.w / 13)) : 'Week 0';
+  $('#wk').textContent = 'Week ' + v.w + ' of ' + (STEPS[cur].until || X.WEEKS);
+  const total = STEPS[cur].until || X.WEEKS;
+  $('#prog').style.width = Math.min(100, v.wf / total * 100) + '%';
+  $('#mcount').textContent = R.moments.filter(m => m.w <= v.w).length + ' of ' + (STEPS[cur].until ? X.MOMENTS.filter(m => m.week <= STEPS[cur].until).length : 6);
+  if ($('#tablewrap').open) table();
+  matrix(); owedChart();
+}
+function animate() { const v = view(); renderTiles(v); renderYear(v); renderLog(v); }
+
+// tiles
+function tile(id, html, small, cls) { $('#t-' + id).innerHTML = html; const d = $('#d-' + id); d.innerHTML = small || '&nbsp;'; d.className = cls || ''; }
+function renderTiles(v) {
+  if (bi < 0) { ['ship', 'raised', 'inc', 'left'].forEach(id => tile(id, '–')); return; }
+  const w = wk(v), end = finished, F = FEAR.weeks[Math.min(v.w, FEAR.weeks.length - 1)];
+  const ship = cumAt(R, v.wf), plan = X.K.plan * v.wf / X.WEEKS;
+  const raised = sumTo(R, v.w, 'raised'), found = sumTo(R, v.w, 'found');
+  const inc = R.incidents.filter(x => x.w <= v.w), reps = inc.filter(x => x.kind === 'repeat').length;
+  const gone = R.left.filter(x => x.w <= v.w);
+  const vsFear = end && !isFear() && !STEPS[cur].until;
+  const cmp = (val, ref, better, txt) => [txt, val === ref ? '' : better ? 'up' : 'down'];
+  let c;
+  c = vsFear ? cmp(r0(ship), r0(FEAR.shipped), ship > FEAR.shipped, 'fear year: ' + r0(FEAR.shipped)) : ['plan: ' + r0(plan), end ? (r0(ship) >= r0(plan) ? 'up' : 'down') : ''];
+  tile('ship', String(r0(ship)), c[0], c[1]);
+  const last4 = sumTo(R, v.w, 'raised') - sumTo(R, Math.max(0, v.w - 4), 'raised');
+  c = vsFear ? cmp(r0(raised), r0(FEAR.raised), raised > FEAR.raised, 'fear year: ' + r0(FEAR.raised)) : [under ? 'of ' + r0(found) + ' found' : 'last 4 weeks: ' + r0(last4), ''];
+  tile('raised', String(r0(raised)), c[0], c[1]);
+  c = vsFear ? cmp(inc.length, FEAR.incidents.length, inc.length < FEAR.incidents.length, 'fear year: ' + FEAR.incidents.length) : [reps ? num(reps) + (reps === 1 ? ' repeat' : ' repeats') : '', ''];
+  tile('inc', String(inc.length), c[0], c[1]);
+  c = vsFear ? cmp(gone.length, FEAR.left.length, gone.length < FEAR.left.length, 'fear year: ' + FEAR.left.length) : [gone.length ? esc(list(gone.map(l => nameOf(l.id)))) : '', ''];
+  tile('left', String(gone.length), c[0], c[1]);
+}
+
+// the year: shipped above the waterline, what nobody raised below it
+let hoverW = null;
+function renderYear(v) {
+  const fig = $('#year'), svg = $('#yearsvg'), tip = $('.tip', fig), W = svg.clientWidth || 600, H = W < 520 ? 300 : 340;
+  svg.style.height = H + 'px';
+  const m = { l: 30, r: W < 520 ? 58 : 82, t: 34, b: 22 }, top = 40;
+  const pw = W - m.l - m.r, span = H - m.t - m.b, wl = m.t + span * 0.56, deep = H - m.b;
+  const hmax = Math.max(160, Math.ceil(Math.max(R.H, FEAR.H, ...R.weeks.map(x => x.H)) / 40) * 40);
+  const x = w => m.l + w / X.WEEKS * pw, yF = val => wl - val / top * (wl - m.t), yH = val => wl + val / hmax * (deep - wl);
+  const ghost = !isFear();
+  let g = '<defs><linearGradient id="fog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--water)"/><stop offset="1" stop-color="var(--water2)"/></linearGradient></defs>';
+  // the water
+  g += '<rect class="waterbg" x="' + m.l + '" y="' + wl + '" width="' + pw + '" height="' + (deep - wl).toFixed(1) + '"/>';
+  // gridlines and quarters
+  for (let t = 10; t <= top; t += 10) g += '<line class="grid-l" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + yF(t).toFixed(1) + '" y2="' + yF(t).toFixed(1) + '"/><text class="tick" x="' + (m.l - 6) + '" y="' + (yF(t) + 4).toFixed(1) + '" text-anchor="end">' + t + '</text>';
+  for (let q = 1; q < 4; q++) g += '<line class="qline" x1="' + x(q * 13).toFixed(1) + '" x2="' + x(q * 13).toFixed(1) + '" y1="' + m.t + '" y2="' + deep + '"/>';
+  for (let q = 0; q < 4; q++) g += '<text class="qlab" x="' + x(q * 13 + 6.5).toFixed(1) + '" y="' + (H - 5) + '" text-anchor="middle">Q' + (q + 1) + '</text>';
+  if (under) {
+    for (let t = 50; t < hmax; t += 50) g += '<text class="tick" x="' + (m.l - 6) + '" y="' + (yH(t) + 4).toFixed(1) + '" text-anchor="end">' + t + '</text>';
+    // ghost of the fear year's pile
+    if (ghost) g += '<path class="ghost" d="' + FEAR.weeks.map((p, i) => (i ? 'L' : 'M') + x(p.w).toFixed(1) + ' ' + yH(p.H).toFixed(1)).join('') + '"/>';
+    // the pile so far
+    const pts = [];
+    const n = Math.floor(v.wf);
+    for (let i = 0; i <= Math.min(n, R.weeks.length - 1); i++) pts.push([R.weeks[i].w, R.weeks[i].H]);
+    if (v.wf > n && n + 1 < R.weeks.length) { const a = R.weeks[n], b = R.weeks[n + 1], t = v.wf - n; pts.push([v.wf, a.H + (b.H - a.H) * t]); }
+    if (pts.length > 1) {
+      const line = pts.map((p, i) => (i ? 'L' : 'M') + x(p[0]).toFixed(1) + ' ' + yH(p[1]).toFixed(1)).join('');
+      g += '<path class="icea" d="' + line + 'L' + x(pts[pts.length - 1][0]).toFixed(1) + ' ' + wl + 'L' + x(0).toFixed(1) + ' ' + wl + 'Z"/><path class="icel" d="' + line + '"/>';
+    }
+  }
+  // the dashboard: plan, the fear year, and this year
+  g += '<path class="planl" d="M' + x(0) + ' ' + yF(0).toFixed(1) + 'L' + x(X.WEEKS).toFixed(1) + ' ' + yF(X.K.plan).toFixed(1) + '"/>';
+  if (ghost) g += '<path class="ghost" d="' + FEAR.weeks.map((p, i) => (i ? 'L' : 'M') + x(p.w).toFixed(1) + ' ' + yF(p.cum).toFixed(1)).join('') + '"/>';
+  const sp = [];
+  const n = Math.floor(v.wf);
+  for (let i = 0; i <= Math.min(n, R.weeks.length - 1); i++) sp.push([R.weeks[i].w, R.weeks[i].cum]);
+  if (v.wf > n && n + 1 < R.weeks.length) sp.push([v.wf, cumAt(R, v.wf)]);
+  if (sp.length > 1) g += '<path class="ship" d="' + sp.map((p, i) => (i ? 'L' : 'M') + x(p[0]).toFixed(1) + ' ' + yF(p[1]).toFixed(1)).join('') + '"/>';
+  // fog over the water when only the dashboard is shown
+  if (!under) {
+    g += '<rect class="fog" x="' + m.l + '" y="' + wl + '" width="' + pw + '" height="' + (deep - wl).toFixed(1) + '"/>';
+    g += '<text class="fogt" x="' + (m.l + pw / 2).toFixed(1) + '" y="' + ((wl + deep) / 2 - 2).toFixed(1) + '" text-anchor="middle">Under the waterline</text>';
+    g += '<text class="fogs" x="' + (m.l + pw / 2).toFixed(1) + '" y="' + ((wl + deep) / 2 + 16).toFixed(1) + '" text-anchor="middle">Not on any dashboard</text>';
+  }
+  g += '<text class="lab2 halo" x="' + (m.l + 6) + '" y="' + (m.t + 14) + '">Features shipped</text>';
+  if (under) g += '<text class="lab2 halo" x="' + (m.l + 6) + '" y="' + (deep - 8).toFixed(1) + '" style="stroke:var(--water)">Problems nobody raised</text>';
+  g += '<line class="wline" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + wl.toFixed(1) + '" y2="' + wl.toFixed(1) + '"/>';
+  // incidents break the surface
+  R.incidents.filter(i => i.w <= v.w).forEach(i => { g += '<circle class="inc' + (i.kind === 'repeat' ? ' rep' : '') + '" cx="' + x(i.w - 0.5).toFixed(1) + '" cy="' + wl.toFixed(1) + '" r="' + (i.kind === 'repeat' ? 4.5 : 5.5) + '"/>'; });
+  // the moments along the top
+  const shown = STEPS[cur].until ? X.MOMENTS.filter(mm => mm.week <= STEPS[cur].until) : X.MOMENTS;
+  shown.forEach((mm, k) => {
+    const st = v.ask === k ? ' ask' : mm.week <= v.w ? ' on' : '';
+    g += '<g class="mk' + st + '"><circle cx="' + x(mm.week - 0.5).toFixed(1) + '" cy="' + (m.t - 20) + '" r="9"/><text x="' + x(mm.week - 0.5).toFixed(1) + '" y="' + (m.t - 16) + '" text-anchor="middle">' + (k + 1) + '</text></g>';
+  });
+  // the current point
+  if (sp.length > 1) { const p = sp[sp.length - 1]; g += '<circle class="dot" cx="' + x(p[0]).toFixed(1) + '" cy="' + yF(p[1]).toFixed(1) + '" r="4.5"/>'; }
+  // labels at the right edge, nudged apart
+  const nar = W < 520, lx = W - m.r + 6;
+  const place = (labs, lo, hi) => {
+    labs.sort((a, b) => a.y - b.y);
+    for (let i = 1; i < labs.length; i++) if (labs[i].y - labs[i - 1].y < 15) labs[i].y = labs[i - 1].y + 15;
+    const over = labs.length ? labs[labs.length - 1].y - hi : 0;
+    if (over > 0) labs.forEach(l => { l.y -= over; });
+    labs.forEach(l => { if (l.y < lo) l.y = lo; });
+    labs.forEach(l => { g += '<text class="' + l.c + '" x="' + lx + '" y="' + (l.y + 4).toFixed(1) + '">' + esc(l.t) + '</text>'; });
+  };
+  const top2 = [{ y: yF(X.K.plan), t: 'Plan ' + X.K.plan, c: 'lab2' }];
+  if (ghost) top2.push({ y: yF(FEAR.shipped), t: (nar ? 'Fear ' : 'Fear year ') + r0(FEAR.shipped), c: 'lab2' });
+  if (sp.length > 1) {
+    const p = sp[sp.length - 1];
+    if (p[0] >= X.WEEKS - 0.01) top2.push({ y: yF(p[1]), t: (nar ? '' : 'Shipped ') + r0(p[1]), c: 'lab' });
+    else g += '<text class="lab halo" x="' + (x(p[0]) + 8).toFixed(1) + '" y="' + (yF(p[1]) - 8).toFixed(1) + '">' + r0(p[1]) + (nar ? '' : ' shipped') + '</text>';
+  }
+  place(top2, m.t, wl - 8);
+  if (under && R.weeks.length > 1) {
+    const last = Math.min(Math.floor(v.wf), R.weeks.length - 1), h = R.weeks[last].H, bot = [];
+    if (last >= X.WEEKS) bot.push({ y: Math.max(wl + 12, yH(h)), t: r0(h) + (nar ? '' : ' unraised'), c: 'lab' });
+    else if (last > 0) g += '<text class="lab2 halo" x="' + (x(R.weeks[last].w) + 6).toFixed(1) + '" y="' + Math.min(deep - 4, Math.max(wl + 14, yH(h) + 14)).toFixed(1) + '">' + r0(h) + ' unraised</text>';
+    if (ghost && last >= X.WEEKS) bot.push({ y: Math.max(wl + 12, yH(FEAR.H)), t: 'Fear ' + r0(FEAR.H), c: 'lab2' });
+    place(bot, wl + 12, deep - 2);
+  }
+  if (hoverW != null && hoverW <= v.w) g += '<line class="xh" x1="' + x(hoverW - 0.5).toFixed(1) + '" x2="' + x(hoverW - 0.5).toFixed(1) + '" y1="' + m.t + '" y2="' + deep + '"/>';
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.innerHTML = g;
+  svg._m = { m, pw };
+  const lw = Math.min(v.w, R.weeks.length - 1);
+  svg.setAttribute('aria-label', 'Features shipped by week, against a plan of ' + X.K.plan + ' for the year. ' + (lw ? 'Week ' + lw + ': ' + r0(R.weeks[lw].cum) + ' shipped' + (under ? ', ' + r0(R.weeks[lw].H) + ' problems nobody raised' : '') + ', ' + R.incidents.filter(i => i.w <= lw).length + ' incidents.' : 'The year hasn’t started.') + ' Use the arrow keys to read each week.');
+  if (hoverW != null && hoverW <= v.w && hoverW >= 1) {
+    const p = R.weeks[hoverW], incs = R.incidents.filter(i => i.w === hoverW), gone = R.left.filter(l => l.w === hoverW), mo = X.MOMENTS.findIndex(mm => mm.week === hoverW);
+    let h = '<div><b>Week ' + hoverW + '</b> · Q' + Math.ceil(hoverW / 13) + '</div><div><i class="line"></i>' + r0(p.cum) + ' features shipped</div><div><i class="dash"></i>Plan: ' + r0(p.plan) + '</div>';
+    if (under) h += '<div><i class="ice"></i>' + r0(p.H) + ' problems nobody raised</div><div>' + p.speak.length + ' of ' + p.here + ' raising problems</div>';
+    if (ghost) h += '<div>Fear year: ' + r0(FEAR.weeks[hoverW].cum) + ' shipped' + (under ? ', ' + r0(FEAR.weeks[hoverW].H) + ' unraised' : '') + '</div>';
+    incs.forEach(i => { h += '<div><i class="red"></i>' + esc(incText(i)) + '</div>'; });
+    gone.forEach(l => { h += '<div>' + esc(nameOf(l.id)) + ' left</div>'; });
+    if (mo >= 0 && R.choices[mo]) h += '<div>Moment ' + (mo + 1) + ': “' + esc(X.MOMENTS[mo][R.choices[mo]].label) + '”</div>';
+    tip.hidden = false; tip.innerHTML = h;
+    const tw = tip.offsetWidth, px = x(hoverW - 0.5);
+    tip.style.left = Math.max(0, Math.min(W - tw, px + (px > W / 2 ? -tw - 14 : 14))) + 'px';
+    tip.style.top = (m.t + 4) + 'px';
+  } else tip.hidden = true;
+}
+function incText(i) {
+  const how = i.review ? ', reviewed and fixed' : ', patched';
+  if (i.kind === 'outage') return 'Checkout down for 40 minutes' + how;
+  if (i.kind === 'fire') return 'A production issue, fixed at 3 am' + how;
+  if (i.kind === 'repeat') return 'The same incident again' + how;
+  return 'An incident' + how;
+}
+{
+  const svg = $('#yearsvg');
+  const vw = () => view().w;
+  const at = e => { const r = svg.getBoundingClientRect(), k = svg._m; if (!k) return null; const w = Math.floor((e.clientX - r.left - k.m.l) / k.pw * X.WEEKS) + 1; return w >= 1 && w <= vw() ? w : null; };
+  svg.addEventListener('pointermove', e => { const w = at(e); if (w !== hoverW) { hoverW = w; renderYear(view()); } });
+  svg.addEventListener('pointerleave', () => { hoverW = null; renderYear(view()); });
+  svg.addEventListener('focus', () => { const n = vw(); hoverW = n ? n : null; renderYear(view()); });
+  svg.addEventListener('blur', () => { hoverW = null; renderYear(view()); });
+  svg.addEventListener('keydown', e => {
+    const n = vw(); if (!n) return;
+    let h = hoverW == null ? n : hoverW;
+    if (e.key === 'ArrowLeft') h--; else if (e.key === 'ArrowRight') h++; else if (e.key === 'PageDown') h += 4; else if (e.key === 'PageUp') h -= 4;
+    else if (e.key === 'Home') h = 1; else if (e.key === 'End') h = n;
+    else if (e.key === 'Escape') { hoverW = null; renderYear(view()); return; } else return;
+    e.preventDefault(); hoverW = Math.max(1, Math.min(n, h)); renderYear(view());
+  });
+}
+function renderEvents(v) {
+  const ev = [];
+  R.incidents.filter(i => i.w <= v.w && (i.kind === 'outage' || i.kind === 'fire')).forEach(i => ev.push([i.w, i.kind === 'outage' ? 'checkout down, ' + (i.review ? 'reviewed' : 'patched') : 'the 3 am fix, ' + (i.review ? 'cause fixed' : 'patched'), 'red']));
+  const other = R.incidents.filter(i => i.w <= v.w && i.kind !== 'outage' && i.kind !== 'fire');
+  R.left.filter(l => l.w <= v.w).forEach(l => ev.push([l.w, nameOf(l.id) + ' left', '']));
+  R.joined.filter(j => j.w <= v.w).forEach(j => ev.push([j.w, 'a new hire starts, replacing ' + nameOf(j.replaces), 'good']));
+  ev.sort((a, b) => a[0] - b[0]);
+  let h = ev.map(([w, t, c]) => '<li' + (c ? ' class="' + c + '"' : '') + '><b>Week ' + w + ':</b>' + esc(t) + '</li>').join('');
+  if (other.length) { const rp = other.filter(i => i.kind === 'repeat').length; h += '<li class="red"><b>' + cap(num(other.length)) + '</b>other incident' + (other.length === 1 ? '' : 's') + (rp ? ', ' + num(rp) + (rp === 1 ? ' of them a repeat' : ' of them repeats') : '') + '</li>'; }
+  $('#events').innerHTML = h || '<li class="quiet">' + (bi < 0 ? 'Press Play to start the year.' : 'Nothing has gone wrong yet.') + '</li>';
+}
+
+// the moments
+let lastLog = '';
+function renderLog(v) {
+  const items = [];
+  const shown = R.moments.filter(mm => mm.w <= v.w).map(mm => mm.i);
+  if (v.ask != null) shown.push(v.ask);
+  const sig = JSON.stringify([shown, v.ask, v.reveal, v.cur, under, cur, R.choices, playing && v.cur >= 0]);
+  if (sig === lastLog) return;
+  lastLog = sig;
+  const open = cur === LAST;
+  shown.forEach(mi => {
+    const m = X.MOMENTS[mi], p = X.byId(m.who), asking = v.ask === mi, c = asking ? null : R.choices[mi];
+    const hide = !asking && mi === v.cur && !v.reveal, chosen = hide ? null : c;
+    const order = [m.first, m.first === 'learn' ? 'fear' : 'learn'];
+    let h = '<li class="card' + (asking ? ' ask' : mi === v.cur && playing ? ' now' : '') + '" data-i="' + mi + '"><div class="chead"><span class="av" aria-hidden="true">' + p.name.charAt(0) + '</span><p><b>Week ' + m.week + ' · ' + esc(m.title) + '</b>' + esc(p.name) + ', ' + esc(p.role.toLowerCase()) + '</p></div>';
+    h += '<p class="what">' + esc(m.what) + (asking ? ' What do you say?' : '') + '</p>';
+    h += '<div class="ans" role="radiogroup" aria-label="Your answer to moment ' + (mi + 1) + '">' + order.map(k => '<button type="button" role="radio" data-i="' + mi + '" data-c="' + k + '" aria-checked="' + (chosen === k) + '"' + (open ? '' : ' disabled') + '>' + esc(m[k].label) + '<span>' + esc(m[k].now) + '</span></button>').join('') + '</div>';
+    if (chosen) {
+      h += '<p class="said">“' + esc(m[chosen].say) + '”</p>';
+      if (under) h += '<p class="thought"><b>' + esc(p.name) + ' thinks:</b> ' + esc(m[chosen].think) + '</p>';
+    }
+    items.push(h + '</li>');
+  });
+  const log = $('#log');
+  const had = document.activeElement && log.contains(document.activeElement) ? [document.activeElement.dataset.i, document.activeElement.dataset.c] : null;
+  log.innerHTML = items.length ? items.join('') : '<li class="empty">' + (cur === LAST && bi < 0 ? 'Press Play. The year stops at each moment until you answer.' : 'The first moment comes in week 3.') + '</li>';
+  if (had) { const b = $('button[data-i="' + had[0] + '"][data-c="' + had[1] + '"]', log); if (b) b.focus({ preventScroll: true }); }
+  const now = $('.card.now', log) || $('.card.ask', log);
+  if (now) log.scrollTop = now.offsetTop - log.offsetTop - 8;
+  else if (!playing && v.ask == null) log.scrollTop = finished ? log.scrollTop : 0;
+}
+
+// the team
+let lastTeam = '';
+function renderTeam(v) {
+  const w = wk(v), wi = Math.min(v.w, R.weeks.length - 1);
+  const rows = [];
+  const people = X.PEOPLE.map(p => p.id).concat(R.joined.filter(j => j.w <= v.w).map(j => j.id));
+  people.forEach(id => {
+    const gone = R.left.find(l => l.id === id && l.w <= v.w), hire = R.joined.find(j => j.id === id);
+    const st = gone ? 'gone' : !wi ? '' : w.speak.includes(id) ? 'speak' : w.quiet.includes(id) ? 'quiet' : '';
+    const label = gone ? 'Left in week ' + gone.w : !under || !st ? '' : st === 'speak' ? 'Raises problems' : 'Stays quiet';
+    rows.push([id, gone ? 'gone' : under ? st : '', hire ? 'New hire' : X.byId(id).name, hire ? 'Replaced ' + nameOf(hire.replaces) : X.byId(id).role, label]);
+  });
+  const here = wi ? w.here - R.left.filter(l => l.w === wi).length : 8;
+  const sig = JSON.stringify([rows, under, wi ? r0(w.esc) : 0]);
+  if (sig !== lastTeam) {
+    lastTeam = sig;
+    $('#team').innerHTML = rows.map(([id, cls, nm, role, label]) => '<li' + (cls ? ' class="' + cls + '"' : '') + '><span class="av" aria-hidden="true">' + iniOf(id) + '</span><p><b>' + esc(nm) + '</b>' + esc(role) + (label ? '<br><span class="st">' + esc(label) + '</span>' : '') + '</p></li>').join('');
+    const speakN = wi ? w.speak.length : 0;
+    $('#tfoot').innerHTML = (wi ? '<p>Decisions escalated to you: <b>about ' + r0(w.esc) + ' a week</b></p>' : '<p>Decisions escalated to you: none yet</p>') +
+      (under && wi ? '<p>Raising what they find: <b>' + speakN + ' of ' + w.here + '</b></p>' : '');
+  }
+  $('#tcount').textContent = here + ' on the team';
+  renderVoices(v);
+}
+function renderVoices(v) {
+  const wrap = $('#voicewrap'), svg = $('#voicesvg');
+  wrap.hidden = !under;
+  if (!under) return;
+  const W = svg.clientWidth || 360, H = 86, m = { l: 18, r: 64, t: 8, b: 18 }, pw = W - m.l - m.r;
+  const x = w => m.l + w / X.WEEKS * pw, y = n => H - m.b - n / 8 * (H - m.t - m.b);
+  const step = (run, upto) => { let d = ''; for (let w = 1; w <= Math.min(upto, run.weeks.length - 1); w++) { const n = run.weeks[w].speak.length; d += (w === 1 ? 'M' + x(0).toFixed(1) + ' ' + y(n).toFixed(1) : 'V' + y(n).toFixed(1)) + 'H' + x(w).toFixed(1); } return d; };
+  let g = '';
+  [0, 4, 8].forEach(n => { g += '<line class="grid-l" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(n).toFixed(1) + '" y2="' + y(n).toFixed(1) + '"/><text class="tick" x="' + (m.l - 5) + '" y="' + (y(n) + 4).toFixed(1) + '" text-anchor="end">' + n + '</text>'; });
+  for (let q = 0; q < 4; q++) g += '<text class="tick" x="' + x(q * 13 + 6.5).toFixed(1) + '" y="' + (H - 3) + '" text-anchor="middle">Q' + (q + 1) + '</text>';
+  const ghost = !isFear();
+  if (ghost) g += '<path class="vghost" d="' + step(FEAR, X.WEEKS) + '"/>';
+  const upto = Math.min(v.w, R.weeks.length - 1);
+  if (upto >= 1) g += '<path class="vline" d="' + step(R, upto) + '"/>';
+  const labs = [];
+  if (upto >= 1) labs.push({ y: y(R.weeks[upto].speak.length), t: R.weeks[upto].speak.length + ' now', c: 'lab' });
+  if (ghost) labs.push({ y: y(FEAR.weeks[X.WEEKS].speak.length), t: 'Fear ' + FEAR.weeks[X.WEEKS].speak.length, c: 'lab2' });
+  labs.sort((a, b) => a.y - b.y);
+  for (let i = 1; i < labs.length; i++) if (labs[i].y - labs[i - 1].y < 14) labs[i].y = labs[i - 1].y + 14;
+  labs.forEach(l => { g += '<text class="' + l.c + '" x="' + (W - m.r + 6) + '" y="' + (l.y + 4).toFixed(1) + '">' + l.t + '</text>'; });
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.innerHTML = g;
+  svg.setAttribute('aria-label', 'People raising what they find, by week. ' + (upto >= 1 ? 'Week ' + upto + ': ' + R.weeks[upto].speak.length + ' of ' + R.weeks[upto].here + '.' : 'The year hasn’t started.') + (ghost ? ' The fear year ends at ' + FEAR.weeks[X.WEEKS].speak.length + '.' : ''));
+}
+
+// the step 6 summary
+function renderMine() {
+  if (cur !== LAST || !R || R.pending != null) { $('#mine').hidden = true; return; }
+  const inc = R.incidents.length, rp = R.repeats, gone = R.left.map(l => nameOf(l.id));
+  $('#mine').textContent = 'Your year: ' + r0(R.shipped) + ' features shipped against a plan of ' + X.K.plan + ', and about ' + r0(R.owed) + ' feature' + (r0(R.owed) === 1 ? '' : 's') + ' of work left under the waterline. ' +
+    cap(num(inc)) + ' incident' + (inc === 1 ? '' : 's') + (rp ? ', ' + num(rp) + (rp === 1 ? ' of them a repeat' : ' of them repeats') : '') + '. ' + (gone.length ? list(gone) + ' left.' : 'Nobody left.');
+  $('#mine').hidden = false;
+}
+
+// ---------- charts below ----------
+function columns() {
+  const cols = YEARS.map(([n, c]) => [n, runOf(c, cur === LAST ? asm : X.DEF), same(c, R.choices) && R.pending == null]);
+  if (cur === LAST && R.pending == null && !cols.some(c => c[2])) cols.push(['Your year', R, true]);
+  return cols;
+}
+let lastMatrix = '';
+function matrix() {
+  const cols = columns(), sig = JSON.stringify(cols.map(c => [c[0], c[1].choices, c[2], c[1].s.start, c[1].s.push]));
+  if (sig === lastMatrix) return; lastMatrix = sig;
+  let h = '<thead><tr><th scope="col">Moment</th>' + cols.map(c => '<th scope="col"' + (c[2] ? ' class="cur"' : '') + '>' + esc(c[0]) + '</th>').join('') + '</tr></thead><tbody>';
+  X.MOMENTS.forEach((m, i) => {
+    h += '<tr><th scope="row">' + (i + 1) + '. ' + esc(m.title) + '<span class="k">Week ' + m.week + ', ' + esc(X.byId(m.who).name) + '</span></th>' + cols.map(c => '<td' + (c[2] ? ' class="cur"' : '') + '>' + esc(m[c[1].choices[i]].label) + '</td>').join('') + '</tr>';
+  });
+  const row = (name, f, first) => '<tr class="sum' + (first ? ' first' : '') + '"><th scope="row">' + name + '</th>' + cols.map(c => '<td' + (c[2] ? ' class="cur"' : '') + '>' + f(c[1]) + '</td>').join('') + '</tr>';
+  h += row('Features shipped', r => r0(r.shipped) + ' of ' + X.K.plan, true);
+  h += row('Still owed, in features', r => String(r0(r.owed)));
+  h += row('Problems raised', r => r0(r.raised) + ' of ' + r0(r.found));
+  h += row('Incidents', r => r.incidents.length + (r.repeats ? ' (' + r.repeats + ' repeat' + (r.repeats === 1 ? '' : 's') + ')' : ''));
+  h += row('People who left', r => r.left.length ? r.left.length + ': ' + esc(list(r.left.map(l => nameOf(l.id)))) : '0');
+  $('#matrix').innerHTML = h + '</tbody>';
+}
+let hoverBar = null, lastOwed = '';
+function owedChart(force) {
+  const fig = $('#ch-owed'), svg = $('svg', fig), tip = $('.tip', fig), cols = columns();
+  const W = svg.clientWidth || 600, side = W >= 640, rowH = side ? 40 : 54;
+  const sig = JSON.stringify(cols.map(c => [c[0], r0(c[1].shipped * 10), c[2]])) + W + ':' + hoverBar;
+  if (!force && sig === lastOwed) return; lastOwed = sig;
+  const lw = side ? 170 : 0, m = { l: lw + 8, r: side ? 120 : 48, t: 10, b: 42 }, H = m.t + cols.length * rowH + m.b;
+  const omax = Math.max(15, ...cols.map(c => Math.ceil(c[1].owed / 5) * 5)), smax = 40, pw = W - m.l - m.r, unit = pw / (omax + smax), x0 = m.l + omax * unit;
+  const x = val => x0 + val * unit;
+  let g = '';
+  for (let t = -omax; t <= smax; t += 5) if (t % 10 === 0 || t === -omax) g += '<line class="grid-l" x1="' + x(t).toFixed(1) + '" x2="' + x(t).toFixed(1) + '" y1="' + m.t + '" y2="' + (H - m.b) + '"/><text class="tick" x="' + x(t).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + Math.abs(t) + '</text>';
+  g += '<text class="tick" x="' + (x0 - 6).toFixed(1) + '" y="' + (H - 26) + '" text-anchor="end" style="font-weight:800">← owed</text><text class="tick" x="' + (x0 + 6).toFixed(1) + '" y="' + (H - 26) + '" style="font-weight:800">shipped →</text>';
+  const bar = (xa, xb, y, h, cls, round) => { const r = Math.min(4, Math.abs(xb - xa) / 2); if (Math.abs(xb - xa) < 0.5) return ''; return round === 'right' ? '<path class="' + cls + '" d="M' + xa.toFixed(1) + ' ' + y + 'H' + (xb - r).toFixed(1) + 'Q' + xb.toFixed(1) + ' ' + y + ' ' + xb.toFixed(1) + ' ' + (y + r) + 'V' + (y + h - r) + 'Q' + xb.toFixed(1) + ' ' + (y + h) + ' ' + (xb - r).toFixed(1) + ' ' + (y + h) + 'H' + xa.toFixed(1) + 'Z"/>' : '<path class="' + cls + '" d="M' + xb.toFixed(1) + ' ' + y + 'H' + (xa + r).toFixed(1) + 'Q' + xa.toFixed(1) + ' ' + y + ' ' + xa.toFixed(1) + ' ' + (y + r) + 'V' + (y + h - r) + 'Q' + xa.toFixed(1) + ' ' + (y + h) + ' ' + (xa + r).toFixed(1) + ' ' + (y + h) + 'H' + xb.toFixed(1) + 'Z"/>'; };
+  cols.forEach((c, i) => {
+    const y = m.t + i * rowH, by = side ? y + 11 : y + 24, bh = 16, r = c[1];
+    g += '<text class="barl" x="' + (side ? lw : 0) + '" y="' + (side ? by + 13 : y + 16) + '"' + (side ? ' text-anchor="end"' : '') + (c[2] ? ' style="font-weight:900"' : '') + '>' + esc(c[0]) + '</text>';
+    g += bar(x0 + 1, x(r.shipped), by, bh, 'bship', 'right') + bar(x(-r.owed), x0 - 1, by, bh, 'bowed', 'left');
+    g += '<text class="barv" x="' + (x(r.shipped) + 8).toFixed(1) + '" y="' + (by + 13) + '">' + r0(r.shipped) + (side ? ' shipped' : '') + '</text>';
+    if (r0(r.owed) > 0) g += '<text class="barv" x="' + (x(-r.owed) - 6).toFixed(1) + '" y="' + (by + 13) + '" text-anchor="end">' + r0(r.owed) + '</text>';
+    if (hoverBar === i || c[2]) g += '<rect x="' + (m.l - 4) + '" y="' + (by - 4) + '" width="' + (pw + 8) + '" height="' + (bh + 8) + '" rx="6" fill="none" stroke="' + (c[2] ? 'var(--brand)' : 'var(--ink2)') + '" stroke-width="1.5"/>';
+  });
+  g += '<line class="zero" x1="' + x0.toFixed(1) + '" x2="' + x0.toFixed(1) + '" y1="' + m.t + '" y2="' + (H - m.b) + '"/>';
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.style.height = H + 'px'; svg.innerHTML = g;
+  svg.setAttribute('aria-label', 'Features shipped in the year, and work still owed under the waterline, in features. ' + cols.map(c => c[0] + ': ' + r0(c[1].shipped) + ' shipped, ' + r0(c[1].owed) + ' owed').join('. ') + '. Use the arrow keys to read each row.');
+  if (hoverBar != null && cols[hoverBar]) {
+    const c = cols[hoverBar], r = c[1];
+    tip.hidden = false;
+    tip.innerHTML = '<div><b>' + esc(c[0]) + '</b></div><div><i style="background:var(--blue)"></i>' + r0(r.shipped) + ' features shipped, plan ' + X.K.plan + '</div><div><i style="background:var(--orange)"></i>' + r0(r.H) + ' problems unraised, about ' + r0(r.owed) + ' features of work</div><div>' + r.incidents.length + ' incidents, ' + r.left.length + ' left</div>';
+    tip.style.left = Math.max(0, Math.min(W - tip.offsetWidth, x0 - tip.offsetWidth / 2)) + 'px';
+    tip.style.top = (m.t + hoverBar * rowH + (side ? 34 : 46)) + 'px';
+  } else tip.hidden = true;
+  svg._m = { m, rowH, n: cols.length };
+}
+{
+  const svg = $('#ch-owed svg');
+  const at = e => { const r = svg.getBoundingClientRect(), k = svg._m; if (!k) return null; const i = Math.floor((e.clientY - r.top - k.m.t) / k.rowH); return i >= 0 && i < k.n ? i : null; };
+  svg.addEventListener('pointermove', e => { const i = at(e); if (i !== hoverBar) { hoverBar = i; owedChart(); } });
+  svg.addEventListener('pointerleave', () => { hoverBar = null; owedChart(); });
+  svg.addEventListener('focus', () => { hoverBar = 0; owedChart(); });
+  svg.addEventListener('blur', () => { hoverBar = null; owedChart(); });
+  svg.addEventListener('keydown', e => {
+    const n = svg._m ? svg._m.n : 0; let h = hoverBar == null ? 0 : hoverBar;
+    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') h--; else if (e.key === 'ArrowDown' || e.key === 'ArrowRight') h++;
+    else if (e.key === 'Home') h = 0; else if (e.key === 'End') h = n - 1;
+    else if (e.key === 'Escape') { hoverBar = null; owedChart(); return; } else return;
+    e.preventDefault(); hoverBar = Math.max(0, Math.min(n - 1, h)); owedChart();
+  });
+}
+function table() {
+  const rows = [];
+  for (let w = 4; w <= R.end; w += 4) {
+    const p = R.weeks[w];
+    rows.push('<tr><td>' + w + '</td><td>' + r0(p.cum) + '</td><td>' + r0(p.plan) + '</td><td>' + r0(sumTo(R, w, 'raised')) + '</td><td>' + r0(p.H) + '</td><td>' + p.speak.length + ' of ' + p.here + '</td><td>' + R.incidents.filter(i => i.w <= w).length + '</td></tr>');
+  }
+  $('#table tbody').innerHTML = rows.join('') || '<tr><td colspan="7">The year hasn’t started.</td></tr>';
+}
+$('#tablewrap').addEventListener('toggle', () => { if ($('#tablewrap').open) table(); });
+
+// ---------- resize and start ----------
+let lastW = '';
+new ResizeObserver(() => { const w = $('#yearsvg').clientWidth + ':' + $('#voicesvg').clientWidth; if (w === lastW) return; lastW = w; const v = view(); renderYear(v); renderVoices(v); owedChart(true); }).observe($('#sim'));
+new ResizeObserver(() => owedChart(true)).observe($('#ch-owed svg'));
+RM.addEventListener('change', renderButtons);
+goto(0, false);
+if (RM.matches) toEnd();
+else if (!narrow()) setTimeout(() => { if (!playing && cur === 0 && !finished && bi < 0 && inView($('#year'), 0.5)) play(); }, 900);
+}
+
+</script>
+</body>
+</html>

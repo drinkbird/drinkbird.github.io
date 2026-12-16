@@ -5,37 +5,37 @@
       "id": 1,
       "question": "A company's stated ICP is 'growing B2B SaaS companies.' What's the most important diagnostic question to ask?",
       "choices": [
-        "How much marketing spend is allocated to this ICP?",
-        "Is this an *operational* ICP - narrow enough that the CEO and a junior salesperson can independently describe the same customer in a sentence, and the segment can be turned into a filterable list - or is it an aspirational slogan?",
-        "Are the customers in this ICP profitable?",
-        "What's the LTV?"
+        "How much of the marketing budget is currently allocated to reaching companies in this particular segment?",
+        "Are customers in this segment more profitable than the company's other customers on average?",
+        "What is the lifetime value of a typical customer in this segment, and how is it trending?",
+        "Is it operational - filterable into a list, and described the same way by the CEO and a junior rep?"
       ],
-      "correct": 1,
-      "explanation": "An ICP needs three properties to be operational: (1) firmographic + technographic + behavioural criteria precise enough to filter a list, (2) diagnostic (where you actually win) rather than aspirational (where you wish you'd win), and (3) sharable - internally consistent so all functions optimise for the same customer. 'Growing B2B SaaS' fails all three; it's a slogan, not an ICP."
+      "correct": 3,
+      "explanation": "An ICP needs three properties to be operational: (1) firmographic, technographic and behavioural criteria precise enough to filter a list, (2) diagnostic - where you actually win - rather than aspirational, and (3) shared, so every function optimises for the same customer. 'Growing B2B SaaS' fails all three; it's a slogan, not an ICP. Budget, profitability and LTV questions only make sense once the segment is defined."
     },
     {
       "id": 2,
       "question": "What's the most important distinction between an ICP and a persona?",
       "choices": [
-        "ICPs are larger than personas.",
-        "ICPs describe the *company* you sell to (firmographic, technographic, behavioural); personas describe *individual people* in the buying decision (economic buyer, technical buyer, champion, end user). A product can have one ICP and multiple personas simultaneously.",
-        "Personas are for marketing; ICPs are for sales.",
-        "ICPs are deprecated; personas are modern."
+        "An ICP covers larger enterprise customers, while personas cover the small-business end of the market.",
+        "An ICP describes the company you sell to; personas describe the people involved in the buying decision.",
+        "Personas are a marketing tool and ICPs are a sales tool, so each team maintains its own separate version.",
+        "ICPs are an older idea that personas have largely replaced in most modern B2B SaaS companies."
       ],
       "correct": 1,
-      "explanation": "Conflating these is a common, costly mistake. A B2B SaaS company has *one* ICP and *several* personas - a VP/CIO (economic), a director of platform (technical), a senior engineer (champion/user). Marketing targets the technical buyer and champion; sales handles the economic buyer; product designs for the end user. The ICP keeps everyone aligned on which *company* we're solving for; personas describe how to message each role."
+      "explanation": "Conflating the two is a common, costly mistake. A B2B SaaS company typically has one ICP and several personas - a VP or CIO (economic buyer), a director of platform (technical buyer), a senior engineer (champion and user). Marketing targets the technical buyer and champion; sales handles the economic buyer; product designs for the end user. The ICP keeps everyone aligned on which company you're solving for."
     },
     {
       "id": 3,
       "question": "Why does the Jobs-to-be-Done framework tend to expose competitive threats that personas miss?",
       "choices": [
-        "JTBD has more data.",
-        "Personas describe *demographics and roles* shared with competitors who serve the same persona. JTBD describes the *outcome* the customer is trying to achieve - and the competitive set expands to *every* product that achieves that outcome, including products in adjacent categories.",
-        "JTBD ignores buyer behaviour.",
-        "Personas only apply to consumer markets."
+        "JTBD defines competition by the outcome the customer wants, so it includes any product that does the job.",
+        "JTBD research uses larger samples, so it picks up competitors that small persona studies miss.",
+        "Personas only really work in consumer markets, so they miss most of the competition in B2B categories.",
+        "JTBD focuses on buyer demographics, which reveal which competitors target the same people."
       ],
-      "correct": 1,
-      "explanation": "A CRM and a workflow tool might serve identical personas (sales manager at mid-market SaaS) but be in different categories. If both perform the job 'free up time from manual pipeline data entry,' they're competing - even though personas wouldn't reveal it. JTBD's competitive frame is broader and more accurate because customers compare any candidate that performs the job, regardless of category. This is the same insight that drives Christensen's disruption framing."
+      "correct": 0,
+      "explanation": "A CRM and a workflow tool might serve identical personas (a sales manager at a mid-market SaaS company) yet sit in different categories. If both do the job 'free up time from manual pipeline data entry', they compete - even though personas wouldn't reveal it. JTBD's competitive frame is broader because customers compare anything that does the job, regardless of category. The same insight drives Christensen's disruption framing."
     }
   ]
 }

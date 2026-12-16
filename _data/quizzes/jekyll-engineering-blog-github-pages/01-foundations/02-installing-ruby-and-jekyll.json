@@ -6,36 +6,36 @@
       "question": "What is the main reason to avoid using the system Ruby that ships with macOS for Jekyll development?",
       "choices": [
         "It is too new and incompatible with Jekyll",
-        "Installing gems into it requires sudo, the version is fixed by Apple, and Apple may remove it in a future release",
         "It cannot run Bundler",
+        "Installing gems into it requires sudo, the version is fixed by Apple, and Apple may remove it in a future release",
         "It executes Ruby code more slowly than rbenv-installed versions"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "System Ruby is owned by the OS: it needs sudo to install gems, the version is whatever the vendor picked, and Apple has flagged scripting runtimes for eventual removal. A managed Ruby under your home directory avoids all three problems."
     },
     {
       "id": 2,
-      "question": "You clone a teammate's Jekyll repo, run `jekyll serve`, and get an old, unexpected Jekyll version. What's the most likely cause and fix?",
+      "question": "On Ruby 3.4 you run `jekyll new mysite`, then `bundle exec jekyll build`, and the build stops with `cannot load such file -- bigdecimal (LoadError)`. What's the fix?",
       "choices": [
-        "The repo is corrupted; delete and re-clone",
-        "The bare `jekyll` command ignored Gemfile.lock; run `bundle exec jekyll serve` instead",
-        "The system Ruby is too new; downgrade it",
-        "GitHub Pages requires that exact old version; leave it as is"
+        "Run `bundle add bigdecimal` so the gem is in the Gemfile and Bundler loads it",
+        "Downgrade to Ruby 2.7, the last version Jekyll supports",
+        "Run `gem install bigdecimal` globally and keep the Gemfile as it is",
+        "Delete Gemfile.lock and run `jekyll build` without `bundle exec`"
       ],
-      "correct": 1,
-      "explanation": "Without `bundle exec`, the `jekyll` shim runs whatever version is first on PATH, not the one pinned in `Gemfile.lock`. Prefixing with `bundle exec` makes Bundler resolve the locked version."
+      "correct": 0,
+      "explanation": "Ruby 3.4 moved bigdecimal out of the default gems, so under Bundler it only loads if the Gemfile lists it, and Liquid 4 requires it. A global install doesn't help because Bundler only loads what the Gemfile names."
     },
     {
       "id": 3,
-      "question": "Why is committing both `.ruby-version` and `Gemfile.lock` worth the small overhead on a Jekyll blog repo?",
+      "question": "You're starting a new Jekyll site today and plan to use the image plugin from Module 4. Which Ruby is the sensible choice, and why?",
       "choices": [
-        "GitHub Pages refuses to build without both files",
-        "They lock the interpreter and dependency graph so builds are reproducible across machines and CI",
-        "Jekyll cannot find the minima theme otherwise",
-        "They are required for the site to be indexed by search engines"
+        "Ruby 3.3, because older branches are always the most compatible",
+        "Ruby 4.0, because Jekyll 4.4 requires the newest Ruby",
+        "Ruby 3.4, because it is supported and every gem in the course installs on it, while the image plugin doesn't support 4.0 yet",
+        "Whatever Ruby the operating system ships, to avoid installing a version manager"
       ],
-      "correct": 1,
-      "explanation": "Together they pin the Ruby version and the exact gem versions, so the build is deterministic across your laptop, a teammate's, and CI. Neither file is technically required by GitHub Pages or Jekyll, but skipping them is how subtle drift bugs start."
+      "correct": 2,
+      "explanation": "Ruby 3.3 is near its end of life, and Jekyll itself runs on 3.4 and 4.0. The deciding factor is the plugin set: one image plugin still caps Ruby below 4.0, so 3.4 is the newest Ruby that runs the whole course."
     }
   ]
 }

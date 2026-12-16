@@ -50,8 +50,27 @@
   var KEY = 'drinkbird-consent';
   var banner = document.getElementById('cookie-banner');
 
+  var granted = false;
+
   function grantConsent() {
+    granted = true;
     document.dispatchEvent(new CustomEvent('drinkbird:consent-granted'));
+  }
+
+  // Google Analytics sets _ga and _ga_<id> on the widest domain it can, so
+  // expire them on this host and on every parent domain.
+  function clearAnalyticsCookies() {
+    {% if site.owner.google.analytics %}window['ga-disable-{{ site.owner.google.analytics }}'] = true;{% endif %}
+    var names = document.cookie.split(';');
+    var parts = location.hostname.split('.');
+    for (var i = 0; i < names.length; i++) {
+      var name = names[i].split('=')[0].replace(/^\s+|\s+$/g, '');
+      if (!/^_ga/.test(name)) continue;
+      document.cookie = name + '=; Max-Age=0; path=/';
+      for (var j = 0; j < parts.length - 1; j++) {
+        document.cookie = name + '=; Max-Age=0; path=/; domain=.' + parts.slice(j).join('.');
+      }
+    }
   }
 
   document.addEventListener('drinkbird:consent-granted', function() {
@@ -73,6 +92,9 @@
   document.getElementById('cookie-decline').addEventListener('click', function() {
     try { localStorage.setItem(KEY, 'declined'); } catch (e) {}
     hideBanner();
+    clearAnalyticsCookies();
+    // Analytics and Disqus may already be running on this page: reload without them.
+    if (granted) location.reload();
   });
 
   var stored = null;
@@ -80,7 +102,9 @@
 
   if (stored === 'accepted') {
     setTimeout(grantConsent, 0);
-  } else if (stored === null) {
+  } else if (stored === 'declined') {
+    clearAnalyticsCookies();
+  } else {
     showBanner();
   }
 

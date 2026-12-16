@@ -7,7 +7,7 @@ chapter_summary: "Surveys five canonical moat types - network effects, switching
 
 {% raw %}
 ## What you'll learn
-- The five canonical moat types: network effects, switching costs, scale economies, data/learning, brand.
+- The five moat types that matter most in software: network effects, switching costs, scale economies, data/learning, brand - plus the three other strategic powers (counter-positioning, cornered resource, process power) that complete Hamilton Helmer's list.
 - Which moats compound over time and which erode.
 - How to identify what kind of moat (if any) your employer has.
 - Why "great engineering" is necessary but not sufficient as a moat.
@@ -16,7 +16,7 @@ chapter_summary: "Surveys five canonical moat types - network effects, switching
 
 A *moat* is a structural reason it's hard for competitors to take your customers. Without a moat, every dollar of profit is an invitation for someone to undercut you. Warren Buffett popularised the term; Hamilton Helmer's [*7 Powers*](https://www.amazon.com/7-Powers-Foundations-Business-Strategy/dp/0998116319) is the modern canonical treatment.
 
-Five moat types cover most of the cases that matter in software.
+Five moat types cover most of the cases that matter in software. Four of them map directly onto Helmer's seven powers (his "network economies" and "branding" are the network effects and brand below); data and learning advantages are a software-specific grouping. Helmer's other three powers - counter-positioning, cornered resource and process power - get their own section after the five.
 
 ### 1. Network effects
 
@@ -45,7 +45,7 @@ The cost - in time, money, training, or risk - of moving to a competitor. Custom
 
 **Why this moat compounds**: every additional integration, every additional user trained, every additional year of accumulated data increases the switching cost.
 
-**Why it can erode**: open standards, data portability regulations, competitor-provided migration tooling. (Modern SaaS contracts often include cap on switching costs as an enterprise procurement requirement.)
+**Why it can erode**: open standards, data portability regulations, competitor-provided migration tooling. Enterprise procurement increasingly insists on data-export rights and exit assistance in the contract, and regulation is pushing the same way: the EU Data Act requires cloud providers to support customers who want to switch.
 
 **Engineering work that builds it**: deep API integrations, importers that aren't matched by exporters, accumulated configuration, native ecosystem features. The pejorative term "vendor lock-in" is just switching costs viewed from the customer's perspective.
 
@@ -65,12 +65,11 @@ Unit cost falls as scale grows. Fixed costs get amortised across more customers;
 
 ### 4. Data and learning advantages
 
-The product gets better with use, and use is hard for competitors to replicate.
+The product gets better with use, and use is hard for competitors to replicate. This isn't one of Helmer's seven powers on its own - it straddles scale economies and network economies - but it's how most software teams experience advantage.
 
 **Subtypes:**
+- **Proprietary data** - data competitors can't get: usage telemetry at scale, labelled edge cases, long histories of customer behaviour.
 - **Learning curve** - your team gets better at solving the customer's problem faster than competitors can.
-- **Process power** - internal practices that produce superior products. Toyota's manufacturing system is the textbook example; in software, Amazon's Working Backwards process is often cited.
-- **Counter-positioning** - your business model is structurally incompatible with the competitor's, so they can't copy it without harming their existing business.
 
 **Why this moat compounds**: only the operator with the data advantage benefits from improvements; competitors stay where they were.
 
@@ -88,6 +87,14 @@ Customers prefer the product because of trust, recognition, or status. Engineers
 
 **Engineering work that builds it**: reliability (the most underrated brand asset in B2B), security posture, transparency in incidents, public status pages. SLAs aren't just legal documents - they're brand commitments.
 
+### The other three powers
+
+Helmer's list includes three powers that aren't about product mechanics. They're worth naming because they often get mislabelled as "data" or "culture" advantages.
+
+- **Counter-positioning** - your business model is structurally incompatible with the incumbent's, so they can't copy it without harming their existing business. Helmer's example is Vanguard's low-cost index funds against actively managed funds; in software, usage-based or open-source models against seat-licence incumbents often play this role.
+- **Cornered resource** - preferential access to a valuable asset on attractive terms: a patent, an exclusive licence or data right, a team that can't be hired away. Helmer's example is Pixar's creative leadership in its early run of films.
+- **Process power** - embedded organisational practices that produce better products or lower costs and take rivals years to replicate. Toyota's production system is the textbook example. Helmer treats it as rare, so software claims of process power (Amazon's Working Backwards is often cited) deserve scepticism.
+
 ### Moats vs. operational excellence
 
 A common misreading: "We have an engineering culture of excellence - that's our moat." It usually isn't. Operational excellence keeps you competitive; it rarely creates structural advantage. Competitors can hire your engineers, copy your patterns, and adopt your tools. A moat is a structural reason it's *hard* to compete with you. Engineering excellence is a force multiplier - but if it disappeared tomorrow, the moat would remain.
@@ -96,7 +103,7 @@ The corollary: the engineering work that *builds* moats is often less glamorous 
 
 ### How moats interact with Porter
 
-If [Porter Five Forces](/courses/engineers-mba/02-strategy/01-porters-five-forces/) tells you the structural profitability of an industry, moats tell you whether your *firm* will sit above or below the industry average. A firm with multiple moats in a structurally attractive industry compounds - Visa, ASML, Stripe. A firm with no moat in a structurally unattractive industry is a slow death.
+If the Five Forces analysis from [Industry structure: Porter's Five Forces, applied to tech](/courses/engineers-mba/02-strategy/01-porters-five-forces/) tells you the structural profitability of an industry, moats tell you whether your *firm* will sit above or below the industry average. A firm with multiple moats in a structurally attractive industry compounds - Visa, ASML, Microsoft. A firm with no moat in a structurally unattractive industry is a slow death.
 
 ## Walkthrough
 
@@ -108,7 +115,7 @@ A diagnostic exercise. For each company below, name the dominant moat:
 | Salesforce | Switching costs | Multi-year customisation, integrated workflows, trained users |
 | AWS | Scale economies | Massive infrastructure spread across all customers; reinvested R&D from years of compounding |
 | Atlassian | Switching costs (Jira workflows, accumulated tickets, integrations) | Companies build operating procedures around Jira; hard to migrate |
-| HashiCorp Vault | Switching costs (secrets baked into operational workflows) | Secrets engines and policies accumulate across teams |
+| HashiCorp Vault (now IBM) | Switching costs (secrets baked into operational workflows) | Secrets engines and policies accumulate across teams |
 | Cloudflare | Scale economies (global network) | Few competitors can fund their own global edge network |
 | Figma | Network effects (collaboration) + switching costs (design files) | The collaboration loop pulls more designers in; design libraries trap them |
 
@@ -159,7 +166,7 @@ flowchart LR
 
 ## Recap & next
 
-- Five moat types - network effects, switching costs, scale economies, data/learning, brand - cover almost all software cases.
+- Five moat types - network effects, switching costs, scale economies, data/learning, brand - cover almost all software cases; counter-positioning, cornered resource and process power complete Helmer's seven powers.
 - Real moats show up in the financials: stable margins, high NRR, low churn, S&M efficiency.
 - Engineering excellence is necessary but rarely a moat; structural advantage usually comes from systems and decisions, not from execution speed.
 - Compounding moats - multiple types reinforcing each other - are the most durable.

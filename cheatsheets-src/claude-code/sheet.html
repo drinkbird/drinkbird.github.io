@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en" data-keys="text">
+<head>
+<meta charset="utf-8">
+<title>Claude Code Cheat Sheet: the Terminal Agent (DrinkBird Cheat Sheets)</title>
+<meta name="author" content="Tasos Piotopoulos">
+<meta name="description" content="Keys, commands, flags, CLAUDE.md, settings and extensions for Claude Code in the terminal. Last updated on December 15, 2026.">
+<link rel="stylesheet" href="../brand/sheet.css">
+<style>
+  /* Sheet-specific tweaks only. Shared styles live in ../brand/sheet.css. */
+  .cmds td.c { width: 1%; }
+  .flags td.c { width: 1%; }
+  pre.code {
+    margin: .4mm 0 1.2mm; padding: 1.2mm 1.6mm; background: var(--cream); border-radius: .8mm;
+    font-family: "JetBrains Mono", monospace; font-size: 6.2pt; line-height: 1.4; color: var(--brown);
+    white-space: pre-wrap; word-break: break-word;
+  }
+  pre.code .s { color: var(--accent-dark); }
+  .where td:first-child { white-space: nowrap; padding-right: 2mm; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════ PAGE 1: WORKING IN A SESSION ═══════════════════════════ -->
+<div class="page">
+  <header class="band">
+    <div class="braces" aria-hidden="true">}}}</div>
+    <div class="brand">
+      <img class="logo" src="../brand/logo-reversed.svg" alt="DrinkBird">
+      <div class="series">DrinkBird Cheat Sheets</div>
+    </div>
+    <h1>Claude Code</h1>
+    <div class="rule"></div>
+    <div class="sub">The terminal agent: the keys, commands and flags worth knowing, on one sheet of paper.</div>
+    <div class="meta">
+      <div class="edition"><span class="mac-only">macOS edition</span><span class="win-only">Windows &amp; Linux edition</span></div><br>
+      <b>Last updated on December 15, 2026</b><br>
+      <k>?</k>&nbsp; on an empty prompt lists the shortcuts
+    </div>
+  </header>
+
+  <div class="cols">
+    <!-- Column 1 -->
+    <div class="col">
+      <section>
+        <h2>Get started</h2>
+        <ol class="steps">
+          <li><b>Install.</b>
+            <span class="mac-only"><code>curl -fsSL https://claude.ai/install.sh | bash</code>, or <code>brew install --cask claude-code</code>.</span>
+            <span class="win-only">PowerShell: <code>irm https://claude.ai/install.ps1 | iex</code>. Linux and WSL: <code>curl -fsSL https://claude.ai/install.sh | bash</code>.</span></li>
+          <li><b>Start it in your project:</b> <code>cd my-app</code>, then <code>claude</code>. Sign in with a paid Claude plan or a Console account.</li>
+          <li><b>Run <code>/init</code></b> to draft a <code class="p">CLAUDE.md</code> from your code.</li>
+          <li><b>Describe the task.</b> For anything big, press <k>Shift+Tab</k> into Plan first.</li>
+        </ol>
+        <p><code>claude doctor</code> checks the install; <code>claude update</code> updates it.</p>
+      </section>
+
+      <section>
+        <h2>Keys you'll use all day</h2>
+        <table class="t">
+          <tr><td>Stop Claude mid-turn</td><td class="k"><k>Esc</k></td></tr>
+          <tr><td>Clear the draft, or rewind <span class="d">(empty prompt)</span></td><td class="k"><k>Esc</k> <k>Esc</k></td></tr>
+          <tr><td>Cycle permission modes</td><td class="k"><k>Shift+Tab</k></td></tr>
+          <tr><td>Clear input; again to exit</td><td class="k"><k>Ctrl+C</k></td></tr>
+          <tr><td>Exit <span class="d">(press twice)</span></td><td class="k"><k>Ctrl+D</k></td></tr>
+          <tr><td>Search your past prompts</td><td class="k"><k>Ctrl+R</k></td></tr>
+          <tr><td>Previous <span class="d">/</span> next prompt</td><td class="k"><k>Up</k> <k>Down</k></td></tr>
+          <tr><td>Full transcript and tool output</td><td class="k"><k>Ctrl+O</k></td></tr>
+          <tr><td>Background a command or agent</td><td class="k"><k>Ctrl+B</k></td></tr>
+          <tr><td>Show Claude's to-do list</td><td class="k"><k>Ctrl+T</k></td></tr>
+          <tr><td>Write the prompt in your editor</td><td class="k"><k>Ctrl+G</k></td></tr>
+          <tr><td>Stash the prompt; again to restore</td><td class="k"><k>Ctrl+S</k></td></tr>
+          <tr><td>Paste an image<span class="win-only"> <span class="d">(Linux: Ctrl+V)</span></span></td><td class="k"><k win="Alt+V">Ctrl+V</k></td></tr>
+          <tr><td>Switch model</td><td class="k"><k>Option+P</k></td></tr>
+          <tr><td>Fast mode on or off</td><td class="k"><k>Option+O</k></td></tr>
+          <tr><td>Redraw a garbled screen</td><td class="k"><k>Ctrl+L</k></td></tr>
+        </table>
+        <div class="tip mac-only"><b>Option keys need Meta.</b> Set Option to act as Meta in your terminal's settings to use <k>Option+P</k> and the word shortcuts.</div>
+      </section>
+
+      <section>
+        <h2>Make it yours</h2>
+        <table class="t cmds">
+          <tr><td class="c"><code>/theme</code></td><td>Light, dark, colorblind-friendly or auto.</td></tr>
+          <tr><td class="c"><code>/statusline</code></td><td>Show the model, branch or cost under the prompt.</td></tr>
+          <tr><td class="c"><code>/keybindings</code></td><td>Remap shortcuts in your keybindings file.</td></tr>
+          <tr><td class="c"><code>/tui fullscreen</code></td><td>Flicker-free full-screen view.</td></tr>
+        </table>
+      </section>
+    </div>
+
+    <!-- Column 2 -->
+    <div class="col">
+      <section>
+        <h2>Start a prompt with</h2>
+        <div class="dl">
+          <div><dt><code>/</code></dt><dd>A command or skill. Keep typing to filter the list.</dd></div>
+          <div><dt><code>!</code></dt><dd>Shell mode: <code class="p">! npm test</code> runs the command and adds its output to the session.</dd></div>
+          <div><dt><code>@</code></dt><dd>Mention a file or folder, with autocomplete.</dd></div>
+          <div><dt><k>Enter</k></dt><dd>While Claude works, queues your message for when the turn ends. <k>Ctrl+Enter</k> sends it now.</dd></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>New lines in a prompt</h2>
+        <table class="t">
+          <tr><td>Any terminal</td><td class="k"><k>\</k> then <k>Enter</k>, or <k>Ctrl+J</k></td></tr>
+          <tr><td>iTerm2, Ghostty, Kitty, WezTerm, Warp<span class="win-only">, Windows Terminal</span></td><td class="k"><k>Shift+Enter</k></td></tr>
+        </table>
+        <p>In VS Code, Cursor, Alacritty or Zed, run <code class="nw">/terminal-setup</code> once to get <k>Shift+Enter</k>.</p>
+      </section>
+
+      <section>
+        <h2>Edit the prompt</h2>
+        <table class="t">
+          <tr><td>Start <span class="d">/</span> end of the line</td><td class="k"><k>Ctrl+A</k> <k>Ctrl+E</k></td></tr>
+          <tr><td>Delete to the end <span class="d">/</span> start</td><td class="k"><k>Ctrl+K</k> <k>Ctrl+U</k></td></tr>
+          <tr><td>Delete back to the last space</td><td class="k"><k>Ctrl+W</k></td></tr>
+          <tr><td>Delete the previous word</td><td class="k"><k mac="Option+Delete" win="Ctrl+Backspace">Option+Backspace</k></td></tr>
+          <tr><td>Paste what you deleted</td><td class="k"><k>Ctrl+Y</k></td></tr>
+          <tr><td>Word back <span class="d">/</span> forward</td><td class="k"><k>Option+B</k> <k>Option+F</k></td></tr>
+          <tr><td>Undo an edit</td><td class="k"><k>Ctrl+_</k></td></tr>
+        </table>
+      </section>
+
+      <section>
+        <h2>Permission modes</h2>
+        <div class="dl">
+          <div><dt>Manual <code class="p">default</code></dt><dd>Asks before edits and commands. Unfamiliar or sensitive code.</dd></div>
+          <div><dt>Accept edits <code class="p">acceptEdits</code></dt><dd>Edits files and runs <code class="p">mkdir</code>, <code class="p">mv</code>, <code class="p">cp</code> without asking.</dd></div>
+          <div><dt>Plan <code class="p">plan</code></dt><dd>Reads and proposes a plan. Changes nothing until you approve.</dd></div>
+          <div><dt>Auto <code class="p">auto</code></dt><dd>Runs everything; a classifier checks each action and blocks risky ones.</dd></div>
+          <div><dt>Don't ask <code class="p">dontAsk</code></dt><dd>Denies anything that would prompt. For CI and scripts.</dd></div>
+          <div><dt>Bypass <code class="p">bypassPermissions</code></dt><dd>Runs everything. Isolated containers and VMs only.</dd></div>
+        </div>
+        <p><k>Shift+Tab</k> cycles Manual, Accept edits and Plan, then Bypass and Auto where available. Start in one with <code>--permission-mode plan</code>, or set <code class="p">permissions.defaultMode</code>.</p>
+      </section>
+    </div>
+
+    <!-- Column 3 -->
+    <div class="col">
+      <section>
+        <h2>Context and sessions</h2>
+        <table class="t cmds">
+          <tr><td class="c"><code>/clear</code></td><td>Fresh conversation. <code class="p">CLAUDE.md</code> still loads.</td></tr>
+          <tr><td class="c"><code>/compact</code></td><td>Summarize to free space, with an optional focus.</td></tr>
+          <tr><td class="c"><code>/context</code></td><td>What's filling the context window.</td></tr>
+          <tr><td class="c"><code>/btw</code></td><td>A side question that stays out of the history.</td></tr>
+          <tr><td class="c"><code>/rewind</code></td><td>Roll code and conversation back to a checkpoint.</td></tr>
+          <tr><td class="c"><code>/resume</code></td><td>Pick an earlier session. <code>claude -c</code> continues the last one.</td></tr>
+          <tr><td class="c"><code>/rename</code></td><td>Name the session, then <code>claude -r name</code>.</td></tr>
+          <tr><td class="c"><code>/branch</code></td><td>Try another direction from here.</td></tr>
+          <tr><td class="c"><code>/background</code></td><td>Keep it running as a background agent and free the terminal.</td></tr>
+        </table>
+      </section>
+
+      <section>
+        <h2>Run work in parallel</h2>
+        <table class="t cmds">
+          <tr><td class="c"><k>Ctrl+B</k></td><td>Send a running command or subagent to the background.</td></tr>
+          <tr><td class="c"><code>/tasks</code></td><td>See background shells and subagents.</td></tr>
+          <tr><td class="c"><code>/fork</code></td><td>Copy the conversation into a background session.</td></tr>
+          <tr><td class="c"><code>claude agents</code></td><td>Watch and dispatch background sessions.</td></tr>
+        </table>
+      </section>
+
+      <section>
+        <h2>Model, effort, cost</h2>
+        <table class="t cmds">
+          <tr><td class="c"><code>/model</code></td><td>Switch model; the arrows set effort.</td></tr>
+          <tr><td class="c"><code>/effort</code></td><td><code class="p">low</code> to <code class="p">max</code>, or <code class="p">auto</code>.</td></tr>
+          <tr><td class="c"><code>/fast</code></td><td>Faster output on supported models.</td></tr>
+          <tr><td class="c"><code>/usage</code></td><td>Session cost and plan limits.</td></tr>
+        </table>
+      </section>
+
+      <section>
+        <h2>When something's off</h2>
+        <table class="t cmds">
+          <tr><td class="c"><code>/status</code></td><td>Version, model, account, settings files.</td></tr>
+          <tr><td class="c"><code>/doctor</code></td><td>Diagnoses setup and <code class="p">CLAUDE.md</code> problems.</td></tr>
+          <tr><td class="c"><code>/help</code></td><td>Every command in your version.</td></tr>
+        </table>
+        <div class="tip"><b>Two related sheets:</b> Claude Desktop, for Chat and the app's Code tab, and Coding agents, for habits that work with any agent. Both at <b>blog.drinkbird.com/<wbr><span class="nw">cheatsheets</span></b></div>
+      </section>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <div class="url">blog.drinkbird.com<span>/</span>cheatsheets</div>
+    <div class="note">Free to share. Independent: not affiliated with or endorsed by Anthropic. Claude is a trademark of Anthropic, PBC.</div>
+    <div class="pg">1 / 2</div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════ PAGE 2: STEER IT ═══════════════════════════ -->
+<div class="page">
+  <header class="band slim">
+    <div class="braces" aria-hidden="true">}}}</div>
+    <div class="brand">
+      <img class="logo" src="../brand/logo-reversed.svg" alt="DrinkBird">
+      <div class="title">
+        <div class="series">DrinkBird Cheat Sheets · Claude Code</div>
+        <h1>Memory, settings and extensions</h1>
+      </div>
+    </div>
+    <div class="meta"><b><span class="mac-only">macOS edition</span><span class="win-only">Windows &amp; Linux edition</span></b> · Last updated on December 15, 2026</div>
+  </header>
+
+  <div class="cols">
+    <!-- Column 1 -->
+    <div class="col">
+      <section>
+        <h2>CLAUDE.md: rules you'd repeat</h2>
+        <table class="t where">
+          <tr><td><code class="p">~/.claude/CLAUDE.md</code></td><td>You, in every project</td></tr>
+          <tr><td><code class="p">CLAUDE.md</code></td><td>The team. Commit it. Also <code class="p">.claude/CLAUDE.md</code></td></tr>
+          <tr><td><code class="p">CLAUDE.local.md</code></td><td>You, this project. Keep it out of git</td></tr>
+        </table>
+        <ul>
+          <li><code>/init</code> drafts one; <code>/memory</code> opens them.</li>
+          <li>Keep each file <b>under 200 lines</b>. Longer files cost context and get followed less.</li>
+          <li>Write rules you can check: “Run <code class="p">npm test</code> before committing”, not “test your changes”.</li>
+          <li>Pull in other files with <code class="p">@docs/api.md</code>, up to four hops deep.</li>
+          <li>Rules for one part of the code go in <code class="p">.claude/rules/*.md</code> with a <code class="p">paths:</code> list, so they load only there.</li>
+          <li>Claude keeps its own notes too (<b>auto memory</b>). Turn it on or off in <code>/memory</code>.</li>
+          <li>Already have an <code class="p">AGENTS.md</code>? Claude Code reads it too.</li>
+        </ul>
+        <h3>A starter file</h3>
+<pre class="code"># Build and test
+- One test: npm test -- src/cart.test.ts
+- Run npm run lint before you finish
+
+# Conventions
+- TypeScript strict mode, no `any`
+- API handlers live in src/api/handlers/
+- Never edit files in generated/</pre>
+        <h3>Add a line when</h3>
+        <ul>
+          <li>Claude makes the same mistake twice.</li>
+          <li>A review catches something Claude should have known.</li>
+          <li>You type the same correction you typed last session.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Where things live</h2>
+        <table class="t where">
+          <tr><td><code class="p">~/.claude/</code></td><td>Your settings, skills, agents</td></tr>
+          <tr><td><code class="p">.claude/</code></td><td>Project settings, skills, rules</td></tr>
+          <tr><td><code class="p">.mcp.json</code></td><td>Shared MCP servers</td></tr>
+          <tr><td><code class="p">~/.claude.json</code></td><td>Account, state, your MCP servers</td></tr>
+        </table>
+      </section>
+
+      <section>
+        <h2>Settings files</h2>
+        <p>Highest wins: managed policy, then <code>--settings</code>, then</p>
+        <table class="t where">
+          <tr><td><code class="p">.claude/settings.local.json</code></td><td>You, this project</td></tr>
+          <tr><td><code class="p">.claude/settings.json</code></td><td>The team. Commit it</td></tr>
+          <tr><td><code class="p">~/.claude/settings.json</code></td><td>You, everywhere</td></tr>
+        </table>
+        <p>Lists such as <code class="p">permissions.allow</code> merge across files.</p>
+      </section>
+    </div>
+
+    <!-- Column 2 -->
+    <div class="col">
+      <section>
+        <h2>Permission rules</h2>
+<pre class="code">{
+  "permissions": {
+    "allow": [<span class="s">"Bash(npm run lint)"</span>,
+              <span class="s">"Bash(npm run test *)"</span>],
+    "deny":  [<span class="s">"Read(./.env)"</span>,
+              <span class="s">"Read(./.env.*)"</span>]
+  }
+}</pre>
+        <ul>
+          <li><b>allow</b> runs without asking, <b>ask</b> always asks, <b>deny</b> blocks.</li>
+          <li>Answering <b>Yes, and don't ask again</b> saves an allow rule to your local settings file.</li>
+          <li><code>/permissions</code> shows and edits the rules in a session.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Extend it</h2>
+        <div class="dl">
+          <div><dt>Skills</dt><dd><code class="p">.claude/skills/&lt;name&gt;/SKILL.md</code>. A <code class="p">description</code> tells Claude when to use it, or run it as <code>/name</code>. Loads only when used.</dd></div>
+          <div><dt>Subagents</dt><dd><code class="p">.claude/agents/&lt;name&gt;.md</code> with a name, description, tools and model. Call one with <code>@agent-name</code>. Explore and Plan come built in.</dd></div>
+          <div><dt>Hooks</dt><dd>Your commands on events such as <code class="p">PreToolUse</code>, <code class="p">PostToolUse</code> and <code class="p">Stop</code>, set in settings. Exit code 2 blocks the action.</dd></div>
+          <div><dt>MCP</dt><dd><code>claude mcp add --transport http &lt;name&gt; &lt;url&gt;</code>. Add <code>-s project</code> to share it through <code class="p">.mcp.json</code>. <code>/mcp</code> shows status.</dd></div>
+          <div><dt>Plugins</dt><dd><code>/plugin</code> installs bundles of skills, agents, hooks and servers.</dd></div>
+        </div>
+        <p>Personal skills and agents live in the same folders under <code class="p">~/.claude/</code>.</p>
+        <h3>A skill, start to finish</h3>
+<pre class="code">---
+name: release-notes
+description: Drafts release notes from
+  merged PRs. Use for a changelog.
+---
+1. List the PRs merged since the last tag.
+2. Group them: features, fixes, chores.
+3. Write one plain sentence per change.</pre>
+      </section>
+
+      <section>
+        <h2>Ship it</h2>
+        <table class="t cmds">
+          <tr><td class="c"><code>/diff</code></td><td>Review what changed in the working tree.</td></tr>
+          <tr><td class="c"><code>/code-review</code></td><td>Find bugs in the diff; <code class="p">--fix</code> applies the fixes.</td></tr>
+          <tr><td class="c"><code>/security-review</code></td><td>Check the branch for vulnerabilities.</td></tr>
+          <tr><td class="c"><code>/simplify</code></td><td>Clean up the code you changed.</td></tr>
+        </table>
+      </section>
+    </div>
+
+    <!-- Column 3 -->
+    <div class="col">
+      <section>
+        <h2>Flags worth knowing</h2>
+        <table class="t flags">
+          <tr><td class="c"><code>-c</code></td><td>Continue the last conversation here</td></tr>
+          <tr><td class="c"><code>-r name</code></td><td>Resume a session by name or ID</td></tr>
+          <tr><td class="c"><code>-n name</code></td><td>Name the new session</td></tr>
+          <tr><td class="c"><code>-p "task"</code></td><td>Run once, print, exit</td></tr>
+          <tr><td class="c"><code>--model opus</code></td><td>Pick the model</td></tr>
+          <tr><td class="c"><code>--permission-mode</code></td><td>Start in a mode</td></tr>
+          <tr><td class="c"><code>--add-dir ../api</code></td><td>Work in another folder too</td></tr>
+          <tr><td class="c"><code>-w name</code></td><td>Work in a new git worktree</td></tr>
+          <tr><td class="c"><code>--bg</code></td><td>Start as a background agent</td></tr>
+        </table>
+      </section>
+
+
+      <section>
+        <h2>Hand off and keep going</h2>
+        <table class="t cmds">
+          <tr><td class="c"><code>/desktop</code></td><td>Continue this session in the desktop app.</td></tr>
+          <tr><td class="c"><code>/remote-control</code></td><td>Steer it from claude.ai or your phone.</td></tr>
+          <tr><td class="c"><code>--cloud "task"</code></td><td>Start a cloud session that runs without your machine.</td></tr>
+          <tr><td class="c"><code>/teleport</code></td><td>Pull a cloud session into this terminal.</td></tr>
+          <tr><td class="c"><code>/schedule</code></td><td>Run a task in the cloud on a schedule.</td></tr>
+          <tr><td class="c"><code>/loop</code></td><td>Repeat a prompt: <code class="p">/loop 5m check CI</code>.</td></tr>
+        </table>
+      </section>
+
+      <section>
+        <h2>Pipe and script</h2>
+<pre class="code">cat err.log | claude -p <span class="s">"explain this"</span>
+claude -p <span class="s">"count the TODOs"</span> \
+  --output-format json</pre>
+        <table class="t flags">
+          <tr><td class="c"><code>--allowedTools</code></td><td>Pre-approve tools: <code class="p nw">"Bash(git *)"</code></td></tr>
+          <tr><td class="c"><code>--max-turns 5</code></td><td>Cap the agentic turns</td></tr>
+          <tr><td class="c"><code>--output-format</code></td><td><code class="p">text</code>, <code class="p">json</code> or <code class="p">stream-json</code></td></tr>
+        </table>
+        <p><code>claude setup-token</code> makes a token for CI. <code>/install-github-app</code> adds <b>@claude</b> to issues and PRs.</p>
+      </section>
+
+      <section>
+        <h2>A hook: lint after every edit</h2>
+<pre class="code">{
+  "hooks": {
+    "PostToolUse": [{
+      "matcher": <span class="s">"Edit|Write"</span>,
+      "hooks": [{ "type": <span class="s">"command"</span>,
+        "command": <span class="s">"npm run lint"</span> }]
+    }]
+  }
+}</pre>
+      </section>
+    </div>
+  </div>
+
+  <aside class="strip">
+    <h2>Habits that pay off</h2>
+    <ol>
+      <li><b>Plan first.</b> Anything bigger than a small fix starts in Plan mode.</li>
+      <li><b>Give it a way to check.</b> Tests, a linter or a build tell Claude when it's done.</li>
+      <li><b>One task per conversation.</b> <code class="p">/clear</code> between tasks; <code class="p">CLAUDE.md</code> carries over.</li>
+      <li><b>Read the diff.</b> Run <code class="p">/diff</code> before you commit, not just the summary.</li>
+    </ol>
+  </aside>
+
+  <footer class="foot">
+    <div class="url">blog.drinkbird.com<span>/</span>cheatsheets</div>
+    <div class="note">Sources: code.claude.com/docs (interactive mode, commands, CLI reference, memory, settings, permissions). Run <b>/help</b> for your version.</div>
+    <div class="pg">2 / 2</div>
+    <div class="byline">Created by Tasos Piotopoulos with the help of Claude / AI</div>
+  </footer>
+</div>
+
+<script src="../brand/sheet.js"></script>
+</body>
+</html>

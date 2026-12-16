@@ -67,7 +67,8 @@ For B2B SaaS, annual logo churn of 5-7% is healthy; >15% is concerning.
 ### Magic Number
 
 ```text
-Magic Number = (Net new ARR this period × 4) / (S&M spend last period)
+Magic Number = (Change in quarterly revenue × 4) / (Prior-quarter S&M spend)
+             ≈ (Net new ARR this quarter) / (Prior-quarter S&M spend)
 ```
 
 Effectively the ratio of S&M efficiency: for every dollar spent on sales and marketing, how many dollars of annualised new revenue did you get?
@@ -81,7 +82,7 @@ Interpretation:
 | 0.75-1.0 | Good - efficient growth |
 | > 1.0 | Excellent - could pour more capital into S&M |
 
-The 4x multiplier comes from "annualise the quarter." Engineering investments in PLG (lower CAC), product (better conversion), and reliability (lower churn → higher net new) all affect magic number.
+The ×4 in the first form annualises a quarter's revenue change. Net new ARR is already annual, so the second form takes no multiplier - applying ×4 to ARR overstates the magic number fourfold, a common slip. Engineering investments in PLG (lower CAC), product (better conversion), and reliability (lower churn → higher net new) all affect magic number.
 
 ### Burn Multiple
 
@@ -106,18 +107,20 @@ Burn multiple became a more popular metric after 2022 when capital got expensive
 Rule of 40 = YoY Revenue Growth Rate (%) + Operating Margin (%)
 ```
 
-A composite. The premise: at growth stage, the sum of growth rate and operating margin should exceed 40. A company growing 50% YoY with -10% operating margin scores 40 - acceptable. A company growing 20% YoY with 20% operating margin also scores 40 - also acceptable.
+A composite. The premise: at growth stage, the sum of growth rate and profit margin should exceed 40. A company growing 50% YoY with -10% operating margin scores 40 - acceptable. A company growing 20% YoY with 20% operating margin also scores 40 - also acceptable.
 
 The rule encodes a trade-off: high growth justifies losses; high profitability justifies slower growth. It collapses if both are bad.
 
-Public software companies are evaluated against rule of 40 in nearly every analyst note. The bar shifts with the market - in bull markets, 30 is the floor; in bear markets, 50 is.
+Which margin goes into the sum varies. Many analysts and investors use free-cash-flow margin (or EBITDA margin) rather than GAAP operating margin - the company comparison in [Business model archetypes in software](/courses/engineers-mba/01-foundations-business-os/05-business-model-archetypes/) reports FCF margin rather than operating margin. For SaaS companies with large stock-based compensation and annual prepayment, the FCF version is usually much higher than the GAAP operating version, so always ask which margin a quoted score uses.
+
+Public software companies are evaluated against rule of 40 in many analyst notes. The bar effectively loosens in bull markets and tightens in bear markets.
 
 ### Other commonly-tracked metrics
 
-- **CAC payback period** - covered in [Module 1 Chapter 4](/courses/engineers-mba/01-foundations-business-os/04-unit-economics/). Typically 12-24 months for healthy SaaS.
-- **Gross margin** - covered in [Module 1 Chapter 2](/courses/engineers-mba/01-foundations-business-os/02-reading-a-pnl/). 70-85% for pure SaaS.
+- **CAC payback period** - covered in [Unit economics: CAC, LTV, payback, retention](/courses/engineers-mba/01-foundations-business-os/04-unit-economics/). Typically 12-24 months for healthy SaaS.
+- **Gross margin** - covered in [Reading a P&L without panic](/courses/engineers-mba/01-foundations-business-os/02-reading-a-pnl/). 70-85% for pure SaaS.
 - **Sales productivity** - average ARR per quota-carrying rep per year. $1-2M for enterprise; $500k-$1M for mid-market.
-- **Free-to-paid conversion** (PLG only) - 1-5% of free signups become paying customers.
+- **Free-to-paid conversion** (PLG only) - 1-5% of active free users become paying customers, which is well under 2% of all signups.
 - **Time to value** - minutes/hours/days from signup to first useful action. PLG companies obsess over this.
 
 ### How the metrics relate
@@ -177,8 +180,8 @@ Gross margin: 78%
 NRR: 115%
 GRR: 92%
 Magic number: 0.8
-Burn multiple: 1.4
-Operating margin: -5%
+Net burn: $5M (burn multiple = $5M / $50M net new ARR = 0.1)
+Operating margin (GAAP): -5%
 Rule of 40: 33 + (-5) = 28
 ```
 
@@ -186,8 +189,8 @@ What this tells you:
 
 1. **NRR of 115% with GRR of 92%** - existing customers contract by 8% but grow by 23%, net 15%. The business has a real expansion engine.
 2. **Magic number 0.8** - decent S&M efficiency.
-3. **Burn multiple 1.4** - healthy for growth stage. The company is burning $14k for every $10k of new ARR - sustainable.
-4. **Rule of 40 = 28** - below the bar of 40. The company is growing fast but burning more than the growth justifies. Either growth needs to accelerate or burn needs to come down.
+3. **Burn multiple 0.1** - outstanding. The company burns $0.10 of cash for every $1 of new ARR. On roughly $175M of revenue, a -5% GAAP margin is an accounting loss of about $9M; the cash burn is smaller because annual prepayments bring cash in early and stock-based compensation costs no cash.
+4. **Rule of 40 = 28** - below the bar of 40 on a GAAP operating-margin basis. Notice that two efficiency metrics disagree: cash burn looks excellent, while growth plus GAAP margin falls short. Neither is wrong - burn multiple measures cash, and this Rule of 40 measures accounting profit, including SBC. Investors will ask which story is the real one.
 5. **The diagnostic conversation**: how do we get rule of 40 to 40? Either raise growth from 33% to 45% (hard) or improve margin from -5% to +7% (also hard but more controllable). Or both.
 
 This kind of read happens in every board meeting. Once you can do it, you can follow the conversation.
@@ -204,7 +207,8 @@ flowchart TD
   sm --> cac[CAC payback]
   burn[Net burn] --> bm[Burn Multiple]
   growth --> r40[Rule of 40]
-  gm --> r40
+  gm --> margin[Operating or FCF margin]
+  margin --> r40
   r40 --> valuation[Valuation / capital access]
 ```
 
@@ -228,7 +232,7 @@ flowchart TD
 
 - The SaaS metric tree organises ARR, NRR, GRR, magic number, burn multiple, and rule of 40 into a coherent hierarchy.
 - Each metric has standard ranges by stage; trend matters more than absolute number.
-- Engineering work moves specific metrics: reliability → churn → NRR/GRR; performance → time-to-value → conversion; infra cost → gross margin → rule of 40.
+- Engineering work moves specific metrics: reliability → churn → NRR/GRR; onboarding → time-to-value → conversion; infra cost → gross margin → rule of 40.
 - All metrics are gameable; ask for definitions and compare to peers.
 
 Next, **Operating cadence: OKRs, planning, business reviews** - the annual/quarterly/monthly rhythm of a software company.
