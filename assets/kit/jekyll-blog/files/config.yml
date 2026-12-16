@@ -1,0 +1,37 @@
+# Site metadata - read by themes and SEO plugins.
+title: Jane Doe - Engineering Blog
+description: >-
+  Notes on distributed systems, performance work, and the
+  small details of writing software that lasts.
+author: Jane Doe
+
+# Production origin and path. Leave baseurl empty for a custom domain.
+url: "https://janedoe.dev"
+baseurl: ""
+
+# Markdown engine. kramdown is Jekyll's default; the classic GitHub
+# Pages build also offers GFM. Don't change it without a reason.
+markdown: kramdown
+kramdown:
+  syntax_highlighter: rouge
+
+# Permalink pattern. /:year/:month/:day/:title/ is cleaner than the default
+# and matches what most engineering blogs end up with. (Deep dive in 2.3.)
+permalink: /:year/:month/:day/:title/
+
+# Theme installed via Gemfile.
+theme: minima
+
+# Plugins. The :jekyll_plugins group in Gemfile must also list these.
+plugins:
+  - jekyll-feed       # RSS - Module 4
+  - jekyll-seo-tag    # Title/description/OG tags - Module 4
+  - jekyll-sitemap    # sitemap.xml - Module 4
+
+# Files Jekyll should not copy to _site.
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
+  - README.md

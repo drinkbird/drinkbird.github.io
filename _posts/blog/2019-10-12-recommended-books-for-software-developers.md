@@ -63,7 +63,7 @@ I update this list every so often. To get notified of future updates, <a href="#
 
 ## DrinkBird Field Guides
 
-These are my own books: practical guides, most of them built from a free course on this blog. Each book's page says what it covers. While a book is in progress, you can sign up there to hear when it's out.
+These are my own books: practical guides, most of them built from a free course on this blog. Once a book is out, its page has the ebook as a free PDF and EPUB. While a book is in progress, you can sign up there to hear when it's out.
 
 {% include field-guides.html %}
 

@@ -1,0 +1,19 @@
+/* assets/css/a11y.css */
+.skip-link {
+  position: absolute;
+  top: -40px; /* off-screen until focused */
+  left: 0;
+  background: #000;
+  color: #fff;
+  padding: 0.5rem 1rem;
+  z-index: 100;
+}
+.skip-link:focus {
+  top: 0;
+}
+
+/* Don't strip focus rings - restyle if needed, but keep them visible */
+:focus-visible {
+  outline: 3px solid var(--focus, #4c6ef5);
+  outline-offset: 2px;
+}
