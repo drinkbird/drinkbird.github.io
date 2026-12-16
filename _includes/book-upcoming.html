@@ -22,7 +22,12 @@
     {% if upcoming_book.subtitle %}<p class="book-upcoming-subtitle">{{ upcoming_book.subtitle }}</p>{% endif %}
     <p>{{ upcoming_book.description }}</p>
     {% if upcoming_book.course_url %}
+    {% assign book_course = site.courses | where: "url", upcoming_book.course_url | first %}
+    {% if book_course.upcoming %}
     <p>It's based on a free course of the same name, which is also in progress. <a href="{{ site.baseurl }}{{ upcoming_book.course_url }}">The course page</a> shows what it will cover.</p>
+    {% else %}
+    <p>It's based on a free course on this blog, <a href="{{ site.baseurl }}{{ upcoming_book.course_url }}">{{ book_course.title }}</a>, which you can take now.</p>
+    {% endif %}
     {% endif %}
   </div>
 

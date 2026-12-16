@@ -181,6 +181,23 @@ order of the top navigation, followed by every course chapter, so new content
 shows up without editing it. Archived posts are left out, as on `/posts/`, and
 posts tagged `books` are listed under Books instead of Essays.
 
+## Books (`/kit/`)
+
+Each DrinkBird Field Guide has a page under `/kit/<name>/`; the address is
+printed in the book, so it has to work before the book is out. While a book is
+in progress its page sets `book:` (subtitle, description, optional
+`course_url`) and includes `book-upcoming.html`, which takes sign-ups. Once the
+book is out, the companion page from the ai-tutor book build replaces it
+(`companion:` front matter and `companion.html`). Keep `book.course_url` on the
+page when that happens.
+
+The pages show up in three places without further edits:
+
+- `/books/` lists them at the top in `series_order` (`_includes/field-guides.html`).
+- A course page whose URL matches a book's `book.course_url` gets a card for
+  that book under its cheat sheets.
+- `llms.txt` lists them under Books.
+
 ## Deployment
 
 Pushes to `master` trigger `.github/workflows/jekyll.yml`, which:
