@@ -101,11 +101,20 @@ layout: default
           {{ content }}
 
           {% assign course_sheets = site.cheatsheets | where: "course", page.course_slug | sort: "series_order" %}
-          {% if course_sheets.size > 0 %}
+          {% assign this_course_url = page.url %}
+          {% assign course_book = site.pages | where_exp: "p", "p.book.course_url == this_course_url" | first %}
+          {% if course_sheets.size > 0 or course_book %}
           <div class="cheatsheet-companions">
           {% for s in course_sheets %}{% assign sheet_href = site.baseurl | append: s.url %}
             {% include cheatsheet-link-card.html href=sheet_href img=s.image.feature label="Free cheat sheet" name=s.title sub=s.subtitle %}
           {% endfor %}
+          {% if course_book %}{% assign book_href = site.baseurl | append: course_book.url %}
+            {% if course_book.companion %}{% assign book_data = site.data.companions[course_book.companion] %}
+            {% include cheatsheet-link-card.html href=book_href label="Read it as a book" name=book_data.title sub=book_data.subtitle %}
+            {% else %}{% assign book_sub = course_book.book.subtitle | default: "" %}{% if book_sub == "" %}{% assign book_sub = course_book.book.description | split: ". " | first | append: "." %}{% endif %}
+            {% include cheatsheet-link-card.html href=book_href label="Coming as a book · In progress" name=course_book.title sub=book_sub %}
+            {% endif %}
+          {% endif %}
           </div>
           {% endif %}
 

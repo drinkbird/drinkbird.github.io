@@ -5,6 +5,7 @@ permalink: /kit/agentic/
 excerpt: "A DrinkBird Field Guide on agentic engineering with Claude Code and Java, for developers and the teams they lead. The book is in progress."
 top_share: false
 hide_subscribe: true
+series_order: 1
 kit_form: 10320540
 book:
   subtitle: "Agentic engineering with Claude Code and Java, for developers and the teams they lead"

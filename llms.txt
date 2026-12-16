@@ -8,7 +8,8 @@ sitemap: false
   models and coding agents. Built from the collections on every build, so it
   lists whatever is published. Sections follow the top navigation, then each
   course's chapters. Archived posts are left out, as on /posts/; posts tagged
-  `books` are listed under Books rather than Essays.
+  `books` are listed under Books rather than Essays, along with the book pages
+  under /kit/.
 {%- endcomment -%}
 {%- assign blog_posts = site.categories['blog'] | where_exp: "post", "post.archived != true" -%}
 {%- assign book_posts = blog_posts | where_exp: "post", "post.tags contains 'books'" -%}
@@ -41,6 +42,10 @@ Short browser games that turn an essay's argument into something to try.
 {% if books_page %}
 - [{{ books_page.title }}]({{ books_page.url | absolute_url }}): {{ books_page.excerpt | strip_html | replace: "&amp;", "&" | normalize_whitespace | strip }}
 {%- endif %}
+{%- assign field_guides = site.pages | where_exp: "p", "p.url contains '/kit/'" | sort: "series_order" %}
+{%- for guide in field_guides %}
+- [{{ guide.title }}]({{ guide.url | absolute_url }}): {{ guide.excerpt | strip_html | replace: "&amp;", "&" | normalize_whitespace | strip }}
+{%- endfor %}
 {%- for list in site.books %}
 - [Reading list: {{ list.title }}]({{ list.url | absolute_url }}): {{ list.excerpt | strip_html | replace: "&amp;", "&" | normalize_whitespace | strip }}
 {%- endfor %}
