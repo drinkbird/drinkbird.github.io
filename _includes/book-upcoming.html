@@ -1,0 +1,53 @@
+{% comment %}
+  A book's companion page (/kit/<book>/) until the book is out. Books link to
+  each other, so every address a book prints has to work before that book is
+  published. This names the book, says it's in progress and takes sign-ups.
+  When the book comes out, the full companion page from the book build replaces
+  the page that includes this.
+
+  The page that includes this sets:
+    hide_subscribe: true   it has its own sign-up form, so the footer's is hidden
+    book:
+      subtitle             optional
+      description
+      course_url           optional, the free course on this blog the book is based on
+    kit_form               optional, the book's own Kit form ID. Without one,
+                           sign-ups go to the newsletter form in subscribe-index.html.
+{% endcomment %}
+{% assign upcoming_book = page.book %}
+{% assign form_id = page.kit_form | default: 10320186 %}
+<div class="book-upcoming">
+  <div class="book-upcoming-intro">
+    <p class="book-upcoming-series">DrinkBird Field Guides</p>
+    {% if upcoming_book.subtitle %}<p class="book-upcoming-subtitle">{{ upcoming_book.subtitle }}</p>{% endif %}
+    <p>{{ upcoming_book.description }}</p>
+    {% if upcoming_book.course_url %}
+    <p>It's based on a free course of the same name, which is also in progress. <a href="{{ site.baseurl }}{{ upcoming_book.course_url }}">The course page</a> shows what it will cover.</p>
+    {% endif %}
+  </div>
+
+  <div class="book-upcoming-notice">
+    <strong>This book is in progress.</strong> Subscribe below to be notified when it's out. This page will then have the files from its chapters, every link in it and any corrections.
+  </div>
+
+  <div class="row book-upcoming-signup">
+    <div class="col-md-12 mc_embed_signup_postbody" id="mc_embed_signup">
+      <h2>Get an email when it's out</h2>
+      {% if page.kit_form %}
+      <p>You'll also get the DrinkBird newsletter: one email a month, on the second Wednesday, with a new essay on engineering and leadership, plus any new free course or book. Opt out anytime.</p>
+      {% else %}
+      <p>You'll hear about it in the DrinkBird newsletter: one email a month, on the second Wednesday, with a new essay on engineering and leadership, plus any new free course or book. Opt out anytime.</p>
+      {% endif %}
+      <form action="https://app.kit.com/forms/{{ form_id }}/subscriptions" method="post" id="newsletter-form">
+        <div class="mc-field-group">
+          <label for="newsletter-email" class="sr-only">Email Address</label>
+          <input type="email" name="email_address" id="newsletter-email" placeholder="you@example.com" autocomplete="email" required>
+        </div>
+        <div class="clear submit-row">
+          <input type="submit" id="mc-embedded-subscribe" class="btn btn-primary btn-lg" value="Keep me posted">
+        </div>
+        <p class="subscribe-fineprint">You'll get an email asking you to confirm. Unsubscribe anytime via the link in any email. The newsletter is sent with Kit, so your email address is stored and processed by Kit. See the <a href="/privacy-policy/">privacy policy</a> and <a href="https://kit.com/privacy" target="_blank" rel="noopener">Kit's privacy policy</a>.</p>
+      </form>
+    </div>
+  </div>
+</div>

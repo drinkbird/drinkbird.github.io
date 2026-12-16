@@ -34,6 +34,8 @@ layout: default
         <header class="course-overview-header">
           {% if page.retired %}
           <p class="course-overview-eyebrow">Video Course · {% if page.publisher %}{{ page.publisher }} · {% endif %}<span class="course-retired-badge">Retired</span></p>
+          {% elsif page.upcoming %}
+          <p class="course-overview-eyebrow">Course · {{ page.depth | capitalize }} · <span class="course-upcoming-badge">In progress</span></p>
           {% else %}
           <p class="course-overview-eyebrow">Course · {{ page.depth | capitalize }}</p>
           {% endif %}
@@ -47,6 +49,12 @@ layout: default
             {% if page.released %}<span>Released {{ page.released | date: "%B %Y" }}</span>{% endif %}
             {% if page.publisher %}<span>{{ page.publisher }}</span>{% endif %}
             {% if page.github_url %}<span><a href="{{ page.github_url }}">Code on GitHub</a></span>{% endif %}
+          </div>
+          {% elsif page.upcoming %}
+          <div class="course-overview-meta">
+            <span><strong>{{ total_modules }}</strong> modules</span>
+            {% if page.time_budget %}<span>{{ page.time_budget }}</span>{% endif %}
+            {% if page.expected %}<span>Expected {{ page.expected }}</span>{% endif %}
           </div>
           {% else %}
           <div class="course-overview-meta">
@@ -84,6 +92,11 @@ layout: default
             <strong>This course is retired.</strong> The content reflects the state of the platform at the time of release (October 2018) and is no longer actively maintained. The source code is still available on GitHub.
           </div>
           {% endif %}
+          {% if page.upcoming %}
+          <div class="course-upcoming-notice">
+            <strong>This course is in progress{% if page.expected %}, expected in {{ page.expected }}{% endif %}.</strong> The outline below shows what it will cover. <a href="#mc_embed_signup">Subscribe</a> to be notified when it's out.
+          </div>
+          {% endif %}
 
           {{ content }}
 
@@ -103,7 +116,7 @@ layout: default
           {% endunless %}
 
           {% if total_modules > 0 %}
-          <h2>What you'll learn, module by module</h2>
+          <h2>{% if page.upcoming %}What it will cover, module by module{% else %}What you'll learn, module by module{% endif %}</h2>
           <ol class="course-overview-modules">
             {% for module in page.modules %}
             <li class="course-overview-module">

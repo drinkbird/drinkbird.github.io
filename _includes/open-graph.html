@@ -147,7 +147,9 @@
 {% assign og_lang = site.locale | replace: "_", "-" %}
 {% capture og_course_url %}{{ site.url }}{{ site.baseurl }}{{ og_course_index.url }}{% endcapture %}
 {% if og_course_index and page.chapter_id == nil %}
-{% comment %} Course index → schema.org Course (eligible for Google's Course rich result) {% endcomment %}
+{% comment %} Course index → schema.org Course (eligible for Google's Course rich result).
+   An upcoming course has no chapters yet, so it gets none. {% endcomment %}
+{% unless page.upcoming %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -188,6 +190,7 @@
   }]
 }
 </script>
+{% endunless %}
 {% elsif og_course_index %}
 {% comment %} Course chapter → schema.org Article (rich-result eligible), linked to parent Course via isPartOf {% endcomment %}
 <script type="application/ld+json">
