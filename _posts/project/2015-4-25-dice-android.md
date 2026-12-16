@@ -11,9 +11,9 @@ image:
 featured: false
 ---
 
-*Dice Radio* is the Android app of an online radio station I've worked with since 2014. It plays the station live, and lets listeners read the latest news, browse producer profiles and check the weekly timetable. Since version 1.7 it also runs on Wear OS watches.
+*Dice Radio* is the Android app of an online radio station I've worked with since 2014. It plays the station live, and lets listeners read the latest news, browse producer profiles and check the weekly timetable. Since December 2026 it's also on Wear OS watches, from the same [Google Play listing](https://play.google.com/store/apps/details?id=com.drinkbird.diceradio2).
 
-## 2026: version 1.7 and the Wear OS app
+## 2026: version 1.7 for phones
 
 In December 2026 I brought the app up to date with modern Android. Version 1.7 is a full rewrite of the phone app:
 
@@ -21,9 +21,11 @@ In December 2026 I brought the app up to date with modern Android. Version 1.7 i
 - **Media3 for playback.** The radio is a Media3 session and media library, so it appears in the system's media controls, Android's resume card can start it again, and watches and other trusted controllers can drive it. It reconnects when the server ends the stream, and gives up cleanly after a few minutes.
 - **Targets Android 16 (API 36)**, with R8 shrinking, sturdier handling of bad API data, and state kept across rotation.
 
-The same codebase now builds a **Wear OS app** as a second product flavor. It's a standalone player for the watch: it shows what's on air, plays through the watch's speaker or Bluetooth headphones, and controls the volume. It streams over the watch's own Wi-Fi or mobile data, so it works without the phone app.
+## 2026: the Wear OS app
 
-The app still talks to the station's original JSON API, which I kept unchanged when I [rewrote the website in PHP](/projects/dice-php/).
+The same codebase now builds a **Wear OS app** as a second product flavor, published under the same Google Play listing as the phone app. It's a standalone player for the watch: it shows what's on air, plays through the watch's speaker or Bluetooth headphones, and controls the volume. It streams over the watch's own Wi-Fi or mobile data, so it works without the phone app. It runs on Wear OS 3 and later.
+
+Both apps still talk to the station's original JSON API, which I kept unchanged when I [rewrote the website in PHP](/projects/dice-php/).
 
 <ul class="list-inline gallery">
 	<li>
@@ -77,4 +79,4 @@ The original was a small (1.3 MB) native app that kept streaming when listeners 
 	</li>
 </ul>
 
-[Dice Radio on Google Play](https://play.google.com/store/apps/details?id=com.drinkbird.diceradio2)
+[Dice Radio on Google Play](https://play.google.com/store/apps/details?id=com.drinkbird.diceradio2) (phones, tablets and Wear OS watches)
