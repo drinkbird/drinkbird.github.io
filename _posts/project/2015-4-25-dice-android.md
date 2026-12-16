@@ -25,7 +25,7 @@ In December 2026 I brought the app up to date with modern Android. Version 1.7 i
 
 The same codebase now builds a **Wear OS app** as a second product flavor, published under the same Google Play listing as the phone app. It's a standalone player for the watch: it shows what's on air, plays through the watch's speaker or Bluetooth headphones, and controls the volume. It streams over the watch's own Wi-Fi or mobile data, so it works without the phone app. It runs on Wear OS 3 and later.
 
-Both apps still talk to the station's original JSON API, which I kept unchanged when I [rewrote the website in PHP](/projects/dice-php/).
+Both apps still use the JSON API I added to the station's website for the original app in 2015.
 
 <ul class="list-inline gallery">
 	<li>
