@@ -2,9 +2,10 @@
 chapter_id: 2
 chapter_slug: editorial-ci
 chapter_title: "Editorial CI - link checking, HTML validation, and spell-check on PRs"
-chapter_summary: "An editorial CI pipeline that catches broken links (htmlproofer for internal, lychee for external), invalid HTML, and typos (`typos`). Walks through a `.github/workflows/editorial.yml` and the fail-vs-warn split: fail on things under your control (internal links, typos), warn on things that aren't (flaky external links)."
+chapter_summary: "An editorial CI pipeline that catches broken links (htmlproofer for internal, lychee for external), missing image `alt` text, and typos (`typos`, pinned to a release). Notes that html-proofer no longer validates HTML, points to the Nu checker for that, and walks through `.github/workflows/editorial.yml` with the fail-vs-warn split."
 ---
 
+{% raw %}
 ## What you'll learn
 - The three classes of editorial bugs CI can catch: broken links, invalid HTML, and typos.
 - Why `lychee` is the link checker to reach for first, and where `htmlproofer` still earns its keep.
@@ -17,7 +18,7 @@ The point of editorial CI is to delegate the boring, mechanical reading. A human
 
 **Link checking.** Two tools dominate. [`htmlproofer`](https://github.com/gjtorikian/html-proofer) is a Ruby gem that integrates naturally with Jekyll - it walks the built `_site/` directory and validates every `<a>`, `<img>`, and `<script>`. [`lychee`](https://github.com/lycheeverse/lychee) is a single-binary Rust tool that runs much faster, handles concurrency well, and has good support for caching and external-only mode. For a blog the size you have today, either works; for any repo where build time matters, prefer `lychee`. Both can check both Markdown and built HTML.
 
-**HTML validation.** Jekyll's output is your theme's output, and themes can drift - an unclosed `<div>`, an `<img>` without `alt`, a stray `</p>` inside an `<a>`. [`htmlproofer`](https://github.com/gjtorikian/html-proofer) does basic validation as a side effect of link checking, and the [W3C Nu HTML Checker](https://validator.w3.org/nu/) does the strict version. For most blogs, `htmlproofer`'s built-in checks are enough; reach for the Nu checker if you're hitting a rendering bug you can't explain.
+**HTML validation.** Jekyll's output is your theme's output, and themes can drift - an unclosed `<div>`, an `<img>` without `alt`, a stray `</p>` inside an `<a>`. `htmlproofer` still catches the image problems (missing `alt`, broken `src`), but it stopped validating markup in version 4: older tutorials pass `--check-html`, which html-proofer 5 rejects with `invalid option`. For real validation, use the [W3C Nu HTML Checker](https://validator.w3.org/nu/), online for a single page or as its downloadable `vnu` checker for the whole `_site/`. Most blogs only need it when a rendering bug won't explain itself.
 
 **Spell-check.** [`typos`](https://github.com/crate-ci/typos) is a Rust tool with a small dictionary of *very confidently misspelled* words and good performance - it's designed to have near-zero false positives, so you can fail the build on its findings. [`codespell`](https://github.com/codespell-project/codespell) is the older Python equivalent and works similarly. Neither is a grammar checker; they catch the typos that pass spellcheck-via-eyeballs.
 
@@ -38,14 +39,12 @@ jobs:
   editorial:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
-          # match the Ruby version GitHub Pages uses; check
-          # https://pages.github.com/versions/ for the current value
-          ruby-version: "3.3"
+          # Reads .ruby-version, the same Ruby the deploy workflow uses.
           bundler-cache: true
 
       - name: Build site
@@ -56,14 +55,14 @@ jobs:
 
       # --- Spell check (fails the build on findings) ---
       - name: Typos
-        uses: crate-ci/typos@master
+        # Pin a release; @master changes under you on every typos commit.
+        uses: crate-ci/typos@v1.53.0
 
       # --- Link & HTML check on the built site (internal failures only) ---
       - name: htmlproofer
         run: |
           bundle exec htmlproofer ./_site \
             --disable-external \
-            --check-html \
             --no-enforce-https
         # external links handled by lychee below to keep flakiness out of htmlproofer
 
@@ -107,9 +106,9 @@ Run the same checks locally before pushing - exactly what CI runs, just on your 
 # spell check
 typos
 
-# build then check links + HTML
+# build then check internal links and images
 bundle exec jekyll build
-bundle exec htmlproofer ./_site --disable-external --check-html
+bundle exec htmlproofer ./_site --disable-external
 
 # external link check (slow; run when you've added new outbound links)
 lychee ./_site
@@ -121,7 +120,7 @@ lychee ./_site
 flowchart LR
   pr[Pull request] --> build[jekyll build _site/]
   build --> typos[typos -> fail on hit]
-  build --> proof[htmlproofer -> fail on internal/HTML]
+  build --> proof[htmlproofer -> fail on internal links/images]
   build --> lychee[lychee external -> warn only]
   typos --> verdict[PR check status]
   proof --> verdict
@@ -137,7 +136,8 @@ Each tool runs in parallel against the same `_site/` output. Fast feedback, narr
 |---|---|---|
 | `htmlproofer` fails on every external link in CI. | Network flakiness, or rate-limited hosts blocking GitHub Actions IPs. | Run `htmlproofer` with `--disable-external` and use `lychee` (with `fail: false`) for externals. |
 | `typos` flags valid project names. | Words like "giscus" or "Pagefind" aren't in its dictionary. | Add them under `[default.extend-words]` in `.typos.toml`. |
-| Link checker re-validates everything on every PR run. | No cache between runs. | Use [lychee's `--cache` flag](https://github.com/lycheeverse/lychee) plus `actions/cache@v4` on `.lycheecache`. |
+| Link checker re-validates everything on every PR run. | No cache between runs. | Use [lychee's `--cache` flag](https://github.com/lycheeverse/lychee) plus `actions/cache@v6` on `.lycheecache`. |
+| `htmlproofer` stops with `invalid option: --check-html`. | html-proofer 4 removed HTML validation, and 5 rejects the flag. | Drop the flag; validate markup with the Nu HTML Checker when you need to. |
 | HTML validator complains about Liquid markup. | You're checking source `.md`/`.html` files, not the built `_site/`. | Always run checkers against `_site/` after `jekyll build`. |
 | A redirect chain trips link checks. | Some checkers flag 3xx chains as suspicious. | Configure the checker to accept 3xx as success (it's the default in `lychee`); audit the chain only if it grows long. |
 
@@ -150,8 +150,8 @@ Each tool runs in parallel against the same `_site/` output. Fast feedback, narr
 - Editorial CI catches three classes of bugs: broken links, invalid HTML, and typos.
 - `htmlproofer` is the Ruby-native Jekyll choice; `lychee` is the fast Rust alternative.
 - `typos` (or `codespell`) gives near-zero false positives, so you can fail the build on spelling.
-- Fail on things you can fix (internal links, typos, valid HTML); warn on things you can't (external 5xx).
+- Fail on things you can fix (internal links, missing `alt`, typos); warn on things you can't (external 5xx). Validate markup with the Nu checker when needed.
 - Run the same checks locally before pushing - CI is your second pair of eyes, not your first.
 
 Next, **Performance audit - Lighthouse, font loading, and the things that actually matter** - running Lighthouse against the live site and fixing the few things that genuinely move Core Web Vitals.
-
+{% endraw %}

@@ -5,12 +5,12 @@
       "id": 1,
       "question": "Which filename will Jekyll recognise as a publishable post in `_posts/`?",
       "choices": [
-        "welcome.md",
-        "2026-1-15-welcome.md",
         "2026-01-15-welcome.md",
+        "2026-1-15-welcome.md",
+        "welcome.md",
         "welcome-2026-01-15.md"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "Posts must follow `YYYY-MM-DD-slug.ext` with zero-padded month and day. Files without a date prefix or with single-digit month/day are silently skipped - no warning is emitted."
     },
     {
@@ -30,11 +30,11 @@
       "question": "Your post title contains a colon: `Profiling Go: by way of an outage`. Setting `title: Profiling Go: by way of an outage` in front matter causes a YAML parse error. What's the right fix, and why?",
       "choices": [
         "Replace the colon with a dash - colons are forbidden in titles",
-        "Quote the value: `title: \"Profiling Go: by way of an outage\"` - colons inside unquoted strings confuse YAML's key/value parser",
+        "Switch the Markdown engine away from kramdown",
         "Move the title into the file body - front matter cannot hold titles",
-        "Switch the Markdown engine away from kramdown"
+        "Quote the value: `title: \"Profiling Go: by way of an outage\"` - colons inside unquoted strings confuse YAML's key/value parser"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "YAML treats `:` followed by a space as a key/value separator, so an unquoted title with a colon parses ambiguously. Wrapping the value in double quotes tells YAML it's a single string."
     }
   ]

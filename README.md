@@ -93,7 +93,7 @@ Flags:
 - `--size WxH` - override the **2x** dimensions, e.g. `--size 1200x627` (LinkedIn's exact ratio). The 1x is half each axis.
 - `--no-2x` - skip the retina file when the source is already small enough that upscaling would just bloat bytes without adding detail.
 
-For courses, set the resulting filename as the `image:` value in `_courses/<slug>/course.json` and re-run `ruby scripts/sync-courses-data.rb` so Liquid picks it up.
+For courses, set the resulting filename as the `image:` value in `_courses/<slug>/index.md`.
 
 ## Writing posts
 
@@ -118,19 +118,43 @@ Override the display text by passing `title="…"`. For non-book links, use `url
 
 ## Writing courses
 
-Courses live under `_courses/<course-slug>/`:
+The master copy of each course lives in the courses repo (the ai-tutor
+courses folder), in the authoring format: `course.json`, then
+`<NN-module>/<NN-chapter>.md` and `<NN-chapter>.quiz.json` per chapter. The
+blog is a published copy. Edit and refresh a course there, then publish it
+here; changes only flow in that direction.
 
-- `course.json` - course metadata (modules + chapters)
-- `<NN-module-slug>/<NN-chapter-slug>.md` - chapter content (each must have YAML front matter; if it teaches Liquid, wrap the body in `{% raw %}…{% endraw %}`)
-- `<NN-module-slug>/<NN-chapter-slug>.quiz.json` - quiz for that chapter
+In the blog a course is:
 
-After editing `course.json` or any `.quiz.json`, regenerate the Liquid-readable mirror under `_data/`:
+- `_courses/<course-slug>/index.md` - the landing page (`layout: course-index`, `permalink: /courses/<slug>/`) with course metadata and the `modules:` list
+- `_courses/<course-slug>/<NN-module>/<NN-chapter>.md` - one page per chapter, with lean front matter and the body wrapped in `{% raw %}` (chapters that teach Liquid carry their own raw tags instead)
+- `_data/quizzes/<course-slug>/<NN-module>/<NN-chapter>.json` - the chapter quiz
+
+The `/courses/` page lists every `index.md` in the collection, sorted by `course_order`.
+
+Publish a course from its source folder:
 
 ```sh
-ruby scripts/sync-courses-data.rb
+# first import: writes chapters, quizzes and a placeholder index.md
+npm run import-course -- /absolute/path/to/courses/<slug>
+
+# later updates: preview, then overwrite changed chapters and quizzes,
+# rewrite the course keys and modules: list in index.md, and remove
+# chapters the source no longer has
+npm run import-course -- --update --prune --dry-run /absolute/path/to/courses/<slug>
+npm run import-course -- --update --prune /absolute/path/to/courses/<slug>
 ```
 
-The course landing page lives at `_courses/<course-slug>/index.md` (overrides the layout to `course-index` and sets an explicit `permalink: /courses/<slug>/`). The top-level `/courses/` listing reads from `site.data.courses` - anything synced into `_data/courses/` shows up there automatically.
+`--update` leaves the blog-only parts of `index.md` alone: `course_order`,
+`image`, `description`, the permalink and the intro text. `last_updated` comes
+from `updated_at` in `course.json`.
+
+To move a course that only exists in the blog into the courses repo, export it
+once:
+
+```sh
+npm run export-course -- <slug> /absolute/path/to/courses
+```
 
 ## Cheat sheets
 

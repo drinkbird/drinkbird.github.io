@@ -111,6 +111,4 @@ The arrows on the left happen once per build. The arrows on the right happen on 
 - Anything truly dynamic (comments, search, analytics) comes from outside the static site - we'll wire those up later in the course.
 
 Next, **Installing Ruby and Jekyll locally (just enough Ruby)** - get a working Jekyll on your machine without inheriting a Ruby maintenance habit.
-
-
 {% endraw %}

@@ -5,12 +5,12 @@
       "id": 1,
       "question": "Which Core Web Vital is most likely irrelevant on a typical static Jekyll blog with no JavaScript framework?",
       "choices": [
-        "LCP - Largest Contentful Paint",
-        "CLS - Cumulative Layout Shift",
         "INP - Interaction to Next Paint",
+        "CLS - Cumulative Layout Shift",
+        "LCP - Largest Contentful Paint",
         "FID - First Input Delay"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "INP measures how quickly the page responds to interaction, which is mostly a JavaScript concern. A static blog without an interactive framework rarely has INP problems; LCP and CLS are where the wins are. FID has been replaced by INP and is no longer a Core Web Vital."
     },
     {
@@ -31,10 +31,10 @@
       "choices": [
         "Switch to `font-display: block` so users never see a style change.",
         "Switch to `font-display: optional` so the web font is used only if cached, eliminating the swap.",
-        "Keep `swap`: invisible text during the font load is a worse user experience than a one-time style change, and `swap` is what avoids the FOIT.",
-        "Inline the entire font as base64 in the CSS to eliminate the load."
+        "Inline the entire font as base64 in the CSS to eliminate the load.",
+        "Keep `swap`: invisible text during the font load is a worse user experience than a one-time style change, and `swap` is what avoids the FOIT."
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "`swap` accepts a brief visual swap (FOUT) in exchange for never blocking text rendering (FOIT). `block` reintroduces invisible text. `optional` is a valid choice for some sites but means most first-visit users never see your web font, which may not be what you want. Inlining the font bloats every page load."
     }
   ]

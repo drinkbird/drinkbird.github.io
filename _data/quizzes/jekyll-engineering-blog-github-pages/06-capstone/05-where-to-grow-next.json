@@ -6,11 +6,11 @@
       "question": "How does Pagefind serve search results on a static Jekyll site?",
       "choices": [
         "It runs a small server-side process that queries an external index.",
-        "It builds an index at build time and ships JavaScript that searches the index client-side.",
         "It proxies queries to Google Custom Search.",
+        "It builds an index at build time and ships JavaScript that searches the index client-side.",
         "It re-runs Jekyll on every query to find matching posts."
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Pagefind is a build-time tool - it walks `_site/` after `jekyll build`, writes a chunked index plus a UI bundle, and the entire search runs in the reader's browser. No server, no third party seeing queries."
     },
     {
@@ -30,11 +30,11 @@
       "question": "Which of these is the right trigger to start planning a migration off GitHub Pages?",
       "choices": [
         "You've seen Reddit threads saying Pages is uncool.",
-        "Your build consistently exceeds the 10-minute timeout, or you need server-side capabilities Pages doesn't support.",
         "Your site has more than 50 posts.",
+        "Your build consistently exceeds the 10-minute timeout, or you need server-side capabilities Pages doesn't support.",
         "You want to add a contact form."
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "The honest migration triggers are concrete: bumping a documented limit (build timeout, bandwidth, repo size) or needing server-side functionality. Post count alone doesn't matter. A contact form can be handled by a third-party static form service without leaving Pages. \"Pages is uncool\" is the vibes-driven version that the chapter warns against."
     }
   ]

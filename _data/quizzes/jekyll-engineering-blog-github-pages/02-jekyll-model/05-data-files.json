@@ -15,15 +15,15 @@
     },
     {
       "id": 2,
-      "question": "Your `_data/talks.csv` has a `date` column like `2025-09-12`. You write `{{ talk.date | date: \"%-d %b %Y\" }}` and get gibberish. Why?",
+      "question": "Your `_data/talks.csv` has a `rank` column with values 1 to 12. `{% assign sorted = site.data.talks | sort: \"rank\" %}` puts rank 10 before rank 2. Why?",
       "choices": [
-        "Jekyll doesn't support CSV.",
-        "CSV values come through as strings; the `date` filter needs a Date or a parsable timestamp.",
-        "The filter only works inside `_posts`.",
-        "You need to enable date parsing in `_config.yml`."
+        "CSV values come through as strings, so they sort as text; use YAML or JSON when you need real numbers",
+        "The CSV parser drops leading digits",
+        "`sort` only works on YAML data files",
+        "`sort` sorts in descending order by default"
       ],
-      "correct": 1,
-      "explanation": "CSV values are always strings. You either coerce inside Liquid (`| date: \"%Y-%m-%d\"` first, then re-format) or switch to YAML where unquoted ISO dates become real Date values."
+      "correct": 0,
+      "explanation": "Jekyll reads every CSV value as a string, and strings sort character by character, so \"10\" comes before \"2\". Dates in ISO form are still fine with the `date` filter, but numbers and booleans need YAML or JSON."
     },
     {
       "id": 3,

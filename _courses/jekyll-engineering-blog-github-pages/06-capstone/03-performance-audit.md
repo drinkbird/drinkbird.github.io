@@ -2,7 +2,7 @@
 chapter_id: 3
 chapter_slug: performance-audit
 chapter_title: "Performance audit - Lighthouse, font loading, and the things that actually matter"
-chapter_summary: "Running Lighthouse against the live blog and fixing the few things that actually move Core Web Vitals - self-hosting fonts as `.woff2` with `font-display: swap`, preloading the LCP weight, setting `width`/`height` on every image to eliminate CLS, and accepting GitHub Pages' default cache headers."
+chapter_summary: "Running Lighthouse 13 against the live blog (the default mobile run, and where its Insights replaced old audits) and fixing the few things that move Core Web Vitals - self-hosting fonts as `.woff2` with `font-display: swap`, preloading the LCP weight, `fetchpriority=\"high\"` on the hero, `width`/`height` on every image, and accepting GitHub Pages' default cache headers."
 ---
 
 ## What you'll learn
@@ -18,7 +18,7 @@ A static blog is already faster than most of the web. Your bottleneck is rarely 
 
 **Core Web Vitals** are Google's three numbers. [LCP (Largest Contentful Paint)](https://web.dev/articles/lcp) measures when the biggest visible thing - usually a hero image or a paragraph of body text - finishes rendering; the target is under 2.5 seconds at the 75th percentile. [CLS (Cumulative Layout Shift)](https://web.dev/articles/cls) measures unexpected visual jumps as the page loads; target under 0.1. [INP (Interaction to Next Paint)](https://web.dev/articles/inp) measures how quickly the page responds to clicks and keypresses; target under 200ms. INP is rarely an issue on a static blog with no JavaScript framework - if you're seeing problems there, look at a third-party script before anything else.
 
-**Lighthouse** is the audit tool. The fastest way is Chrome DevTools → Lighthouse tab → run an audit in incognito (extensions distort scores). For repeatable measurement, run `npx lighthouse https://yourdomain.example --view` from the command line. The [Lighthouse docs](https://developer.chrome.com/docs/lighthouse) describe each metric and the underlying audit. Don't chase 100. Aim for >90 in Performance and Accessibility and an explainable score; the difference between 92 and 98 is rarely worth the work.
+**Lighthouse** is the audit tool. The fastest way is Chrome DevTools → Lighthouse tab → run an audit in incognito (extensions distort scores). For repeatable measurement, run `npx lighthouse https://yourdomain.example --view` from the command line (Lighthouse 13 needs Node 22.19 or later). Since version 13 (October 2025), many of the old audits appear as **Insights**, the same ones the DevTools Performance panel shows - "LCP request discovery", "Improve image delivery", "Document request latency" - so older articles name audits you won't find. The [Lighthouse docs](https://developer.chrome.com/docs/lighthouse) describe each metric and the underlying audit. Don't chase 100. Aim for >90 in Performance and Accessibility and an explainable score; the difference between 92 and 98 is rarely worth the work.
 
 **Fonts** are usually the biggest LCP win on a blog. The default pattern - `<link>` to Google Fonts - costs you a DNS lookup, a TCP handshake, a TLS handshake, and an extra round trip before any text shows. Self-host the font files in your `assets/fonts/` directory and serve them from the same origin as your HTML. Set `font-display: swap` in your `@font-face` declaration so text renders in a system fallback first, then swaps to the real font when it's ready. The visual swap ("FOUT") is annoying once; an invisible block while the font loads is worse on every page load.
 
@@ -36,7 +36,7 @@ npx lighthouse https://yourdomain.example \
   --view
 ```
 
-Rerun with `--preset=mobile` (or the default, which is mobile) - mobile is the score that matters for ranking. Look at the Diagnostics section first; that's where the actionable items live.
+Then run it again without `--preset` - mobile is the default, and the score that matters for ranking (the only presets are `desktop`, `perf` and `experimental`; `--preset=mobile` is an error). Look at the Insights section first; that's where the actionable items live.
 
 Self-host a font. Download the `.woff2` files from the font's source (Google Fonts has a "Download family" button; [google-webfonts-helper](https://gwfh.mranftl.de/fonts) gives you just the subsets you need). Drop them in `assets/fonts/` and declare them in CSS:
 
@@ -100,14 +100,15 @@ img {
 Module 4.5 already gave you `_includes/figure.html` with `srcset`, `width`, `height`, and `loading="lazy"` baked in. For above-the-fold hero images that block LCP, you don't want lazy-loading - the browser should fetch them immediately. Add a `loading` parameter to the include call so you can opt out per use:
 
 ```liquid
-{% raw %}<!-- The hero on a post page: render eagerly so it counts toward LCP from the first paint. -->
+{% raw %}<!-- The hero on a post page: load it eagerly and ahead of other images, since it's the LCP element. -->
 {% include figure.html
    src="2026-01-15-rate-limiting-hero"
    alt="Rate limiter token bucket diagram"
-   loading="eager" %}{% endraw %}
+   loading="eager"
+   fetchpriority="high" %}{% endraw %}
 ```
 
-Inside `_includes/figure.html` (from 4.5), default `include.loading` to `"lazy"` and let the caller override it. The point stays the same - always set `width` and `height`, never lazy-load the hero - but you keep a single include rather than maintaining two parallel ones.
+The `_includes/figure.html` from 4.5 already defaults `loading` to `"lazy"` and passes `fetchpriority` through when you set it. The point stays the same - always set `width` and `height`, never lazy-load the hero, and give it `fetchpriority="high"` - but you keep a single include rather than maintaining two parallel ones.
 
 ## How it fits together
 
@@ -137,7 +138,7 @@ LCP is dominated by the hero image and the font that renders the largest text. C
 | Tried to set `Cache-Control` headers and failed. | GitHub Pages does not let you set custom response headers. | Don't try. Pages' defaults are fine. If you genuinely need custom headers, that's a "migrate off Pages" signal - covered in Chapter 6.5. |
 
 ## Exercises
-1. Run Lighthouse against your live site (mobile preset, incognito). Note the LCP, CLS, and INP numbers. If LCP is over 2.5s, identify the largest element in the report and write down what's slowing it.
+1. Run Lighthouse against your live site (the default mobile run, incognito). Note the LCP, CLS, and INP numbers. If LCP is over 2.5s, identify the largest element in the report and write down what's slowing it.
 2. Self-host whatever font your theme currently loads. Measure LCP before and after. The change should be visible - if it isn't, the bottleneck is somewhere else, which is a useful finding too.
 3. Add `width` and `height` to every image in your most-recent five posts. Rerun Lighthouse and confirm CLS dropped. If it didn't, look at fonts - a font swap with different metrics also causes CLS.
 
@@ -149,4 +150,3 @@ LCP is dominated by the hero image and the font that renders the largest text. C
 - Caching headers are not yours to set on GitHub Pages; the defaults are fine.
 
 Next, **Accessibility pass and dark mode that respects `prefers-color-scheme`** - making the blog usable by keyboard, screen readers, and people who prefer dark UIs.
-

@@ -20,7 +20,7 @@ Jekyll has two built-in taxonomies. **Categories** participate in the URL - `cat
 
 A tag index page is one of Jekyll's easiest custom pages because `site.tags` is a hash of tag-name → list-of-posts that Liquid can iterate directly. No plugin, no generator. The trade-off: each tag doesn't get its own URL - clicking scrolls to an anchor on the index rather than navigating to a dedicated page. That's fine for a dozen tags; if you want one URL per tag, the `jekyll-archives` plugin does it but isn't on the GitHub Pages safelist, so it requires the Actions build we set up in Module 5.
 
-Previous/next navigation at the bottom of a post is the highest-value navigation element on a blog. Jekyll exposes `page.previous` and `page.next` automatically - they refer to siblings in chronological order. Most reader sessions arrive on one post from a search result; if the next post is one click away, pages-per-session roughly doubles. Wire it up on day one.
+Previous/next navigation at the bottom of a post is the highest-value navigation element on a blog. Jekyll exposes `page.previous` and `page.next` automatically - they refer to siblings in chronological order. Many readers land on a single post from a search result or a shared link; if another post is one click away, some of them keep reading instead of leaving. Wire it up on day one.
 
 The **series pattern** is for posts that belong together as an ordered unit. Tags don't fit (unordered); categories don't fit (structural). Use a `series:` front-matter key on each member post, then build a small Liquid filter that finds siblings.
 
@@ -104,7 +104,7 @@ Include it from `_layouts/post.html` near the end:
 {% raw %}{%- include post-nav.html -%}{% endraw %}
 ```
 
-`page.previous` is the post published *before* this one (chronologically older); `page.next` is the one after (chronologically newer). The variable names are about position in the posts array, not "older" and "newer" - surface them with explicit labels so the reader knows which direction is which.
+`page.previous` is the post published *before* this one (chronologically older); `page.next` is the one after (chronologically newer). The names follow the posts in date order, which is the opposite of `site.posts` (newest first), so they don't say "older" and "newer" by themselves - surface them with explicit labels so the reader knows which direction is which.
 
 **Series navigation** is a tighter loop. In `_includes/series-nav.html`:
 
@@ -151,7 +151,7 @@ Three navigation surfaces, all driven by the same per-post front matter. No plug
 | Pitfall | Why it happens | Fix |
 |---|---|---|
 | Tag cloud full of one-post tags. | Tags were added eagerly with no pruning. | Set a "three posts before a tag exists" rule; periodically rename or merge thin tags. |
-| Wanting one URL per tag, no plugin available on GitHub Pages. | `jekyll-archives` isn't on the Pages safelist. | Use a single tag index page with anchors, or move to the Actions build (Module 5). |
+| Wanting one URL per tag, no plugin available on GitHub Pages. | `jekyll-archives` isn't on the Pages safelist. | Use a single tag index page with anchors, or move to the Actions build (Module 5), where `jekyll-archives` (2.3, released December 2024) generates a page per tag. |
 | "Previous" links forward in time, confusing readers. | `page.previous` is the post *before* this one in publish order - chronologically older. | Use explicit labels ("Older / Newer") or rely on series nav for ordered reading. |
 | Series posts published in different orders. | Sorting siblings by date when `series_order` isn't set. | Add a `series_order:` integer to every series post and sort by it explicitly. |
 | Categories accidentally appearing in URLs. | The `category` key participates in default permalink patterns. | Either choose this behavior deliberately, or override `permalink:` to exclude `:categories`. |
@@ -165,9 +165,8 @@ Three navigation surfaces, all driven by the same per-post front matter. No plug
 ## Recap & next
 - Categories participate in URLs; tags don't. Use one category per post and a small handful of tags.
 - A tag index page is a single Liquid loop over `site.tags` - no plugin needed.
-- Wire up `page.previous` / `page.next` on every post; it doubles pages-per-session for almost no work.
+- Wire up `page.previous` / `page.next` on every post; it's the cheapest way to keep a reader on the site.
 - Use a `series:` + `series_order:` pattern for posts that belong together as an ordered unit.
 - Prune tags. Three-post minimum keeps the cloud useful.
 
 Next, **SEO basics with `jekyll-seo-tag` - titles, descriptions, sitemap, robots** opens Module 4. The blog is built; now we make it findable, shareable, and measurable.
-

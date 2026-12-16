@@ -11,6 +11,7 @@ depth: intermediate
 goal: "Hold your own in exec and business reviews, and make better technical decisions with business context"
 time_budget: "20-30 hours"
 created_at: 2026-05-25T16:20:36Z
+course_workload_iso: PT30H
 modules:
   - id: 1
     slug: foundations-business-os

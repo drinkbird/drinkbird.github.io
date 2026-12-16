@@ -81,8 +81,8 @@ author: Jane Doe
 url: "https://janedoe.dev"
 baseurl: ""
 
-# Markdown engine. kramdown is Jekyll's default and the only one
-# GitHub Pages supports; don't change it without a reason.
+# Markdown engine. kramdown is Jekyll's default; the classic GitHub
+# Pages build also offers GFM. Don't change it without a reason.
 markdown: kramdown
 kramdown:
   syntax_highlighter: rouge
@@ -162,6 +162,4 @@ The left side is what you write and commit. The right side is what Jekyll produc
 - The conventions are strict (filename formats, special directories), but they're the same strictness that lets Jekyll be configuration-light.
 
 Next, **Front matter, Markdown, and writing your first post** - open `_posts/`, learn the kramdown dialect Jekyll uses, and ship a real post.
-
-
 {% endraw %}
