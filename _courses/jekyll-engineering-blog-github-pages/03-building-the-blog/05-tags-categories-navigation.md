@@ -139,7 +139,7 @@ Include it from `_layouts/post.html` near the end:
 ```mermaid
 flowchart LR
   fm[front matter: tags, category, series] --> jekyll[Jekyll build]
-  jekyll --> tagidx[/tags/ index page]
+  jekyll --> tagidx["/tags/ index page"]
   jekyll --> postnav[Previous/Next on each post]
   jekyll --> seriesnav[Series nav on series posts]
 ```
