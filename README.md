@@ -147,6 +147,16 @@ PDFs and images it writes; CI doesn't rebuild them. See
 [`cheatsheets-src/README.md`](cheatsheets-src/README.md) for the template and
 how to add a sheet.
 
+## llms.txt
+
+`llms.txt` at the repo root builds [`/llms.txt`](https://blog.drinkbird.com/llms.txt),
+a Markdown index of the site for language models and coding agents (format:
+[llmstxt.org](https://llmstxt.org/)). It is generated on every build from the
+essays, courses, `_data/play.yml`, books, cheat sheets and projects, in the
+order of the top navigation, followed by every course chapter, so new content
+shows up without editing it. Archived posts are left out, as on `/posts/`, and
+posts tagged `books` are listed under Books instead of Essays.
+
 ## Deployment
 
 Pushes to `master` trigger `.github/workflows/jekyll.yml`, which:
