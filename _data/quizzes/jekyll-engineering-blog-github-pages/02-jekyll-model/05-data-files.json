@@ -5,10 +5,10 @@
       "id": 1,
       "question": "You add `_data/links.yml` with a list of social links. How do you read it in a template?",
       "choices": [
-        "{{ links }}",
-        "{{ site.links }}",
-        "{{ site.data.links }}",
-        "{{ data.links }}"
+        "`{{ links }}`",
+        "`{{ site.links }}`",
+        "`{{ site.data.links }}`",
+        "`{{ data.links }}`"
       ],
       "correct": 2,
       "explanation": "Data files are exposed under `site.data.<filename-without-extension>`. Subdirectories nest: `_data/social/mastodon.yml` becomes `site.data.social.mastodon`."

@@ -17,10 +17,10 @@
       "id": 2,
       "question": "You need a list of every post that is *not* the page currently being viewed. Which Liquid expression is correct?",
       "choices": [
-        "{% assign others = site.posts | where: \"url\", page.url %}",
-        "{% assign others = site.posts | where_exp: \"p\", \"p.url != page.url\" %}",
-        "{% assign others = site.posts | reject: page.url %}",
-        "{% assign others = site.posts - page %}"
+        "`{% assign others = site.posts | where: \"url\", page.url %}`",
+        "`{% assign others = site.posts | where_exp: \"p\", \"p.url != page.url\" %}`",
+        "`{% assign others = site.posts | reject: page.url %}`",
+        "`{% assign others = site.posts - page %}`"
       ],
       "correct": 1,
       "explanation": "`where` only does equality on a single key. To filter on an arbitrary boolean expression you need `where_exp`, which binds each item to a local name and evaluates the expression."

@@ -17,10 +17,10 @@
       "id": 2,
       "question": "You want a reusable callout box that accepts a `kind` parameter from its caller. How do you read that parameter inside `_includes/callout.html`?",
       "choices": [
-        "{{ include.kind }}",
-        "{{ site.kind }}",
-        "{{ page.kind }}",
-        "{{ kind }}"
+        "`{{ include.kind }}`",
+        "`{{ site.kind }}`",
+        "`{{ page.kind }}`",
+        "`{{ kind }}`"
       ],
       "correct": 0,
       "explanation": "Parameters passed to an include are scoped under the `include.` namespace. `{{ include.kind }}` reads the value the caller passed via `{% include callout.html kind=\"warning\" %}`."
