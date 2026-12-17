@@ -107,7 +107,7 @@ flowchart LR
   posts[_posts/*.md] --> feed[jekyll-feed]
   cfg[_config.yml feed block] --> feed
   feed --> xml[feed.xml]
-  layout["{% feed_meta %} in <head>"] --> auto["<link rel=alternate>"]
+  layout["{% raw %}{% feed_meta %}{% endraw %} in <head>"] --> auto["<link rel=alternate>"]
   xml --> reader[RSS reader app]
   auto --> reader
 ```

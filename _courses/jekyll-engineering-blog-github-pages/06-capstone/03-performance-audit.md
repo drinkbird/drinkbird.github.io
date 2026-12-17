@@ -38,7 +38,7 @@ npx lighthouse https://yourdomain.example \
 
 Then run it again without `--preset` - mobile is the default, and the score that matters for ranking (the only presets are `desktop`, `perf` and `experimental`; `--preset=mobile` is an error). Look at the Insights section first; that's where the actionable items live.
 
-Self-host a font. Download the `.woff2` files from the font's source (Google Fonts has a "Download family" button; [google-webfonts-helper](https://gwfh.mranftl.de/fonts) gives you just the subsets you need). Drop them in `assets/fonts/` and declare them in CSS:
+Self-host a font. Download the `.woff2` files from the font's source (Google Fonts has a "Download family" button; [google-webfonts-helper](https://gwfh.mranftl.com/fonts) gives you just the subsets you need). Drop them in `assets/fonts/` and declare them in CSS:
 
 ```css
 /* assets/css/main.css */
