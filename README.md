@@ -115,10 +115,10 @@ Link printed books as `https://www.amazon.com/dp/<ISBN-10>` (any Amazon store wo
 
 ### Featuring a book in the sidebar or as a card
 
-- Sidebar list: add the key to the post's `reads:` front-matter array.
+- Sidebar list: add the key to the post's `reads:` front-matter array. The sidebar shows the first 3 books, so put the ones that shaped the post first. The rest of the list is not shown.
 - In-article card: `{% include book_inarticle.html %}` (set `book` first via Liquid).
 
-Both cards end with an "Also: Google Books · Find in a library" line from `_includes/book-stores.html`. It builds both links from the book's `isbn` (ISBN-10 or ISBN-13), or from the ISBN-10 in its Amazon link when `isbn` is missing. The library link opens WorldCat, which lists libraries that hold the book. Books without an ISBN, such as Kindle editions, get no line.
+In-article cards and the cards on the books pages end with an "Also: Google Books · Find in a library" line from `_includes/book-stores.html`. It builds both links from the book's `isbn` (ISBN-10 or ISBN-13), or from the ISBN-10 in its Amazon link when `isbn` is missing. The library link opens WorldCat, which lists libraries that hold the book. Books without an ISBN, such as Kindle editions, get no line.
 
 ## Writing courses
 
