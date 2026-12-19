@@ -73,7 +73,7 @@ Creating an optimal home office isn't an exercise in extravagance but a commitme
 
 How's that for a strategic advantage?
 
-![I've used IKEA's BEKANT desk for years, adjustable in height with an Allen key (see red squares). I recently upgraded the underframe to its motorized version, which makes it an excellent standing desk (see green square).]({{ site.baseurl }}/images/remote-1.png)
+![I've used IKEA's BEKANT desk for years, adjustable in height with an Allen key (see red squares). I recently upgraded the underframe to its motorized version, which makes it an excellent standing desk (see green square).]({{ site.baseurl }}/images/remote-1.webp)
 *I've used IKEA's BEKANT desk for years, adjustable in height with an Allen key (see red squares). I recently upgraded the underframe to its motorized version, which makes it an excellent standing desk (see green square).*
 
 ## 2. Mastering engineer-specific communication: The linguistics of remote success
@@ -110,7 +110,7 @@ Quality audio and video project professionalism, reduce distractions and help co
 
 Now, how's that for nailing the lingua franca of remote engineering?
 
-![Laptop camera vs. external camera positioned at eye level. Can you see the difference?]({{ site.baseurl }}/images/remote-2.png)
+![Laptop camera vs. external camera positioned at eye level. Can you see the difference?]({{ site.baseurl }}/images/remote-2.webp)
 *Laptop camera vs. external camera positioned at eye level. Can you see the difference?*
 
 *Further reading*: {% include link.html title="Communication for Engineers, by Chris Laffra" url="https://www.amazon.co.uk/Communication-Engineers-developers-communicator-productivity/dp/B08W7SNN69?tag=drin04-20" %}
@@ -141,7 +141,7 @@ Transparency is crucial when working remotely. If you’re unsure about task pri
 
 Organizational management is not just a personal productivity hack; it's a professional requirement in the remote work landscape. And your time is irreplaceable, so "Don't just count the hours. Make the hours count!"
 
-![Presenting about Productivity and the Pomodoro technique at University College Dublin]({{ site.baseurl }}/images/remote-3.png)
+![Presenting about Productivity and the Pomodoro technique at University College Dublin]({{ site.baseurl }}/images/remote-3.webp)
 *Presenting about Productivity and the Pomodoro technique at University College Dublin*
 
 *Further reading*: {% include link.html title="The Power of Habit: Why We Do What We Do, and How to Change, by Charles Duhigg" url="https://www.amazon.co.uk/Power-Habit-Why-What-Change/dp/1847946240?tag=drin04-20" %}

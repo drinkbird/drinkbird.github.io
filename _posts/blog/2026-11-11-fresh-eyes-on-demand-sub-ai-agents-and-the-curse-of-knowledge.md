@@ -47,7 +47,7 @@ Three years ago I wrote about [the curse of knowledge](https://blog.drinkbird.co
 
 In Elizabeth Newton's 1990 Stanford experiment, people tapped out well-known songs for others to identify. They expected listeners to name the tune half the time, but listeners managed 1 song in 40. The tappers could hear the melody in their heads and could not switch it off.
 
-![A man taps a tune on a table, hearing a full melody in his mind, while the listener hears only isolated beats.]({{ site.baseurl }}/images/curse-ai-1.png)
+![A man taps a tune on a table, hearing a full melody in his mind, while the listener hears only isolated beats.]({{ site.baseurl }}/images/curse-ai-1.webp)
 
 Most of my advice was about team culture, including psychological safety, plain language and a habit of asking questions. I also suggested a simple test, to ask a colleague who has not worked on your project to try your documentation and see how it reads.
 
@@ -83,7 +83,7 @@ In [The bottleneck AI just moved](https://blog.drinkbird.com/ai-bottleneck/) I a
 
 1. **The maintainer's review, for pull requests.** Give the reviewer only the diff and the description. The author knows the reasoning behind the change, but will an on-call engineer understand it at 3 am next year?
 
-![A robot pauses at a gap in a path of instruction sheets as an engineer looks back from farther along the path.]({{ site.baseurl }}/images/curse-ai-2.png)
+![A robot pauses at a gap in a path of instruction sheets as an engineer looks back from farther along the path.]({{ site.baseurl }}/images/curse-ai-2.webp)
 
 ## Where the idea breaks
 
@@ -103,7 +103,7 @@ The brief has to come from someone who already holds the context. That is either
 
 Ask a reviewer to "check that my fix for the race condition in the cache is correct" and you have handed over your conclusions ("there was a race, it lived in the cache and this change fixes it"). You essentially asked for fresh eyes and then told them where to look.
 
-![An engineer guides a robot's magnifying glass toward one part of a diagram while a broken connection elsewhere goes unnoticed.]({{ site.baseurl }}/images/curse-ai-3.png)
+![An engineer guides a robot's magnifying glass toward one part of a diagram while a broken connection elsewhere goes unnoticed.]({{ site.baseurl }}/images/curse-ai-3.webp)
 
 Anthropic's engineers [described the same failure](https://www.anthropic.com/engineering/built-multi-agent-research-system) from the other side. When a lead agent handed out short and vague tasks, the sub-agents misread them or repeated each other's work.
 

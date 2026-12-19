@@ -49,7 +49,7 @@ Six months later, the decision was consuming roughly a quarter of the team's cap
 
 This was one of the meetings behind [the $2M bug that wasn't in the code]({{ site.baseurl }}/organizational-behavior/). By the time the implementation problems became visible, the expensive part had already happened. The relevant information had been in the room, but none of it made it into the decision.
 
-![three approvals casting different shadows]({{ site.baseurl }}/images/decision-meeting-alignment.png)
+![three approvals casting different shadows]({{ site.baseurl }}/images/decision-meeting-alignment.webp)
 
 ## Agreement is not alignment
 
@@ -77,7 +77,7 @@ Prototypes are useful, but the team should write down which question the prototy
 
 {% include link.html title="Daniel Kahneman's Thinking, Fast and Slow" tag="thinkingfastandslow" %} describes how readily we search for evidence that supports the story already in front of us. In a group, that confirmation bias becomes social: once a proposal looks like the emerging consensus, people stop asking what would disprove it and start contributing reasons it could work.
 
-![the one item nobody actually discussed]({{ site.baseurl }}/images/decision-meeting-agenda.png)
+![the one item nobody actually discussed]({{ site.baseurl }}/images/decision-meeting-agenda.webp)
 
 ## Seniority speaks before words do
 
@@ -121,7 +121,7 @@ Look for these signals:
 
 Silence in a decision meeting can reflect agreement, but it can also mean that speaking does not feel worth the cost, and this meeting treated both as consent.
 
-![the dissent that didn't quite happen]({{ site.baseurl }}/images/decision-meeting-dissent.png)
+![the dissent that didn't quite happen]({{ site.baseurl }}/images/decision-meeting-dissent.webp)
 
 ## Build dissent into the process
 

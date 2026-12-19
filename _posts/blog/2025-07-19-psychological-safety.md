@@ -41,7 +41,7 @@ Fear often hides behind urgency, and in the short term, it works. Delivery happe
 
 Fear breeds compliance, but engineering isn't compliance work.
 
-![broken hourglass]({{ site.baseurl }}/images/psychological-safety1.jpg)
+![broken hourglass]({{ site.baseurl }}/images/psychological-safety1.webp)
 
 ## What effective engineering actually requires
 
@@ -55,7 +55,7 @@ Strong teams don't avoid hard conversations. Instead, they bring concerns forwar
 
 Without psychological safety, engineering becomes theater. Risks stay buried, questions go unasked, and you may ship something that works, but only on the surface.
 
-![puzzle pieces fitting]({{ site.baseurl }}/images/psychological-safety2.jpg)
+![puzzle pieces fitting]({{ site.baseurl }}/images/psychological-safety2.webp)
 
 ## Judgment doesn't survive fear
 
@@ -83,7 +83,7 @@ This echoes {% include link.html title="DeMarco and Lister's Peopleware" tag="pe
 
 Good leaders don't reward firefighting, but rather prevent fires from starting. They build teams that recognize risks early and act with clarity, not fear. And when mistakes happen, they make it safe to own them, learn from them, and improve the system.
 
-![Illustration evoking trust and openness in a team environment]({{ site.baseurl }}/images/psychological-safety3.jpg)
+![Illustration evoking trust and openness in a team environment]({{ site.baseurl }}/images/psychological-safety3.webp)
 
 ## Building better environments
 

@@ -48,7 +48,7 @@ Technical debt occurs either "naturally" as changes are made to a project[¹](#e
 
 Organizations that don't actively and systematically pay down on technical debt, sooner or later find themselves so burdened by the weight of daily workarounds for problems left unaddressed, that all they can do is making the interest payment on their technical debt. In other words, they are no longer able to complete any new work.
 
-![Entropy]({{ site.baseurl }}/images/entropy.jpg)
+![Entropy]({{ site.baseurl }}/images/entropy.webp)
 
 And it's not just software that degrades over time. As Mike Rother describes in his book {% include link.html title="Toyota Kata" url="https://www.amazon.co.uk/Toyota-Kata-Managing-Improvement-Adaptiveness/dp/0071635238?tag=drin04-20" %}, due to chaos and entropy, processes that are not continuously improved degrade as well. Organizations that are unable or unwilling to realize that truth, don't just keep suffering from their current problems, but their suffering grows over time.
 
@@ -64,7 +64,7 @@ At first, people had to hunt for food every day in order to survive. No hunting 
 
 That was awesome! Once people were able to take days off hunting, they started creating songs, art and more. They started developing culture.
 
-![Culture]({{ site.baseurl }}/images/culture.jpg)
+![Culture]({{ site.baseurl }}/images/culture.webp)
 
 > Culture started developing when people had slack time.
 

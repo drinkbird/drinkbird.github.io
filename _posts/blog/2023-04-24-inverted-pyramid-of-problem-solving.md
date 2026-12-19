@@ -36,7 +36,7 @@ As I progressed through my career, I discovered that the journey of a software e
 
 ## Stage 1: The Couch Potato - "I'll just wait here for instructions."
 
-![The couch potato]({{ site.baseurl }}/images/invpyr-stage1.png)
+![The couch potato]({{ site.baseurl }}/images/invpyr-stage1.webp)
 
 Now, reflecting back, I recognize that I started my career in what I now affectionately call the "Couch Potato" stage. Here, much like a couch potato flipping through channels, I passively waited for my superiors to feed me tasks and tell me how to perform them.
 
@@ -48,7 +48,7 @@ This stage has its value, though. It's where we all start, cutting our teeth on 
 
 ## Stage 2: The Firefighter - "Houston, We Have a Problem."
 
-![The Firefighter]({{ site.baseurl }}/images/invpyr-stage2.png)
+![The Firefighter]({{ site.baseurl }}/images/invpyr-stage2.webp)
 
 As we ascend the inverted pyramid, we step into the "Firefighter" stage. Here, the challenges are akin to the unexpected flames a firefighter would face, appearing without warning and demanding immediate attention.
 
@@ -64,7 +64,7 @@ This stage represents a substantial step in your growth as a software engineer, 
 
 ## Stage 3: The Innovator - "Here's what we can do."
 
-![The Innovator]({{ site.baseurl }}/images/invpyr-stage3.png)
+![The Innovator]({{ site.baseurl }}/images/invpyr-stage3.webp)
 
 At this juncture on our inverted pyramid, we encounter what I dub as the "Innovator" stage. This stage is the stepping stone to transforming from a problem-pointer to a problem-solver.
 
@@ -78,7 +78,7 @@ But remember, the Innovator stage isn't the summit of our pyramid. It's a critic
 
 ## Stage 4: The Strategist - "Here are a few ways we can approach this."
 
-![The Strategist]({{ site.baseurl }}/images/invpyr-stage4.png)
+![The Strategist]({{ site.baseurl }}/images/invpyr-stage4.webp)
 
 Welcome to the "Strategist" stage. This level is characterized by an advanced level of problem-solving maturity. As a Strategist, you don't merely identify problems or suggest one solution. Instead, you present multiple potential solutions for every problem you encounter, along with a comprehensive understanding of the benefits and drawbacks of each.
 
@@ -92,7 +92,7 @@ This approach undoubtedly enriches the problem-solving process and improves the 
 
 ## Stage 5: The Visionary - "I believe this is our best way forward, but let's discuss."
 
-![The Visionary]({{ site.baseurl }}/images/invpyr-stage5.png)
+![The Visionary]({{ site.baseurl }}/images/invpyr-stage5.webp)
 
 At last, we have arrived at the pinnacle of our inverted pyramid - the "Visionary" stage. In the immortal words of Spock from Star Trek, “Change is the essential process of all existence.” As a Visionary, you've mastered the art of balancing conviction with flexibility. You propose multiple solutions to problems, understand their trade-offs, have a clear preference for one, and can effectively advocate for it. Still, you remain open to other perspectives, willing to adjust your preference if a more compelling solution emerges from the discussion.
 
@@ -106,7 +106,7 @@ This approach fosters an environment where the best ideas win, decisions are mad
 
 ## Bonus Stage: The Thought-Provoker - "Here's a problem. What do you think we should do about this?"
 
-![The Thought-Provoker]({{ site.baseurl }}/images/invpyr-stage6.png)
+![The Thought-Provoker]({{ site.baseurl }}/images/invpyr-stage6.webp)
 
 Now, I'd like to discuss a little secret, a hidden level in our problem-solving game if you will. As we progress through the stages of the inverted pyramid, we become quite adept at identifying problems, proposing solutions, and understanding trade-offs. Yet, every now and then, we find ourselves facing a problem that has us stumped. It's like being confronted with a tough puzzle in a video game, and no matter how hard you try, you can't figure out the solution.
 
@@ -120,7 +120,7 @@ So the next time you encounter a problem that leaves you scratching your head, r
 
 ## Conclusion
 
-![The Inverted Pyramid]({{ site.baseurl }}/images/invpyr.png)
+![The Inverted Pyramid]({{ site.baseurl }}/images/invpyr.webp)
 
 From a novice "Couch Potato" to a decisive "Visionary" and a "Thought-Provoker", the journey of a software engineer is a transformative adventure, marked by continuous growth and evolving problem-solving skills. The inverted pyramid of problem-solving illustrates this progression, shedding light on the different stages of maturity and their corresponding roles and responsibilities.
 

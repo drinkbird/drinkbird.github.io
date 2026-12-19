@@ -63,7 +63,7 @@ But if everyone were to use the software for free, the creator wouldn't survive 
 Another example, from the corporate world this time, is for different teams or executives of the same company to compete for turf. Rather than working together toward their common mission and vision, they choose to engage in micropolitics and foul practices with the sole purpose of promoting their localized agendas. And it doesn't stop there.
 
 Sometimes a team expresses the need to feel superior to the rest of the company. The members of such a team are usually more interested in continuously demonstrating their "superiority" to others, rather than working toward achieving the company's goals.
-![A peacock]({{ site.baseurl }}/images/pd-2.jpeg)
+![A peacock]({{ site.baseurl }}/images/pd-2.webp)
 
 Even within the boundaries of a team, members may be acting as adversaries, antagonizing each other, fighting for the next promotion, blaming, finger-pointing, and turning the workplace into another version of Hunger Games. Of course, all in the expense of meaningful work getting done.
 

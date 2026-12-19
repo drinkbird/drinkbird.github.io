@@ -57,7 +57,7 @@ In practice teams drift toward the second option, because the first is visible a
 
 This is the part that matters: the constraint did not disappear. It moved, and it got heavier. Review, integration, and the long tail of maintaining what was merged are now under more load than before, performed by the same people, with the same hours in the day. *Local efficiency at the keyboard is being converted into global inefficiency at the bottleneck.* That is the failure mode Goldratt described forty years ago, applied to a new tool.
 
-![the queue moved]({{ site.baseurl }}/images/ai-bottleneck-1.png)
+![the queue moved]({{ site.baseurl }}/images/ai-bottleneck-1.webp)
 
 There is a secondary effect worth naming briefly. The same logic that treats code generation as a substitute for engineering tends to treat junior engineers as a substitute cost line. That trade looks clean on a spreadsheet and is corrosive over a five-year horizon, because the supply of senior engineers is not a renewable resource that refills itself. I will come back to this in a future post, because it deserves more than a paragraph.
 
@@ -71,7 +71,7 @@ None of the above is an argument against using these tools. It is an argument ag
 
 The principle underneath both is the same. Identify the constraint, then decide what tools and people should do in service of it. Anything else is local optimization, and local optimization is what The Goal spends a whole book warning against.
 
-![working at the constraint]({{ site.baseurl }}/images/ai-bottleneck-2.png)
+![working at the constraint]({{ site.baseurl }}/images/ai-bottleneck-2.webp)
 
 ## What this asks of leadership
 

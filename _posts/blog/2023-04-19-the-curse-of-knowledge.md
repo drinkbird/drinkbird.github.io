@@ -50,7 +50,7 @@ To add to the complexity, internal documentation and wikis often suffer from the
 
 Understanding this context is crucial before we delve into potential solutions. The labyrinth of knowledge is not insurmountable, but it requires conscious effort, effective strategies, and a willingness to unlearn and relearn. Our quest for clearer, more effective communication in the complex world of software development continues.
 
-![Navigating knowledge labyrinths]({{ site.baseurl }}/images/book-labyrinth.png)
+![Navigating knowledge labyrinths]({{ site.baseurl }}/images/book-labyrinth.webp)
 
 ## Cracking the Curse: The Stanford Experiment
 
@@ -148,7 +148,7 @@ In the end, it's about empowering everyone, from veterans to newbies, to partici
 
 So let's take the leap, break the curse, and move toward a future where the exchange of complex ideas isn't a daunting task but a gratifying journey of learning and growth, together.
 
-![Breaking the curse of knowledge together]({{ site.baseurl }}/images/sharing-knowledge.png)
+![Breaking the curse of knowledge together]({{ site.baseurl }}/images/sharing-knowledge.webp)
 
 Do you have any other techniques or tips to understand complex systems? I'm always looking for ways to improve. Please drop your thoughts in the comments below or reach out via email.
 
