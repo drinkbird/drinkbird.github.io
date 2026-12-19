@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Breaking the Curse of Knowledge: Clear communication in a world overflowing with insights"
-excerpt: "Unraveling the art of making complexity understandable"
+title: "Breaking the Curse of Knowledge"
+excerpt: "Experts forget what it was like not to know. Why that makes technical communication so hard, and what engineers and teams can do about it."
 permalink: /the-curse-of-knowledge/
 comments: true
 categories: blog
@@ -26,130 +26,126 @@ reads:
   - thecleancoder
 ---
 
-Imagine trying to bake a cake. Now imagine doing that without a recipe, in a foreign language, and you're the only one who can taste it. Sounds like a herculean task, right? That's what software engineering often feels like when we're trying to communicate complex technical concepts. It's more than navigating through the maze of technical jargon or diving deep into the intricate details of a project. The main culprit behind our struggles to express and understand these complexities is something known as the "Curse of Knowledge."
+Imagine baking a cake without a recipe, in a foreign language, when you're the only one who can taste it. Sounds like a herculean task, right? That's roughly what it feels like to explain a complex technical system. Jargon and detail make it harder, but the main culprit is a cognitive bias called the Curse of Knowledge.
 
 > **Play it:** [The song in your head, a playable essay]({{ site.baseurl }}/play/curse-of-knowledge/){:target="_blank" rel="noopener"}. Tap a song and guess how many people would name it, then find the song hiding in a runbook. Six steps, about five minutes, with sound.
 
-"Curse of Knowledge" might sound like something straight out of a Hogwarts textbook, but it's no magic trick. It's a cognitive bias that trips us up when we become so deeply entangled in our own expertise that we start assuming everyone else is on the same page. It's like a programmer talking in Python to someone who only understands Assembly or a project manager throwing around terms like 'agile', 'scrum', and 'backlog grooming' to the uninitiated.
+The name sounds like something out of a Hogwarts textbook. It describes what happens when we know something so well that we assume everyone else knows it too: a programmer talking Python to someone who only reads Assembly, or a project manager throwing around "agile", "scrum" and "backlog grooming" to people who have never worked that way.
 
-But the ‘Curse' goes beyond causing communication hiccups; it's a hurdle that can significantly dampen our productivity. In this blog, we'll explore what the 'Curse of Knowledge' is, why it poses such a challenge in technical fields like software development, and how we can overcome it. Ready for the ride? Let's start by understanding how the 'Curse' manifests itself in our everyday life, and how we can recognize its traces in our communication.
+It causes misunderstandings, and it can seriously dent a team's productivity. In this post I look at what the Curse of Knowledge is, why it hits software teams so hard, and what we can do about it, starting with how it shows up in everyday work.
 
-## Navigating Knowledge Labyrinths
+## Lost in someone else's system
 
-Let me take you back to a few years ago when I was part of a team responsible for revamping a large-scale shipping system. This system was not your everyday e-commerce shipping; it was a complex behemoth that determined the optimal fulfillment center, close to the customer, that possessed sufficient inventory. It had to then select the most economical and fastest shipping carrier and method to ensure the customer's order arrived on time and within budget.
+A few years ago I was on a team revamping a large shipping system. This was not everyday e-commerce shipping. For each order, the system found a fulfillment center close to the customer with enough inventory, then picked the cheapest and fastest carrier and shipping method that would get the order there on time and within budget.
 
-The project's team lead, a veteran software engineer with a wealth of knowledge, began explaining the intricacies of the existing system. He talked about the logic of the algorithms, the critical dependencies, and the intricate layers of the system with impressive command. His eyes sparkled with passion as he painted a picture of a highly-optimized, fine-tuned, algorithmic dance.
+The project's team lead, a veteran engineer who knew the system inside out, started walking us through it. He covered the algorithms, the critical dependencies and the layers of the system with impressive command, and you could see how much he loved it. To him it was a finely tuned algorithmic dance.
 
-Yet, for me and the rest of the team, his explanation felt more like a journey through an intricate labyrinth. We were all experienced software developers with a solid understanding of the technology stack. Yet, the high-context nature of his explanation and the depth of his understanding made comprehension quite challenging. It was clear that he wasn't intentionally making the information dense; he was simply ensnared by the 'Curse of Knowledge.' It took several weeks of asking questions and validating assumptions before we could put the puzzle together and be fully onboarded to the system.
+To the rest of us it was a labyrinth. We were all experienced developers who knew the technology stack, yet his explanation assumed so much context that we struggled to follow it. He wasn't making it dense on purpose. He was under the Curse of Knowledge. It took us several weeks of questions and checked assumptions before we had put the puzzle together and were fully onboarded.
 
-In software development, such high-context communication is unfortunately commonplace. Discussions can often assume familiarity with advanced terminologies, specific project histories, and context that others may lack. As a result, even seasoned developers can find themselves feeling lost when thrust into a new project or technology.
+That kind of high-context communication is common in software teams. Discussions assume familiarity with terminology, project history and context that newcomers don't have, so even seasoned developers can feel lost when they join a new project or pick up a new technology.
 
-The implications of this communication hurdle are far from trivial. Misunderstandings or miscommunications can cause significant delays in project timelines, increase the error rate, and even result in incorrect solutions being developed. But it's not only the tangible impacts that matter. This 'Curse of Knowledge' can spawn frustration, instill a sense of incompetence, and cause a breakdown in team morale.
+Misunderstandings delay projects, raise the error rate and sometimes produce the wrong solution altogether. They also wear people down. Capable engineers end up frustrated and feeling incompetent, and team morale suffers.
 
-To add to the complexity, internal documentation and wikis often suffer from the same curse. They are typically authored by experts who inadvertently assume a certain level of understanding or context from the reader. The shortcomings of these resources often surface at the most inconvenient times, like when someone else is trying to use the documentation to solve a problem or understand a process.
+Internal documentation and wikis suffer from the same curse. Experts write them, and experts tend to assume the reader already has the context. The gaps usually surface at the worst possible moment, when someone else is relying on the page to fix a problem or understand a process.
 
-Understanding this context is crucial before we delve into potential solutions. The labyrinth of knowledge is not insurmountable, but it requires conscious effort, effective strategies, and a willingness to unlearn and relearn. Our quest for clearer, more effective communication in the complex world of software development continues.
+Getting out of the labyrinth is possible, but it takes conscious effort and a willingness to unlearn and relearn.
 
 ![Navigating knowledge labyrinths]({{ site.baseurl }}/images/book-labyrinth.png)
 
-## Cracking the Curse: The Stanford Experiment
+## The tappers and the listeners
 
-The 'Curse of Knowledge' isn't a concept devised by a bunch of developers struggling to understand their team lead's sophisticated explanations. It's a well-documented cognitive bias, brought to light by a now-famous experiment conducted at Stanford University.
+The Curse of Knowledge is a well-documented cognitive bias, and a now-famous experiment at Stanford University shows it clearly.
 
-In 1990, a group of Stanford University psychologists introduced a simple game. They split the participants into two roles: 'tappers' and 'listeners.' The 'tappers' would select a well-known song and tap out its rhythm. The 'listeners' then had to guess the song purely from the tapping rhythm.
+In 1990, a group of Stanford psychologists ran a simple game. They split the participants into "tappers" and "listeners". Each tapper picked a well-known song and tapped out its rhythm, and the listener had to guess the song from the tapping alone.
 
-For the 'tappers,' the song was playing loud and clear in their heads. They could hear the melody, the lyrics, the beat - everything. So, they expected the 'listeners' to guess the songs easily. However, the reality was far from this expectation. Only about 2.5% of the songs were correctly identified by the 'listeners.'
+The tappers could hear the song playing in their heads (the melody, the lyrics, the beat), so they expected the listeners to guess easily. The listeners identified only about 2.5% of the songs.
 
-This stark contrast between expectation and reality is a powerful illustration of the 'Curse of Knowledge.' The 'tappers' couldn't understand why the 'listeners' found it so hard to guess what were, in their minds, such easy and well-known melodies. Similarly, our project lead had trouble imagining what it was like to not understand the shipping system's intricacies.
+The tappers couldn't understand why the listeners found such easy, well-known melodies so hard. Our team lead had the same trouble imagining what it was like not to understand the shipping system.
 
-When we know something so well, it becomes second nature, and we struggle to understand the perspective of someone who lacks that knowledge. This disconnect is particularly relevant in software development. When you're deeply entrenched in a project, it's easy to overestimate how well others can pick up on the context, nuances, and underlying assumptions that we inherently understand.
+Once we know something well, it becomes second nature, and we struggle to see it from the point of view of someone who doesn't. When you're deep in a project, it's easy to overestimate how much of the context, the nuance and the unstated assumptions other people can pick up.
 
-## Clearing the Fog: Strategies for Embracing Clarity
+## What teams can do
 
-The first step toward breaking free from the 'Curse of Knowledge' involves organizational changes that facilitate clear, low-context communication. Let's see some strategies that can help us achieve this:
+Breaking free of the Curse of Knowledge starts with team and organizational habits that make clear, low-context communication normal.
 
-*1) Foster a Safe Space for Queries and Clarifications*
+*1) Make it safe to ask*
 
-Fostering a culture where asking questions, seeking clarifications, and admitting to gaps in understanding is encouraged, can make a substantial difference. It's essential to assure team members that no question is 'stupid' and that speaking up about uncertainties is welcomed and appreciated. Such a safe space for inquiries not only promotes active learning but also helps uncover any 'knowledge gaps' that could be hampering the team. This proactive approach ensures that no team member gets left behind due to a lack of context or understanding.
+Encourage people to ask questions, ask for clarification and admit gaps in their understanding. Make it clear that no question is stupid and that raising an uncertainty is welcome. People learn faster that way, and their questions expose the knowledge gaps that hold the team back, so nobody gets left behind for lack of context.
 
-*2) Embrace Plain Language*
+*2) Use plain language*
 
-Sometimes, it's tempting to flex our technical vocabulary. But when the goal is clarity, simplicity wins. Plain language, defined by clear, concise words and short sentences, can make complex ideas more accessible to a broader audience.
+It's tempting to flex our technical vocabulary. When the goal is clarity, simple wins. Plain language, meaning clear, concise words and short sentences, makes complex ideas accessible to more people.
 
-*3) Encourage Diverse Perspectives*
+*3) Ask for other perspectives*
 
-Teams are diverse, and so are the ways in which people understand and interpret information. Encourage team members to share their perspectives, understandings and assumptions. This practice can expose any gaps or ambiguities in the communication, helping the team align on a shared understanding.
+People understand and interpret information in different ways. Ask team members to share how they understood something and what they assumed. Their answers expose gaps and ambiguities, and help the team agree on what it actually means.
 
-*4) Create Robust and Clear Documentation*
+*4) Write documentation for newcomers*
 
-Documentation serves as a reference point that team members can revert to whenever needed. Ensure that it's written in low-context language that's accessible to all, regardless of their familiarity with the topic. Avoid jargon and acronyms wherever possible, and provide clear explanations for all elements involved. Test-drive the content with a colleague who hasn't worked on your project - how does it read?
+Documentation is the reference people come back to when they need it. Write it in low-context language that works for anyone, whatever their familiarity with the topic. Avoid jargon and acronyms where you can, and explain everything the reader needs. Then test-drive it with a colleague who hasn't worked on your project and see how it reads.
 
-## Amplifying the Signal: Fine-tuning Our Communication
+## What you can do yourself
 
-Personal communication strategies also play a significant role in navigating the 'Curse of Knowledge.' Here are a few tactics to consider:
+Your own habits matter just as much. These are the ones I rely on.
 
-*1) Mind the Gap and Validate Understanding*
+*1) Mind the gap and check understanding*
 
-Acknowledge that a knowledge gap may exist between you and the person you're communicating with. Once you're aware of this, you can consciously adjust your language and explanations to cater to their level of understanding.
+Assume there is a knowledge gap between you and the person you're talking to. Once you accept that, you can adjust your language and explanations to their level.
 
-Also never assume the listener has fully understood your explanation. Regularly ask for feedback or get them to explain the concept back to you. This way, you can identify and address misunderstandings promptly.
+Never assume the listener has understood. Ask for feedback regularly, or ask them to explain the concept back to you, so you can catch misunderstandings early.
 
-*2) Leverage Analogies and Metaphors*
+*2) Use analogies and metaphors*
 
-Analogies and metaphors can serve as bridges, connecting the unfamiliar to the familiar. By relating complex concepts to something the listener already understands, you can make your explanations more digestible. For example, you might explain a 'cache' as a secret stash of snacks that's quicker to access than the kitchen.
+Analogies connect the unfamiliar to the familiar. Relating a complex concept to something the listener already knows makes it easier to take in. You might explain a cache, for example, as a secret stash of snacks that's quicker to reach than the kitchen.
 
-*3) Break It Down: Chunking*
+*3) Break it down*
 
-Chunking is the process of breaking down complex information into smaller, manageable parts or 'chunks.' Instead of explaining an entire system at once, start with one module. Once that's understood, move on to the next one and show how they interact. This approach reduces cognitive overload and makes it easier to comprehend and remember the information. In other words, chunking allows us to digest complex systems one bite at a time, just like you would tackle an extra-large pizza. You wouldn't try to swallow it whole, right? Please say no...
+Chunking means splitting complex information into smaller parts. Instead of explaining a whole system at once, start with one module. Once that's understood, move to the next and show how the two interact. It reduces cognitive overload and makes the information easier to understand and remember, the same way you'd eat an extra-large pizza one slice at a time. You wouldn't try to swallow it whole, right? Please say no...
 
-Revisiting our shipping system scenario, our first step was to delve into the intricacies of carriers. We explored their operations, clarified terms such as "cutoff time", and differentiated between "ground" and "air" shipping, noting the unique restrictions each method posed. Only once we had this foundational knowledge did we begin to comprehend the complexities of our shipping system. We investigated how delivery date estimates were presented on a product's description page and how these translated into a delivery date promise on the order page, among other things. This piecemeal approach helped us methodically understand and improve the system.
+On the shipping system, our first step was to learn how carriers work. We clarified terms such as "cutoff time" and the difference between "ground" and "air" shipping, including the restrictions that came with each. Only with that foundation could we start to make sense of our own system: how delivery date estimates appeared on a product's description page, and how they turned into a delivery date promise on the order page, among other things. Taking it one piece at a time let us understand the system methodically and then improve it.
 
-*4) Visualize It*
+*4) Draw it*
 
-A picture, as they say, is worth a thousand words. Visual aids such as diagrams, charts, and illustrations can help convey complex concepts in a more digestible manner. They can also serve as a reference for the team throughout the project. Tools such as whiteboards, digital sketching tools, and diagramming software can be helpful in this regard.
+A picture, as they say, is worth a thousand words. Diagrams, charts and illustrations make complex concepts easier to grasp, and they stay useful as a reference for the rest of the project. Whiteboards, digital sketching tools and diagramming software all work.
 
-The power of whiteboarding is often underestimated. Countless times, I've been part of circular, verbal discussions about system flows that only became productive after a sketch was introduced. With our shipping system, for instance, our real breakthrough came when we started to visually map out various components and interactions. For example, we diagrammed how an order connects to the shipping system, then to the carrier selection process, the addressing system for identifying missing zip codes, and finally to the Zebra labeling service for actual shipping label printing. This visual representation became a crucial step toward our understanding and enhancement of the system.
+Whiteboarding is underrated. I've lost count of the circular, verbal discussions about system flows that only got productive once someone sketched the flow. On the shipping system, our real breakthrough came when we started mapping the components and how they interacted. We diagrammed how an order connected to the shipping system, then to carrier selection, then to the addressing system that filled in missing zip codes, and finally to the Zebra labeling service that printed the shipping labels. That diagram was a big step toward understanding the system and improving it.
 
-*5) Repeat, Review, Recap*
+*5) Repeat, review, recap*
 
-Repetition is the key to retention. It's useful to reiterate critical points, summarize information at the end of meetings or discussions, and review important details at different stages of a project. This ensures everyone is clear on their tasks and the overall project direction.
+Repetition helps people remember. Restate the critical points, summarize at the end of meetings and discussions, and review important details at different stages of a project, so everyone stays clear on their tasks and on where the project is heading.
 
-These strategies are not exhaustive, but they provide a great starting point for individuals and teams seeking to minimize the impact of the 'Curse of Knowledge' on their communication. It takes practice and patience, but the results are well worth the effort.
+The list isn't exhaustive, but it's a good place to start for anyone who wants to limit the Curse of Knowledge in their communication. It takes practice and patience, and it pays off.
 
 ![Whiteboarding]({{ site.baseurl }}/images/whiteboarding.jpg)
 
-## Spreading the Antidote: Cultivating a Culture of Inclusive Knowledge
+## A culture that shares knowledge
 
-The 'Curse of Knowledge' isn't an individual problem but permeates the organization. Hence, it's not as simple as adopting the right strategies but more about cultivating a culture that inherently encourages inclusive knowledge sharing. Here are a few cultural aspects that can help in this regard:
+The Curse of Knowledge affects whole organizations, so individual techniques only go so far. The lasting fix is a culture that encourages people to share what they know. A few things help.
 
-*1) Psychological Safety*: Encourage a culture where team members feel safe expressing their thoughts, asking questions, and admitting mistakes. Psychological safety fosters open communication, allowing teams to collectively address the 'Curse of Knowledge.'
+*1) Psychological safety*: People need to feel safe voicing their thoughts, asking questions and admitting mistakes. That openness is what lets a team tackle the Curse of Knowledge together.
 
-*2) Empathy and Respect*: A culture of empathy and respect can also be a powerful antidote. When team members respect each other's perspectives and empathize with their challenges, it can encourage clearer, more inclusive communication.
+*2) Empathy and respect*: When team members respect each other's perspectives and understand each other's struggles, they explain things more clearly and leave fewer people behind.
 
-*3) Growth Mindset*: Cultivate a growth mindset within the team. This mindset values learning and sees challenges as opportunities to grow. With a growth mindset, team members will be more willing to step out of their comfort zones, seek help when needed, and share their knowledge with others.
+*3) Growth mindset*: A team that values learning and treats challenges as chances to grow is more willing to step outside its comfort zone, ask for help and share what it knows.
 
-*4) Team Learning*: Make collective learning a norm. Regular knowledge sharing sessions, team training, or collaborative problem-solving can foster a culture that values and encourages knowledge sharing.
+*4) Team learning*: Make learning together a habit, through regular knowledge-sharing sessions, team training or solving problems together.
 
-*5) Reward Transparency and Collaboration*: Recognize and reward team members who exemplify clear communication, collaboration, and transparency. This can motivate others to do the same.
+*5) Recognize clear communicators*: Recognize and reward the people who communicate clearly, collaborate and work in the open, so others follow their lead.
 
-Remember, transforming culture isn't an overnight process. It takes time, consistency, and patience. But by fostering a culture that inherently combats the 'Curse of Knowledge,' you can build a team that communicates effectively and inclusively, irrespective of the complexities they're tackling.
+Culture doesn't change overnight. It takes time, consistency and patience, but a team that shares knowledge as a habit can communicate well however complex its work gets.
 
-## Conclusion: Breaking the Curse, Together
+## Breaking the curse together
 
-Overcoming the 'Curse of Knowledge' is not an individual journey; it's a collective endeavor. It's about how we, as a community of knowledge workers, can better convey complex insights in ways that are accessible, inclusive, and actionable.
+The Curse of Knowledge is a team problem, so we beat it as a team, by finding ways to pass on complex insights that others can understand and act on.
 
-From recognizing the curse and understanding its implications, to implementing strategies that aid in clarity, we've taken a holistic look at this communication conundrum. We've navigated the labyrinth, cracked the code, and cleared the fog.
+Plain language, active listening and clear documentation are a start, and the techniques will keep changing as technology and the way we communicate change. The bigger lever is culture: psychological safety, empathy, a growth mindset, and recognition for the people who share openly and collaborate.
 
-But the journey doesn't end here. Our strategies to mitigate the 'Curse of Knowledge' will need to evolve, just as the landscapes of technology and communication continue to evolve. The adoption of plain language, the art of active listening, and the importance of creating robust and clear documentation are just a few pieces of this complex puzzle.
-
-More importantly, the antidote to the 'Curse of Knowledge' lies in cultivating a culture that inherently supports inclusive knowledge sharing. Psychological safety, empathy, a growth mindset, and rewarding transparency and collaboration are all crucial to this cultural transformation.
-
-In the end, it's about empowering everyone, from veterans to newbies, to participate in the exchange of ideas and knowledge. By doing so, we create a platform for innovation, drive effective collaboration, and ultimately build better products.
-
-So let's take the leap, break the curse, and move toward a future where the exchange of complex ideas isn't a daunting task but a gratifying journey of learning and growth, together.
+When veterans and newcomers alike can take part in the exchange of ideas, collaboration gets easier and the products get better.
 
 ![Breaking the curse of knowledge together]({{ site.baseurl }}/images/sharing-knowledge.png)
 
-Do you have any other techniques or tips to understand complex systems? I'm always looking for ways to improve. Please drop your thoughts in the comments below or reach out via email.
+I came back to this topic in 2026 with [Fresh eyes on demand]({{ site.baseurl }}/fresh-eyes-on-demand-ai-sub-agents-and-the-curse-of-knowledge/), on using an AI sub-agent with a fresh context to spot what your docs and reviews leave unexplained.
+
+Do you have other techniques for understanding complex systems? I'm always looking for ways to improve, so let me know on [LinkedIn](https://www.linkedin.com/in/piotopoulos/) or by email.
 
 Take care, Tasos.
