@@ -158,7 +158,7 @@ Nevertheless, you need to remember that software engineering has no silver bulle
 
 Some business transactions may still need to span across many microservices. Since each microservice has its own private database and Distributed Transactions must be avoided by design, we need a different approach to keep data consistent.
 
-That is where the [Saga](https://dzone.com/articles/microservices-and-the-saga-pattern-part-1) pattern comes into play. Although the pattern's details are outside the scope of this post, the important thing to note is that Sagas heavily rely on messaging.
+That is where the [Saga](https://microservices.io/patterns/data/saga.html) pattern comes into play. Although the pattern's details are outside the scope of this post, the important thing to note is that Sagas heavily rely on messaging.
 
 That is one more reason why messaging is so crucial for microservice-based applications, so we need to take extra care that we do it reliably.
 

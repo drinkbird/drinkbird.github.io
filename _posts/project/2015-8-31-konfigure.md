@@ -9,7 +9,7 @@ image:
 featured: true
 ---
 
-[Konfigure](http://www.konfigure.com/) is an enterprise rapid application development (RAD) PaaS by [KeyedIn Solutions](http://www.keyedin.com/), which allows business users to build enterprise cloud applications without coding. Konfigure is an autonomous product, but it also powers a number of other major KeyedIn Solutions products built on top of it, such as KeyedIn Manufacturing, a cloud-based business management system for manufacturers and managers of distributed operations.
+Konfigure is an enterprise rapid application development (RAD) PaaS by [KeyedIn Solutions](http://www.keyedin.com/), which allows business users to build enterprise cloud applications without coding. Konfigure is an autonomous product, but it also powers a number of other major KeyedIn Solutions products built on top of it, such as KeyedIn Manufacturing, a cloud-based business management system for manufacturers and managers of distributed operations.
  
 In the context of my M.Sc. industry internship, I was given the chance to actively participate in the development process of an enterprise-scale product and deliver a decent amount of features, helping the company provide additional value to its customers.
 

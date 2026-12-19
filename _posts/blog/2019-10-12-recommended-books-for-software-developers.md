@@ -35,11 +35,9 @@ Most of these books I have read more than once, and a few I keep gifting to coll
 
 The *Leadership, People & Teams* collection is the biggest. The higher I have gone in my career, the less my problems have been technical. The other three collections are the canon I leaned on while I was mostly writing code, and they still earn their place.
 
-I update this list every so often. To get notified of future updates, <a href="#mc_embed_signup">subscribe to the DrinkBird newsletter</a>.
+I update this list every so often.
 
 [My thoughts on books](#thoughts) live at the end.
-
-<p class="affiliate-disclosure"><small><strong>Affiliate disclosure:</strong> book links are Amazon affiliate links. Buying through them doesn't cost you more, and it helps me buy the next round of books.</small></p>
 
 <div class="collection-jumplist">
 {% for book_collection_key in page.book_collections %}{% assign book_collection = site.books | where: 'slug', book_collection_key | first %}<a href="#collection-{{ book_collection.slug }}">{{ book_collection.title }}</a>{% endfor %}

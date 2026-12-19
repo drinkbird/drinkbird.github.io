@@ -36,7 +36,7 @@
 
 <div id="cookie-banner" class="cookie-banner" hidden>
   <p>
-    This site uses cookies for analytics and to power the comments section.
+    This site uses cookies for analytics.
     See our <a href="{{ '/privacy-policy/' | prepend: site.baseurl }}">privacy policy</a>.
   </p>
   <div class="cookie-banner__buttons">
@@ -93,7 +93,7 @@
     try { localStorage.setItem(KEY, 'declined'); } catch (e) {}
     hideBanner();
     clearAnalyticsCookies();
-    // Analytics and Disqus may already be running on this page: reload without them.
+    // Analytics may already be running on this page: reload without it.
     if (granted) location.reload();
   });
 

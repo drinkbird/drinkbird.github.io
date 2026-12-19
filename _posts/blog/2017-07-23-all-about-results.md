@@ -123,7 +123,7 @@ You should refuse to take action that purposefully harms the structural quality 
 Yes, there will probably be some confrontation, and yes, it will most likely be uncomfortable, but most managers expect to negotiate to get the things they want. They don't admit it, but they appreciate people who do the same. It won't be professional on your end to just cave in and simply agree on everything.
 
 ![Negotiating]({{ site.baseurl }}/images/negotiation.jpg)
-<p class="text-center">Image source: <a href="http://www.stoneupdate.com/news-info/company-insider/979-caesarstone-fends-off-kibbutz-challenge">stoneupdate.com</a></p>
+<p class="text-center">Image source: stoneupdate.com</p>
 
 As an engineer you have [responsibilities that no boss can override]({{ site.baseurl }}/the-doctor-and-the-demanding-patient-metaphor-do-no-harm/). You don't need permission to do your duty, you just do it. Taking responsibility for things of great importance and sticking to your guns to protect them is the professional thing to do.
 
