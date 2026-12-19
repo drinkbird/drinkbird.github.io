@@ -11,7 +11,8 @@
     kit_form: <Kit form ID>   optional, the book's own Kit form, so sign-ups show which book they came from
     downloads: optional list of { label, file, note }, files in assets/kit/<kit>/
     stores: optional list of { name, url }, such as the paperback on Amazon. Give our
-            KDP books' Amazon links amazon_local: true to send readers to their own store
+            KDP books' Amazon links amazon_local: true to send readers to their own store,
+            or amazon_local: kindle for a Kindle edition (only stores that sell Kindle books)
     updates: optional list of { date, text } corrections, newest first
     book:
       course_url              optional, the free course on this blog the book is based on.
@@ -49,7 +50,7 @@
   {% if page.stores.size > 0 %}
   <ul class="companion-stores">
     {% for s in page.stores %}
-    <li><a href="{{ s.url }}" rel="noopener"{% if s.amazon_local %} data-amazon-local{% endif %}>{{ s.name }}</a></li>
+    <li><a href="{{ s.url }}" rel="noopener"{% if s.amazon_local %} data-amazon-local="{{ s.amazon_local }}"{% endif %}>{{ s.name }}</a></li>
     {% endfor %}
   </ul>
   {% endif %}

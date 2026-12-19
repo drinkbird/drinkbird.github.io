@@ -87,7 +87,9 @@ $(function() {
     // nothing is looked up or sent anywhere. Links to other products, such as
     // Kindle editions, stay as written, because their ids can differ by store,
     // unless the link has data-amazon-local: our own KDP books keep one ASIN
-    // in every store.
+    // in every store. data-amazon-local="kindle" moves only to stores with a
+    // Kindle Store. Elsewhere, such as Ireland, readers buy Kindle books on
+    // amazon.com, so those links stay as written.
     var amazonStore = (function () {
         var zones = {
             'Europe/Dublin': 'ie',
@@ -133,9 +135,14 @@ $(function() {
         var amazonHost = /^(www\.)?amazon\.(com|ca|com\.mx|com\.br|co\.uk|ie|de|fr|es|it|nl|com\.be|se|pl|com\.tr|in|co\.jp|com\.au|sg|ae|sa|eg)$/i;
         var bookAsin = /\/(?:dp|gp\/product)\/(\d{9}[\dX])(?=[\/?#]|$)/i;
         var anyAsin = /\/(?:dp|gp\/product)\/([A-Z0-9]{10})(?=[\/?#]|$)/i;
+        // The stores KDP lists for a Kindle edition, December 2026.
+        var kindleStores = ['com', 'co.uk', 'de', 'fr', 'es', 'it', 'nl', 'co.jp', 'com.br', 'ca',
+                            'com.mx', 'com.au', 'in'];
         Array.prototype.forEach.call(document.querySelectorAll('a[href*="amazon."]'), function (link) {
             if (!amazonHost.test(link.hostname)) return;
-            var match = link.pathname.match(link.hasAttribute('data-amazon-local') ? anyAsin : bookAsin);
+            var local = link.getAttribute('data-amazon-local');
+            if (local === 'kindle' && kindleStores.indexOf(amazonStore.toLowerCase()) === -1) return;
+            var match = link.pathname.match(local !== null ? anyAsin : bookAsin);
             if (match) link.href = 'https://www.amazon.' + amazonStore + '/dp/' + match[1].toUpperCase();
         });
     }
