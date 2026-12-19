@@ -44,7 +44,7 @@ pagefind_ignore: true
 
     <h2 class="section-heading" id="side-projects">Side projects</h2>
     <div class="row featured-projects">
-      {% assign side_slugs = "dice-android" | split: "," %}
+      {% assign side_slugs = "dice-android,next-tram" | split: "," %}
       {% for slug in side_slugs %}
         {% for post in site.categories['project'] %}
           {% if post.url contains slug %}
