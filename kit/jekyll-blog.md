@@ -16,13 +16,14 @@ downloads:
     file: jekyll-engineering-blog-github-pages.epub
     note: "1.6 MB. For e-readers, phones and tablets. Kindle reads it through Send to Kindle."
 # Add each store edition as it goes live. amazon_local sends readers to their
-# own Amazon store: a KDP book keeps the same ASIN in all of them.
+# own Amazon store: a KDP book keeps the same ASIN in all of them. A Kindle
+# edition takes amazon_local: kindle, so it only moves to stores that sell Kindle books.
 stores:
   - name: "Free on Apple Books"
     url: "https://books.apple.com/us/book/build-an-engineering-blog-with-jekyll-and-github-pages/id6848128611"
   - name: "Kindle edition on Amazon"
     url: "https://www.amazon.com/dp/B0HWTWK5W2"
-    amazon_local: true
+    amazon_local: kindle
   - name: "Paperback on Amazon"
     url: "https://www.amazon.com/dp/B0HWWFHMW5"
     amazon_local: true

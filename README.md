@@ -111,7 +111,7 @@ Use the `link.html` include with just the book key - title and URL come from `_c
 
 Override the display text by passing `title="…"`. For non-book links, use `url="…"` and `title="…"` directly.
 
-Link printed books as `https://www.amazon.com/dp/<ISBN-10>` (any Amazon store works). In the browser, `assets/js/scripts.js` points every such link at the reader's own Amazon store, picked from their time zone. Kindle and other product links have ids that can differ by store, so they stay as written, except a book page's `stores` entry with `amazon_local: true`: our own KDP books keep one ASIN in every store.
+Link printed books as `https://www.amazon.com/dp/<ISBN-10>` (any Amazon store works). In the browser, `assets/js/scripts.js` points every such link at the reader's own Amazon store, picked from their time zone. Kindle and other product links have ids that can differ by store, so they stay as written, except a book page's `stores` entry with `amazon_local: true`: our own KDP books keep one ASIN in every store. Use `amazon_local: kindle` for a Kindle edition: it moves only to stores that sell Kindle books, and readers elsewhere, such as Ireland, keep amazon.com.
 
 ### Featuring a book in the sidebar or as a card
 
@@ -199,7 +199,7 @@ to `_data/companions/<slug>.json` and the cover and files to
 A companion page can also list `downloads` (the free PDF and EPUB, kept in
 `assets/kit/<kit>/`) and `stores` (a name and URL for each store edition, such
 as the paperback on Amazon, with `amazon_local: true` on our KDP books' Amazon
-links). See `kit/jekyll-blog.md`. A book with a store named "Paperback ..." gets
+links, or `amazon_local: kindle` on a Kindle edition). See `kit/jekyll-blog.md`. A book with a store named "Paperback ..." gets
 "· Paperback" on its cards.
 
 The pages show up in three places without further edits:
