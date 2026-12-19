@@ -47,7 +47,7 @@ The team comes first. Before anything ships, we make sure we work well together,
 
 That is the whole model. The reason it is worth a post is not the three items, which are unremarkable, but the order, which is the entire point. These are not three independent goals you balance against each other but a dependency chain. People enable the mission. The mission, accomplished well and repeatedly, earns the recognition. Recognition pursued on its own enables nothing. Reverse any link and the chain stops carrying load.
 
-![three priorities stacked in order]({{ site.baseurl }}/images/man-mission-me-order.png)
+![three priorities stacked in order]({{ site.baseurl }}/images/man-mission-me-order.webp)
 
 I want to be precise about what this is not, because the soft reading is the wrong one. *Men first* does not mean the mission is optional, and it does not mean a team that never ships is being well served. A team that is comfortable and delivers nothing has been failed just as surely as one that delivers and burns down, because the work is where people grow, and shipping is how a team earns the autonomy to keep choosing its own problems. The order does not demote the mission. It says the mission is accomplished by serving the team well enough that they can accomplish it, not by spending the team to accomplish it faster.
 
@@ -61,7 +61,7 @@ The model is easiest to understand through its failure modes, because most of us
 
 I made the related argument in [Senior engineers aren't a renewable resource]({{ site.baseurl }}/senior-engineers-arent-a-renewable-resource/): the supply of senior engineers does not refill itself on the timescale a quarter operates on. A team is the same kind of resource. You can spend its trust and its goodwill to make a date, and the spend will not show up on the slide next to the win, but it is real, it is paid on a delay, and it is paid out of a balance you cannot top up quickly. *Mission first* is the trade that looks clean on the quarter and corrodes the years.
 
-![winning the battle, losing the team]({{ site.baseurl }}/images/man-mission-me-battle.png)
+![winning the battle, losing the team]({{ site.baseurl }}/images/man-mission-me-battle.webp)
 
 ## Why serving the team is the leadership, not a nicety
 
@@ -91,7 +91,7 @@ Some of the signals I have learned to watch for in myself:
 4. *The recognition matters to you more than where it lands.* Caring that the work is seen is healthy. Caring that *you* are seen, specifically, is the tell that *me* has crept up the list.
 5. *Delivery is consistently funded out of the team's evenings.* One crunch is a circumstance. A pattern is a priority order, stated in the only language that does not lie.
 
-![the order seen from outside]({{ site.baseurl }}/images/man-mission-me-test.png)
+![the order seen from outside]({{ site.baseurl }}/images/man-mission-me-test.webp)
 
 ## On putting myself last
 

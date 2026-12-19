@@ -50,7 +50,7 @@ Internal documentation and wikis suffer from the same curse. Experts write them,
 
 Getting out of the labyrinth is possible, but it takes conscious effort and a willingness to unlearn and relearn.
 
-![Navigating knowledge labyrinths]({{ site.baseurl }}/images/book-labyrinth.png)
+![Navigating knowledge labyrinths]({{ site.baseurl }}/images/book-labyrinth.webp)
 
 ## The tappers and the listeners
 
@@ -142,7 +142,7 @@ Plain language, active listening and clear documentation are a start, and the te
 
 When veterans and newcomers alike can take part in the exchange of ideas, collaboration gets easier and the products get better.
 
-![Breaking the curse of knowledge together]({{ site.baseurl }}/images/sharing-knowledge.png)
+![Breaking the curse of knowledge together]({{ site.baseurl }}/images/sharing-knowledge.webp)
 
 I came back to this topic in 2026 with [Fresh eyes on demand]({{ site.baseurl }}/fresh-eyes-on-demand-ai-sub-agents-and-the-curse-of-knowledge/), on using an AI sub-agent with a fresh context to spot what your docs and reviews leave unexplained.
 

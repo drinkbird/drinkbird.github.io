@@ -36,7 +36,7 @@ Over the years I came to see a software engineer's growth as an inverted pyramid
 
 ## Stage 1: The Couch Potato ("I'll just wait here for instructions")
 
-![The couch potato]({{ site.baseurl }}/images/invpyr-stage1.png)
+![The couch potato]({{ site.baseurl }}/images/invpyr-stage1.webp)
 
 Looking back, I started my career in what I now affectionately call the Couch Potato stage. Like a couch potato flipping through channels, I waited for my superiors to hand me tasks and tell me how to do them.
 
@@ -46,7 +46,7 @@ It's a necessary stage, and often a formative one. It's where we all start, cutt
 
 ## Stage 2: The Firefighter ("Houston, we have a problem")
 
-![The Firefighter]({{ site.baseurl }}/images/invpyr-stage2.png)
+![The Firefighter]({{ site.baseurl }}/images/invpyr-stage2.webp)
 
 One level up is the Firefighter stage. The challenges here are like the fires a firefighter faces: they appear without warning and need attention right away.
 
@@ -62,7 +62,7 @@ It's a big step in your growth as an engineer, and it shouldn't be where you sto
 
 ## Stage 3: The Innovator ("Here's what we can do")
 
-![The Innovator]({{ site.baseurl }}/images/invpyr-stage3.png)
+![The Innovator]({{ site.baseurl }}/images/invpyr-stage3.webp)
 
 Next comes what I call the Innovator stage, where you go from pointing at problems to solving them.
 
@@ -76,7 +76,7 @@ It's a big leap forward, but it isn't the top of the pyramid. The next stage ask
 
 ## Stage 4: The Strategist ("Here are a few ways we can approach this")
 
-![The Strategist]({{ site.baseurl }}/images/invpyr-stage4.png)
+![The Strategist]({{ site.baseurl }}/images/invpyr-stage4.webp)
 
 The Strategist stage is a more mature level of problem-solving. As a Strategist, you don't stop at identifying a problem or suggesting one fix. For every problem you find, you present several possible solutions, along with a clear understanding of the benefits and drawbacks of each.
 
@@ -90,7 +90,7 @@ It makes problem-solving richer and the team's decisions better. There's one mor
 
 ## Stage 5: The Visionary ("I believe this is our best way forward, but let's discuss")
 
-![The Visionary]({{ site.baseurl }}/images/invpyr-stage5.png)
+![The Visionary]({{ site.baseurl }}/images/invpyr-stage5.webp)
 
 At the top of the inverted pyramid is the Visionary stage. In the immortal words of Spock from Star Trek, "Change is the essential process of all existence." A Visionary balances conviction with flexibility. You propose multiple solutions, understand their trade-offs, have a clear preference for one and can argue for it well. You also stay open to other views, and you're willing to change your preference if a better solution comes out of the discussion.
 
@@ -104,7 +104,7 @@ Working this way builds an environment where the best ideas win, decisions are m
 
 ## Bonus stage: The Thought-Provoker ("Here's a problem. What do you think we should do about this?")
 
-![The Thought-Provoker]({{ site.baseurl }}/images/invpyr-stage6.png)
+![The Thought-Provoker]({{ site.baseurl }}/images/invpyr-stage6.webp)
 
 There's also a hidden level in this game. As we climb the pyramid we get good at identifying problems, proposing solutions and weighing trade-offs. Every now and then, though, a problem has us stumped, like a tough puzzle in a video game that you can't crack no matter how hard you try.
 
@@ -118,7 +118,7 @@ So the next time a problem leaves you scratching your head, remember the Thought
 
 ## Climbing the pyramid
 
-![The Inverted Pyramid]({{ site.baseurl }}/images/invpyr.png)
+![The Inverted Pyramid]({{ site.baseurl }}/images/invpyr.webp)
 
 From Couch Potato to Visionary and Thought-Provoker, a software engineer's career is a story of continuous growth in how you solve problems. The inverted pyramid maps that progression: the stages of maturity, and the roles and responsibilities that come with each.
 

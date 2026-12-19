@@ -71,7 +71,7 @@ Setting it up is about combining ergonomics and comfort with productivity. You d
 
 A good home office is an investment in your health, productivity and comfort. It pays off in better focus, higher productivity and a satisfaction that's hard to match in a traditional office, especially one with hot desks. And you get your own meeting room, always available, no booking required.
 
-![I've used IKEA's BEKANT desk for years, adjustable in height with an Allen key (see red squares). I recently upgraded the underframe to its motorized version, which makes it an excellent standing desk (see green square).]({{ site.baseurl }}/images/remote-1.png)
+![I've used IKEA's BEKANT desk for years, adjustable in height with an Allen key (see red squares). I recently upgraded the underframe to its motorized version, which makes it an excellent standing desk (see green square).]({{ site.baseurl }}/images/remote-1.webp)
 *I've used IKEA's BEKANT desk for years, adjustable in height with an Allen key (see red squares). I recently upgraded the underframe to its motorized version, which makes it an excellent standing desk (see green square).*
 
 ## 2. Communication for remote engineers
@@ -106,7 +106,7 @@ Good engineering communication means breaking what you know into digestible chun
 
 Good audio and video look professional, reduce distractions and make conversations more productive. Put your camera at eye level, to avoid the unflattering up-the-nose angle and to keep your posture in check. That's also why a laptop's built-in camera won't do. In one-to-ones, try switching off self-view so the conversation feels more natural. To keep the illusion of eye contact, place two small windows just beneath your camera, one with the meeting's shared notes and one with your colleague's video. Boom!
 
-![Laptop camera vs. external camera positioned at eye level. Can you see the difference?]({{ site.baseurl }}/images/remote-2.png)
+![Laptop camera vs. external camera positioned at eye level. Can you see the difference?]({{ site.baseurl }}/images/remote-2.webp)
 *Laptop camera vs. external camera positioned at eye level. Can you see the difference?*
 
 *Further reading*: {% include link.html title="Communication for Engineers, by Chris Laffra" url="https://www.amazon.co.uk/Communication-Engineers-developers-communicator-productivity/dp/B08W7SNN69?tag=drin04-20" %}
@@ -137,7 +137,7 @@ Transparency matters even more when you work remotely. If you're unsure how to p
 
 In remote work, managing your own time is a professional requirement, and your time is irreplaceable. As the saying goes, "Don't just count the hours. Make the hours count!"
 
-![Presenting about Productivity and the Pomodoro technique at University College Dublin]({{ site.baseurl }}/images/remote-3.png)
+![Presenting about Productivity and the Pomodoro technique at University College Dublin]({{ site.baseurl }}/images/remote-3.webp)
 *Presenting about Productivity and the Pomodoro technique at University College Dublin*
 
 *Further reading*: {% include link.html title="The Power of Habit: Why We Do What We Do, and How to Change, by Charles Duhigg" url="https://www.amazon.co.uk/Power-Habit-Why-What-Change/dp/1847946240?tag=drin04-20" %}
