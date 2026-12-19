@@ -109,7 +109,7 @@ Good audio and video look professional, reduce distractions and make conversatio
 ![Laptop camera vs. external camera positioned at eye level. Can you see the difference?]({{ site.baseurl }}/images/remote-2.webp)
 *Laptop camera vs. external camera positioned at eye level. Can you see the difference?*
 
-*Further reading*: {% include link.html title="Communication for Engineers, by Chris Laffra" url="https://www.amazon.co.uk/Communication-Engineers-developers-communicator-productivity/dp/B08W7SNN69?tag=drin04-20" %}
+*Further reading*: {% include link.html title="Communication for Engineers, by Chris Laffra" url="https://www.amazon.co.uk/Communication-Engineers-developers-communicator-productivity/dp/B08W7SNN69" %}
 
 ## 3. Discipline and time management
 
@@ -140,7 +140,7 @@ In remote work, managing your own time is a professional requirement, and your t
 ![Presenting about Productivity and the Pomodoro technique at University College Dublin]({{ site.baseurl }}/images/remote-3.webp)
 *Presenting about Productivity and the Pomodoro technique at University College Dublin*
 
-*Further reading*: {% include link.html title="The Power of Habit: Why We Do What We Do, and How to Change, by Charles Duhigg" url="https://www.amazon.co.uk/Power-Habit-Why-What-Change/dp/1847946240?tag=drin04-20" %}
+*Further reading*: {% include link.html title="The Power of Habit: Why We Do What We Do, and How to Change, by Charles Duhigg" url="https://www.amazon.co.uk/Power-Habit-Why-What-Change/dp/1847946240" %}
 
 ## 4. Building trust from a distance
 
@@ -167,7 +167,7 @@ Closeness on a remote team comes from showing up, on screen and in the trust and
 ![Looking for competition in Music League]({{ site.baseurl }}/images/remote-4.png)
 *Looking for competition in Music League*
 
-*Further reading*: {% include link.html title="Remote: Office Not Required, by David Heinemeier Hansson and Jason Fried" url="https://www.amazon.co.uk/Remote-Required-David-Heinemeier-Hansson/dp/0091954673?tag=drin04-20" %}
+*Further reading*: {% include link.html title="Remote: Office Not Required, by David Heinemeier Hansson and Jason Fried" url="https://www.amazon.co.uk/Remote-Required-David-Heinemeier-Hansson/dp/0091954673" %}
 
 ## Wrapping up
 

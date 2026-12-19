@@ -2,40 +2,37 @@
 layout: page
 title: "Start here"
 permalink: /start-here/
-excerpt: "If you're new to DrinkBird, these essays are a good place to land."
+excerpt: "New to DrinkBird? Start with these essays by Tasos Piotopoulos, one free course and two cheat sheets."
 page-key: posts
 sitemap: true
 pagefind_ignore: true
 ---
 
-DrinkBird is a blog about engineering leadership: the craft of building software and the craft of leading the people who build it. The essays below are a good place to start.
+DrinkBird is my blog about engineering leadership: building software, and leading the people who build it. Most of what I write now is about building teams that deliver while coding agents write more of the code. If you're new here, these are the pieces I'd hand you first.
 
 ## If you only read three
 
-- **[The bottleneck AI just moved](/ai-bottleneck/):** Generative AI speeds up a step that was rarely the constraint, while piling pressure on the ones that always were. *(May 2026)*
+- **[The bottleneck AI just moved](/ai-bottleneck/):** Generative AI makes writing code faster. That speeds up a step that was rarely the constraint, and piles pressure on the ones that always were. *(May 2026)*
+- **[Senior engineers aren't a renewable resource](/senior-engineers-arent-a-renewable-resource/):** Cutting juniors to fund AI tooling looks clean on a quarter and corrodes a five-year horizon. *(May 2026)*
+- **[People, mission, me](/people-mission-me/):** A leader's priorities, in order: serve the team, deliver the mission through them, put yourself last. *(June 2026)*
+
+## Leading teams
+
+- **[The decision everyone agreed with and no one believed](/false-consensus/):** Unanimous decisions can hide real objections. Structured dissent brings them out before sunk costs harden a bad call. *(June 2026)*
+- **[You can't threaten your way to effective engineering](/psychological-safety/):** Good systems depend on sound judgment and deliberate decisions, and fear undermines both. *(July 2025)*
 - **[Your org chart might be your biggest architectural constraint](/conways-law/):** How structure, incentives and collaboration shape the systems we build. *(July 2025)*
-- **[You can't threaten your way to effective engineering](/psychological-safety/):** Effective systems are engineered through sound judgment and deliberate decisions. Fear undermines both at the root. *(July 2025)*
+- **[The $2M bug that wasn't in the code](/organizational-behavior/):** Most projects fail in the human system, and Organizational Behavior explains why. *(June 2025)*
 
-## Engineering leadership
+## AI and the craft
 
-- **[The $2M bug that wasn't in the code](/organizational-behavior/):** Why engineers who master Organizational Behavior outbuild, outinnovate, and outlast everyone else.
-- **[The Remote Engineer's Playbook](/fully-remote-work/):** What it takes to succeed in remote work without losing the room.
-- **[The Prisoner's Dilemma](/the-prisoners-dilemma/):** How self-interest can undermine a group's outcome.
+- **[Fresh eyes on demand: AI sub-agents and the Curse of Knowledge](/fresh-eyes-on-demand-ai-sub-agents-and-the-curse-of-knowledge/):** You can't un-know what you know. A sub-agent with a fresh context can show you what your docs and reviews leave unexplained. *(November 2026)*
+- **[Why AI speed won't save your system](/ai-speed/):** Engineering still depends on clarity and judgment. Without taste and good feedback loops, faster code creation compounds the debt. *(September 2025)*
 
-## AI and engineering
+## Go deeper
 
-- **[Why AI speed won't save your system](/ai-speed/):** AI accelerates code creation, but engineering still depends on clarity and deliberate decisions.
-- **[The bottleneck AI just moved](/ai-bottleneck/):** A Theory-of-Constraints reading of what AI has actually done to our throughput.
-
-## Communication
-
-- **[Breaking the Curse of Knowledge](/the-curse-of-knowledge/):** Why experts struggle to teach what they know, and what to do about it.
-- **[The Inverted Pyramid of Problem-Solving](/the-inverted-pyramid-of-problem-solving/):** A structure for working through hard problems without losing your way.
-
-## The craft
-
-- **[The worst mistake of many software startups](/all-about-results):** On structural quality, professionalism, and why "ship fast" is not the whole answer.
-- **[Bursting the Bubble of Ego](/bursting-the-bubble-of-ego/):** On the habit of code review, and why it's one of the highest-leverage things a team can build.
+- **[The Engineer's MBA](/courses/engineers-mba/):** my free course on business fluency for technical leaders, for holding your own in exec and business reviews.
+- **[1:1s and feedback cheat sheet](/cheatsheets/one-on-ones/):** one-on-ones, feedback that lands and career conversations, on one double-sided page.
+- **[Engineering metrics cheat sheet](/cheatsheets/engineering-metrics/):** what to measure about a software team, and what to leave alone.
 
 ## Browse by topic
 
@@ -43,4 +40,4 @@ DrinkBird is a blog about engineering leadership: the craft of building software
 
 ---
 
-*If any of this resonates, consider [subscribing](/#mc_embed_signup). You'll get one email a month, on the second Wednesday, with the new essay. No spam.*
+*If any of this resonates, consider [subscribing](#mc_embed_signup). You'll get one email a month, on the second Wednesday, with the new essay. No spam.*

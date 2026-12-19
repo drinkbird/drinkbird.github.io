@@ -12,10 +12,6 @@
 
 {% include cookie-consent.html %}
 
-{% if page.comments %}
-{% include disqus-comments.html %}
-{% endif %}
-
 {% assign needs_mermaid = page.mermaid %}
 {% if content contains 'language-mermaid' %}{% assign needs_mermaid = true %}{% endif %}
 {% if needs_mermaid %}

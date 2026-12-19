@@ -181,10 +181,6 @@ It does not appear on a schedule, but rather we do it every time we work on a us
 
 For that reason we expect changes in code to be as targeted and minimal as the scope of a well-defined story.
 
-<div class="giphy">
-<div style="width:100%;height:0;padding-bottom:75%;position:relative;"><iframe src="https://giphy.com/embed/iRTWQWg3cSEfe" width="100%" height="100%" style="position:absolute" frameBorder="0" class="giphy-embed" allowFullScreen></iframe></div>
-</div>
-
 Hence, churn caused by extensive refactoring is generally a symptom of decayed code structure. As we've discussed before, it's our responsibility as engineers to [protect the structure]({{ site.baseurl }}/all-about-results) at all costs.
 
 
@@ -194,13 +190,9 @@ A good automated test suite has our backs, since it allows us to always keep ref
 
 In the absence of tests, we have much less confidence about improving the structure of our code as we progress, hence refactoring is often left as a high-risk, low-importance task for the future.
 
-> Imagine trying to learn to be a trapeze artist in the circus without having that big net that allows us to make mistakes; we'd never progress beyond swinging back and forth! <br/>-- ‎Gerard Meszaros, {% include link.html title="XUnit Test Patterns" url="https://www.amazon.com/xUnit-Test-Patterns-Refactoring-Code/dp/0131495054?tag=drin04-20" %}
+> Imagine trying to learn to be a trapeze artist in the circus without having that big net that allows us to make mistakes; we'd never progress beyond swinging back and forth! <br/>-- ‎Gerard Meszaros, {% include link.html title="XUnit Test Patterns" url="https://www.amazon.com/xUnit-Test-Patterns-Refactoring-Code/dp/0131495054" %}
 
 In code bases where churn volume is high but coverage by unit, integration and acceptance tests is not adequate, technical debt prevails and the cost of corrective maintenance skyrockets. In such scenarios, teams typically end up spending most of their time and energy firefighting, rather than evolving the system by solving interesting business problems.
-
-<div class="giphy">
-<div style="width:100%;height:0;padding-bottom:56%;position:relative;"><iframe src="https://giphy.com/embed/3o6UBpHgaXFDNAuttm" width="100%" height="100%" style="position:absolute" frameBorder="0" class="giphy-embed" allowFullScreen></iframe></div>
-</div>
 
 It's systems like these that prematurely turn programmers into managers.
 

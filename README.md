@@ -103,7 +103,7 @@ For courses, set the resulting filename as the `image:` value in `_courses/<slug
 
 ### Linking to a book in body copy
 
-Use the `link.html` include with just the book key - title and affiliate URL come from `_config.yml`:
+Use the `link.html` include with just the book key - title and URL come from `_config.yml`:
 
 ```liquid
 {% include link.html tag="thefearlessorg" %}

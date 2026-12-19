@@ -140,7 +140,7 @@ A typical software system is composed of several components, arranged within man
 
 All other components are secondary and revolve around the use cases. Components like databases, frameworks, messaging systems, web frameworks - even the web itself - are implementation details.
 
-*You can read more about software architecture in Robert C. Martin's excellent latest book, {% include link.html title="Clean Architecture: A Craftsman's Guide to Software Structure and Design" url="https://www.amazon.com/Clean-Architecture-Craftsmans-Software-Structure/dp/0134494164?tag=drin04-20" %}*
+*You can read more about software architecture in Robert C. Martin's excellent latest book, {% include link.html title="Clean Architecture: A Craftsman's Guide to Software Structure and Design" url="https://www.amazon.com/Clean-Architecture-Craftsmans-Software-Structure/dp/0134494164" %}*
 
 Under most circumstances, building such components from scratch is a waste of resources, and it's much more preferable to use commercial or opensource third-party implementations instead. That way it becomes a matter of customizing and composing those components together to formulate our unique system.
 
@@ -155,7 +155,7 @@ As we discussed, there are many common preconceptions about in-house implementat
 Reinventing the wheel is not just a waste of resources. It also diverts our focus from implementing business use cases to dealing with development and operations work we could have avoided in the first place. That gives our competitors an advantage, as we move slower and face more problems than them. Self-sabotaging our systems in such a way is highly immoral.
 
 ![Reinventing the wheel is the most reliable way to be left behind]({{ site.baseurl }}/images/reinventing.jpg)
-<p class="text-center">Image source: <a href="https://www.aic.cuhk.edu.hk/web8/Reinventing%20the%20wheel.htm">aic.cuhk.edu.hk</a></p>
+<p class="text-center">Image source: aic.cuhk.edu.hk</p>
 
 The worst form of the *Not Invented Here* syndrome is doing projects just for the sake of enriching our CV. This is also called *CV-Driven Development*.
 

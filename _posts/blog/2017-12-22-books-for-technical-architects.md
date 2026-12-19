@@ -26,8 +26,6 @@ reads:
 
 Architecture is one of those areas where the fundamentals barely move. Stacks change every couple of years, the patterns and trade-offs underneath them change far more slowly. These three books are the ones I keep handing to engineers stepping into distributed systems work, whether they're building cloud-native services or wrestling with a legacy monolith.
 
-<p class="affiliate-disclosure"><small><strong>Affiliate disclosure:</strong> book links are Amazon affiliate links. Buying through them doesn't cost you more, and it helps me buy the next round of books.</small></p>
-
 -----
 
 {% for read_key in page.reads %}

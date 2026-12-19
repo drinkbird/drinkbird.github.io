@@ -1054,14 +1054,6 @@ a.cover {
 	}
 }
 
-p.affiliate-disclosure {
-	color: $gray;
-	border-left: 3px solid $gray-lighter;
-	padding: 10px 20px;
-	margin: 16px 0;
-	font-style: italic;
-}
-
 .section-heading {
 	margin-top: 56px;
 	margin-bottom: 24px;
@@ -1752,9 +1744,10 @@ time.post-updated {
 		}
 	}
 
-	.post-footer-comments {
+	.post-footer-discuss {
 		padding-top: 24px;
 		border-top: 1px solid $gray-lighter;
+		text-align: center;
 	}
 }
 

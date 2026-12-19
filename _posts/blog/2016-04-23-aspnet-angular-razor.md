@@ -5,6 +5,8 @@ excerpt: "'Blending ASP.NET MVC with Angular' post series"
 permalink: /aspnet-mvc-angular-razor-templates/
 comments: true
 categories: blog
+archived: true
+sitemap: false
 tags:
   - architecture
 featured: true
