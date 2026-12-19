@@ -2,7 +2,7 @@
 layout: page
 title: "Build an Engineering Blog with Jekyll and GitHub Pages"
 permalink: /kit/jekyll-blog/
-excerpt: "A free DrinkBird Field Guide on building an engineering blog with Jekyll and hosting it on GitHub Pages under your own domain, as a PDF and an EPUB, with the files from its chapters and every link in it."
+excerpt: "A DrinkBird Field Guide on building an engineering blog with Jekyll and hosting it on GitHub Pages under your own domain. Free as a PDF and an EPUB, also on Kindle and in paperback, with the files from its chapters and every link in it."
 top_share: false
 hide_subscribe: true
 series_order: 4
@@ -11,16 +11,21 @@ kit: jekyll-blog
 downloads:
   - label: "Download the PDF"
     file: jekyll-engineering-blog-github-pages.pdf
-    note: "211 pages, 3.9 MB. For reading on a screen or printing."
+    note: "210 pages, 3.9 MB. For reading on a screen or printing."
   - label: "Download the EPUB"
     file: jekyll-engineering-blog-github-pages.epub
     note: "1.6 MB. For e-readers, phones and tablets. Kindle reads it through Send to Kindle."
-# Add each store edition as it goes live, for example:
-#   - name: "Paperback on Amazon"
-#     url: "https://www.amazon.com/dp/..."
+# Add each store edition as it goes live. amazon_local sends readers to their
+# own Amazon store: a KDP book keeps the same ASIN in all of them.
 stores:
   - name: "Free on Apple Books"
     url: "https://books.apple.com/us/book/build-an-engineering-blog-with-jekyll-and-github-pages/id6848128611"
+  - name: "Kindle edition on Amazon"
+    url: "https://www.amazon.com/dp/B0HWTWK5W2"
+    amazon_local: true
+  - name: "Paperback on Amazon"
+    url: "https://www.amazon.com/dp/B0HWWFHMW5"
+    amazon_local: true
 updates: []
 book:
   course_url: /courses/jekyll-engineering-blog-github-pages/

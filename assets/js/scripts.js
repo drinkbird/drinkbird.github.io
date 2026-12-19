@@ -85,7 +85,9 @@ $(function() {
     // ASIN is its ISBN-10, which is the same in every Amazon store, so only
     // the domain changes. The store comes from the browser's time zone, and
     // nothing is looked up or sent anywhere. Links to other products, such as
-    // Kindle editions, stay as written, because their ids can differ by store.
+    // Kindle editions, stay as written, because their ids can differ by store,
+    // unless the link has data-amazon-local: our own KDP books keep one ASIN
+    // in every store.
     var amazonStore = (function () {
         var zones = {
             'Europe/Dublin': 'ie',
@@ -130,9 +132,10 @@ $(function() {
     if (amazonStore) {
         var amazonHost = /^(www\.)?amazon\.(com|ca|com\.mx|com\.br|co\.uk|ie|de|fr|es|it|nl|com\.be|se|pl|com\.tr|in|co\.jp|com\.au|sg|ae|sa|eg)$/i;
         var bookAsin = /\/(?:dp|gp\/product)\/(\d{9}[\dX])(?=[\/?#]|$)/i;
+        var anyAsin = /\/(?:dp|gp\/product)\/([A-Z0-9]{10})(?=[\/?#]|$)/i;
         Array.prototype.forEach.call(document.querySelectorAll('a[href*="amazon."]'), function (link) {
             if (!amazonHost.test(link.hostname)) return;
-            var match = link.pathname.match(bookAsin);
+            var match = link.pathname.match(link.hasAttribute('data-amazon-local') ? anyAsin : bookAsin);
             if (match) link.href = 'https://www.amazon.' + amazonStore + '/dp/' + match[1].toUpperCase();
         });
     }
