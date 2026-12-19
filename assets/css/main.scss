@@ -984,6 +984,10 @@ a.cover {
 			overflow: hidden;
 			min-height: calc(3 * 1.4em + 10px);
 		}
+
+		.book-stores {
+			padding: 0 5px 5px;
+		}
 	}
 }
 
@@ -1003,8 +1007,18 @@ a.cover {
 	}
 }
 
+.book-stores {
+	font-family: $headings-font-family;
+	font-size: 12px;
+	color: $gray;
+}
+
 .book-inarticle {
-	a {
+	.book-stores {
+		margin-top: 5px;
+	}
+
+	> a {
 		display: inline-block;
 
 		img {

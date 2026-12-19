@@ -118,6 +118,62 @@ $(function() {
     });
 
     // Hero destination-word rotator — strobes and freezes on "leaders".
+    // Send book links to the reader's own Amazon store. A printed book's
+    // ASIN is its ISBN-10, which is the same in every Amazon store, so only
+    // the domain changes. The store comes from the browser's time zone, and
+    // nothing is looked up or sent anywhere. Links to other products, such as
+    // Kindle editions, stay as written, because their ids can differ by store.
+    var amazonStore = (function () {
+        var zones = {
+            'Europe/Dublin': 'ie',
+            'Europe/London': 'co.uk', 'Europe/Belfast': 'co.uk', 'Europe/Guernsey': 'co.uk',
+            'Europe/Isle_of_Man': 'co.uk', 'Europe/Jersey': 'co.uk', 'Europe/Gibraltar': 'co.uk',
+            'Europe/Berlin': 'de', 'Europe/Busingen': 'de', 'Europe/Vienna': 'de',
+            'Europe/Zurich': 'de', 'Europe/Vaduz': 'de', 'Europe/Luxembourg': 'de',
+            'Europe/Paris': 'fr', 'Europe/Monaco': 'fr',
+            'Europe/Madrid': 'es', 'Atlantic/Canary': 'es', 'Africa/Ceuta': 'es',
+            'Europe/Rome': 'it', 'Europe/San_Marino': 'it', 'Europe/Vatican': 'it',
+            'Europe/Amsterdam': 'nl', 'Europe/Brussels': 'com.be', 'Europe/Stockholm': 'se',
+            'Europe/Warsaw': 'pl', 'Europe/Istanbul': 'com.tr',
+            'Asia/Tokyo': 'co.jp', 'Asia/Kolkata': 'in', 'Asia/Calcutta': 'in',
+            'Asia/Singapore': 'sg', 'Asia/Dubai': 'ae', 'Asia/Riyadh': 'sa', 'Africa/Cairo': 'eg',
+            'Pacific/Honolulu': 'com', 'America/Puerto_Rico': 'com'
+        };
+        var groups = [
+            ['ca', ['Toronto', 'Vancouver', 'Edmonton', 'Winnipeg', 'Halifax', 'St_Johns', 'Regina',
+                    'Moncton', 'Glace_Bay', 'Goose_Bay', 'Whitehorse', 'Dawson', 'Dawson_Creek',
+                    'Creston', 'Fort_Nelson', 'Iqaluit', 'Rankin_Inlet', 'Resolute', 'Cambridge_Bay',
+                    'Inuvik', 'Swift_Current', 'Atikokan', 'Blanc-Sablon', 'Montreal']],
+            ['com.mx', ['Mexico_City', 'Cancun', 'Merida', 'Monterrey', 'Matamoros', 'Chihuahua',
+                        'Ciudad_Juarez', 'Ojinaga', 'Mazatlan', 'Bahia_Banderas', 'Hermosillo', 'Tijuana']],
+            ['com.br', ['Sao_Paulo', 'Bahia', 'Fortaleza', 'Recife', 'Belem', 'Manaus', 'Cuiaba',
+                        'Campo_Grande', 'Porto_Velho', 'Boa_Vista', 'Rio_Branco', 'Araguaina',
+                        'Maceio', 'Santarem', 'Noronha', 'Eirunepe']],
+            ['com', ['New_York', 'Chicago', 'Denver', 'Los_Angeles', 'Phoenix', 'Anchorage', 'Detroit',
+                     'Boise', 'Juneau', 'Sitka', 'Nome', 'Adak', 'Metlakatla', 'Yakutat', 'Menominee']]
+        ];
+        var zone;
+        try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return null; }
+        if (zones[zone]) return zones[zone];
+        if (zone.indexOf('Australia/') === 0) return 'com.au';
+        if (/^America\/(Indiana|Kentucky|North_Dakota)\//.test(zone)) return 'com';
+        for (var i = 0; i < groups.length; i++) {
+            if (groups[i][1].indexOf(zone.replace('America/', '')) !== -1 && zone.indexOf('America/') === 0) {
+                return groups[i][0];
+            }
+        }
+        return null;
+    })();
+    if (amazonStore) {
+        var amazonHost = /^(www\.)?amazon\.(com|ca|com\.mx|com\.br|co\.uk|ie|de|fr|es|it|nl|com\.be|se|pl|com\.tr|in|co\.jp|com\.au|sg|ae|sa|eg)$/i;
+        var bookAsin = /\/(?:dp|gp\/product)\/(\d{9}[\dX])(?=[\/?#]|$)/i;
+        Array.prototype.forEach.call(document.querySelectorAll('a[href*="amazon."]'), function (link) {
+            if (!amazonHost.test(link.hostname)) return;
+            var match = link.pathname.match(bookAsin);
+            if (match) link.href = 'https://www.amazon.' + amazonStore + '/dp/' + match[1].toUpperCase();
+        });
+    }
+
     var heroRotator = document.querySelector('.c-rotator');
     if (heroRotator) {
         var heroWords = [

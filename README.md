@@ -111,10 +111,14 @@ Use the `link.html` include with just the book key - title and URL come from `_c
 
 Override the display text by passing `title="…"`. For non-book links, use `url="…"` and `title="…"` directly.
 
+Link printed books as `https://www.amazon.com/dp/<ISBN-10>` (any Amazon store works). In the browser, `assets/js/scripts.js` points every such link at the reader's own Amazon store, picked from their time zone. Kindle and other product links have ids that can differ by store, so they stay as written.
+
 ### Featuring a book in the sidebar or as a card
 
 - Sidebar list: add the key to the post's `reads:` front-matter array.
 - In-article card: `{% include book_inarticle.html %}` (set `book` first via Liquid).
+
+Both cards end with an "Also: Google Books · Find in a library" line from `_includes/book-stores.html`. It builds both links from the book's `isbn` (ISBN-10 or ISBN-13), or from the ISBN-10 in its Amazon link when `isbn` is missing. The library link opens WorldCat, which lists libraries that hold the book. Books without an ISBN, such as Kindle editions, get no line.
 
 ## Writing courses
 
