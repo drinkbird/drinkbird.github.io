@@ -1,0 +1,19 @@
+{%- comment -%}
+  Links to the same book outside Amazon, built from its ISBN: Google Books
+  and WorldCat, which finds libraries near the reader that hold it. Uses
+  book.isbn, or else the ISBN-10 in an Amazon /dp/ link. Kindle and other
+  ids that start with a letter are not ISBNs, so those books get no line.
+{%- endcomment -%}
+{%- assign store_isbn = book.isbn | append: "" | strip -%}
+{%- if store_isbn == "" and book.url contains "/dp/" -%}
+  {%- assign store_isbn = book.url | split: "/dp/" | last | split: "/" | first | split: "?" | first -%}
+{%- endif -%}
+{%- assign store_isbn_start = store_isbn | slice: 0 -%}
+{%- if "0123456789" contains store_isbn_start and store_isbn_start != "" -%}
+{%- if store_isbn.size == 10 or store_isbn.size == 13 -%}
+<div class="book-stores">
+    Also: <a target="_blank" rel="noopener" href="https://books.google.com/books?vid=ISBN{{ store_isbn }}" aria-label="'{{ book.title }}' on Google Books">Google Books</a>
+    &middot; <a target="_blank" rel="noopener" href="https://www.worldcat.org/isbn/{{ store_isbn }}" aria-label="Find '{{ book.title }}' in a library">Find in a library</a>
+</div>
+{%- endif -%}
+{%- endif -%}
