@@ -24,9 +24,9 @@ layout: default
 						{% include post-tags.html %}
 					</div>
 				</div>
-				<div class="row">
+				<div class="row post-columns">
 					<div class="col-md-9">
-						<div class="post-body" data-aside-anchor>
+						<div class="post-body">
 							{% include author-inline.html %}
 							{% if page.archived %}{% include archived-banner.html %}{% endif %}
 							{% if page.categories contains 'blog' and page.excerpt and page.excerpt != "" %}
@@ -45,14 +45,15 @@ layout: default
 						<hr/>
 						<div class="page-reads">
 							<h3>Recommended Books</h3>
-							<ul class="books-aside" data-aside-trim>
-							{% for read_key in page.reads %}
+							<ul class="books-aside">
+							{% for read_key in page.reads limit: 3 %}
 								{% assign book = site.reads[read_key] %}
 								<li>
 									{% include book_aside.html %}
 								</li>
 							{% endfor %}
 							</ul>
+							<a class="books-aside-more" href="{{ '/books/' | relative_url }}">All my book picks &rarr;</a>
 						</div>
 						{% endif %}
 						</div>

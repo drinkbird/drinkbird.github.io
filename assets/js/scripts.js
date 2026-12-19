@@ -23,54 +23,18 @@ $(function() {
     // Add target blank to external links
     $("a[href^='http']").attr("target", "_blank");
 
-    $(".book-aside a[href^='http://amazon.com/'], .book-inarticle a[href^='http://amazon.com/']").find('h4').append(' <span class="header-suffix"><i class="fab fa-amazon"></i></span>');
-
-    // Cap the recommended-books aside on wide screens. The aside may extend
-    // past the article body by at most ASIDE_OVERHANG_PX (roughly one book
-    // item), so a short post doesn't produce a huge gap while a post with
-    // many books still fills the sidebar well.
-    // On narrow screens the CSS already truncates to 3 items and the aside
-    // stacks below content, so we no-op there.
-    var asideList = document.querySelector('.books-aside[data-aside-trim]');
-    var asideAnchor = document.querySelector('.post-body[data-aside-anchor]');
-    if (asideList && asideAnchor) {
-        var asideItems = Array.prototype.slice.call(asideList.children);
-        var WIDE_BREAKPOINT = 992; // matches $screen-md-min
-        var ASIDE_OVERHANG_PX = 350; // allow ~one book item past the body bottom
-
-        var trimAside = function () {
-            // Reset: show every item, then re-hide as needed.
-            asideItems.forEach(function (li) { li.hidden = false; });
-
-            if (window.innerWidth < WIDE_BREAKPOINT) {
-                return; // CSS handles narrow screens.
-            }
-
-            var bodyBottom = asideAnchor.getBoundingClientRect().bottom;
-            // Always keep at least the first item so the section never empties.
-            for (var i = 1; i < asideItems.length; i++) {
-                var liBottom = asideItems[i].getBoundingClientRect().bottom;
-                if (liBottom > bodyBottom + ASIDE_OVERHANG_PX) {
-                    for (var j = i; j < asideItems.length; j++) {
-                        asideItems[j].hidden = true;
-                    }
-                    break;
-                }
-            }
+    // The post sidebar sticks below the navbar on wide screens. When it is
+    // taller than the window, it sticks by its bottom edge instead, so the
+    // last book and the books link can still be reached.
+    var postAside = document.querySelector('.post-aside');
+    if (postAside) {
+        var placeAside = function () {
+            var room = window.innerHeight - postAside.offsetHeight - 20;
+            postAside.style.top = Math.min(90, room) + 'px';
         };
-
-        var debounced;
-        var schedule = function () {
-            window.clearTimeout(debounced);
-            debounced = window.setTimeout(trimAside, 80);
-        };
-
-        trimAside();
-        window.addEventListener('resize', schedule);
-        // Images in the body change its height as they load.
-        $('.post-body img').on('load', schedule);
-        // Final pass after every async asset (fonts, embeds) settles.
-        window.addEventListener('load', trimAside);
+        placeAside();
+        window.addEventListener('resize', placeAside);
+        window.addEventListener('load', placeAside);
     }
 
     // Copy-to-clipboard buttons on code blocks inside post / chapter bodies.
@@ -117,7 +81,6 @@ $(function() {
         });
     });
 
-    // Hero destination-word rotator — strobes and freezes on "leaders".
     // Send book links to the reader's own Amazon store. A printed book's
     // ASIN is its ISBN-10, which is the same in every Amazon store, so only
     // the domain changes. The store comes from the browser's time zone, and
@@ -174,6 +137,7 @@ $(function() {
         });
     }
 
+    // Hero destination-word rotator — strobes and freezes on "leaders".
     var heroRotator = document.querySelector('.c-rotator');
     if (heroRotator) {
         var heroWords = [
