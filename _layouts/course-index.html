@@ -110,7 +110,7 @@ layout: default
           {% endfor %}
           {% if course_book %}{% assign book_href = site.baseurl | append: course_book.url %}
             {% if course_book.companion %}{% assign book_data = site.data.companions[course_book.companion] %}
-            {% if course_book.downloads %}{% assign book_label = "Read it as a book · Free PDF and EPUB" %}{% else %}{% assign book_label = "Read it as a book" %}{% endif %}
+            {% if course_book.downloads %}{% assign book_label = "Read it as a book · Free PDF and EPUB" %}{% else %}{% assign book_label = "Read it as a book" %}{% endif %}{% assign book_paperback = course_book.stores | where_exp: "s", "s.name contains 'Paperback'" %}{% if book_paperback.size > 0 %}{% assign book_label = book_label | append: " · Paperback" %}{% endif %}
             {% include cheatsheet-link-card.html href=book_href label=book_label name=book_data.title sub=book_data.subtitle %}
             {% else %}{% assign book_sub = course_book.book.subtitle | default: "" %}{% if book_sub == "" %}{% assign book_sub = course_book.book.description | split: ". " | first | append: "." %}{% endif %}
             {% include cheatsheet-link-card.html href=book_href label="Coming as a book · In progress" name=course_book.title sub=book_sub %}
