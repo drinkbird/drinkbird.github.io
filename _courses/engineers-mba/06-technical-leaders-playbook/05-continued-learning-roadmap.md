@@ -24,36 +24,36 @@ These are works senior operators across software and venture cite again and agai
 
 **Strategy (the foundation)**
 
-1. **[*Competitive Strategy* <small>(Amazon affiliate link)</small>](https://www.amazon.com/Competitive-Strategy-Techniques-Industries-Competitors/dp/0743260880?tag=drin04-20) - Michael Porter (1980).** The Five Forces and competitive positioning, in the original. Heavy reading but every page is load-bearing.
-2. **[*The Innovator's Dilemma* <small>(Amazon affiliate link)</small>](https://www.amazon.com/Innovators-Dilemma-Revolutionary-Change-Business/dp/0062060244?tag=drin04-20) - Clayton Christensen (1997).** Disruption theory in detail. Engineers often skip this because they think they get the gist - they usually don't.
-3. **[*7 Powers* <small>(Amazon affiliate link)</small>](https://www.amazon.com/7-Powers-Foundations-Business-Strategy/dp/0998116319?tag=drin04-20) - Hamilton Helmer (2016).** The modern canonical treatment of moats. Short, dense, exceptional.
-4. **[*Good Strategy / Bad Strategy* <small>(Amazon affiliate link)</small>](https://www.amazon.com/Good-Strategy-Bad-Difference-Matters/dp/0307886239?tag=drin04-20) - Richard Rumelt (2011).** Why most "strategies" are just goals; how to write a real one.
+1. **[*Competitive Strategy*](https://www.amazon.com/Competitive-Strategy-Techniques-Industries-Competitors/dp/0743260880) - Michael Porter (1980).** The Five Forces and competitive positioning, in the original. Heavy reading but every page is load-bearing.
+2. **[*The Innovator's Dilemma*](https://www.amazon.com/Innovators-Dilemma-Revolutionary-Change-Business/dp/0062060244) - Clayton Christensen (1997).** Disruption theory in detail. Engineers often skip this because they think they get the gist - they usually don't.
+3. **[*7 Powers*](https://www.amazon.com/7-Powers-Foundations-Business-Strategy/dp/0998116319) - Hamilton Helmer (2016).** The modern canonical treatment of moats. Short, dense, exceptional.
+4. **[*Good Strategy / Bad Strategy*](https://www.amazon.com/Good-Strategy-Bad-Difference-Matters/dp/0307886239) - Richard Rumelt (2011).** Why most "strategies" are just goals; how to write a real one.
 
 **Operating**
 
-5. **[*The Hard Thing About Hard Things* <small>(Amazon affiliate link)</small>](https://www.amazon.com/Hard-Thing-About-Things-Building/dp/0062273205?tag=drin04-20) - Ben Horowitz (2014).** Operator wisdom from the trenches. Particularly good on hiring, firing, and leadership.
-6. **[*Working Backwards* <small>(Amazon affiliate link)</small>](https://www.amazon.com/Working-Backwards-Insights-Stories-Secrets/dp/1250267595?tag=drin04-20) - Colin Bryar & Bill Carr (2021).** Amazon's operating playbook: PRFAQs, 6-pagers, OP1/OP2 planning, single-threaded leaders, working backwards.
-7. **[*High Output Management* <small>(Amazon affiliate link)</small>](https://www.amazon.com/High-Output-Management-Andrew-Grove/dp/0679762884?tag=drin04-20) - Andy Grove (1983).** Still the best book on management. From Intel's CEO who set the template.
-8. **[*Measure What Matters* <small>(Amazon affiliate link)</small>](https://www.amazon.com/Measure-What-Matters-Google-Foundation/dp/0525536221?tag=drin04-20) - John Doerr (2018).** OKRs in detail; not a glamorous topic but the canonical reference.
+5. **[*The Hard Thing About Hard Things*](https://www.amazon.com/Hard-Thing-About-Things-Building/dp/0062273205) - Ben Horowitz (2014).** Operator wisdom from the trenches. Particularly good on hiring, firing, and leadership.
+6. **[*Working Backwards*](https://www.amazon.com/Working-Backwards-Insights-Stories-Secrets/dp/1250267595) - Colin Bryar & Bill Carr (2021).** Amazon's operating playbook: PRFAQs, 6-pagers, OP1/OP2 planning, single-threaded leaders, working backwards.
+7. **[*High Output Management*](https://www.amazon.com/High-Output-Management-Andrew-Grove/dp/0679762884) - Andy Grove (1983).** Still the best book on management. From Intel's CEO who set the template.
+8. **[*Measure What Matters*](https://www.amazon.com/Measure-What-Matters-Google-Foundation/dp/0525536221) - John Doerr (2018).** OKRs in detail; not a glamorous topic but the canonical reference.
 
 **Markets and customers**
 
 9. **[*Obviously Awesome*](https://www.aprildunford.com/books) - April Dunford (2019).** The positioning canvas, in 200 readable pages.
-10. **[*Crossing the Chasm* <small>(Amazon affiliate link)</small>](https://www.amazon.com/Crossing-Chasm-3rd-Disruptive-Mainstream/dp/0062292986?tag=drin04-20) - Geoffrey Moore (1991, updated 2014).** The classic on technology-product adoption curves. Slightly dated but the framing still works.
-11. **[*The Mom Test* <small>(Amazon affiliate link)</small>](https://www.amazon.com/Mom-Test-customers-business-everyone/dp/1492180742?tag=drin04-20) - Rob Fitzpatrick (2013).** Customer discovery without leading questions. Short and practical.
-12. **[*Competing Against Luck* <small>(Amazon affiliate link)</small>](https://www.amazon.com/Competing-Against-Luck-Innovation-Customer/dp/0062435612?tag=drin04-20) - Clayton Christensen et al. (2016).** Jobs-to-be-Done in depth.
+10. **[*Crossing the Chasm*](https://www.amazon.com/Crossing-Chasm-3rd-Disruptive-Mainstream/dp/0062292986) - Geoffrey Moore (1991, updated 2014).** The classic on technology-product adoption curves. Slightly dated but the framing still works.
+11. **[*The Mom Test*](https://www.amazon.com/Mom-Test-customers-business-everyone/dp/1492180742) - Rob Fitzpatrick (2013).** Customer discovery without leading questions. Short and practical.
+12. **[*Competing Against Luck*](https://www.amazon.com/Competing-Against-Luck-Innovation-Customer/dp/0062435612) - Clayton Christensen et al. (2016).** Jobs-to-be-Done in depth.
 
 **Finance for non-finance people**
 
-13. **[*Financial Intelligence* <small>(Amazon affiliate link)</small>](https://www.amazon.com/Financial-Intelligence-Revised-Knowing-Numbers/dp/1422144119?tag=drin04-20) - Karen Berman & Joe Knight (2013).** Accounting/finance for the non-finance manager. Read this if "EBITDA" still feels like a foreign word.
-14. **[*Venture Deals* <small>(Amazon affiliate link)</small>](https://www.amazon.com/Venture-Deals-Smarter-Lawyer-Capitalist/dp/1119594820?tag=drin04-20) - Brad Feld & Jason Mendelson (2019).** Term sheets, dilution, board dynamics. Required reading if you're at a startup.
-15. **[*The Snowball* <small>(Amazon affiliate link)</small>](https://www.amazon.com/Snowball-Warren-Buffett-Business-Life/dp/0553384619?tag=drin04-20) - Alice Schroeder (2008).** Warren Buffett's biography. Not strictly business-school content but the best book on capital allocation thinking.
+13. **[*Financial Intelligence*](https://www.amazon.com/Financial-Intelligence-Revised-Knowing-Numbers/dp/1422144119) - Karen Berman & Joe Knight (2013).** Accounting/finance for the non-finance manager. Read this if "EBITDA" still feels like a foreign word.
+14. **[*Venture Deals*](https://www.amazon.com/Venture-Deals-Smarter-Lawyer-Capitalist/dp/1119594820) - Brad Feld & Jason Mendelson (2019).** Term sheets, dilution, board dynamics. Required reading if you're at a startup.
+15. **[*The Snowball*](https://www.amazon.com/Snowball-Warren-Buffett-Business-Life/dp/0553384619) - Alice Schroeder (2008).** Warren Buffett's biography. Not strictly business-school content but the best book on capital allocation thinking.
 
 **Adjacent / specialty**
 
-16. **[*Zero to One* <small>(Amazon affiliate link)</small>](https://www.amazon.com/Zero-One-Notes-Startups-Future/dp/0804139296?tag=drin04-20) - Peter Thiel (2014).** Contrarian, opinionated, useful as a counterweight to default thinking.
-17. **[*Amp It Up* <small>(Amazon affiliate link)</small>](https://www.amazon.com/Amp-Up-Leading-Hyper-Growth-Customers/dp/1119836115?tag=drin04-20) - Frank Slootman (2022).** Former CEO of ServiceNow and Snowflake. Direct, no-nonsense operating philosophy.
-18. **[*The Strategy of Conflict* <small>(Amazon affiliate link)</small>](https://www.amazon.com/Strategy-Conflict-Thomas-C-Schelling/dp/0674840313?tag=drin04-20) - Thomas Schelling (1960).** Game theory and strategic thinking. Dense; not for everyone, but every chapter rewards the work.
+16. **[*Zero to One*](https://www.amazon.com/Zero-One-Notes-Startups-Future/dp/0804139296) - Peter Thiel (2014).** Contrarian, opinionated, useful as a counterweight to default thinking.
+17. **[*Amp It Up*](https://www.amazon.com/Amp-Up-Leading-Hyper-Growth-Customers/dp/1119836115) - Frank Slootman (2022).** Former CEO of ServiceNow and Snowflake. Direct, no-nonsense operating philosophy.
+18. **[*The Strategy of Conflict*](https://www.amazon.com/Strategy-Conflict-Thomas-C-Schelling/dp/0674840313) - Thomas Schelling (1960).** Game theory and strategic thinking. Dense; not for everyone, but every chapter rewards the work.
 
 ### Newsletters and ongoing reading
 
@@ -67,7 +67,7 @@ The half-life of business-strategy thinking is shorter than you'd think. Books c
 | [SaaStr](https://www.saastr.com/) (Jason Lemkin) | Daily | SaaS metrics, GTM, B2B operating |
 | [The Generalist](https://www.thegeneralist.com/) | Weekly | Long-form company analyses |
 | [Lenny's Newsletter](https://www.lennysnewsletter.com/) (Lenny Rachitsky) | Weekly | Product management, growth, B2B/B2C operating |
-| [Reforge](https://www.reforge.com/blog) | Variable | Growth, retention, product strategy |
+| [Reforge](https://www.reforge.com/) | Variable | Growth, retention, product strategy |
 | [Benedict Evans](https://www.ben-evans.com/newsletter) | Weekly | Strategy and macro tech trends |
 
 For many readers, Stratechery is worth more than any single book on this list. Ben Thompson has been writing daily strategy analysis since 2013; the archive is a master class.
@@ -104,7 +104,7 @@ For any company you work for or aspire to work for, read their last 10-K. You'll
 
 A few are essential reading:
 
-- **[Jeff Bezos' annual shareholder letters](https://www.aboutamazon.com/about-us/shareholder-letters)** (1997-2020). The collected version is its own book ([*Invent and Wander* <small>(Amazon affiliate link)</small>](https://www.amazon.com/Invent-Wander-Collected-Writings-Introduction/dp/1647820715?tag=drin04-20)).
+- **[Jeff Bezos' annual shareholder letters](https://www.aboutamazon.com/about-us/shareholder-letters)** (1997-2020). The collected version is its own book ([*Invent and Wander*](https://www.amazon.com/Invent-Wander-Collected-Writings-Introduction/dp/1647820715)).
 - **[Buffett's letters](https://www.berkshirehathaway.com/letters/letters.html)** (1965-2024; Buffett stepped down as CEO at the end of 2025). The capital-allocation master class.
 - **[Stripe's annual letters](https://stripe.com/annual-updates/2025)** (published since 2022). Patrick Collison's writing is exceptional.
 
@@ -142,12 +142,12 @@ The compounding is striking. After two years of this cadence, you'll have read 2
 
 For honesty: this course is *introductory*. Deeper areas worth specialised study:
 
-- **Pricing science.** Specialist firms such as Simon-Kucher, and books ([Tom Nagle's *The Strategy and Tactics of Pricing* <small>(Amazon affiliate link)</small>](https://www.amazon.com/Strategy-Tactics-Pricing-Implementing-Profitable/dp/0136106811?tag=drin04-20)).
-- **Org and management.** [*The Effective Executive* <small>(Amazon affiliate link)</small>](https://www.amazon.com/Effective-Executive-Definitive-Harperbusiness-Essentials/dp/0060833459?tag=drin04-20) (Drucker), [*Multipliers* <small>(Amazon affiliate link)</small>](https://www.amazon.com/Multipliers-Best-Leaders-Everyone-Smarter/dp/0061964395?tag=drin04-20) (Wiseman), [*An Elegant Puzzle* <small>(Amazon affiliate link)</small>](https://www.amazon.com/Elegant-Puzzle-Systems-Engineering-Management/dp/1732265186?tag=drin04-20) (Larson) for engineering specifically.
-- **Sales and GTM.** [*The Challenger Sale* <small>(Amazon affiliate link)</small>](https://www.amazon.com/Challenger-Sale-Customer-Conversation-Control/dp/1591844355?tag=drin04-20) (Dixon & Adamson) for the sales-led motion.
-- **Finance and accounting.** Beyond Berman/Knight, [*Damodaran on Valuation* <small>(Amazon affiliate link)</small>](https://www.amazon.com/Damodaran-Valuation-Security-Analysis-Investment/dp/0471751219?tag=drin04-20) for the deep version.
-- **Macroeconomics and monetary policy.** [The Diff](https://www.thediff.co/) covers this regularly; classic books include [*Manias, Panics, and Crashes* <small>(Amazon affiliate link)</small>](https://www.amazon.com/Manias-Panics-Crashes-History-Financial/dp/0230365353?tag=drin04-20) (Kindleberger).
-- **Negotiation.** [*Getting to Yes* <small>(Amazon affiliate link)</small>](https://www.amazon.com/Getting-Yes-Negotiating-Agreement-Without/dp/0143118757?tag=drin04-20) (Fisher & Ury), [*Never Split the Difference* <small>(Amazon affiliate link)</small>](https://www.amazon.com/Never-Split-Difference-Negotiating-Depended/dp/0062407805?tag=drin04-20) (Voss).
+- **Pricing science.** Specialist firms such as Simon-Kucher, and books ([Tom Nagle's *The Strategy and Tactics of Pricing*](https://www.amazon.com/Strategy-Tactics-Pricing-Implementing-Profitable/dp/0136106811)).
+- **Org and management.** [*The Effective Executive*](https://www.amazon.com/Effective-Executive-Definitive-Harperbusiness-Essentials/dp/0060833459) (Drucker), [*Multipliers*](https://www.amazon.com/Multipliers-Best-Leaders-Everyone-Smarter/dp/0061964395) (Wiseman), [*An Elegant Puzzle*](https://www.amazon.com/Elegant-Puzzle-Systems-Engineering-Management/dp/1732265186) (Larson) for engineering specifically.
+- **Sales and GTM.** [*The Challenger Sale*](https://www.amazon.com/Challenger-Sale-Customer-Conversation-Control/dp/1591844355) (Dixon & Adamson) for the sales-led motion.
+- **Finance and accounting.** Beyond Berman/Knight, [*Damodaran on Valuation*](https://www.amazon.com/Damodaran-Valuation-Security-Analysis-Investment/dp/0471751219) for the deep version.
+- **Macroeconomics and monetary policy.** [The Diff](https://www.thediff.co/) covers this regularly; classic books include [*Manias, Panics, and Crashes*](https://www.amazon.com/Manias-Panics-Crashes-History-Financial/dp/0230365353) (Kindleberger).
+- **Negotiation.** [*Getting to Yes*](https://www.amazon.com/Getting-Yes-Negotiating-Agreement-Without/dp/0143118757) (Fisher & Ury), [*Never Split the Difference*](https://www.amazon.com/Never-Split-Difference-Negotiating-Depended/dp/0062407805) (Voss).
 
 ### One closing thought
 

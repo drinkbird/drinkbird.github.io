@@ -81,6 +81,7 @@ $navbar-default-toggle-border-color:		$brand-primary-lighter;
 @import "bootstrap";
 @import "syntax-highlighting";
 @import "courses";
+@import "companion";
 @import "cheatsheets";
 /* @import "site"; */
 
@@ -983,6 +984,10 @@ a.cover {
 			overflow: hidden;
 			min-height: calc(3 * 1.4em + 10px);
 		}
+
+		.book-stores {
+			padding: 0 5px 5px;
+		}
 	}
 }
 
@@ -1002,8 +1007,18 @@ a.cover {
 	}
 }
 
+.book-stores {
+	font-family: $headings-font-family;
+	font-size: 12px;
+	color: $gray;
+}
+
 .book-inarticle {
-	a {
+	.book-stores {
+		margin-top: 5px;
+	}
+
+	> a {
 		display: inline-block;
 
 		img {
@@ -1015,51 +1030,83 @@ a.cover {
 
 .books-aside {
 	list-style: none;
-	margin: 0;
+	margin: 0 0 14px;
 	padding: 0;
 
-	li[hidden] {
-		display: none;
+	li + li {
+		margin-top: 16px;
 	}
+}
 
-	.book-aside {
-		text-align: center;
-		margin-bottom: 25px;
+.book-aside-link {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
 
-		a {
-			text-decoration: none;
-		}
+	&:hover,
+	&:focus {
+		text-decoration: none;
 
-		img {
-			border: 1px solid $gray;
-			margin: 0 auto;
-		}
-
-		h4 {
-			font-weight: bold;
-			font-size: 22px;
-
-			.header-suffix {
-				font-weight: normal;
-				font-size: 16px
-			}
+		.book-aside-title {
+			color: $brand-secondary-dark;
 		}
 	}
 }
 
-@media (max-width: $screen-sm-max) {
-	.books-aside > li:nth-child(n+4) {
-		display: none;
+.book-aside-cover {
+	flex: 0 0 56px;
+
+	img {
+		display: block;
+		width: 56px;
+		height: auto;
+		border-radius: 2px;
+		box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
 	}
 }
 
-p.affiliate-disclosure {
+.book-aside-text {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	font-family: $headings-font-family;
+}
+
+.book-aside-title {
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+.book-aside-subtitle {
+	margin-top: 3px;
+	font-size: 13px;
+	line-height: 1.35;
 	color: $gray;
-	border-left: 3px solid $gray-lighter;
-	padding: 10px 20px;
-	margin: 16px 0;
-	font-style: italic;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	line-clamp: 2;
+	overflow: hidden;
 }
+
+.books-aside-more {
+	font-family: $headings-font-family;
+	font-size: 14px;
+	font-weight: 700;
+}
+
+@media (min-width: $screen-md-min) {
+	.post-columns {
+		display: flex;
+	}
+
+	.post-aside {
+		position: sticky;
+		top: 90px;
+	}
+}
+
 
 .section-heading {
 	margin-top: 56px;
@@ -1751,9 +1798,10 @@ time.post-updated {
 		}
 	}
 
-	.post-footer-comments {
+	.post-footer-discuss {
 		padding-top: 24px;
 		border-top: 1px solid $gray-lighter;
+		text-align: center;
 	}
 }
 

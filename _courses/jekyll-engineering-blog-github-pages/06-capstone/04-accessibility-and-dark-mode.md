@@ -55,10 +55,10 @@ A semantic post layout - landmarks, heading hierarchy, skip link:
 ```
 
 ```html
-<!-- _layouts/post.html -->
 ---
 layout: default
 ---
+<!-- _layouts/post.html -->
 <article>
   <h1>{{ page.title }}</h1>
   <p class="meta">
@@ -99,6 +99,7 @@ Dark mode via CSS custom properties. The site uses one set of variables; `prefer
 ```css
 /* assets/css/main.css */
 :root {
+  color-scheme: light dark;  /* native scrollbars and form controls follow the theme */
   --bg: #ffffff;
   --fg: #1a1a1a;       /* 16.1:1 on white - well over 4.5:1 */
   --muted: #555555;    /* 7.4:1 on white - still passes for body text */
@@ -117,12 +118,14 @@ Dark mode via CSS custom properties. The site uses one set of variables; `prefer
 }
 
 /* manual override wins over the media query */
-:root[data-theme="light"] { --bg: #fff; --fg: #1a1a1a; --muted: #555; --link: #0a4ec0; }
-:root[data-theme="dark"]  { --bg: #1a1a1a; --fg: #f0f0f0; --muted: #b0b0b0; --link: #8ab4ff; }
+:root[data-theme="light"] { color-scheme: light; --bg: #fff; --fg: #1a1a1a; --muted: #555; --link: #0a4ec0; }
+:root[data-theme="dark"]  { color-scheme: dark; --bg: #1a1a1a; --fg: #f0f0f0; --muted: #b0b0b0; --link: #8ab4ff; }
 
 body { background: var(--bg); color: var(--fg); }
 a { color: var(--link); }
 ```
+
+`color-scheme` tells the browser which schemes the page supports, so its own pieces - scrollbars, form controls, the canvas behind the page - switch with it. Adding `<meta name="color-scheme" content="light dark">` to `<head>` gives the browser that hint before the CSS arrives, which removes the white flash on slow loads. If you'd rather keep each color in one line, the `light-dark()` CSS function (supported in all current browsers since 2024) does the same job: `--bg: light-dark(#ffffff, #1a1a1a);` follows whichever scheme is active, including the one your toggle sets.
 
 A toggle that respects the system default and persists via `localStorage`. Inline the read-back in `<head>` so dark-mode users never see a white flash:
 
@@ -195,6 +198,4 @@ System preference is the default; the toggle only sets `data-theme` and `localSt
 - Run axe DevTools on every PR-worthy template change, plus a manual keyboard pass.
 
 Next, **Where to grow next - search, comments, newsletter, and when to migrate off Pages** - the things readers will start asking for, and an honest take on when to move.
-
-
 {% endraw %}

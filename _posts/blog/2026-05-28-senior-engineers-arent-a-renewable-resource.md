@@ -6,6 +6,10 @@ date: 2026-05-28 00:00:00
 permalink: /senior-engineers-arent-a-renewable-resource/
 comments: true
 categories: blog
+updated: 2026-12-23
+tags:
+  - leadership
+  - ai
 image:
   feature: seniors-1x.jpg
 reads:
@@ -33,19 +37,19 @@ featured: true
 
 In [The bottleneck AI just moved]({{ site.baseurl }}/ai-bottleneck/) I flagged a side effect of the current moment and promised to come back to it: *the supply of senior engineers is not a renewable resource that refills itself*. That sentence has been doing more work in conversations than I expected, so it earns its own post.
 
-> **Play it:** [Senior engineers aren't a renewable resource, as a playable essay]({{ site.baseurl }}/play/senior-pipeline/). Cut the juniors to fund the AI tools and watch one team's senior bench for fifteen years. Six steps, about three minutes.
+> **Play it:** [Senior engineers aren't a renewable resource, as a playable essay]({{ site.baseurl }}/play/senior-pipeline/){:target="_blank" rel="noopener"}. Cut the juniors to fund the AI tools and watch one team's senior bench for fifteen years. Six steps, about three minutes.
 
-The pattern is easy to describe. A team trims its junior headcount, often framed as "funding the AI tooling spend", on the reasonable-sounding logic that generative tools cover the work juniors used to do. Two years later, the senior engineers who carried that team are leaving and there is nobody internal to promote into the gap. Hiring laterally takes nine to twelve months per seat, costs more than the savings and lands engineers who do not yet know the system. The replacements that do arrive then need senior review themselves, which falls on a smaller pool of seniors so the loop tightens.
+The pattern is easy to describe. A team trims its junior headcount, often framed as "funding the AI tooling spend", on the reasonable-sounding logic that generative tools cover the work juniors used to do. Two years later, the senior engineers who carried that team are leaving and there is nobody internal to promote into the gap. Hiring laterally takes 12 to 20 weeks per seat at an average company and up to nine months at one with a high bar. It costs more than the savings and lands engineers who do not yet know the system. The replacements that do arrive then need senior review themselves, which falls on a smaller pool of seniors so the loop tightens.
 
 This is not a story about whether AI is useful but rather about a pipeline with a long transit time being mistaken for a tap that can be turned on and off.
 
-None of this is hypothetical anymore. Over the past several months, multiple large engineering organizations (the kind with public CTOs and quarterly earnings calls) have disclosed that they exhausted their annual AI tooling budget within a single quarter, with monthly API costs of five hundred to two thousand dollars per engineer. In at least one case, the executive team has said publicly that the next conversation is about comparing token consumption directly against the cost of engineering headcount. The trade this post is about is no longer a thought experiment, but rather it is being made explicitly, in public, by companies large enough that everyone else is watching how it lands.
+None of this is hypothetical anymore. Uber used up its entire 2026 AI coding budget [in about four months](https://finance.yahoo.com/sectors/technology/articles/uber-burned-entire-2026-ai-180347400.html), with monthly costs [reported at up to two thousand dollars](https://news.designrush.com/uber-2026-ai-budget-claude-code-token-spend) for its heaviest users. Its COO has said publicly that [the trade-offs, headcount among them, are getting harder to justify](https://finance.yahoo.com/sectors/technology/articles/ubers-coo-says-getting-harder-050841491.html). The trade this post is about is no longer a thought experiment, but rather it is being made explicitly, in public, by a company large enough that everyone else is watching how it lands.
 
 ## The pipeline is a queue, and the queue is long
 
 Becoming a senior engineer takes roughly five to seven years of working in real systems, under people who already know what good looks like, and on problems with consequences. There are exceptions in both directions, but the distribution is tight enough that organizations should plan around it. That five-to-seven-year transit time is the relevant fact because it means the seniors you will need in 2031 are the juniors you are hiring (or not hiring) today.
 
-You do not get to skip the queue by hiring laterally. The lateral market is the same pool every other company is fishing in. The price clears at whatever the most desperate buyer will pay and the engineers who arrive bring expertise in *some* system, not in *yours*. Onboarding a senior into a new codebase / domain / team is itself a six-to-twelve month investment, and the people best placed to do that onboarding are the seniors you already have, whose time you were trying to protect in the first place. The most cost-effective seniors are the ones you grew.
+You do not get to skip the queue by hiring laterally. The lateral market is the same pool every other company is fishing in. The price clears at whatever the most desperate buyer will pay and the engineers who arrive bring expertise in *some* system, not in *yours*. Onboarding a senior into a new codebase / domain / team is itself a four-to-six month investment, and the people best placed to do that onboarding are the seniors you already have, whose time you were trying to protect in the first place. The most cost-effective seniors are the ones you grew.
 
 {% include link.html tag="themythicalmanmonth" %} makes the point in its original form: some work cannot be parallelized, and throwing bodies at a delayed project makes it later. Growing senior engineers is the canonical instance. You cannot accelerate a five-year process by spending more in year four.
 
@@ -65,7 +69,7 @@ That is the second piece of the pipeline argument. Seniors are not just doing se
 
 Once the trade has been made the dynamics tend to run in a single direction.
 
-Cut juniors, and the volume of code arriving at senior reviewers does not fall, because the [the bottleneck I described last time]({{ site.baseurl }}/ai-bottleneck/) is still loaded by generated output. The review load on seniors rises because there is nobody below them to take the first pass on the work that is genuinely entry-level. The mentoring that used to happen in those first-pass reviews stops happening because there is nobody to mentor. Senior engineers spend more of their week on reviewing and less on the architectural work they were hired to do. The work they actually find meaningful contracts toward zero.
+Cut juniors, and the volume of code arriving at senior reviewers does not fall, because [the bottleneck I described last time]({{ site.baseurl }}/ai-bottleneck/) is still loaded by generated output. The review load on seniors rises because there is nobody below them to take the first pass on the work that is genuinely entry-level. The mentoring that used to happen in those first-pass reviews stops happening because there is nobody to mentor. Senior engineers spend more of their week on reviewing and less on the architectural work they were hired to do. The work they actually find meaningful contracts toward zero.
 
 Seniors leave, some for other companies, where the trade has not yet been made, some leave the profession entirely because the version of the job left over after the cuts is not the one they signed up for. The seniors who remain are now reviewing a larger volume of code with fewer collaborators, which accelerates the same exit dynamic.
 

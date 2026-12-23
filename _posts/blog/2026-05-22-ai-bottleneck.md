@@ -25,11 +25,9 @@ reads:
   - thinkingfastandslow
 ---
 
-# The bottleneck AI just moved
-
 A familiar pattern is playing out across the industry. Generative AI tools land in the IDE, leadership sets expectations that output should rise accordingly, and in many places the message goes further: ship faster with fewer engineers, or with no engineers at all. The intent is understandable. The execution, in most cases I have observed, optimizes the wrong part of the system.
 
-> **Play it:** [The bottleneck AI just moved, as a playable essay]({{ site.baseurl }}/play/bottleneck/). Give a team AI coding assistants and watch where the work goes. Six steps, about two minutes.
+> **Play it:** [The bottleneck AI just moved, as a playable essay]({{ site.baseurl }}/play/bottleneck/){:target="_blank" rel="noopener"}. Give a team AI coding assistants and watch where the work goes. Six steps, about two minutes.
 
 In my [previous post]({{ site.baseurl }}/ai-speed/) I argued that AI accelerates code creation but engineering still depends on clarity and deliberate decisions, and that speed without judgment is not engineering. That post looked at the cultural and decision-making cost of the current moment. This one pulls a different thread from the same situation and looks at the *system* cost, what happens to throughput when a non-constraint suddenly runs faster and the constraint does not.
 
@@ -57,7 +55,7 @@ In practice teams drift toward the second option, because the first is visible a
 
 This is the part that matters: the constraint did not disappear. It moved, and it got heavier. Review, integration, and the long tail of maintaining what was merged are now under more load than before, performed by the same people, with the same hours in the day. *Local efficiency at the keyboard is being converted into global inefficiency at the bottleneck.* That is the failure mode Goldratt described forty years ago, applied to a new tool.
 
-![the queue moved]({{ site.baseurl }}/images/ai-bottleneck-1.png)
+![the queue moved]({{ site.baseurl }}/images/ai-bottleneck-1.webp)
 
 There is a secondary effect worth naming briefly. The same logic that treats code generation as a substitute for engineering tends to treat junior engineers as a substitute cost line. That trade looks clean on a spreadsheet and is corrosive over a five-year horizon, because the supply of senior engineers is not a renewable resource that refills itself. I will come back to this in a future post, because it deserves more than a paragraph.
 
@@ -71,7 +69,7 @@ None of the above is an argument against using these tools. It is an argument ag
 
 The principle underneath both is the same. Identify the constraint, then decide what tools and people should do in service of it. Anything else is local optimization, and local optimization is what The Goal spends a whole book warning against.
 
-![working at the constraint]({{ site.baseurl }}/images/ai-bottleneck-2.png)
+![working at the constraint]({{ site.baseurl }}/images/ai-bottleneck-2.webp)
 
 ## What this asks of leadership
 

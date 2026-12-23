@@ -1,3 +1,19 @@
-<div class="book">
-{% include amz-widget.html %}
-</div>
+{%- assign book_main_title = book.title | split: ": " | first -%}
+{%- assign book_subtitle = book.title | remove_first: book_main_title | remove_first: ": " -%}
+<a class="book-aside-link" target="_blank" href="{{ book.url }}">
+	<span class="book-aside-cover">
+	{%- if book.coverUrl -%}
+		<img src="{{ book.coverUrl }}" alt="" loading="lazy" />
+	{%- elsif book.imgid -%}
+		<img src="https://images-na.ssl-images-amazon.com/images/I/{{ book.imgid }}.jpg" alt="" loading="lazy" />
+	{%- else -%}
+		<img src="https://images-na.ssl-images-amazon.com/images/P/{{ book.isbn }}.jpg" alt="" loading="lazy" />
+	{%- endif -%}
+	</span>
+	<span class="book-aside-text">
+		<span class="book-aside-title">{{ book_main_title }}</span>
+		{%- if book_subtitle != "" %}
+		<span class="book-aside-subtitle">{{ book_subtitle }}</span>
+		{%- endif %}
+	</span>
+</a>

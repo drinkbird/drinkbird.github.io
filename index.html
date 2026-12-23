@@ -9,10 +9,10 @@ subscribe_source: index
 		<div class="row">
 			<div class="col-md-7 content-headline-right">
 				<h1 id="c">Transforming engineers into<br><span class="c-rotator">leaders</span>.</h1>
-				<p>I'm Tasos Piotopoulos, a Senior Engineering Manager who writes about the craft of building software and the craft of leading the people who build it. Since 2005 I've shipped systems and grown teams across startups and Fortune 500s.</p>
+				<p>I'm Tasos Piotopoulos, a Senior Engineering Manager at <a href="{{ site.baseurl }}/projects/mongodb/">MongoDB</a>. I write about building teams that deliver now that agents write much of the code, and about helping engineers grow into leaders. Since 2005 I've shipped systems and grown teams across startups and Fortune 500s.</p>
 				<p class="hero-cta">
 					<a class="btn btn-primary btn-lg" href="#mc_embed_signup">Get the newsletter</a>
-					<a class="hero-cta-secondary" href="{{ site.baseurl }}/about" title="About Tasos">More about me <i class="fas fa-arrow-right"></i></a>
+					<a class="hero-cta-secondary" href="{{ site.baseurl }}/about/" title="About Tasos">More about me <i class="fas fa-arrow-right"></i></a>
 				</p>
 			</div>
 			<div class="col-md-5 photo">
@@ -48,13 +48,14 @@ subscribe_source: index
 			</div>
 			{% endif %}
 
-			{% assign course_indexes = site.courses | where_exp: "p", "p.chapter_id == nil" %}
-			{% assign latest_course = course_indexes | sort: "last_updated" | reverse | first %}
+			{% assign course_indexes = site.courses | where_exp: "p", "p.chapter_id == nil" | where_exp: "p", "p.upcoming != true" %}
+			{% assign latest_course = course_indexes | where: "course_slug", site.featured_course | first %}
+			{% unless latest_course %}{% assign latest_course = course_indexes | sort: "last_updated" | reverse | first %}{% endunless %}
 			{% if latest_course %}
 			<div class="col-md-6">
 				<section class="posts">
 					<article class="article-list">
-						<p class="kicker">Latest course</p>
+						<p class="kicker">Free course</p>
 						<a href="{{ site.baseurl }}/courses/{{ latest_course.course_slug }}/" title="{{ latest_course.title }}">
 							{% if latest_course.image %}
 							<figure>
@@ -73,7 +74,7 @@ subscribe_source: index
 		<p class="text-center see-all">
 			<a href="{{ site.baseurl }}/start-here/">Start here</a>
 			<span class="see-all-sep">&middot;</span>
-			<a href="{{ site.baseurl }}/posts/">All stories</a>
+			<a href="{{ site.baseurl }}/posts/">All essays</a>
 			<span class="see-all-sep">&middot;</span>
 			<a href="{{ site.baseurl }}/courses/">All courses</a>
 			<span class="see-all-sep">&middot;</span>

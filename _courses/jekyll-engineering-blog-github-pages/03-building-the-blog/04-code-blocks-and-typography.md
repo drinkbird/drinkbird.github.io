@@ -182,4 +182,3 @@ Rouge produces the HTML at build time; the CSS provides the colors; the include 
 - Size monospace below the body face (~0.875rem block, ~0.9em inline); the page reads as engineered, not gimmicky.
 
 Next, **Tags, categories, and post navigation that actually helps readers** - the last pieces of the reader's path through the site.
-

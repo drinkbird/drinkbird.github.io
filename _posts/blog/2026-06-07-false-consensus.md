@@ -39,7 +39,7 @@ reads:
 
 The meeting lasted fifty minutes and ended early, even though the technical lead suspected the plan would leave the team maintaining a difficult integration for years and described the complexity as manageable. The product manager doubted that customers had asked for the capability, yet turned that concern into something to validate later. The VP thought the timeline was optimistic, but asked whether tighter milestones would make it work.
 
-> **Play it:** [The meeting where everyone agreed, a playable essay]({{ site.baseurl }}/play/false-consensus/). Seven people approve a plan most of them doubt. Change how the meeting runs and watch what it costs over the next year. Six steps, about five minutes.
+> **Play it:** [The meeting where everyone agreed, a playable essay]({{ site.baseurl }}/play/false-consensus/){:target="_blank" rel="noopener"}. Seven people approve a plan most of them doubt. Change how the meeting runs and watch what it costs over the next year. Six steps, about five minutes.
 
 The concerns were technically raised, but only as implementation details or follow-up work that could not affect the decision, so all three approved the plan.
 
@@ -49,7 +49,7 @@ Six months later, the decision was consuming roughly a quarter of the team's cap
 
 This was one of the meetings behind [the $2M bug that wasn't in the code]({{ site.baseurl }}/organizational-behavior/). By the time the implementation problems became visible, the expensive part had already happened. The relevant information had been in the room, but none of it made it into the decision.
 
-![three approvals casting different shadows]({{ site.baseurl }}/images/decision-meeting-alignment.png)
+![three approvals casting different shadows]({{ site.baseurl }}/images/decision-meeting-alignment.webp)
 
 ## Agreement is not alignment
 
@@ -77,7 +77,7 @@ Prototypes are useful, but the team should write down which question the prototy
 
 {% include link.html title="Daniel Kahneman's Thinking, Fast and Slow" tag="thinkingfastandslow" %} describes how readily we search for evidence that supports the story already in front of us. In a group, that confirmation bias becomes social: once a proposal looks like the emerging consensus, people stop asking what would disprove it and start contributing reasons it could work.
 
-![the one item nobody actually discussed]({{ site.baseurl }}/images/decision-meeting-agenda.png)
+![the one item nobody actually discussed]({{ site.baseurl }}/images/decision-meeting-agenda.webp)
 
 ## Seniority speaks before words do
 
@@ -121,13 +121,13 @@ Look for these signals:
 
 Silence in a decision meeting can reflect agreement, but it can also mean that speaking does not feel worth the cost, and this meeting treated both as consent.
 
-![the dissent that didn't quite happen]({{ site.baseurl }}/images/decision-meeting-dissent.png)
+![the dissent that didn't quite happen]({{ site.baseurl }}/images/decision-meeting-dissent.webp)
 
 ## Build dissent into the process
 
 Asking people to be braver is not much of a process improvement, because a consequential decision should not depend on somebody volunteering to become the difficult person in the room.
 
-There is still craft in how an objection is raised. In [The Inverted Pyramid of Problem-Solving]({{ site.baseurl }}/the-inverted-pyramid-of-problem-solving/), I described the *Thought-Provoker* as someone who can say, "Here is the problem; what do you think we should do about it?" That framing matters here because dissent lands better when it invites the room to solve a shared problem rather than asking one person to win an argument.
+There is still craft in how an objection is raised. In [The Inverted Pyramid of Problem-Solving]({{ site.baseurl }}/the-inverted-pyramid-of-problem-solving/), I described the *Thought-Provoker* as someone who can say, "Here's a problem. What do you think we should do about this?" That framing matters here because dissent lands better when it invites the room to solve a shared problem rather than asking one person to win an argument.
 
 I like Toyota's *andon cord* as a comparison because a worker who sees a problem can stop the production line before defective work continues downstream. The interruption protects production, and the improvement routines described in {% include link.html title="Toyota Kata" tag="toyotakata" %} similarly depend on making problems visible early enough to learn from them. Decision meetings need the same norm: a credible concern should bring attention and help, not a debate about whether the person is being a smooth collaborator.
 

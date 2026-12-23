@@ -49,8 +49,8 @@ sources:
     url: "https://www.gallup.com/workplace/236570/employees-lot-managers.aspx"
   - title: "Following the data: the research behind great managers (Google re:Work)"
     url: "https://rework.withgoogle.com/intl/en/guides/following-the-data-the-research-behind-great-managers"
-  - title: "Men, mission, me"
-    url: "/men-mission-me/"
+  - title: "People, mission, me"
+    url: "/people-mission-me/"
   - title: "You can't threaten your way to effective engineering"
     url: "/psychological-safety/"
   - title: "The Remote Engineer's Playbook"
@@ -59,4 +59,4 @@ updates: []
 ---
 Most of a manager's leverage is in conversations: the weekly 1:1, the feedback that can't wait, and the career talk that's easy to put off. This sheet puts them on one double-sided page: running one-on-ones on the front, and feedback and careers on the back.
 
-The ideas come from books worth reading in full: {% include link.html title="Andy Grove's High Output Management" tag="highoutputmgmt" %}, {% include link.html title="Kim Scott's Radical Candor" tag="radicalcandor" %}, {% include link.html title="Lara Hogan's Resilient Management" tag="resilientmgmt" %} and {% include link.html title="David Marquet's Turn the Ship Around" tag="turntheshiparound" %}. Why the team comes first is in [Men, mission, me]({{ site.baseurl }}/men-mission-me/).
+The ideas come from books worth reading in full: {% include link.html title="Andy Grove's High Output Management" tag="highoutputmgmt" %}, {% include link.html title="Kim Scott's Radical Candor" tag="radicalcandor" %}, {% include link.html title="Lara Hogan's Resilient Management" tag="resilientmgmt" %} and {% include link.html title="David Marquet's Turn the Ship Around" tag="turntheshiparound" %}. Why the team comes first is in [People, mission, me]({{ site.baseurl }}/people-mission-me/).

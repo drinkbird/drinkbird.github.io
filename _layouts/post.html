@@ -24,9 +24,9 @@ layout: default
 						{% include post-tags.html %}
 					</div>
 				</div>
-				<div class="row">
+				<div class="row post-columns">
 					<div class="col-md-9">
-						<div class="post-body" data-aside-anchor>
+						<div class="post-body">
 							{% include author-inline.html %}
 							{% if page.archived %}{% include archived-banner.html %}{% endif %}
 							{% if page.categories contains 'blog' and page.excerpt and page.excerpt != "" %}
@@ -45,15 +45,15 @@ layout: default
 						<hr/>
 						<div class="page-reads">
 							<h3>Recommended Books</h3>
-							<p>Full disclosure: the following are <strong>Amazon affiliate links</strong>. Using these links to buy books won't cost you more, but it will help me purchase more books. Thank you for your support!</p>
-							<ul class="books-aside" data-aside-trim>
-							{% for read_key in page.reads %}
+							<ul class="books-aside">
+							{% for read_key in page.reads limit: 3 %}
 								{% assign book = site.reads[read_key] %}
 								<li>
 									{% include book_aside.html %}
 								</li>
 							{% endfor %}
 							</ul>
+							<a class="books-aside-more" href="{{ '/books/' | relative_url }}">All my book picks &rarr;</a>
 						</div>
 						{% endif %}
 						</div>
@@ -65,10 +65,10 @@ layout: default
 						<h3 class="post-footer-heading">Share this post</h3>
 						{% include social-share.html %}
 					</section>
-					{% if page.comments and site.owner.disqus-shortname %}
-					<section class="post-footer-comments" data-requires-consent hidden>
-						<h3 class="post-footer-heading">Comments</h3>
-						<div id="disqus_thread"></div>
+					{% if page.comments and site.owner.linkedin %}
+					<section class="post-footer-discuss">
+						<h3 class="post-footer-heading">Discuss</h3>
+						<p>I share every essay on <a href="https://www.linkedin.com/in/{{ site.owner.linkedin }}/">LinkedIn</a>, and that's where the conversation happens. Join it there, or send me a message.</p>
 					</section>
 					{% endif %}
 				</footer>

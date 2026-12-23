@@ -6,24 +6,24 @@
       "question": "Why is `typos` a reasonable tool to *fail* a CI build on, while a typical spell-checker is not?",
       "choices": [
         "`typos` runs faster, so failures are cheaper.",
-        "`typos` uses a small dictionary of high-confidence misspellings, so it has near-zero false positives.",
+        "`typos` only checks files in `_posts/`, so it can't flag code.",
         "`typos` is written in Rust, which makes it more accurate.",
-        "`typos` only checks files in `_posts/`, so it can't flag code."
+        "`typos` uses a small dictionary of high-confidence misspellings, so it has near-zero false positives."
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "The design choice in `typos` is a conservative dictionary - it flags only words it's very confident are misspellings. That low false-positive rate is what makes it safe as a build-failing check; a generic spell-checker would block builds on every proper noun."
     },
     {
       "id": 2,
-      "question": "Which file path should your link/HTML checkers run against in CI?",
+      "question": "You copy an editorial workflow from an older tutorial, and the `htmlproofer` step fails with `invalid option: --check-html`. What happened, and what's the fix?",
       "choices": [
-        "The source `_posts/` directory of Markdown files.",
-        "The `_drafts/` directory, since drafts are where bugs hide.",
-        "The built `_site/` directory after `jekyll build` runs.",
-        "The repo root, so the checker can see both source and output."
+        "The flag needs a value; change it to `--check-html=true`",
+        "html-proofer removed HTML validation in version 4, so drop the flag and use the W3C Nu HTML Checker when you need markup validation",
+        "html-proofer only accepts that flag when run against Markdown source files",
+        "The flag requires the `nokogiri` gem; add it to the Gemfile"
       ],
-      "correct": 2,
-      "explanation": "Checkers operate on rendered HTML, so they need the output of `jekyll build`, which lands in `_site/`. Running them on source `.md` files would mean they see unprocessed Liquid and Markdown."
+      "correct": 1,
+      "explanation": "Since html-proofer 4, the tool checks links, images and scripts but no longer validates HTML, and version 5 rejects the old flag outright. Markup validation now belongs to the Nu HTML Checker, run against the built `_site/`."
     },
     {
       "id": 3,

@@ -114,4 +114,3 @@ The post's URL is a deterministic function of its filename, its front matter, an
 - Per-collection `defaults:` blocks keep layouts and permalinks DRY without per-file front matter.
 
 Next, **Custom collections (notes, projects, talks) - when and how** - when one built-in collection isn't enough and you need to model new content types.
-

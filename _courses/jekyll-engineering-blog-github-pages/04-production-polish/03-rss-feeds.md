@@ -2,7 +2,7 @@
 chapter_id: 3
 chapter_slug: rss-feeds
 chapter_title: "RSS feeds via `jekyll-feed` and giving readers a way to subscribe"
-chapter_summary: "Adds `jekyll-feed` for an Atom feed at `/feed.xml`, configures per-collection feeds, argues for full-content over excerpt-only on engineering blogs, and wires up autodiscovery plus a visible Subscribe link."
+chapter_summary: "Installs `jekyll-feed` (0.18 or later for its security fix), adds feed autodiscovery, configures per-collection feeds, and argues for full-content feeds. Explains why entry ids follow post URLs and how to keep feed images working in readers that ignore `xml:base`."
 ---
 
 ## What you'll learn
@@ -31,9 +31,11 @@ Install the plugin:
 ```ruby
 # Gemfile
 group :jekyll_plugins do
-  gem "jekyll-feed"
+  gem "jekyll-feed", "~> 0.18"   # 0.18.0 escapes feed values safely (security fix)
 end
 ```
+
+The `jekyll new` scaffold's `~> 0.12` already allows 0.18, but an existing `Gemfile.lock` stays on the version it locked. Run `bundle update jekyll-feed` and check the lockfile shows 0.18.0 or later.
 
 Declare it and configure feed metadata in `_config.yml`. The defaults are sensible - these overrides matter only if you want to customize:
 
@@ -59,8 +61,8 @@ feed:
 Add the autodiscovery `<link>` and a visible subscribe affordance to your default layout. The plugin's Liquid helper writes the autodiscovery link for you:
 
 ```liquid
-{% raw %}<!-- _layouts/default.html, inside <head> -->
-{% feed_meta %}                     {# emits <link rel="alternate" type="application/atom+xml" ...> #}{% endraw %}
+{% raw %}<!-- _layouts/default.html, inside <head>. The next tag emits <link rel="alternate" type="application/atom+xml" ...> -->
+{% feed_meta %}{% endraw %}
 ```
 
 In the page chrome (footer, header, or a dedicated `/subscribe/` page) link the feed explicitly. Engineers know what RSS is, but a "Subscribe" link beats a bare `feed.xml` URL:
@@ -81,8 +83,8 @@ A `/subscribe/` page that points new readers at NetNewsWire, Feedly, or [Inoread
 Per-post overrides for the feed go in front matter. The plugin reads `excerpt:`, `image:`, and `author:` if you set them:
 
 ```yaml
-# _posts/2026-01-15-on-rate-limiting.md
 ---
+# _posts/2026-01-15-on-rate-limiting.md
 layout: post
 title: "On rate limiting"
 date: 2026-01-15
@@ -105,7 +107,7 @@ flowchart LR
   posts[_posts/*.md] --> feed[jekyll-feed]
   cfg[_config.yml feed block] --> feed
   feed --> xml[feed.xml]
-  layout["{% feed_meta %} in <head>"] --> auto["<link rel=alternate>"]
+  layout["{% raw %}{% feed_meta %}{% endraw %} in <head>"] --> auto["<link rel=alternate>"]
   xml --> reader[RSS reader app]
   auto --> reader
 ```
@@ -118,9 +120,9 @@ Posts feed the plugin; the plugin writes one Atom file; the autodiscovery `<link
 |---|---|---|
 | Pasting your homepage URL into an RSS reader fails to find a feed. | `{% raw %}{% feed_meta %}{% endraw %}` is missing from `<head>`. | Add the tag to your default layout - readers use the autodiscovery `<link>` to locate the feed. |
 | Feed shows only the first sentence of each post. | Either `excerpt_only: true` is set, or you configured the plugin to emit excerpts. | Remove `excerpt_only` and leave the default - full content is what readers want. |
-| Every subscriber sees old posts re-appear as new. | A permalink change altered the `<id>` on existing entries; readers treat them as new items. | Don't rename URLs after publishing; if you must, set up redirects with `jekyll-redirect-from` and keep the feed `<id>` stable by pinning it manually. |
+| Every subscriber sees old posts re-appear as new. | A permalink change altered the `<id>` on existing entries; readers treat them as new items. | Don't rename URLs after publishing: `jekyll-feed` builds each `<id>` from the post's URL and has no setting to pin it. If you must, add redirects with `jekyll-redirect-from` and accept one round of repeats in readers. |
 | Per-collection feed for `notes` is missing. | The `feed.collections.notes` config block uses the wrong collection name. | The key must match the collection's `_config.yml` declaration exactly - case-sensitive. |
-| Images in the feed show as broken in the reader app. | Images use relative `src` paths and the reader app doesn't resolve against the feed's `<base>`. | Use `absolute_url` for image paths in your post Liquid, or rely on `jekyll-feed`'s URL absolutizing (recent versions handle this for HTML content). |
+| Images in the feed show as broken in the reader app. | Images use relative `src` paths. `jekyll-feed` marks each entry's content with an `xml:base` of the post URL, but not every reader honors it. | Use root-relative or absolute image paths (`{% raw %}{{ '/assets/img/x.png' | absolute_url }}{% endraw %}` in Liquid) so the reader never has to resolve them. |
 
 ## Exercises
 1. Install `jekyll-feed`, add `{% raw %}{% feed_meta %}{% endraw %}` to `<head>`, and confirm `/feed.xml` validates at the [W3C Feed Validator](https://validator.w3.org/feed/). Subscribe to it in your own RSS reader and verify your latest post appears.
@@ -135,4 +137,3 @@ Posts feed the plugin; the plugin writes one Atom file; the autodiscovery `<link
 - Don't change post URLs after publishing - every subscriber's reader will treat re-assigned IDs as new entries.
 
 Next, **Privacy-friendly analytics (Plausible, Umami, or GoatCounter)** - measure what matters on a blog without inheriting cookie banners or surveillance.
-

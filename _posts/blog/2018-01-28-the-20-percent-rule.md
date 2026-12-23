@@ -30,7 +30,7 @@ reads:
 
 A key characteristic of a thriving technology organization is the ability to rapidly experiment and verify numerous hypotheses. That way, it can keep adapting to what the marketplace really needs and win big, while keeping true to its own vision.
 
-> **Play it:** [Twenty percent off the top, a playable essay]({{ site.baseurl }}/play/twenty-percent-rule/). Run a team of six for three years, decide how much of the week goes to cleaning up, and watch the interest compound. Six steps, about five minutes.
+> **Play it:** [Twenty percent off the top, a playable essay]({{ site.baseurl }}/play/twenty-percent-rule/){:target="_blank" rel="noopener"}. Run a team of six for three years, decide how much of the week goes to cleaning up, and watch the interest compound. Six steps, about five minutes.
 
 For such an organization to be able to create unique value propositions and execute efficiently on its customer promises, software has to remain *soft*. That is, to be easy to change with the minimum required effort possible, without causing unintentional side-effects with every change.
 
@@ -48,9 +48,9 @@ Technical debt occurs either "naturally" as changes are made to a project[¹](#e
 
 Organizations that don't actively and systematically pay down on technical debt, sooner or later find themselves so burdened by the weight of daily workarounds for problems left unaddressed, that all they can do is making the interest payment on their technical debt. In other words, they are no longer able to complete any new work.
 
-![Entropy]({{ site.baseurl }}/images/entropy.jpg)
+![Entropy]({{ site.baseurl }}/images/entropy.webp)
 
-And it's not just software that degrades over time. As Mike Rother describes in his book {% include link.html title="Toyota Kata" url="https://www.amazon.co.uk/Toyota-Kata-Managing-Improvement-Adaptiveness/dp/0071635238?tag=drin04-20" %}, due to chaos and entropy, processes that are not continuously improved degrade as well. Organizations that are unable or unwilling to realize that truth, don't just keep suffering from their current problems, but their suffering grows over time.
+And it's not just software that degrades over time. As Mike Rother describes in his book {% include link.html title="Toyota Kata" url="https://www.amazon.co.uk/Toyota-Kata-Managing-Improvement-Adaptiveness/dp/0071635238" %}, due to chaos and entropy, processes that are not continuously improved degrade as well. Organizations that are unable or unwilling to realize that truth, don't just keep suffering from their current problems, but their suffering grows over time.
 
 This leads us to an interesting conclusion:
 
@@ -64,7 +64,7 @@ At first, people had to hunt for food every day in order to survive. No hunting 
 
 That was awesome! Once people were able to take days off hunting, they started creating songs, art and more. They started developing culture.
 
-![Culture]({{ site.baseurl }}/images/culture.jpg)
+![Culture]({{ site.baseurl }}/images/culture.webp)
 
 > Culture started developing when people had slack time.
 
@@ -72,9 +72,9 @@ Venkat emphasizes that numerous organizations tend to forget this and work peopl
 
 ## The 20% Rule
 
-The following is an excerpt from the {% include link.html title="The DevOps Handbook" url="https://www.amazon.com/DevOps-Handbook-World-Class-Reliability-Organizations/dp/1942788002?tag=drin04-20" %}, a massive hit and must-read for everyone involved in decision making within a technology organization[²](#ex2).
+The following is an excerpt from the {% include link.html title="The DevOps Handbook" url="https://www.amazon.com/DevOps-Handbook-World-Class-Reliability-Organizations/dp/1942788002" %}, a massive hit and must-read for everyone involved in decision making within a technology organization[²](#ex2).
 
-*After the near-death experience of eBay in the late 1990s, Marty Cagan, author of {% include link.html title="Inspired: How To Create Products Customers Love" url="https://www.amazon.co.uk/Inspired-Create-Tech-Products-Customers/dp/1119387507?tag=drin04-20" %}, the seminal book on product design and management, codified the following lesson:*
+*After the near-death experience of eBay in the late 1990s, Marty Cagan, author of {% include link.html title="Inspired: How To Create Products Customers Love" url="https://www.amazon.co.uk/Inspired-Create-Tech-Products-Customers/dp/1119387507" %}, the seminal book on product design and management, codified the following lesson:*
 
 *The deal [between product owners and] engineering goes like this: Product management takes 20% of the team’s capacity right off the top and gives this to engineering to spend as they see fit. They might use it to rewrite, re-architect, or re-factor problematic parts of the code base...whatever they believe is necessary to avoid ever having to come to the team and say, ‘we need to stop and rewrite [all our code].’ If you’re in really bad shape today, you might need to make this 30% or even more of the resources. However, I get nervous when I find teams that think they can get away with much less than 20%.*
 

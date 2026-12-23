@@ -1,0 +1,43 @@
+# .github/workflows/editorial.yml
+name: Editorial checks
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  editorial:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          # Reads .ruby-version, the same Ruby the deploy workflow uses.
+          bundler-cache: true
+
+      - name: Build site
+        # JEKYLL_ENV=production so jekyll-seo-tag emits real canonical URLs
+        run: bundle exec jekyll build
+        env:
+          JEKYLL_ENV: production
+
+      # --- Spell check (fails the build on findings) ---
+      - name: Typos
+        # Pin a release; @master changes under you on every typos commit.
+        uses: crate-ci/typos@v1.53.0
+
+      # --- Link & HTML check on the built site (internal failures only) ---
+      - name: htmlproofer
+        run: |
+          bundle exec htmlproofer ./_site \
+            --disable-external \
+            --no-enforce-https
+        # external links handled by lychee below to keep flakiness out of htmlproofer
+
+      # --- External link check (warns; does not fail) ---
+      - name: lychee external links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --max-concurrency 8 ./_site
+          fail: false   # warn-only; remote 5xx shouldn't block a merge

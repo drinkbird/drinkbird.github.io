@@ -4,7 +4,7 @@ sheet_title: "Coding agents"
 subtitle: "Brief, steer, check and review any coding agent"
 excerpt: "A free two-page cheat sheet for working with coding agents such as Claude Code, Codex, Copilot and Cursor: briefs, context files, steering, a review checklist for agent-written code, sub-agents and security. Print-ready PDF on A4 or US Letter."
 series_order: 4
-last_updated: 2026-12-15
+last_updated: 2026-12-23
 pages: 2
 notice: "Product names on the sheet are trademarks of their owners. The sheet isn't affiliated with or endorsed by any of them."
 companions: [claude-code]
@@ -55,6 +55,8 @@ sources:
     url: "https://www.usenix.org/conference/usenixsecurity25/presentation/spracklen"
   - title: "Early-2025 AI and experienced open-source developer productivity (METR)"
     url: "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/"
+  - title: "We are changing our developer productivity experiment design (METR, 2026)"
+    url: "https://metr.org/blog/2026-02-24-uplift-update/"
   - title: "2025 State of AI-assisted Software Development (DORA)"
     url: "https://dora.dev/dora-report-2025/"
   - title: "The bottleneck AI just moved"
@@ -63,7 +65,9 @@ sources:
     url: "/ai-speed/"
   - title: "Fresh eyes on demand: AI sub-agents and the curse of knowledge"
     url: "/fresh-eyes-on-demand-ai-sub-agents-and-the-curse-of-knowledge/"
-updates: []
+updates:
+  - date: 2026-12-23
+    text: "METR now calls its 2025 slowdown result out of date and thinks a speedup is likely. In some tools, sub-agents also load the repo's context file."
 ---
 What you get from a coding agent depends on the brief it gets, the checks it can run and the review that follows. This sheet puts those habits on one double-sided page: getting good work out of an agent on the front, and checking that work and staying in control on the back.
 

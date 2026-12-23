@@ -33,7 +33,7 @@ reads:
 
 An optimal decision for an individual and an optimal decision for a group often look quite different. That is the conclusion of a famous cognitive experiment, part of Game Theory, known as The Prisoner's Dilemma.
 
-> **Play it:** [Help or hoard, a playable essay]({{ site.baseurl }}/play/prisoners-dilemma/). Eight teams ask each other for help for two years. Change what the review counts, how long teams stay together and who can see the answers. Six steps, about five minutes.
+> **Play it:** [Help or hoard, a playable essay]({{ site.baseurl }}/play/prisoners-dilemma/){:target="_blank" rel="noopener"}. Eight teams ask each other for help for two years. Change what the review counts, how long teams stay together and who can see the answers. Six steps, about five minutes.
 
 > I'm an optimist in the sense that I believe humans are noble and honorable, and some of them are really smart. I have a somewhat more pessimistic view of people in groups. -- Steve Jobs
 
@@ -63,7 +63,7 @@ But if everyone were to use the software for free, the creator wouldn't survive 
 Another example, from the corporate world this time, is for different teams or executives of the same company to compete for turf. Rather than working together toward their common mission and vision, they choose to engage in micropolitics and foul practices with the sole purpose of promoting their localized agendas. And it doesn't stop there.
 
 Sometimes a team expresses the need to feel superior to the rest of the company. The members of such a team are usually more interested in continuously demonstrating their "superiority" to others, rather than working toward achieving the company's goals.
-![A peacock]({{ site.baseurl }}/images/pd-2.jpeg)
+![A peacock]({{ site.baseurl }}/images/pd-2.webp)
 
 Even within the boundaries of a team, members may be acting as adversaries, antagonizing each other, fighting for the next promotion, blaming, finger-pointing, and turning the workplace into another version of Hunger Games. Of course, all in the expense of meaningful work getting done.
 
@@ -101,6 +101,6 @@ Don't just expect others to act; do your part and lead by example. Build trust, 
 
 Whenever possible, look for games where the dominant strategy is integrity, then just act naturally. And the one thing that I really want to leave you with is that, in a sense, the best thing we can do for ourselves is to stop caring only about ourselves.
 
-p.s. The Prisoner's Dilemma is extensively described in the book {% include link.html title="Algorithms to Live By" url="https://www.amazon.co.uk/Algorithms-Live-Computer-Science-Decisions/dp/0007547994?tag=drin04-20" %}, which I highly recommend.
+p.s. The Prisoner's Dilemma is extensively described in the book {% include link.html title="Algorithms to Live By" url="https://www.amazon.co.uk/Algorithms-Live-Computer-Science-Decisions/dp/0007547994" %}, which I highly recommend.
 
 Take care, Tasos.

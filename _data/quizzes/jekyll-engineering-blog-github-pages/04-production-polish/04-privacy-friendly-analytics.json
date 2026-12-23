@@ -6,11 +6,11 @@
       "question": "What feature do Plausible, Umami, and GoatCounter share that distinguishes them from Google Analytics?",
       "choices": [
         "They require a paid subscription with no free option",
-        "They are cookie-free and don't set cross-site identifiers",
+        "They only track logged-in users",
         "They are written in Ruby and integrate natively with Jekyll",
-        "They only track logged-in users"
+        "They are cookie-free and don't set cross-site identifiers"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "All three are designed around a cookie-free, no-cross-site-identifier model - that's the core of their privacy posture. They differ on hosting and pricing, but the model is the same. Pricing varies (GoatCounter is free for personal use); none are Ruby-coupled; all track anonymous pageviews."
     },
     {
@@ -18,23 +18,23 @@
       "question": "You're running `bundle exec jekyll serve` locally and notice your own laptop is showing up as a visitor in Plausible. What's the cleanest fix?",
       "choices": [
         "Filter your own IP address in the Plausible dashboard, repeatedly, as it changes",
+        "Wrap the analytics include in `{% if jekyll.environment == \"production\" %}`, since local serves run in development and production builds set `JEKYLL_ENV=production`",
         "Move the analytics snippet to a separate JavaScript file you remember not to load locally",
-        "Gate the analytics include behind a `site.analytics.enabled` config flag and use a `_config_dev.yml` that sets it to false in development",
         "Run a local DNS rule to block plausible.io while developing"
       ],
-      "correct": 2,
-      "explanation": "A config flag plus a dev override is the durable fix. The snippet is included only when `analytics.enabled` is true, and your local Jekyll serve overrides it to false. IP filtering is fragile (dynamic IPs); separate JS files are easy to forget; DNS blocks affect more than just dev."
+      "correct": 1,
+      "explanation": "Jekyll exposes the build environment as `jekyll.environment`, which is `development` unless `JEKYLL_ENV` says otherwise. Gating on it needs no extra config file. IP filtering is fragile, a separate file is easy to forget, and a DNS block affects more than development."
     },
     {
       "id": 3,
       "question": "Which set of metrics is most useful to actually watch on a personal engineering blog?",
       "choices": [
         "Bounce rate, session duration, conversion funnels, and exit pages",
-        "Top pages this month, where visitors came from, and rough total pageviews",
         "Time on page per visitor segment, broken down by geographic region",
+        "Top pages this month, where visitors came from, and rough total pageviews",
         "Click events on every link, scroll depth, and rage clicks"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Top pages, referrers, and rough visit count answer the only questions a blog actually has: 'is anyone reading?' and 'what's resonating?'. The other lists borrow vocabulary from conversion-funnel analytics that doesn't map to a personal blog - bounce rate and session metrics are noise when 'success' is 'someone read a post.'"
     }
   ]
