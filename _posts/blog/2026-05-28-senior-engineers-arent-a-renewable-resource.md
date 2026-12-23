@@ -39,7 +39,7 @@ In [The bottleneck AI just moved]({{ site.baseurl }}/ai-bottleneck/) I flagged a
 
 > **Play it:** [Senior engineers aren't a renewable resource, as a playable essay]({{ site.baseurl }}/play/senior-pipeline/){:target="_blank" rel="noopener"}. Cut the juniors to fund the AI tools and watch one team's senior bench for fifteen years. Six steps, about three minutes.
 
-The pattern is easy to describe. A team trims its junior headcount, often framed as "funding the AI tooling spend", on the reasonable-sounding logic that generative tools cover the work juniors used to do. Two years later, the senior engineers who carried that team are leaving and there is nobody internal to promote into the gap. Hiring laterally takes 12 to 20 weeks per seat, costs more than the savings and lands engineers who do not yet know the system. The replacements that do arrive then need senior review themselves, which falls on a smaller pool of seniors so the loop tightens.
+The pattern is easy to describe. A team trims its junior headcount, often framed as "funding the AI tooling spend", on the reasonable-sounding logic that generative tools cover the work juniors used to do. Two years later, the senior engineers who carried that team are leaving and there is nobody internal to promote into the gap. Hiring laterally takes 12 to 20 weeks per seat at an average company and up to nine months at one with a high bar. It costs more than the savings and lands engineers who do not yet know the system. The replacements that do arrive then need senior review themselves, which falls on a smaller pool of seniors so the loop tightens.
 
 This is not a story about whether AI is useful but rather about a pipeline with a long transit time being mistaken for a tap that can be turned on and off.
 
