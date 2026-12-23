@@ -47,7 +47,7 @@ Fear breeds compliance, but engineering isn't compliance work.
 
 Engineering is a decision-making discipline shaped by ambiguity. Should we trade long-term maintainability for short-term delivery? Should we tolerate gaps in the spec or push for clarity? What level of testing matches the risk? These aren't mechanical tasks and call for judgment under uncertainty.
 
-That judgment directly depends on *psychological safety*, defined in {% include link.html title="Amy Edmondson's The Fearless Organization" tag="thefearlessorg" %} as *the shared belief that it's safe to speak up*. It's not a personal trait, but rather a team norm that enables people to challenge plans, admit risks and flag uncertainty before it becomes debt.
+That judgment directly depends on *psychological safety*, defined in {% include link.html title="Amy Edmondson's The Fearless Organization" tag="thefearlessorg" %} as the shared belief that it's safe to speak up. It's not a personal trait, but rather a team norm that enables people to challenge plans, admit risks and flag uncertainty before it becomes debt.
 
 {% include link.html title="Kim Scott's Radical Candor" tag="radicalcandor" %} describes this dynamic well as *care personally, challenge directly*. In practice, this means raising risks because you want the work to succeed, instead of staying silent to avoid friction. 
 

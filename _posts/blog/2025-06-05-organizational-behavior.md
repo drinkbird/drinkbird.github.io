@@ -169,7 +169,7 @@ Given how central behavior is to team effectiveness, what's one puzzling challen
 
 OB is a habit of careful observation and evidence-based action more than a set of theories to memorize. It's essential knowledge for anyone who works for, with or leads other people today. It doesn't promise easy answers, but it gives you a framework for asking better questions, which is often where real progress begins.
 
-I've written about several OB topics on this blog: [why Conway's Law means your org chart might be your biggest architectural constraint]({{ site.baseurl }}/conways-law/), [how psychological safety can turn code reviews from battlegrounds into growth sessions]({{ site.baseurl }}/psychological-safety/), [what really fuels (or kills) engineering motivation]({{ site.baseurl }}/motivation/), and why OB matters more than ever in the [age of AI]({{ site.baseurl }}/ai-bottleneck/). Writing them is part of my own ongoing effort to debug my leadership and level up, and I hope you'll learn alongside me.
+I've written about several OB topics on this blog: [why Conway's Law means your org chart might be your biggest architectural constraint]({{ site.baseurl }}/conways-law/), [how fear wears down a team's engineering judgment and what psychological safety does about it]({{ site.baseurl }}/psychological-safety/), [what really fuels (or kills) engineering motivation]({{ site.baseurl }}/motivation/), and why OB matters more than ever in the [age of AI]({{ site.baseurl }}/ai-bottleneck/). Writing them is part of my own ongoing effort to debug my leadership and level up, and I hope you'll learn alongside me.
 
 So, which OB challenge do you want to tackle first in your environment?
 

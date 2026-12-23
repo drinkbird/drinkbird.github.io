@@ -59,7 +59,7 @@ sources:
     url: "/courses/engineers-mba/06-technical-leaders-playbook/04-cross-functional-negotiation/"
 updates:
   - date: 2026-12-23
-    text: "The loaded cost line now says the example comes to 2.1× base salary."
+    text: "The loaded cost line now says the example comes to 2.1× base salary. The growth labels are now minimums, so no rate falls between two of them."
 ---
 Business reviews run on a few dozen numbers that most engineers were never taught. This sheet puts them on one double-sided page: how to read them on the front, and how to put your own work in the same terms on the back.
 
