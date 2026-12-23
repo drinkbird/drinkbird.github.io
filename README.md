@@ -122,8 +122,8 @@ In-article cards and the cards on the books pages end with an "Also: Google Book
 
 ## Writing courses
 
-The master copy of each course lives in the courses repo (the ai-tutor
-courses folder), in the authoring format: `course.json`, then
+The master copy of each course lives in the courses repo, in the authoring
+format: `course.json`, then
 `<NN-module>/<NN-chapter>.md` and `<NN-chapter>.quiz.json` per chapter. The
 blog is a published copy. Edit and refresh a course there, then publish it
 here; changes only flow in that direction.
@@ -191,7 +191,7 @@ Each DrinkBird Field Guide has a page under `/kit/<name>/`; the address is
 printed in the book, so it has to work before the book is out. While a book is
 in progress its page sets `book:` (subtitle, description, optional
 `course_url`) and includes `book-upcoming.html`, which takes sign-ups. Once the
-book is out, the companion page from the ai-tutor book build replaces it
+book is out, the companion page from the book build replaces it
 (`companion:` front matter and `companion.html`): copy `companion/companion.json`
 to `_data/companions/<slug>.json` and the cover and files to
 `assets/kit/<kit>/`. Keep `book.course_url` on the page when that happens.

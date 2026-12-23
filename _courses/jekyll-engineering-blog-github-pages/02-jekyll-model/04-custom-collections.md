@@ -43,23 +43,23 @@ defaults:
       layout: project        # default layout for every project
 ```
 
-A project source file under `_projects/sapling.md`:
+A project source file under `_projects/linkwatch.md`:
 
 ```markdown
 ---
-title: "Sapling"
-repo: "https://github.com/example/sapling"
-screenshot: "/assets/img/sapling.png"
+title: "Linkwatch"
+repo: "https://github.com/example/linkwatch"
+screenshot: "/assets/img/linkwatch.png"
 status: "active"
-tags: [tooling, llms]
+tags: [tooling, cli]
 order: 1
 ---
 
-Sapling generates roadmap-style courses with Claude. Built because every
-"course generator" I tried produced flat lists of bullet points.
+Linkwatch finds dead links in a folder of Markdown files. Built because
+broken links only ever showed up after a post was live.
 ```
 
-This file becomes `https://yoursite.com/projects/sapling/` and renders through `_layouts/project.html`, which can read every front-matter field as `page.repo`, `page.screenshot`, etc. Don't name a field `url`: Jekyll sets `page.url` to the page's own generated URL, and that wins over a `url:` you put in front matter.
+This file becomes `https://yoursite.com/projects/linkwatch/` and renders through `_layouts/project.html`, which can read every front-matter field as `page.repo`, `page.screenshot`, etc. Don't name a field `url`: Jekyll sets `page.url` to the page's own generated URL, and that wins over a `url:` you put in front matter.
 
 A project layout that emits a structured page:
 
@@ -107,7 +107,7 @@ permalink: /projects/
 </ul>{% endraw %}
 ```
 
-`project.url` here is the *generated URL of that project page* (`/projects/sapling/`), which is why the external link lives in `repo` instead. Jekyll reserves a few names on every document - `url`, `path`, `id`, `collection`, `content` - so pick your own field names around them.
+`project.url` here is the *generated URL of that project page* (`/projects/linkwatch/`), which is why the external link lives in `repo` instead. Jekyll reserves a few names on every document - `url`, `path`, `id`, `collection`, `content` - so pick your own field names around them.
 
 A second collection, declared the same way, for talks:
 
