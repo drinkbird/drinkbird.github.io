@@ -175,7 +175,7 @@ function ensureDir(dir) {
 // index.md carries the full course-level metadata AND the modules: array
 // (structural data that the templates iterate). On a first import it is
 // generated; on subsequent imports it is left alone so hand-edits survive.
-// To refresh the modules array after Sapling has changed, delete index.md
+// To refresh the modules array after the source course has changed, delete index.md
 // and re-run.
 function buildModulesYaml(modules) {
   const lines = ["modules:"];
