@@ -3,12 +3,13 @@
   Used for a sheet's "Goes well with" sheets and its course, for a course's
   sheets and book, and for the books on /books/. Params: href, img (a file in
   /images/, optional), label, name, sub.
+  Backticks in sub are dropped, since a course description may use Markdown code.
 {% endcomment %}
 <a class="cheatsheet-companion" href="{{ include.href }}">
 	{% if include.img %}<img src="{{ site.baseurl }}/images/{{ include.img }}" alt="" width="213" height="108" loading="lazy" decoding="async">{% endif %}
 	<span class="cheatsheet-companion-text">
 		<span class="cheatsheet-companion-label">{{ include.label }}</span>
 		<span class="cheatsheet-companion-name">{{ include.name }}</span>
-		<span class="cheatsheet-companion-sub">{{ include.sub }}</span>
+		<span class="cheatsheet-companion-sub">{{ include.sub | remove: "`" }}</span>
 	</span>
 </a>

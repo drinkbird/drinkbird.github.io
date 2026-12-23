@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jekyll and GitHub Pages Cheat Sheet: Commands, Liquid, Permalinks, Deploys and Custom Domains (DrinkBird Cheat Sheets)</title>
+<meta name="author" content="Tasos Piotopoulos">
+<meta name="description" content="Jekyll commands, project layout, front matter, defaults, Liquid, filters, variables, permalinks and collections, then GitHub Pages: branch or Actions deploys, url and baseurl, DNS for a custom domain, HTTPS, checks and a launch list. Last updated on December 15, 2026.">
+<link rel="stylesheet" href="../brand/sheet.css">
+<style>
+  /* Sheet-specific tweaks only. Shared styles live in ../brand/sheet.css. */
+  /* Code and config to copy */
+  pre.code {
+    margin: 1.2mm 0 0; padding: 1.2mm 1.6mm; background: var(--cream); border-radius: .8mm;
+    font-family: "JetBrains Mono", monospace; font-size: 6.2pt; line-height: 1.4; color: var(--brown);
+    white-space: pre-wrap; word-break: break-word;
+  }
+  pre.code .s { color: var(--accent-dark); }
+  section p + pre.code { margin-top: .2mm; }
+  pre.code + p, pre.code + ul { margin-top: 1.2mm; }
+  /* A launch checklist */
+  ul.check { list-style: none; padding: 0; margin: 0; }
+  ul.check li { position: relative; padding-left: 4.4mm; margin-bottom: 1.05mm; }
+  ul.check li::before {
+    content: ""; position: absolute; left: 0; top: .3mm; width: 2.5mm; height: 2.5mm;
+    border: .3mm solid var(--brown); border-radius: .4mm; background: #fff;
+  }
+  table.t + p, table.t + ul { margin-top: 1.1mm; }
+  p + table.t { margin-top: -.3mm; }
+  table.t th { text-align: left; font-weight: 800; font-size: 6.4pt; color: var(--muted); padding: 0 0 .4mm; }
+  table.t th + th, table.t td + td.v { padding-left: 2mm; }
+  table.t td.v { width: 44%; }
+  .dl + p { margin-top: 1.1mm; }
+  table.t td .d { display: block; }
+  table.t td .m { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════ PAGE 1: BUILD IT WITH JEKYLL ═══════════════════════════ -->
+<div class="page">
+  <header class="band">
+    <div class="braces" aria-hidden="true">}}}</div>
+    <div class="brand">
+      <img class="logo" src="../brand/logo-reversed.svg" alt="DrinkBird">
+      <div class="series">DrinkBird Cheat Sheets</div>
+    </div>
+    <h1>Jekyll and GitHub Pages</h1>
+    <div class="rule"></div>
+    <div class="sub">Build a fast, static engineering blog with Jekyll, and ship it to GitHub Pages on your own domain.</div>
+    <div class="meta">
+      <div class="edition">For engineers who blog</div><br>
+      <b>Last updated on December 15, 2026</b><br>
+      Jekyll 4 · Liquid · GitHub Pages
+    </div>
+  </header>
+
+  <div class="cols">
+    <div class="col">
+      <section>
+        <h2>Everyday commands</h2>
+        <p><code>jekyll new myblog</code> creates a starter site. After that, run Jekyll through Bundler. <code>bundle exec jekyll serve</code> builds, watches and serves at <span class="nw">localhost:4000</span>. Add:</p>
+        <table class="t">
+          <tr><td class="c"><code>-l</code></td><td>Reload the browser on save.</td></tr>
+          <tr><td class="c"><code>--drafts</code></td><td>Include the posts in <code class="p">_drafts</code>.</td></tr>
+          <tr><td class="c"><code>--future</code></td><td>Include future-dated posts.</td></tr>
+          <tr><td class="c"><code>-I</code></td><td>Incremental. Can miss layout edits.</td></tr>
+          <tr><td class="c"><code>-P 4001</code></td><td>Use another port.</td></tr>
+        </table>
+        <p><code>bundle exec jekyll build</code> writes the site to <code>_site</code>. Add:</p>
+        <table class="t">
+          <tr><td class="c"><code>--trace</code></td><td>Show the full error.</td></tr>
+          <tr><td class="c"><code>--safe</code></td><td>Build like GitHub's branch builds.</td></tr>
+          <tr><td class="c"><code>--config a,b</code></td><td>Merge configs. Later ones win.</td></tr>
+        </table>
+        <p>Put <code>JEKYLL_ENV=production</code> in front to switch on production-only parts, like analytics. <code>bundle exec jekyll doctor</code> finds URL clashes and deprecated settings.</p>
+      </section>
+
+      <section>
+        <h2>Project layout</h2>
+        <table class="t">
+          <tr><td class="c"><code>_config.yml</code></td><td>Settings, read once at startup.</td></tr>
+          <tr><td class="c"><code>_posts/</code></td><td><code class="p">YYYY-MM-DD-title.md</code> files.</td></tr>
+          <tr><td class="c"><code>_drafts/</code></td><td>Posts without a date.</td></tr>
+          <tr><td class="c"><code>_layouts/</code></td><td>Templates that wrap pages.</td></tr>
+          <tr><td class="c"><code>_includes/</code></td><td>Reusable snippets.</td></tr>
+          <tr><td class="c"><code>_data/</code></td><td>YAML, JSON or CSV data.</td></tr>
+          <tr><td class="c"><code>_sass/</code></td><td>SCSS partials.</td></tr>
+          <tr><td class="c"><code>assets/</code></td><td>Copied as is.</td></tr>
+          <tr><td class="c"><code>_site/</code></td><td>Output. Never edit or commit it.</td></tr>
+        </table>
+        <p>Folders that start with <code>_</code> stay out of the output, apart from collections.</p>
+      </section>
+
+      <section>
+        <h2>Set it once with defaults</h2>
+        <pre class="code">defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }</pre>
+        <p><code>path: ""</code> matches every file. A page's own front matter still wins.</p>
+      </section>
+
+      <div class="tip"><b>Always type bundle exec.</b> A bare <code>jekyll</code> runs whichever version comes first on your PATH, not the one your <code>Gemfile.lock</code> pins.</div>
+    </div>
+
+    <div class="col">
+      <section>
+        <h2>Front matter</h2>
+        <p>Quote any value that contains a colon.</p>
+        <pre class="code">---
+layout: post
+title: "Profiling Go: an outage story"
+description: One line for search results.
+tags: [go, performance]
+image: /assets/img/profiling.png
+---</pre>
+      </section>
+
+      <section>
+        <h2>Liquid in seven lines</h2>
+        <pre class="code">{% for post in site.posts limit: 5 %}
+  &lt;a href="{{ post.url | relative_url }}"&gt;
+    {{ post.title | escape }}&lt;/a&gt;
+{% endfor %}
+{% if jekyll.environment == "production" %}
+  {% include analytics.html %}
+{% endif %}</pre>
+        <ul>
+          <li><code>{{ }}</code> prints, <code>{% %}</code> runs logic, <code>|</code> chains filters.</li>
+          <li>Compare with <code>==</code>. A single <code>=</code> is for <code>assign</code>.</li>
+          <li>Includes see only what you pass: <code>post=post</code>, then <code>include.post</code>.</li>
+          <li>Hyphens, as in <code>{%- if -%}</code>, trim the whitespace around a tag.</li>
+          <li>Wrap code samples in <code class="nw">{% raw %}</code> and <code class="nw">{% endraw %}</code>.</li>
+          <li>Only <code>nil</code> and <code>false</code> are false. An empty string still counts as true.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Filters you'll use</h2>
+        <table class="t">
+          <tr><td class="c"><code>relative_url</code></td><td>Adds <code class="p">baseurl</code> to a path.</td></tr>
+          <tr><td class="c"><code>absolute_url</code></td><td>Adds <code class="p">url</code> too, for feeds.</td></tr>
+          <tr><td class="c"><code>date: "%b %-d, %Y"</code></td><td>Dec 3, 2026</td></tr>
+          <tr><td class="c"><code>date_to_xmlschema</code></td><td>ISO 8601, for machines.</td></tr>
+          <tr><td class="c"><code>default: x</code></td><td>A fallback for empty values.</td></tr>
+          <tr><td class="c"><code>markdownify</code></td><td>Render Markdown.</td></tr>
+          <tr><td class="c"><code>strip_html</code></td><td>Plain text for excerpts.</td></tr>
+          <tr><td class="c"><code>where</code></td><td>Match a key to a value.</td></tr>
+          <tr><td class="c"><code>where_exp</code></td><td>Match an expression.</td></tr>
+          <tr><td class="c"><code>group_by_exp</code></td><td>Group, for example by year.</td></tr>
+          <tr><td class="c"><code>sort: "title"</code></td><td>Sort by a property.</td></tr>
+          <tr><td class="c"><code>find</code></td><td>First match. Jekyll 4.1+.</td></tr>
+          <tr><td class="c"><code>jsonify</code></td><td>Data for scripts.</td></tr>
+          <tr><td class="c"><code>slugify</code></td><td>URL-safe text.</td></tr>
+          <tr><td class="c"><code>number_of_words</code></td><td>Divide by 200 for minutes.</td></tr>
+        </table>
+      </section>
+    </div>
+
+    <div class="col">
+      <section>
+        <h2>Variables</h2>
+        <table class="t">
+          <tr><td class="c"><code>site.posts</code></td><td>All posts, newest first.</td></tr>
+          <tr><td class="c"><code>site.tags</code></td><td>Tags, each with its posts.</td></tr>
+          <tr><td class="c"><code>site.data.nav</code></td><td><code class="p">_data/nav.yml</code></td></tr>
+          <tr><td class="c"><code>site.talks</code></td><td>A collection's documents.</td></tr>
+          <tr><td class="c"><code>site.time</code></td><td>When the build ran.</td></tr>
+          <tr><td class="c"><code>page.url</code></td><td>The page's path.</td></tr>
+          <tr><td class="c"><code>page.title</code></td><td>Any front matter key.</td></tr>
+          <tr><td class="c"><code>page.excerpt</code></td><td>A post's first paragraph.</td></tr>
+          <tr><td class="c"><code>content</code></td><td>The page, inside a layout.</td></tr>
+          <tr><td class="c"><code>jekyll.environment</code></td><td><code class="p">development</code> by default.</td></tr>
+        </table>
+      </section>
+
+      <section>
+        <h2>Permalinks</h2>
+        <table class="t">
+          <tr><td class="c"><code>date</code></td><td>The default. Dated, ends in <code class="p">.html</code>.</td></tr>
+          <tr><td class="c"><code>pretty</code></td><td>The same, ending in a slash.</td></tr>
+          <tr><td class="c"><code>/:title/</code></td><td>Short and timeless.</td></tr>
+          <tr><td class="c"><code>/:year/:title/</code></td><td>Dated, but still short.</td></tr>
+        </table>
+        <ul>
+          <li>Set <code>permalink:</code> for the site or on one page. Named styles like <code>pretty</code> only work site-wide.</li>
+          <li><code>:title</code> comes from the file name, not the title. Set <code>slug:</code> to change it.</li>
+          <li>Moving a page later? Add <code class="nw">jekyll-redirect-from</code> and list the old path under <code>redirect_from:</code>.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Collections and data</h2>
+        <pre class="code">collections:
+  talks:
+    output: true
+    permalink: /talks/:name/</pre>
+        <p>Put the files in <code>_talks/</code> and loop over <code>site.talks</code>. Without <code>output: true</code>, they get no pages.</p>
+        <p>Posts are dated, collection items get their own pages, and <code>_data</code> holds plain lists.</p>
+      </section>
+
+      <section>
+        <h2>When a post won't show up</h2>
+        <div class="dl">
+          <div><dt>Wrong name.</dt><dd>It must be <code class="p nw">_posts/YYYY-MM-DD-title.md</code>.</dd></div>
+          <div><dt>Future date.</dt><dd>Use <code class="p">--future</code> locally. Live, it appears on the first build after that date.</dd></div>
+          <div><dt>Hidden.</dt><dd>Look for <code class="p">published: false</code>.</dd></div>
+          <div><dt>Bad YAML.</dt><dd>Quote colons, indent with spaces, rebuild with <code class="p">--trace</code>.</dd></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <div class="url">blog.drinkbird.com<span>/</span>cheatsheets</div>
+    <div class="note">Free to share. Written for Jekyll 4; GitHub's built-in branch builds still run Jekyll 3.10.</div>
+    <div class="pg">1 / 2</div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════ PAGE 2: SHIP IT ON GITHUB PAGES ═══════════════════════════ -->
+<div class="page">
+  <header class="band slim">
+    <div class="braces" aria-hidden="true">}}}</div>
+    <div class="brand">
+      <img class="logo" src="../brand/logo-reversed.svg" alt="DrinkBird">
+      <div class="title">
+        <div class="series">DrinkBird Cheat Sheets · Jekyll and GitHub Pages</div>
+        <h1>Ship it on GitHub Pages</h1>
+      </div>
+    </div>
+    <div class="meta">Last updated on December 15, 2026</div>
+  </header>
+
+  <div class="cols">
+    <div class="col">
+      <section>
+        <h2>Two ways to deploy</h2>
+        <table class="t">
+          <tr><th></th><th>From a branch</th><th>With Actions</th></tr>
+          <tr><td><b>Jekyll</b></td><td class="v">3.10.0, pinned</td><td class="v">Any version</td></tr>
+          <tr><td><b>Plugins</b></td><td class="v">GitHub's allowed list</td><td class="v">Any gem, and <code class="p">_plugins/</code></td></tr>
+          <tr><td><b>Setup</b></td><td class="v">Pick a branch</td><td class="v">One workflow file</td></tr>
+          <tr><td><b>Domain</b></td><td class="v">A <code class="p">CNAME</code> file</td><td class="v">Settings only</td></tr>
+          <tr><td><b>Checks</b></td><td class="v">Builds on every push</td><td class="v">Can run tests first</td></tr>
+        </table>
+        <p>Branch builds run the <code>github-pages</code> gem in safe mode. GitHub's docs now call Actions the recommended way to deploy. Run <code class="nw">jekyll build --safe</code> to see what a branch build would drop.</p>
+      </section>
+
+      <section>
+        <h2>Deploy with Actions</h2>
+        <ol class="steps">
+          <li>Set <b>Settings › Pages › Source</b> to <b>GitHub Actions</b>.</li>
+          <li>Add a workflow with two jobs, <code>build</code> and <code>deploy</code>. GitHub's Jekyll starter workflow is a good base.</li>
+          <li><b>Build:</b> <code>actions/checkout</code>, then <code class="nw">ruby/setup-ruby</code> with <code>bundler-cache: true</code>, then <code class="nw">actions/configure-pages</code>.</li>
+          <li>Run <code>bundle exec jekyll build</code> with <code>JEKYLL_ENV: production</code>.</li>
+          <li>Upload <code>_site</code> with <code class="nw">actions/upload-pages-artifact</code>.</li>
+          <li><b>Deploy:</b> <code class="nw">actions/deploy-pages</code>, in the <code class="nw">github-pages</code> environment.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Lines people forget</h2>
+        <pre class="code">on:
+  push: { branches: [main] }
+  schedule: [{ cron: "0 6 * * *" }]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages</pre>
+        <ul>
+          <li>The daily <code>schedule</code> picks up future-dated posts once their date passes.</li>
+          <li>Without <code>pages</code> and <code>id-token</code>, the deploy fails.</li>
+          <li>Commit <code>Gemfile.lock</code>, or the gem cache misses on every run.</li>
+          <li>Use <code>fetch-depth: 0</code> with checkout if a plugin reads git history.</li>
+          <li><code class="nw">upload-pages-artifact</code> v4 drops dotfiles like <code>.well-known</code>. v5 adds <code class="nw">include-hidden-files: true</code>.</li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="col">
+      <section>
+        <h2>url and baseurl</h2>
+        <table class="t">
+          <tr><td>User site <span class="m">you.github.io</span></td><td class="k"><code class="p">baseurl: ""</code></td></tr>
+          <tr><td>Project site <span class="m">you.github.io/repo</span></td><td class="k"><code class="p">baseurl: "/repo"</code></td></tr>
+          <tr><td>Custom domain <span class="m">example.com</span></td><td class="k"><code class="p">baseurl: ""</code></td></tr>
+        </table>
+        <p>Set <code>url</code> to the live address, like <code>https://example.com</code>, with no trailing slash. Link with <code>relative_url</code>, and nothing breaks when <code>baseurl</code> changes. Use <code>absolute_url</code> for feeds, sitemaps and social images.</p>
+      </section>
+
+      <section>
+        <h2>Add a custom domain</h2>
+        <ol class="steps">
+          <li>Verify the domain in your account's Pages settings, so no one else can claim it.</li>
+          <li>Add it to the repo in <b>Settings › Pages › Custom domain</b> before you touch DNS. Branch deploys store it in a <code>CNAME</code> file. Actions deploys ignore that file.</li>
+          <li>Create the records below with your DNS host.</li>
+          <li>Wait for the DNS check, then tick <b>Enforce HTTPS</b>.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>DNS records</h2>
+        <table class="t">
+          <tr><th>Name</th><th>Type</th><th>Value</th></tr>
+          <tr><td><code class="p">@</code></td><td><code class="p">A</code> × 4</td><td>GitHub's four IPv4 addresses</td></tr>
+          <tr><td><code class="p">@</code></td><td><code class="p">AAAA</code> × 4</td><td>GitHub's four IPv6 addresses</td></tr>
+          <tr><td><code class="p">www</code></td><td><code class="p">CNAME</code></td><td><code class="p">you.github.io</code></td></tr>
+        </table>
+        <ul>
+          <li>Copy the addresses from GitHub's docs, not from an old blog post.</li>
+          <li>Set up both the apex and <code>www</code>, and GitHub redirects one to the other.</li>
+          <li>A subdomain like <code>blog.example.com</code> needs just one <code>CNAME</code> to <code>you.github.io</code>.</li>
+          <li>The apex can't be a <code>CNAME</code>. Use <code>A</code> and <code>AAAA</code>, or <code>ALIAS</code> if your host has it.</li>
+          <li>Don't use wildcard records like <code>*.example.com</code>.</li>
+          <li>Keep the TTL at 300 while you set up, then raise it. Changes can take up to 24 hours to spread.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>HTTPS</h2>
+        <ul>
+          <li>GitHub gets a certificate from Let's Encrypt once DNS checks pass. It can take a while.</li>
+          <li>Still waiting? Remove the domain and add it again, and check that no <code>CAA</code> record blocks Let's Encrypt.</li>
+          <li>Fix mixed content: load every asset over HTTPS or with a relative URL.</li>
+          <li>Wait months before HSTS preload. Undoing it takes weeks.</li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="col">
+      <section>
+        <h2>Check it from a terminal</h2>
+        <table class="t">
+          <tr><td><code>dig +short example.com</code><span class="d">GitHub's four IPv4 addresses.</span></td></tr>
+          <tr><td><code>dig +short www.example.com</code><span class="d"><code class="p">you.github.io.</code> first, then the addresses.</span></td></tr>
+          <tr><td><code>curl -I http://example.com</code><span class="d">A <code class="p">301</code> to the <code class="p">https://</code> address.</span></td></tr>
+          <tr><td><code>curl -I https://www.example.com</code><span class="d">A <code class="p">301</code> to the apex, or the other way round.</span></td></tr>
+        </table>
+      </section>
+
+      <section>
+        <h2>Before you launch</h2>
+        <ul class="check">
+          <li><code>url</code> set to the production address.</li>
+          <li><code>jekyll-seo-tag</code> for titles, descriptions and canonical links.</li>
+          <li>A default social image, with an absolute URL.</li>
+          <li><code>jekyll-feed</code> and <code>jekyll-sitemap</code> in place.</li>
+          <li>A <code>404.html</code> page that links home.</li>
+          <li>Analytics only when <code>JEKYLL_ENV</code> is production.</li>
+          <li>HTTPS enforced, and <code>www</code> redirecting.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Keep it healthy</h2>
+        <ul>
+          <li>Check links in CI: <code>htmlproofer</code> for your own, <code>lychee</code> for external ones.</li>
+          <li>Fail the build on what you control, like internal links and typos. Only warn on flaky external links.</li>
+          <li>Catch typos with <code>typos</code>.</li>
+          <li>Give every image a <code>width</code> and <code>height</code>, so the page doesn't jump while it loads.</li>
+          <li>Let Dependabot update gems and actions, and read the release notes before you merge.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Works locally, broken live</h2>
+        <div class="dl">
+          <div><dt>A plugin feature is missing.</dt><dd>Branch builds ignore it. Check with <code class="p">--safe</code>, or move to Actions.</dd></div>
+          <div><dt>CSS and links 404.</dt><dd>On a project site, set <code class="p">baseurl</code> and use <code class="p">relative_url</code>.</dd></div>
+          <div><dt>The site doesn't update.</dt><dd>Check that Source matches how you deploy: a branch or Actions.</dd></div>
+          <div><dt>Social cards have no image.</dt><dd>Use <code class="p">absolute_url</code> for <code class="p">og:image</code>.</dd></div>
+          <div><dt>Analytics never load.</dt><dd>Set <code class="p">JEKYLL_ENV: production</code> on the build step.</dd></div>
+        </div>
+      </section>
+
+      <div class="tip"><b>The full walkthrough is free.</b> The DrinkBird course on Jekyll and GitHub Pages builds an engineering blog step by step, from <code>jekyll new</code> to a custom domain. blog.drinkbird.com/courses</div>
+    </div>
+  </div>
+
+  <aside class="strip">
+    <h2>Habits that pay off</h2>
+    <ol>
+      <li><b>Pin your gems.</b> Commit <code>Gemfile.lock</code> and <code>.ruby-version</code>.</li>
+      <li><b>Link with relative_url,</b> never a hard-coded path.</li>
+      <li><b>Pick permalinks once,</b> and redirect if one must change.</li>
+      <li><b>Build in CI</b> with the same commands you run locally.</li>
+    </ol>
+  </aside>
+
+  <footer class="foot">
+    <div class="url">blog.drinkbird.com<span>/</span>cheatsheets</div>
+    <div class="note">Sources: the Jekyll docs, GitHub Pages docs and the DrinkBird Jekyll course. Full list on the sheet's page.</div>
+    <div class="pg">2 / 2</div>
+    <div class="byline">Created by Tasos Piotopoulos with the help of Claude / AI</div>
+  </footer>
+</div>
+
+<script src="../brand/sheet.js"></script>
+</body>
+</html>
