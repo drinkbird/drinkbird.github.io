@@ -16,7 +16,8 @@
     updates: optional list of { date, text } corrections, newest first
     book:
       course_url              optional, the free course on this blog the book is based on.
-                              Keep it: course pages use it to link to their book.
+                              Keep it: course pages use it to link to their book, and
+                              the cheat sheets made from that course show up here.
 
   Nothing here is gated. Ebook stores don't allow books to link to sign-up
   forms, so the files and links never ask for an email address.
@@ -54,6 +55,18 @@
     {% endfor %}
   </ul>
   {% endif %}
+  {% endif %}
+
+  {% assign book_sheets = "" | split: "" %}
+  {% if page.book.course_url %}{% assign book_course_slug = page.book.course_url | remove_first: "/courses/" | remove: "/" %}{% assign book_sheets = site.cheatsheets | where: "course", book_course_slug | sort: "series_order" %}{% endif %}
+  {% if book_sheets.size > 0 %}
+  <h2 id="cheat-sheet">{% if book_sheets.size > 1 %}Cheat sheets{% else %}Cheat sheet{% endif %}</h2>
+  <p>Print {% if book_sheets.size > 1 %}them{% else %}it{% endif %} and keep {% if book_sheets.size > 1 %}them{% else %}it{% endif %} next to you while you work. Free, with no sign-up.</p>
+  <div class="cheatsheet-companions">
+    {% for s in book_sheets %}{% assign sheet_href = site.baseurl | append: s.url %}
+    {% include cheatsheet-link-card.html href=sheet_href img=s.image.feature label="Free cheat sheet" name=s.title sub=s.subtitle %}
+    {% endfor %}
+  </div>
   {% endif %}
 
   <h2 id="files">Files from the book</h2>
