@@ -1,0 +1,791 @@
+{
+  "slug": "jekyll-engineering-blog-github-pages",
+  "title": "Build an Engineering Blog with Jekyll and GitHub Pages",
+  "subtitle": "From your first jekyll new to a polished blog on your own domain",
+  "author": "Tasos Piotopoulos",
+  "series": "DrinkBird Field Guides",
+  "edition": "First edition",
+  "checked": "December 2026",
+  "description": "A hands-on guide to building an engineering blog with Jekyll and hosting it on GitHub Pages under your own domain. It starts with how a static site generator works and a clean Ruby install, then covers layouts, Liquid, collections and data files, a theme you control, SEO, social previews, feeds, privacy-friendly analytics and images, deploying with GitHub Actions, DNS and HTTPS, and the habits that keep a blog going: a writing workflow, editorial CI, performance, accessibility, dark mode and search.",
+  "url": "https://blog.drinkbird.com/kit/jekyll-blog/",
+  "files": [
+    {
+      "title": "Starter _config.yml (save it as _config.yml)",
+      "file": "config.yml",
+      "chapter": "1.3",
+      "chapter_title": "Anatomy of a Jekyll site: directory layout and `_config.yml`",
+      "language": "yaml",
+      "lines": 37
+    },
+    {
+      "title": "Deploy workflow for GitHub Actions",
+      "file": "pages.yml",
+      "chapter": "5.3",
+      "chapter_title": "Building with GitHub Actions for full plugin support",
+      "language": "yaml",
+      "lines": 69
+    },
+    {
+      "title": "Deploy checks: HTTPS, redirects and HSTS",
+      "file": "verify-deploy.sh",
+      "chapter": "5.5",
+      "chapter_title": "HTTPS, enforcing it, and verifying the live deploy",
+      "language": "bash",
+      "lines": 14
+    },
+    {
+      "title": "new-post shell helper",
+      "file": "new-post.sh",
+      "chapter": "6.1",
+      "chapter_title": "Writing workflow - drafts, scheduled posts, and an editor setup that doesn't fight you",
+      "language": "bash",
+      "lines": 33
+    },
+    {
+      "title": "Editorial CI workflow",
+      "file": "editorial.yml",
+      "chapter": "6.2",
+      "chapter_title": "Editorial CI - link checking, HTML validation, and spell-check on PRs",
+      "language": "yaml",
+      "lines": 43
+    },
+    {
+      "title": "typos configuration",
+      "file": "typos.toml",
+      "chapter": "6.2",
+      "chapter_title": "Editorial CI - link checking, HTML validation, and spell-check on PRs",
+      "language": "toml",
+      "lines": 12
+    },
+    {
+      "title": "Skip link and focus styles",
+      "file": "a11y.css",
+      "chapter": "6.4",
+      "chapter_title": "Accessibility pass and dark mode that respects `prefers-color-scheme`",
+      "language": "css",
+      "lines": 19
+    },
+    {
+      "title": "Light and dark theme variables",
+      "file": "theme.css",
+      "chapter": "6.4",
+      "chapter_title": "Accessibility pass and dark mode that respects `prefers-color-scheme`",
+      "language": "css",
+      "lines": 26
+    }
+  ],
+  "links": [
+    {
+      "module": "Module 1: Foundations: From web pages to a Jekyll site",
+      "chapters": [
+        {
+          "label": "1.1",
+          "title": "What a static site generator is, and why Jekyll for an engineering blog",
+          "links": [
+            {
+              "text": "GitHub Pages",
+              "url": "https://docs.github.com/en/pages"
+            },
+            {
+              "text": "Liquid",
+              "url": "https://shopify.github.io/liquid/"
+            },
+            {
+              "text": "Jekyll docs",
+              "url": "https://jekyllrb.com/docs/"
+            },
+            {
+              "text": "GitHub Pages with Jekyll",
+              "url": "https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll"
+            }
+          ]
+        },
+        {
+          "label": "1.2",
+          "title": "Installing Ruby and Jekyll locally (just enough Ruby)",
+          "links": [
+            {
+              "text": "Apple's deprecation notice for scripting language runtimes",
+              "url": "https://developer.apple.com/documentation/macos-release-notes/macos-catalina-10_15-release-notes#Scripting-Language-Runtimes"
+            },
+            {
+              "text": "`rbenv`",
+              "url": "https://github.com/rbenv/rbenv"
+            },
+            {
+              "text": "`asdf`",
+              "url": "https://asdf-vm.com/"
+            },
+            {
+              "text": "`mise`",
+              "url": "https://mise.jdx.dev/"
+            },
+            {
+              "text": "`asdf set`",
+              "url": "https://asdf-vm.com/guide/upgrading-to-v0-16"
+            },
+            {
+              "text": "Ruby branch status page",
+              "url": "https://www.ruby-lang.org/en/downloads/branches/"
+            },
+            {
+              "text": "official Jekyll installation guide",
+              "url": "https://jekyllrb.com/docs/installation/"
+            },
+            {
+              "text": "`minima`",
+              "url": "https://github.com/jekyll/minima"
+            },
+            {
+              "text": "RubyInstaller",
+              "url": "https://rubyinstaller.org/downloads/"
+            }
+          ]
+        },
+        {
+          "label": "1.3",
+          "title": "Anatomy of a Jekyll site: directory layout and `_config.yml`",
+          "links": [
+            {
+              "text": "a small safelist",
+              "url": "https://pages.github.com/versions/"
+            },
+            {
+              "text": "Jekyll configuration docs",
+              "url": "https://jekyllrb.com/docs/configuration/"
+            }
+          ]
+        },
+        {
+          "label": "1.4",
+          "title": "Front matter, Markdown, and writing your first post",
+          "links": [
+            {
+              "text": "Jekyll front matter docs",
+              "url": "https://jekyllrb.com/docs/front-matter/"
+            },
+            {
+              "text": "kramdown",
+              "url": "https://kramdown.gettalong.org/syntax.html"
+            }
+          ]
+        },
+        {
+          "label": "1.5",
+          "title": "The build pipeline: `jekyll build` vs `jekyll serve`, and what ends up in `_site`",
+          "links": [
+            {
+              "text": "Jekyll docs",
+              "url": "https://jekyllrb.com/docs/configuration/incremental-regeneration/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "module": "Module 2: The Jekyll model: Layouts, Liquid, and content",
+      "chapters": [
+        {
+          "label": "2.1",
+          "title": "Layouts and includes - composing pages from reusable parts",
+          "links": [
+            {
+              "text": "Layouts docs",
+              "url": "https://jekyllrb.com/docs/layouts/"
+            },
+            {
+              "text": "Includes documentation",
+              "url": "https://jekyllrb.com/docs/includes/"
+            }
+          ]
+        },
+        {
+          "label": "2.2",
+          "title": "Liquid templating - variables, filters, tags, and the data flow",
+          "links": [
+            {
+              "text": "Shopify-designed template language",
+              "url": "https://shopify.github.io/liquid/"
+            },
+            {
+              "text": "Jekyll variables docs",
+              "url": "https://jekyllrb.com/docs/variables/"
+            },
+            {
+              "text": "Jekyll Liquid reference",
+              "url": "https://jekyllrb.com/docs/liquid/"
+            }
+          ]
+        },
+        {
+          "label": "2.3",
+          "title": "The `_posts` collection and designing your permalink structure",
+          "links": [
+            {
+              "text": "permalinks docs",
+              "url": "https://jekyllrb.com/docs/permalinks/"
+            },
+            {
+              "text": "`jekyll-redirect-from`",
+              "url": "https://github.com/jekyll/jekyll-redirect-from"
+            },
+            {
+              "text": "`jekyll-paginate-v2`",
+              "url": "https://github.com/sverrirs/jekyll-paginate-v2"
+            }
+          ]
+        },
+        {
+          "label": "2.4",
+          "title": "Custom collections (notes, projects, talks) - when and how",
+          "links": [
+            {
+              "text": "collections docs",
+              "url": "https://jekyllrb.com/docs/collections/"
+            }
+          ]
+        },
+        {
+          "label": "2.5",
+          "title": "Data files (`_data/*.yml`) and driving the site from structured data",
+          "links": [
+            {
+              "text": "data files documentation",
+              "url": "https://jekyllrb.com/docs/datafiles/"
+            },
+            {
+              "text": "`jekyll-datapage-generator`",
+              "url": "https://github.com/avillafiorita/jekyll-datapage_gen"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "module": "Module 3: Applied: Building the blog itself",
+      "chapters": [
+        {
+          "label": "3.1",
+          "title": "Choosing a starting point - `minima`, a community theme, or from scratch",
+          "links": [
+            {
+              "text": "`jekyll-theme-chirpy`",
+              "url": "https://github.com/cotes2020/jekyll-theme-chirpy"
+            },
+            {
+              "text": "`al-folio`",
+              "url": "https://github.com/alshedivat/al-folio"
+            },
+            {
+              "text": "themes documentation",
+              "url": "https://jekyllrb.com/docs/themes/"
+            }
+          ]
+        },
+        {
+          "label": "3.2",
+          "title": "Customizing layouts and styles without forking the whole theme",
+          "links": [
+            {
+              "text": "Jekyll themes docs",
+              "url": "https://jekyllrb.com/docs/themes/#overriding-theme-defaults"
+            }
+          ]
+        },
+        {
+          "label": "3.3",
+          "title": "Designing the homepage, post page, and archive",
+          "links": [
+            {
+              "text": "Liquid `where` filter",
+              "url": "https://jekyllrb.com/docs/liquid/filters/"
+            }
+          ]
+        },
+        {
+          "label": "3.4",
+          "title": "Code blocks, syntax highlighting (Rouge), and engineering-friendly typography",
+          "links": [
+            {
+              "text": "Rouge repo",
+              "url": "https://github.com/rouge-ruby/rouge"
+            },
+            {
+              "text": "`highlight` tag",
+              "url": "https://jekyllrb.com/docs/liquid/tags/#code-snippet-highlighting"
+            },
+            {
+              "text": "list of lexers",
+              "url": "https://github.com/rouge-ruby/rouge/tree/master/lib/rouge/lexers"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "module": "Module 4: Production polish: SEO, social, feeds, analytics",
+      "chapters": [
+        {
+          "label": "4.1",
+          "title": "SEO basics with `jekyll-seo-tag` - titles, descriptions, sitemap, robots",
+          "links": [
+            {
+              "text": "plugin README",
+              "url": "https://github.com/jekyll/jekyll-seo-tag"
+            },
+            {
+              "text": "Google Search Console",
+              "url": "https://search.google.com/search-console"
+            },
+            {
+              "text": "Bing Webmaster Tools",
+              "url": "https://www.bing.com/webmasters"
+            },
+            {
+              "text": "plugin README",
+              "url": "https://github.com/jekyll/jekyll-sitemap"
+            },
+            {
+              "text": "OpenAI",
+              "url": "https://developers.openai.com/api/docs/bots"
+            },
+            {
+              "text": "Anthropic",
+              "url": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
+            },
+            {
+              "text": "Google",
+              "url": "https://developers.google.com/crawling/docs/google-extended"
+            },
+            {
+              "text": "Rich Results Test",
+              "url": "https://search.google.com/test/rich-results"
+            },
+            {
+              "text": "robots.txt report",
+              "url": "https://support.google.com/webmasters/answer/6062598"
+            }
+          ]
+        },
+        {
+          "label": "4.2",
+          "title": "Open Graph and Twitter cards - making shared links look great",
+          "links": [
+            {
+              "text": "Facebook-originated standard",
+              "url": "https://ogp.me/"
+            },
+            {
+              "text": "Facebook Sharing Debugger",
+              "url": "https://developers.facebook.com/tools/debug/"
+            },
+            {
+              "text": "LinkedIn's Post Inspector",
+              "url": "https://www.linkedin.com/post-inspector/"
+            },
+            {
+              "text": "Facebook debugger",
+              "url": "https://developers.facebook.com/tools/debug/"
+            },
+            {
+              "text": "LinkedIn Post Inspector",
+              "url": "https://www.linkedin.com/post-inspector/"
+            }
+          ]
+        },
+        {
+          "label": "4.3",
+          "title": "RSS feeds via `jekyll-feed` and giving readers a way to subscribe",
+          "links": [
+            {
+              "text": "Jekyll docs cover it briefly",
+              "url": "https://jekyllrb.com/docs/"
+            },
+            {
+              "text": "`jekyll-feed` plugin README",
+              "url": "https://github.com/jekyll/jekyll-feed"
+            },
+            {
+              "text": "Inoreader",
+              "url": "https://www.inoreader.com"
+            },
+            {
+              "text": "W3C Feed Validator",
+              "url": "https://validator.w3.org/feed/"
+            }
+          ]
+        },
+        {
+          "label": "4.4",
+          "title": "Privacy-friendly analytics (Plausible, Umami, or GoatCounter)",
+          "links": [
+            {
+              "text": "GDPR",
+              "url": "https://gdpr.eu"
+            },
+            {
+              "text": "Plausible",
+              "url": "https://plausible.io"
+            },
+            {
+              "text": "Umami",
+              "url": "https://umami.is"
+            },
+            {
+              "text": "GoatCounter",
+              "url": "https://www.goatcounter.com"
+            },
+            {
+              "text": "proxy option",
+              "url": "https://plausible.io/docs/proxy/introduction"
+            },
+            {
+              "text": "Plausible",
+              "url": "https://plausible.io/data-policy"
+            },
+            {
+              "text": "Umami",
+              "url": "https://umami.is/docs"
+            },
+            {
+              "text": "GoatCounter",
+              "url": "https://www.goatcounter.com/help/gdpr"
+            }
+          ]
+        },
+        {
+          "label": "4.5",
+          "title": "Images - responsive sizes, lazy loading, and a sensible page-weight budget",
+          "links": [
+            {
+              "text": "MDN responsive images guide",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images"
+            },
+            {
+              "text": "Largest Contentful Paint",
+              "url": "https://web.dev/articles/lcp"
+            },
+            {
+              "text": "Fetch Priority",
+              "url": "https://web.dev/articles/fetch-priority"
+            },
+            {
+              "text": "`jekyll_picture_tag`",
+              "url": "https://rbuchberger.github.io/jekyll_picture_tag/"
+            },
+            {
+              "text": "Cumulative Layout Shift",
+              "url": "https://web.dev/articles/cls"
+            },
+            {
+              "text": "jekyll_picture_tag docs",
+              "url": "https://rbuchberger.github.io/jekyll_picture_tag/"
+            },
+            {
+              "text": "Lighthouse CI",
+              "url": "https://github.com/GoogleChrome/lighthouse-ci"
+            },
+            {
+              "text": "PageSpeed Insights",
+              "url": "https://pagespeed.web.dev/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "module": "Module 5: GitHub Pages and a custom domain",
+      "chapters": [
+        {
+          "label": "5.1",
+          "title": "How GitHub Pages builds Jekyll - the safelist, and why you'll outgrow it",
+          "links": [
+            {
+              "text": "docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll",
+              "url": "https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll"
+            },
+            {
+              "text": "pages.github.com/versions",
+              "url": "https://pages.github.com/versions/"
+            },
+            {
+              "text": "`jekyll-feed`",
+              "url": "https://github.com/jekyll/jekyll-feed"
+            },
+            {
+              "text": "`jekyll-seo-tag`",
+              "url": "https://github.com/jekyll/jekyll-seo-tag"
+            },
+            {
+              "text": "`jekyll-sitemap`",
+              "url": "https://github.com/jekyll/jekyll-sitemap"
+            },
+            {
+              "text": "`jekyll-redirect-from`",
+              "url": "https://github.com/jekyll/jekyll-redirect-from"
+            },
+            {
+              "text": "`jekyll-paginate`",
+              "url": "https://github.com/jekyll/jekyll-paginate"
+            }
+          ]
+        },
+        {
+          "label": "5.2",
+          "title": "Repo setup: user-site vs project-site, branches, and the deploy source",
+          "links": [
+            {
+              "text": "docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages",
+              "url": "https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages"
+            }
+          ]
+        },
+        {
+          "label": "5.3",
+          "title": "Building with GitHub Actions for full plugin support",
+          "links": [
+            {
+              "text": "`actions/configure-pages`",
+              "url": "https://github.com/actions/configure-pages"
+            },
+            {
+              "text": "`actions/upload-pages-artifact`",
+              "url": "https://github.com/actions/upload-pages-artifact"
+            },
+            {
+              "text": "`actions/deploy-pages`",
+              "url": "https://github.com/actions/deploy-pages"
+            },
+            {
+              "text": "docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages",
+              "url": "https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages"
+            },
+            {
+              "text": "`ruby/setup-ruby`",
+              "url": "https://github.com/ruby/setup-ruby"
+            },
+            {
+              "text": "workflow lockfiles",
+              "url": "https://github.blog/changelog/2026-10-28-github-actions-workflow-lockfiles-are-generally-available"
+            }
+          ]
+        },
+        {
+          "label": "5.4",
+          "title": "Buying and pointing a custom domain: DNS records, apex vs `www`, and where the domain lives",
+          "links": [
+            {
+              "text": "Cloudflare Registrar",
+              "url": "https://www.cloudflare.com/products/registrar/"
+            },
+            {
+              "text": "Porkbun",
+              "url": "https://porkbun.com/"
+            },
+            {
+              "text": "Namecheap",
+              "url": "https://www.namecheap.com/"
+            },
+            {
+              "text": "docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site",
+              "url": "https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site"
+            },
+            {
+              "text": "managing-a-custom-domain",
+              "url": "https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site"
+            },
+            {
+              "text": "docs page",
+              "url": "https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site"
+            }
+          ]
+        },
+        {
+          "label": "5.5",
+          "title": "HTTPS, enforcing it, and verifying the live deploy",
+          "links": [
+            {
+              "text": "Let's Encrypt",
+              "url": "https://letsencrypt.org/"
+            },
+            {
+              "text": "HSTS",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "module": "Module 6: Capstone: Workflow, polish, and what's next",
+      "chapters": [
+        {
+          "label": "6.1",
+          "title": "Writing workflow - drafts, scheduled posts, and an editor setup that doesn't fight you",
+          "links": [
+            {
+              "text": "Jekyll drafts docs",
+              "url": "https://jekyllrb.com/docs/posts/#drafts"
+            },
+            {
+              "text": "Front Matter CMS extension",
+              "url": "https://frontmatter.codes/"
+            },
+            {
+              "text": "Markdown All in One extension",
+              "url": "https://marketplace.visualstudio.com/items?itemName=yzhang.markdown-all-in-one"
+            },
+            {
+              "text": "Obsidian",
+              "url": "https://obsidian.md/"
+            },
+            {
+              "text": "iA Writer",
+              "url": "https://ia.net/writer"
+            },
+            {
+              "text": "Typora",
+              "url": "https://typora.io/"
+            }
+          ]
+        },
+        {
+          "label": "6.2",
+          "title": "Editorial CI - link checking, HTML validation, and spell-check on PRs",
+          "links": [
+            {
+              "text": "`htmlproofer`",
+              "url": "https://github.com/gjtorikian/html-proofer"
+            },
+            {
+              "text": "`lychee`",
+              "url": "https://github.com/lycheeverse/lychee"
+            },
+            {
+              "text": "W3C Nu HTML Checker",
+              "url": "https://validator.w3.org/nu/"
+            },
+            {
+              "text": "`typos`",
+              "url": "https://github.com/crate-ci/typos"
+            },
+            {
+              "text": "`codespell`",
+              "url": "https://github.com/codespell-project/codespell"
+            },
+            {
+              "text": "lychee's `--cache` flag",
+              "url": "https://github.com/lycheeverse/lychee"
+            }
+          ]
+        },
+        {
+          "label": "6.3",
+          "title": "Performance audit - Lighthouse, font loading, and the things that actually matter",
+          "links": [
+            {
+              "text": "LCP (Largest Contentful Paint)",
+              "url": "https://web.dev/articles/lcp"
+            },
+            {
+              "text": "CLS (Cumulative Layout Shift)",
+              "url": "https://web.dev/articles/cls"
+            },
+            {
+              "text": "INP (Interaction to Next Paint)",
+              "url": "https://web.dev/articles/inp"
+            },
+            {
+              "text": "Lighthouse docs",
+              "url": "https://developer.chrome.com/docs/lighthouse"
+            },
+            {
+              "text": "google-webfonts-helper",
+              "url": "https://gwfh.mranftl.com/fonts"
+            },
+            {
+              "text": "`size-adjust`, `ascent-override`, `descent-override`",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/size-adjust"
+            }
+          ]
+        },
+        {
+          "label": "6.4",
+          "title": "Accessibility pass and dark mode that respects `prefers-color-scheme`",
+          "links": [
+            {
+              "text": "WCAG 2.2",
+              "url": "https://www.w3.org/TR/WCAG22/"
+            },
+            {
+              "text": "MDN docs on landmark roles",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements#content_sectioning"
+            },
+            {
+              "text": "`prefers-color-scheme`",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme"
+            },
+            {
+              "text": "axe DevTools",
+              "url": "https://www.deque.com/axe/devtools/"
+            }
+          ]
+        },
+        {
+          "label": "6.5",
+          "title": "Where to grow next - search, comments, newsletter, and when to migrate off Pages",
+          "links": [
+            {
+              "text": "Pagefind",
+              "url": "https://pagefind.app/"
+            },
+            {
+              "text": "lunr.js",
+              "url": "https://lunrjs.com/"
+            },
+            {
+              "text": "giscus",
+              "url": "https://giscus.app/"
+            },
+            {
+              "text": "Bridgy",
+              "url": "https://brid.gy/"
+            },
+            {
+              "text": "Buttondown",
+              "url": "https://buttondown.com/"
+            },
+            {
+              "text": "Listmonk",
+              "url": "https://listmonk.app/"
+            },
+            {
+              "text": "documented here",
+              "url": "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits"
+            },
+            {
+              "text": "Pagefind docs",
+              "url": "https://pagefind.app/docs/"
+            },
+            {
+              "text": "giscus.app",
+              "url": "https://giscus.app/"
+            },
+            {
+              "text": "usage limits page",
+              "url": "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits"
+            },
+            {
+              "text": "Pagefind output",
+              "url": "https://pagefind.app/"
+            },
+            {
+              "text": "GitHub Pages usage limits page",
+              "url": "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

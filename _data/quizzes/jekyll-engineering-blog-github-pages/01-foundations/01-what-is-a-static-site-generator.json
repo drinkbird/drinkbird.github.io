@@ -19,22 +19,22 @@
       "choices": [
         "Yes - Jekyll can rebuild every few seconds via a cron job",
         "Yes - JavaScript on the page can fetch the data, so static works fine",
-        "No - per-user, real-time content is a poor match for build-time rendering",
-        "No - static sites cannot serve any JavaScript at all"
+        "No - static sites cannot serve any JavaScript at all",
+        "No - per-user, real-time content is a poor match for build-time rendering"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "Per-user and real-time content is exactly the case build-time rendering handles badly. A server-rendered or API-backed app is a better choice; Jekyll is for content that's the same for every visitor between builds."
     },
     {
       "id": 3,
       "question": "Which trade-off is the strongest argument for choosing Jekyll + GitHub Pages over a server-rendered framework for a personal engineering blog?",
       "choices": [
-        "It supports more interactive features out of the box than a server-rendered stack",
         "Posts live as Markdown in Git, deploys are pushes, and hosting is free with no runtime to maintain",
+        "It supports more interactive features out of the box than a server-rendered stack",
         "It renders pages faster on every request because Ruby is faster than Node",
         "It makes per-user authentication trivial compared to other stacks"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "The pairing's value is operational: text files in Git, push-to-deploy, and free hosting with no app server. Static sites don't win on interactivity or auth - those have to come from elsewhere."
     }
   ]

@@ -22,7 +22,7 @@ Filters are how you transform values inline. The syntax is pipe-style: `{% raw %
 
 Control flow is small but exact. `for` is your workhorse - it iterates an array and exposes `forloop.index`, `forloop.first`, and `forloop.last` so you can decorate first and last items. `for` also accepts `limit:`, `offset:`, and `reversed`, which compose cleanly: `{% raw %}{% for post in site.posts limit:5 reversed %}{% endraw %}`. `if`/`unless` are conditional blocks; `case`/`when` is a switch. There is no `else if` - Liquid spells it `elsif`.
 
-Debugging Liquid in a static-build world means you don't have a REPL. You have three reliable tools. First, dump the variable: `{% raw %}<pre>{{ some_var | jsonify }}</pre>{% endraw %}` will serialize most structures readably. Second, when you need to render Liquid syntax literally (when teaching or troubleshooting), wrap it in a `raw` block - the block tells Liquid "leave my content alone". The raw tag itself is hard to print on a page rendered by Liquid; the reliable trick is to emit the literal text through an output tag, e.g. `{{ "the-text-you-want-printed" }}`. Third, watch the build output - `jekyll serve --trace` will print the stack on Liquid exceptions, which is much more useful than the default one-liner. The popular suggestion of an `inspect` filter is not standard Liquid; `jsonify` is the dependable Jekyll-flavored equivalent.
+Debugging Liquid in a static-build world means you don't have a REPL. You have three reliable tools. First, dump the variable: `{% raw %}<pre>{{ some_var | jsonify }}</pre>{% endraw %}` will serialize most structures readably. Second, when you need to render Liquid syntax literally (when teaching or troubleshooting), wrap it in a `raw` block - the block tells Liquid "leave my content alone". The raw tag itself is hard to print on a page rendered by Liquid; the reliable trick is to emit the literal text through an output tag, e.g. `{% raw %}{{ "the-text-you-want-printed" }}{% endraw %}`. Third, watch the build output - `jekyll serve --trace` will print the stack on Liquid exceptions, which is much more useful than the default one-liner. The popular suggestion of an `inspect` filter is not standard Liquid; `jsonify` is the dependable Jekyll-flavored equivalent.
 
 ## Walkthrough
 
@@ -102,7 +102,7 @@ flowchart LR
 | Pitfall | Why it happens | Fix |
 |---|---|---|
 | `{% raw %}{% if x = 1 %}{% endraw %}` always renders. | Liquid uses `==`, not `=`. `=` is for `assign`. | Use `{% raw %}{% if x == 1 %}{% endraw %}`. |
-| `date` filter produces gibberish. | You're piping a string the parser can't read. | Ensure it's a Date (`page.date` is, `"2026-01-15"` is not unless you `| date: "%s"` it first). |
+| `date` filter prints the input unchanged, or the wrong day. | The value is a string Ruby can't parse (it comes back as-is), or one it parses differently than you meant: Ruby reads `"01/02/2026"` as 1 February, not January 2. | Store dates as ISO `YYYY-MM-DD` (front matter `date:` and data files alike) and format them only at output. |
 | `where` returns nothing. | Wrong key name or strict comparison (string vs int). | Compare types via `where_exp: "p", "p.draft != true"` for boolean checks. |
 | Code samples render as Liquid tags, not literal text. | You wrote `{% raw %}{{ var }}{% endraw %}` in a tutorial post. | Wrap examples in a `raw` block so Liquid leaves them alone. |
 | Adding a key to `_config.yml` doesn't show up. | Jekyll only reads `_config.yml` at startup. | Restart `jekyll serve` after editing `_config.yml`. |
@@ -120,4 +120,3 @@ flowchart LR
 - Debug by dumping with `jsonify` and reading `--trace` output - there is no Liquid REPL.
 
 Next, **The `_posts` collection and designing your permalink structure** - applying the Liquid model to the most important built-in collection on your site.
-

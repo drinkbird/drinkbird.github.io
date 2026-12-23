@@ -5,6 +5,8 @@ excerpt: "Apply modern Building techniques to any version of ASP.NET"
 permalink: /consolidating-front-end-asset-processing-aspnet/
 comments: true
 categories: blog
+archived: true
+sitemap: false
 tags:
   - architecture
 featured: true

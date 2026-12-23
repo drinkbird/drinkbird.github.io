@@ -1,0 +1,69 @@
+# .github/workflows/pages.yml
+name: Build and deploy Jekyll to Pages
+
+on:
+  push:
+    branches: [main]
+  # Rebuild daily so posts dated in the future go live on their date.
+  schedule:
+    - cron: "15 6 * * *"   # 06:15 UTC
+  # Allow manual reruns from the Actions tab, useful when DNS or domain settings change.
+  workflow_dispatch:
+
+# Pages requires these two; nothing else needs write access.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time. A newer run waits (replacing any older waiting run)
+# instead of cancelling a deploy halfway through.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          # Needed by jekyll-last-modified-at and similar plugins that read git history.
+          fetch-depth: 0
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          # No ruby-version: the action reads .ruby-version, so CI and
+          # your laptop run the same Ruby.
+          bundler-cache: true  # runs `bundle install` and caches gems
+
+      - name: Configure Pages
+        id: pages
+        # Exports the site's base path ("" on a custom domain, /repo on a project site).
+        uses: actions/configure-pages@v6
+
+      - name: Build site
+        # JEKYLL_ENV=production enables analytics and similar prod-only includes.
+        env:
+          JEKYLL_ENV: production
+        run: bundle exec jekyll build --trace --baseurl "${{ steps.pages.outputs.base_path }}"
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+          # Only needed if you publish dotfiles such as .well-known/
+          # include-hidden-files: true
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

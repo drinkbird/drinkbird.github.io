@@ -27,7 +27,7 @@ reads:
 
 Think of an engineer spotting a design flaw during code review but choosing silence to avoid pushback from a stressed manager. Or a team member withholding concerns about integration risks in a sprint planning, fearing it might label them as negative. Or an engineer who knowingly cuts corners to hit an estimate, instead of raising the issue and proposing tradeoffs. Such behaviors point to how fear shapes decisions.
 
-> **Play it:** [Fear works for a quarter, a playable essay]({{ site.baseurl }}/play/psychological-safety/). Run an engineering team for a year and answer six moments, then look under the waterline at what fear costs. Six steps, about five minutes.
+> **Play it:** [Fear works for a quarter, a playable essay]({{ site.baseurl }}/play/psychological-safety/){:target="_blank" rel="noopener"}. Run an engineering team for a year and answer six moments, then look under the waterline at what fear costs. Six steps, about five minutes.
 
 In my last post we covered [Conway's Law]({{ site.baseurl }}/conways-law/), describing how organizational structure influences system design. Yet the behaviors within that structure determine the outcome.
 
@@ -41,13 +41,13 @@ Fear often hides behind urgency, and in the short term, it works. Delivery happe
 
 Fear breeds compliance, but engineering isn't compliance work.
 
-![broken hourglass]({{ site.baseurl }}/images/psychological-safety1.jpg)
+![broken hourglass]({{ site.baseurl }}/images/psychological-safety1.webp)
 
 ## What effective engineering actually requires
 
 Engineering is a decision-making discipline shaped by ambiguity. Should we trade long-term maintainability for short-term delivery? Should we tolerate gaps in the spec or push for clarity? What level of testing matches the risk? These aren't mechanical tasks and call for judgment under uncertainty.
 
-That judgment directly depends on *psychological safety*, defined in {% include link.html title="Amy Edmondson's The Fearless Organization" tag="thefearlessorg" %} as *the shared belief that it's safe to speak up*. It's not a personal trait, but rather a team norm that enables people to challenge plans, admit risks and flag uncertainty before it becomes debt.
+That judgment directly depends on *psychological safety*, defined in {% include link.html title="Amy Edmondson's The Fearless Organization" tag="thefearlessorg" %} as the shared belief that it's safe to speak up. It's not a personal trait, but rather a team norm that enables people to challenge plans, admit risks and flag uncertainty before it becomes debt.
 
 {% include link.html title="Kim Scott's Radical Candor" tag="radicalcandor" %} describes this dynamic well as *care personally, challenge directly*. In practice, this means raising risks because you want the work to succeed, instead of staying silent to avoid friction. 
 
@@ -55,7 +55,7 @@ Strong teams don't avoid hard conversations. Instead, they bring concerns forwar
 
 Without psychological safety, engineering becomes theater. Risks stay buried, questions go unasked, and you may ship something that works, but only on the surface.
 
-![puzzle pieces fitting]({{ site.baseurl }}/images/psychological-safety2.jpg)
+![puzzle pieces fitting]({{ site.baseurl }}/images/psychological-safety2.webp)
 
 ## Judgment doesn't survive fear
 
@@ -67,7 +67,7 @@ Sometimes the stress is self-imposed, shaped by past experiences, role ambiguity
 
 ## What fear-based leadership looks like (and why it fails)
 
-Fear-based leadership is often mistaken for decisiveness. Teams stop pushing back and eadlines are met with nods instead of nuance. In such a toxic environment overtime gets rewarded while burnout is reframed as grit.
+Fear-based leadership is often mistaken for decisiveness. Teams stop pushing back and deadlines are met with nods instead of nuance. In such a toxic environment overtime gets rewarded while burnout is reframed as grit.
 
 But fear is dysfunction, not firmness. When leaders create or tolerate fear, they lose access to the most valuable part of the team, which is its ability to spot problems early, challenge assumptions, and propose better ways forward.
 
@@ -83,7 +83,7 @@ This echoes {% include link.html title="DeMarco and Lister's Peopleware" tag="pe
 
 Good leaders don't reward firefighting, but rather prevent fires from starting. They build teams that recognize risks early and act with clarity, not fear. And when mistakes happen, they make it safe to own them, learn from them, and improve the system.
 
-![Illustration evoking trust and openness in a team environment]({{ site.baseurl }}/images/psychological-safety3.jpg)
+![Illustration evoking trust and openness in a team environment]({{ site.baseurl }}/images/psychological-safety3.webp)
 
 ## Building better environments
 
@@ -91,7 +91,7 @@ Fear appears efficient yet incurs hidden expenses. It surfaces in several ways, 
 
 This ties back directly to Conway's Law. Structural communication boundaries shape systems, but the psychological climate within those boundaries determines resilience. Fear-based environments fracture information flow and breed brittle, defensive architectures.
 
-Teams working in high-trust, psychological safe environments cross communication boundaries fluidly, leading to systems that are maintainable and adaptable, aligned with real-world needs.
+Teams working in high-trust, psychologically safe environments cross communication boundaries fluidly, leading to systems that are maintainable and adaptable, aligned with real-world needs.
 
 In the [next post]({{ site.baseurl }}/ai-speed/), we'll explore how AI tools augment engineering judgment by handling routine tasks. This augmentation frees engineers to focus on complex decisions requiring deep human insight, further emphasizing the role of psychological safety in enabling teams to thrive around these new capabilities.
 

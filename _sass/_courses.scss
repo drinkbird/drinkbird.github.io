@@ -774,6 +774,60 @@ $course-sidebar-border:#e3e6ea;
 	color: $gray-dark;
 }
 
+/* Upcoming courses ------------------------------------------------------ */
+
+.course-upcoming-badge {
+	display: inline-block;
+	font-size: 10px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.07em;
+	padding: 2px 7px;
+	border-radius: 3px;
+	background: rgba($brand-primary, 0.12);
+	color: $brand-primary-dark;
+	vertical-align: middle;
+	line-height: 1.6;
+}
+
+.course-upcoming-notice,
+.book-upcoming-notice {
+	margin-bottom: 24px;
+	padding: 14px 18px;
+	background: rgba($brand-primary, 0.06);
+	border-left: 4px solid $brand-primary;
+	border-radius: 0 4px 4px 0;
+	font-size: 15px;
+	color: $gray-dark;
+}
+
+/* Upcoming books: the pages under /kit/ before a book is out ------------ */
+
+.book-upcoming-intro {
+	margin: 10px 0 30px;
+}
+
+.book-upcoming-series {
+	margin: 0 0 6px;
+	font-size: 0.75em;
+	font-weight: 700;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	color: $brand-primary-darker;
+}
+
+.book-upcoming-subtitle {
+	font-size: 1.1em;
+	font-style: italic;
+}
+
+// The sign-up uses the footer's form styles, which expect the footer's background.
+.book-upcoming-signup {
+	background-color: $brand-secondary-dark;
+	margin: 10px 0 30px;
+	padding: 28px 0 16px;
+}
+
 /* Top-level /courses/ index --------------------------------------------- */
 
 .courses-publisher {
@@ -916,8 +970,7 @@ $course-sidebar-border:#e3e6ea;
 		.course-card-reset,
 		.social-share-slim,
 		.course-overview-share,
-		.post-footer,
-		#disqus_thread {
+		.post-footer {
 			display: none !important;
 		}
 

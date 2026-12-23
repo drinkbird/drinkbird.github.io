@@ -6,6 +6,7 @@ permalink: /microservices-books-complete-collection/
 comments: true
 categories: blog
 archived: true
+sitemap: false
 featured: false
 image:
   feature: microservices-books.jpg

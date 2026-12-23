@@ -18,23 +18,23 @@
       "question": "You want every file in `_projects/` to use `layout: project` and live at `/projects/<slug>/` without repeating those fields in each file. Which mechanism is correct?",
       "choices": [
         "Add `layout: project` to `_config.yml` under `collections.projects`.",
-        "Add a `defaults:` block with `scope.type: projects` and the values you want.",
+        "Put a `.front_matter` file in `_projects/`.",
         "Add `permalink:` and `layout:` to one file and let inheritance handle the rest.",
-        "Put a `.front_matter` file in `_projects/`."
+        "Add a `defaults:` block with `scope.type: projects` and the values you want."
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "`defaults:` is exactly the mechanism for injecting front-matter values across a scope. `scope.type: projects` matches every file in the projects collection; `values:` lists the fields to inject."
     },
     {
       "id": 3,
       "question": "You're modelling \"conference talks\" with a title, date, slides URL, and a paragraph of context. Each talk needs its own URL like `/talks/2026/cloud-summit/`. Collection, tag, or data file?",
       "choices": [
-        "Tag - just tag relevant posts as `talks`.",
-        "Data file - drop them all into `_data/talks.yml`.",
         "Custom collection - distinct schema, distinct URL space, and individual pages.",
+        "Data file - drop them all into `_data/talks.yml`.",
+        "Tag - just tag relevant posts as `talks`.",
         "Posts - put them in `_posts/` with `category: talks`."
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "Talks have a different schema from blog posts (slides URL, no body sometimes), live at distinct URLs, and each needs its own page. That's the textbook case for a custom collection."
     }
   ]

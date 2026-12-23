@@ -1,11 +1,12 @@
 {% comment %}
   A wide link card with a cover image, a small label, a name and one line.
-  Used for a sheet's "Goes well with" sheets and its course, and for a
-  course's sheets. Params: href, img (a file in /images/), label, name, sub.
+  Used for a sheet's "Goes well with" sheets and its course, for a course's
+  sheets and book, and for the books on /books/. Params: href, img (a file in
+  /images/, optional), label, name, sub.
   Backticks in sub are dropped, since a course description may use Markdown code.
 {% endcomment %}
 <a class="cheatsheet-companion" href="{{ include.href }}">
-	<img src="{{ site.baseurl }}/images/{{ include.img }}" alt="" width="213" height="108" loading="lazy" decoding="async">
+	{% if include.img %}<img src="{{ site.baseurl }}/images/{{ include.img }}" alt="" width="213" height="108" loading="lazy" decoding="async">{% endif %}
 	<span class="cheatsheet-companion-text">
 		<span class="cheatsheet-companion-label">{{ include.label }}</span>
 		<span class="cheatsheet-companion-name">{{ include.name }}</span>

@@ -5,12 +5,12 @@
       "id": 1,
       "question": "Jekyll silently ignores a file you just dropped into `_posts/`. The most likely cause is:",
       "choices": [
-        "The post is missing a `layout:` front-matter key.",
         "The filename does not match the `YYYY-MM-DD-slug.ext` pattern.",
+        "The post is missing a `layout:` front-matter key.",
         "The post body is shorter than 100 characters.",
         "`_config.yml` lacks an explicit `posts:` collection entry."
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "`_posts/` requires the date-prefixed filename. Files outside that pattern are not parsed as posts. `_posts` is the only collection that needs no entry in `_config.yml` - it's built in."
     },
     {
@@ -31,10 +31,10 @@
       "choices": [
         "/:categories/:year/:month/:day/:title:output_ext",
         "/:title.html",
-        "/blog/:year/:month/:slug/",
-        "/:slug"
+        "/:slug",
+        "/blog/:year/:month/:slug/"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "Namespacing under `/blog/`, keeping `:year/:month` for soft ordering, dropping day-of-month, using `:slug`, and ending in a trailing slash gives stable, clean URLs without overcommitting to categories or showing file extensions."
     }
   ]

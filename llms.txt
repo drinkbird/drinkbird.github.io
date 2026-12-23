@@ -1,0 +1,90 @@
+---
+layout: null
+permalink: /llms.txt
+sitemap: false
+---
+{%- comment -%}
+  llms.txt (https://llmstxt.org/): a Markdown index of the site for language
+  models and coding agents. Built from the collections on every build, so it
+  lists whatever is published. Sections follow the top navigation, then each
+  course's chapters. Archived posts are left out, as on /posts/; posts tagged
+  `books` are listed under Books rather than Essays, along with the book pages
+  under /kit/.
+{%- endcomment -%}
+{%- assign blog_posts = site.categories['blog'] | where_exp: "post", "post.archived != true" -%}
+{%- assign book_posts = blog_posts | where_exp: "post", "post.tags contains 'books'" -%}
+{%- assign books_page = book_posts | where: "url", "/books/" | first -%}
+{%- assign course_indexes = site.courses | where_exp: "p", "p.chapter_id == nil" | sort: "course_order" -%}
+# {{ site.title }}
+
+> {{ site.longdescription }}
+
+Everything here is free to read. Sections follow the site's navigation; essays and projects are listed newest first, and each course's chapters are listed in order at the end. New essays are also in the Atom feed: {{ "/feed.xml" | absolute_url }}
+
+## Essays
+{% for post in blog_posts %}{% unless post.tags contains "books" %}
+- [{{ post.title | replace: "[", "" | replace: "] ", ": " }}]({{ post.url | absolute_url }}): {{ post.excerpt | strip_html | replace: "&amp;", "&" | normalize_whitespace | strip }}
+{%- endunless %}{% endfor %}
+
+## Courses
+{% for course in course_indexes %}
+- [{{ course.title }}]({{ course.url | absolute_url }}): {{ course.description | strip_html | replace: "&amp;", "&" | normalize_whitespace | strip }}
+{%- endfor %}
+
+## Play
+
+Short browser games that turn an essay's argument into something to try.
+{% for game in site.data.play %}
+- [{{ game.title }}]({{ "/play/" | append: game.slug | append: "/" | absolute_url }}): {{ game.blurb | normalize_whitespace | strip }}
+{%- endfor %}
+
+## Books
+{% if books_page %}
+- [{{ books_page.title }}]({{ books_page.url | absolute_url }}): {{ books_page.excerpt | strip_html | replace: "&amp;", "&" | normalize_whitespace | strip }}
+{%- endif %}
+{%- assign field_guides = site.pages | where_exp: "p", "p.url contains '/kit/'" | sort: "series_order" %}
+{%- for guide in field_guides %}
+- [{{ guide.title }}]({{ guide.url | absolute_url }}): {{ guide.excerpt | strip_html | replace: "&amp;", "&" | normalize_whitespace | strip }}
+{%- endfor %}
+{%- for list in site.books %}
+- [Reading list: {{ list.title }}]({{ list.url | absolute_url }}): {{ list.excerpt | strip_html | replace: "&amp;", "&" | normalize_whitespace | strip }}
+{%- endfor %}
+{%- for post in book_posts %}{% if post.url != "/books/" %}
+- [{{ post.title | replace: "[", "" | replace: "] ", ": " }}]({{ post.url | absolute_url }}): {{ post.excerpt | strip_html | replace: "&amp;", "&" | normalize_whitespace | strip }}
+{%- endif %}{% endfor %}
+
+## Cheat sheets
+{% assign sheets = site.cheatsheets | sort: "series_order" -%}
+{% for sheet in sheets %}
+- [{{ sheet.title }}]({{ sheet.url | absolute_url }}): {{ sheet.excerpt | strip_html | replace: "&amp;", "&" | normalize_whitespace | strip }}
+{%- endfor %}
+
+## Projects
+{% assign projects_page = site.pages | where: "url", "/projects/" | first -%}
+{% if projects_page %}
+- [{{ projects_page.title }}]({{ projects_page.url | absolute_url }}): {{ projects_page.excerpt | strip_html | replace: "&amp;", "&" | normalize_whitespace | strip }} Includes a career timeline.
+{%- endif %}
+{%- for project in site.categories['project'] %}
+- [{{ project.title }}]({{ project.url | absolute_url }}): {% if project.role %}{{ project.role }}{% if project.date_range %}, {{ project.date_range }}{% endif %}. {% endif %}{{ project.excerpt | strip_html | replace: "&amp;", "&" | normalize_whitespace | strip }}
+{%- endfor %}
+
+## About
+{% assign about_urls = "/about/,/start-here/" | split: "," -%}
+{% for about_url in about_urls %}
+{%- assign about_page = site.pages | where: "url", about_url | first %}
+- [{{ about_page.title }}]({{ about_page.url | absolute_url }}){% if about_page.excerpt %}: {{ about_page.excerpt | strip_html | replace: "&amp;", "&" | normalize_whitespace | strip }}{% endif %}
+{%- endfor %}
+{%- for course in course_indexes %}
+{%- assign course_path = "_courses/" | append: course.course_slug | append: "/" -%}
+{%- assign chapters = site.courses | where_exp: "p", "p.path contains course_path" | where_exp: "p", "p.chapter_id" | sort: "path" -%}
+{%- if chapters.size > 0 %}
+
+## {{ course.title }} (chapters)
+{% for chapter in chapters %}
+{%- assign parts = chapter.path | split: "/" -%}
+{%- assign module_number = parts[2] | slice: 0, 2 | plus: 0 -%}
+{%- assign chapter_number = parts[3] | slice: 0, 2 | plus: 0 %}
+- [{{ module_number }}.{{ chapter_number }} {{ chapter.chapter_title }}]({{ chapter.url | absolute_url }}): {{ chapter.chapter_summary | strip_html | replace: "&amp;", "&" | normalize_whitespace | strip }}
+{%- endfor %}
+{%- endif %}
+{%- endfor %}

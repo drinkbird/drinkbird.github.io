@@ -173,4 +173,3 @@ The same `site.posts` collection feeds all three pages; front-matter flags shape
 - `group_by_exp` is the Liquid primitive for grouping by any expression - year, category, anything you can compute.
 
 Next, **Code blocks, syntax highlighting (Rouge), and engineering-friendly typography** - the centrepiece of an engineering blog.
-

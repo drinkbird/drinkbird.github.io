@@ -4,7 +4,7 @@ sheet_title: "Claude Desktop"
 subtitle: "Chat and Code: the shortcuts, commands and settings worth knowing"
 excerpt: "A free two-page cheat sheet for the Claude desktop app: shortcuts, commands and settings for Chat and the Code tab. Print-ready PDF for macOS or Windows and Linux."
 series_order: 1
-last_updated: 2026-12-15
+last_updated: 2026-12-23
 pages: 2
 notice: "This cheat sheet is independent. It isn't affiliated with, sponsored by or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic, PBC."
 companions: [claude-code]
@@ -52,9 +52,13 @@ sources:
     url: "https://support.claude.com/en/articles/18694317-get-started-with-the-new-look-in-claude"
   - title: "Use quick entry with Claude Desktop on Mac"
     url: "https://support.claude.com/en/articles/12626668-use-quick-entry-with-claude-desktop-on-mac"
+  - title: "What are artifacts and how do I use them?"
+    url: "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
   - title: "Open Claude Desktop with a link"
     url: "https://support.claude.com/en/articles/14729294-open-claude-desktop-with-a-link"
-updates: []
+updates:
+  - date: 2026-12-23
+    text: "Sheets and Whiteboards are rolling out on all plans; Data needs a paid plan. New names for the dictation shortcut, the memory setting and the Create menu."
 ---
 The Claude desktop app changes every few weeks, and most of what makes it fast is hidden behind a shortcut or a menu you never open. This sheet puts the useful parts on one double-sided page: Chat and the app on the front, the Code tab on the back.
 

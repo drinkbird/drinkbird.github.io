@@ -7,10 +7,10 @@
       "choices": [
         "They are hidden from the file system",
         "They contain private content that should never be deployed",
-        "They are special directories that Jekyll recognises by name and handles with specific rules",
-        "They are reserved for plugins only"
+        "They are reserved for plugins only",
+        "They are special directories that Jekyll recognises by name and handles with specific rules"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "The underscore prefix marks special directories. Jekyll knows `_posts`, `_layouts`, `_includes`, `_data`, `_drafts`, and `_site` by name and applies specific behaviour to each; regular directories are just copied to the build output."
     },
     {

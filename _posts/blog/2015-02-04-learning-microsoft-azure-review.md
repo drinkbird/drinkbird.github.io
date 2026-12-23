@@ -6,6 +6,8 @@ date: 2015-02-04 00:00:00
 permalink: /learning-microsoft-azure-review/
 comments: true
 categories: blog
+archived: true
+sitemap: false
 tags:
   - books
   - architecture
