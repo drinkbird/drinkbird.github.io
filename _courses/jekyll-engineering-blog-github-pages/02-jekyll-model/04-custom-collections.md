@@ -48,7 +48,7 @@ A project source file under `_projects/linkwatch.md`:
 ```markdown
 ---
 title: "Linkwatch"
-repo: "https://github.com/example/linkwatch"
+repo: "https://github.com/your-username/linkwatch"
 screenshot: "/assets/img/linkwatch.png"
 status: "active"
 tags: [tooling, cli]
