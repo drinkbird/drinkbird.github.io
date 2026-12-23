@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reliable Messaging Cheat Sheet: Outbox, Idempotent Consumers, Retries, Dead Letters and Sagas (DrinkBird Cheat Sheets)</title>
+<meta name="author" content="Tasos Piotopoulos">
+<meta name="description" content="The double write problem, delivery guarantees, the transactional outbox, log tailing and event sourcing, idempotent consumers, acks and ordering, then retries, dead letters, schema changes, Kafka, RabbitMQ, Service Bus and SQS, sagas, monitoring and tests. Last updated on December 15, 2026.">
+<link rel="stylesheet" href="../brand/sheet.css">
+<style>
+  /* Sheet-specific tweaks only. Shared styles live in ../brand/sheet.css. */
+  /* Code to copy */
+  pre.code {
+    margin: 1.2mm 0 0; padding: 1.2mm 1.6mm; background: var(--cream); border-radius: .8mm;
+    font-family: "JetBrains Mono", monospace; font-size: 6.2pt; line-height: 1.4; color: var(--brown);
+    white-space: pre-wrap; word-break: break-word;
+  }
+  pre.code .s { color: var(--accent-dark); }
+  section p + pre.code { margin-top: .2mm; }
+  pre.code + p, pre.code + ul { margin-top: 1.2mm; }
+  /* Tests to run */
+  ul.check { list-style: none; padding: 0; margin: 0; }
+  ul.check li { position: relative; padding-left: 4.4mm; margin-bottom: 1.05mm; }
+  ul.check li::before {
+    content: ""; position: absolute; left: 0; top: .3mm; width: 2.5mm; height: 2.5mm;
+    border: .3mm solid var(--brown); border-radius: .4mm; background: #fff;
+  }
+  table.t + p, table.t + ul { margin-top: 1.1mm; }
+  table.t th { text-align: left; font-weight: 800; font-size: 6.4pt; color: var(--muted); padding: 0 0 .4mm; }
+  table.t td .d { display: block; }
+  table.t td.n { white-space: nowrap; padding-right: 2mm; font-weight: 800; color: var(--brown); }
+  table.t td + td.x { padding-left: 2mm; }
+  .dl + p { margin-top: 1.1mm; }
+  ol.steps + p { margin-top: 1.1mm; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════ PAGE 1: PUBLISH AND CONSUME SAFELY ═══════════════════════════ -->
+<div class="page">
+  <header class="band">
+    <div class="braces" aria-hidden="true">}}}</div>
+    <div class="brand">
+      <img class="logo" src="../brand/logo-reversed.svg" alt="DrinkBird">
+      <div class="series">DrinkBird Cheat Sheets</div>
+    </div>
+    <h1>Reliable messaging</h1>
+    <div class="rule"></div>
+    <div class="sub">Publish events without losing them, handle them without doing things twice, and recover when a step fails.</div>
+    <div class="meta">
+      <div class="edition">For backend engineers</div><br>
+      <b>Last updated on December 15, 2026</b><br>
+      Outbox · Idempotency · Retries · Sagas
+    </div>
+  </header>
+
+  <div class="cols">
+    <div class="col">
+      <section>
+        <h2>The double write</h2>
+        <p>A service saves to its database, then publishes an event to a broker. That's two writes to two systems, and nothing makes them atomic. Things break when:</p>
+        <ul>
+          <li>The broker is down or out of reach, so the event never goes out.</li>
+          <li>The service dies between the two writes.</li>
+          <li>The publish times out, and you can't tell whether it went out.</li>
+        </ul>
+        <p>It also slows every request, and makes it hard to republish past events.</p>
+        <p><b>Skip two-phase commit.</b> Most brokers don't support it, and every participant must be up for anything to commit.</p>
+      </section>
+
+      <section>
+        <h2>Delivery guarantees</h2>
+        <table class="t">
+          <tr><td class="n">At most once</td><td>Ack, then process. A crash loses the message.</td></tr>
+          <tr><td class="n">At least once</td><td>Process, then ack. A crash means a duplicate.</td></tr>
+          <tr><td class="n">Exactly once</td><td>Only inside one system, like Kafka transactions.</td></tr>
+        </table>
+        <p>Aim for at-least-once delivery plus idempotent consumers. That's effectively once.</p>
+      </section>
+
+      <section>
+        <h2>Three ways to publish safely</h2>
+        <div class="dl">
+          <div><dt>Transactional outbox.</dt><dd>Write the event to an outbox table in the same transaction as the change. A relay publishes it. You publish real domain events, but every write path must remember the outbox row.</dd></div>
+          <div><dt>Log tailing.</dt><dd>A relay reads the database's change log, like Debezium, the Cosmos DB change feed or DynamoDB Streams. No extra writes, but you map raw row changes to events.</dd></div>
+          <div><dt>Event sourcing.</dt><dd>The events are the state. Appends are atomic, and a relay publishes from the event store. It changes how you model everything.</dd></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Live with eventual consistency</h2>
+        <ul>
+          <li>Other services see a change moments later. Show a pending state, or return 202 Accepted.</li>
+          <li>Keep strong consistency inside one service, and use events between services.</li>
+          <li>Some areas, like payments, may need stronger guarantees. Decide per domain.</li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="col">
+      <section>
+        <h2>The outbox, in one transaction</h2>
+        <pre class="code">BEGIN;
+UPDATE orders SET status = 'PLACED'
+  WHERE id = :order_id;
+INSERT INTO outbox
+  (id, aggregate_id, type, payload)
+  VALUES (:event_id, :order_id,
+          'OrderPlaced', :payload);
+COMMIT;</pre>
+        <p>The event exists if, and only if, the order changed.</p>
+      </section>
+
+      <section>
+        <h2>The outbox table</h2>
+        <pre class="code">CREATE TABLE outbox (
+  id           uuid PRIMARY KEY,
+  aggregate_id text NOT NULL,
+  type         text NOT NULL,
+  payload      jsonb NOT NULL,
+  created_at   timestamptz NOT NULL
+               DEFAULT now(),
+  published_at timestamptz
+);</pre>
+        <p>Reuse <code>id</code> as the message ID, so consumers can spot duplicates.</p>
+      </section>
+
+      <section>
+        <h2>The relay</h2>
+        <ol class="steps">
+          <li>Read unpublished rows in insert order. One relay keeps the order. With several, <code>SKIP LOCKED</code> keeps them off each other's rows:
+<pre class="code">SELECT * FROM outbox
+WHERE published_at IS NULL
+ORDER BY created_at LIMIT 100
+FOR UPDATE SKIP LOCKED;</pre></li>
+          <li>Publish it, then wait for the ack.</li>
+          <li>Mark it published, or delete it. Clear out old rows on a schedule.</li>
+          <li>A crash between steps 2 and 3 publishes it again, so consumers must handle duplicates.</li>
+        </ol>
+        <p>Or tail the outbox table with CDC, as Debezium's outbox event router does.</p>
+      </section>
+
+      <section>
+        <h2>The envelope</h2>
+        <table class="t">
+          <tr><td class="c"><code>id</code></td><td>Unique per source. Dedupe on it.</td></tr>
+          <tr><td class="c"><code>source</code></td><td>The service that sent it.</td></tr>
+          <tr><td class="c"><code>type</code></td><td>What happened, in the past tense.</td></tr>
+          <tr><td class="c"><code>time</code></td><td>When it happened, not when it was sent.</td></tr>
+          <tr><td class="c"><code>subject</code></td><td>What it's about, like the order ID.</td></tr>
+        </table>
+        <p>From CloudEvents. Add a correlation ID and a schema version too.</p>
+      </section>
+    </div>
+
+    <div class="col">
+      <section>
+        <h2>Idempotent consumers</h2>
+        <p>With at-least-once delivery, any message can arrive twice. Handling it twice must leave the same result as handling it once.</p>
+        <pre class="code">BEGIN;
+INSERT INTO processed_messages (id)
+  VALUES (:message_id)
+  ON CONFLICT DO NOTHING;
+<span class="s">-- 0 rows? A duplicate: roll back, ack.</span>
+UPDATE accounts
+  SET balance = balance - :amount
+  WHERE id = :account_id;
+COMMIT;
+<span class="s">-- Ack only after the commit.</span></pre>
+        <ul>
+          <li>Prefer changes that are safe to repeat: set a value or upsert, instead of adding to one.</li>
+          <li>Store a version, and ignore events older than it.</li>
+          <li>Pass an idempotency key to the APIs you call, like payments.</li>
+          <li>Broker deduplication helps, but only within a time window.</li>
+          <li>Several handlers in one database? Key the table by handler and message ID.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Ack at the right time</h2>
+        <ul>
+          <li>Ack after your changes commit, never before.</li>
+          <li>Finish within the lock or visibility timeout, or renew it. Otherwise the broker hands the message to someone else.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Ordering</h2>
+        <ul>
+          <li>Order holds per key, never globally: a Kafka partition, a Service Bus session, an SQS FIFO message group.</li>
+          <li>Use the aggregate ID as the key, so one order's events stay in order.</li>
+          <li>Order costs throughput: one key's messages go one at a time.</li>
+          <li>Retries and parallel consumers can still reorder messages. Check versions, and park events that arrive too early.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Big payloads</h2>
+        <p>Keep messages small. Put large documents in blob storage and send a reference, the claim check pattern. Limits: about 1 MB on Kafka by default, 1 MiB on SQS, and 256 KB on Service Bus Standard.</p>
+      </section>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <div class="url">blog.drinkbird.com<span>/</span>cheatsheets</div>
+    <div class="note">Free to share. Patterns from microservices.io and the DrinkBird post on reliable messaging. SQL is PostgreSQL.</div>
+    <div class="pg">1 / 2</div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════ PAGE 2: WHEN THINGS GO WRONG ═══════════════════════════ -->
+<div class="page">
+  <header class="band slim">
+    <div class="braces" aria-hidden="true">}}}</div>
+    <div class="brand">
+      <img class="logo" src="../brand/logo-reversed.svg" alt="DrinkBird">
+      <div class="title">
+        <div class="series">DrinkBird Cheat Sheets · Reliable messaging</div>
+        <h1>When things go wrong</h1>
+      </div>
+    </div>
+    <div class="meta">Last updated on December 15, 2026</div>
+  </header>
+
+  <div class="cols">
+    <div class="col">
+      <section>
+        <h2>Retries that help</h2>
+        <ul>
+          <li>Retry only what can pass next time: timeouts, throttling, a service that's down. Never retry a validation error.</li>
+          <li>Back off exponentially, cap the wait, and add jitter so clients don't retry in lockstep. AWS's "full jitter":
+<pre class="code">wait = random(0,
+  min(cap, base * 2^attempt))</pre></li>
+          <li>Limit attempts, and retry at one layer only. Retries at every layer multiply.</li>
+          <li>Put a timeout on every call a handler makes. A hung call holds the message until its lock runs out.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>A retry ladder</h2>
+        <ol class="steps">
+          <li>Retry in place two or three times, with jitter.</li>
+          <li>Then retry later, after a minute, ten minutes and an hour: scheduled messages on Service Bus, the visibility timeout on SQS, retry topics on Kafka.</li>
+          <li>Then dead-letter it, with the reason, and alert someone.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Poison messages</h2>
+        <ul>
+          <li>After a set number of deliveries, move the message to a dead-letter queue, with the reason.</li>
+          <li>Alert when anything lands there. A dead-letter queue nobody reads is just slower data loss.</li>
+          <li>Build a way to inspect, fix and replay dead letters.</li>
+          <li>A replay is a duplicate too, so consumers must stay idempotent.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Change schemas safely</h2>
+        <ul>
+          <li>Add optional fields. Never rename, remove or retype a field in place.</li>
+          <li>For a breaking change, publish a new event type or version, and run both until every consumer moves.</li>
+          <li>Consumers should ignore fields they don't know.</li>
+          <li>A schema registry can check changes. With Confluent's default, upgrade consumers first.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Events and commands</h2>
+        <table class="t">
+          <tr><td class="n">Event</td><td><code class="p">OrderPlaced</code>. A fact, in the past tense, for any number of subscribers.</td></tr>
+          <tr><td class="n">Command</td><td><code class="p">ChargeCard</code>. A request to one handler, which can say no.</td></tr>
+        </table>
+        <p>Thin events carry IDs, so consumers call back for details. Fat events carry the data, so they don't, but every field becomes a contract.</p>
+      </section>
+    </div>
+
+    <div class="col">
+      <section>
+        <h2>Brokers at a glance</h2>
+        <div class="dl">
+          <div><dt>Kafka.</dt><dd>Ordered per partition. Commit offsets after processing. Recent producers are idempotent by default. Plain consumers have no dead-letter queue, so publish failures to a dead-letter topic yourself. Keeps messages 7 days by default, read or not, so consumers can replay. Transactions make read, process and write atomic inside Kafka.</dd></div>
+          <div><dt>RabbitMQ.</dt><dd>Ordered per queue, but a requeue can reorder messages across consumers. Ack after processing. Since 4.0, quorum queues stop redelivering after 20 attempts by default, then drop the message or send it to a dead-letter exchange.</dd></div>
+          <div><dt>Azure Service Bus.</dt><dd>Sessions give FIFO per session ID. Peek-lock, then complete. Dead-letters after 10 deliveries by default. Duplicate detection on <code class="p">MessageId</code>, over 10 minutes by default.</dd></div>
+          <div><dt>Amazon SQS.</dt><dd>Standard queues deliver at least once, in best-effort order. FIFO queues keep order per message group and drop repeat sends within 5 minutes. A redrive policy sets <code class="p">maxReceiveCount</code> and the dead-letter queue. The visibility timeout is 30 seconds by default, and messages stay 4 days unless you change it, up to 14.</dd></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Sagas</h2>
+        <p>A saga is a sequence of local transactions across services. If a step fails, compensating transactions undo the steps already done.</p>
+        <table class="t">
+          <tr><th>Step</th><th>Compensation</th></tr>
+          <tr><td>Create the order as PENDING</td><td class="x">Reject the order</td></tr>
+          <tr><td>Reserve credit</td><td class="x">Release the credit</td></tr>
+          <tr><td>Reserve stock</td><td class="x">Release the stock</td></tr>
+          <tr><td>Approve the order</td><td class="x">None needed</td></tr>
+        </table>
+        <div class="dl">
+          <div><dt>Choreography.</dt><dd>Each service reacts to the others' events. Nothing central, but the flow is hard to see.</dd></div>
+          <div><dt>Orchestration.</dt><dd>One orchestrator sends commands and tracks the state. Easier to follow and change.</dd></div>
+        </div>
+        <ul>
+          <li>A compensation is a new transaction, not a rollback. A sent email stays sent.</li>
+          <li>Sagas aren't isolated. A PENDING state stops others from acting on half-done work.</li>
+          <li>Every step and compensation must be safe to retry.</li>
+          <li>Give each saga an ID that travels in every message, and store its state.</li>
+          <li>Give every step a deadline. A reply that never comes is a failure too.</li>
+          <li>Order the steps: ones you can undo first, then the point of no return, then steps that can only be retried until they succeed.</li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="col">
+      <section>
+        <h2>Watch these numbers</h2>
+        <ul>
+          <li>Age of the oldest unprocessed message.</li>
+          <li>Consumer lag or queue depth, per consumer group.</li>
+          <li>Dead-letter count, which should be zero.</li>
+          <li>The outbox backlog: unpublished rows, and the age of the oldest.</li>
+          <li>Redeliveries and handler errors.</li>
+          <li>Time from the event to the end of processing.</li>
+        </ul>
+        <p>Alert on age, not only depth. A short queue can still be stuck.</p>
+      </section>
+
+      <section>
+        <h2>Trace a message</h2>
+        <ul>
+          <li>Put a correlation ID and the trace context (<code>traceparent</code>) in message headers, so a trace crosses the broker.</li>
+          <li>Log the message ID and type with every error.</li>
+          <li>Keep the outbox and processed-message rows long enough to answer "did it go out?"</li>
+          <li>Republish from the outbox, by ID or time range, when a new consumer needs history.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Scale consumers</h2>
+        <ul>
+          <li>Competing consumers share one queue. Add instances to drain it faster.</li>
+          <li>A Kafka consumer group can't have more active consumers than the topic has partitions. Plan partitions for growth.</li>
+          <li>Cap concurrency, so a backlog can't flood your database or the APIs you call.</li>
+          <li>Keep prefetch low for slow handlers, so messages don't wait behind a busy consumer.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Test the unhappy paths</h2>
+        <ul class="check">
+          <li>Deliver the same message twice.</li>
+          <li>Deliver two messages out of order.</li>
+          <li>Kill the consumer after the commit, before the ack.</li>
+          <li>Stop the broker while the outbox fills up, then restart it.</li>
+          <li>Send a message that always fails.</li>
+          <li>Replay a batch of dead letters.</li>
+        </ul>
+      </section>
+
+      <div class="tip"><b>Why the outbox matters:</b> the DrinkBird post "Microservices communications: Publishing messages to a bus in a reliable way" walks through all three publishing patterns. blog.drinkbird.com/<wbr><span class="nw">reliable-microservices-messaging</span></div>
+    </div>
+  </div>
+
+  <aside class="strip">
+    <h2>Habits that pay off</h2>
+    <ol>
+      <li><b>One transaction</b> for the change and its event.</li>
+      <li><b>Assume every message</b> arrives twice.</li>
+      <li><b>Ack after you commit,</b> never before.</li>
+      <li><b>Read your dead letters,</b> and practice replays.</li>
+    </ol>
+  </aside>
+
+  <footer class="foot">
+    <div class="url">blog.drinkbird.com<span>/</span>cheatsheets</div>
+    <div class="note">Sources: Kafka, RabbitMQ, Azure and AWS docs, the AWS Builders' Library, CloudEvents and microservices.io. Full list on the sheet's page.</div>
+    <div class="pg">2 / 2</div>
+    <div class="byline">Created by Tasos Piotopoulos with the help of Claude / AI</div>
+  </footer>
+</div>
+
+<script src="../brand/sheet.js"></script>
+</body>
+</html>
