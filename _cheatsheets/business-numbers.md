@@ -4,7 +4,7 @@ sheet_title: "Business numbers"
 subtitle: "The numbers behind business reviews, for engineers"
 excerpt: "A free two-page cheat sheet of the business numbers engineers meet in exec reviews: the P&L, cash, ARR and retention, unit economics, what an engineer costs, build or buy, and how to make the case for your work. Print-ready PDF on A4 or US Letter."
 series_order: 3
-last_updated: 2026-12-15
+last_updated: 2026-12-23
 pages: 2
 course: engineers-mba
 companions: [engineering-metrics]
@@ -57,7 +57,9 @@ sources:
     url: "/courses/engineers-mba/06-technical-leaders-playbook/01-translating-engineering-to-business/"
   - title: "Negotiating with sales, finance, product, legal"
     url: "/courses/engineers-mba/06-technical-leaders-playbook/04-cross-functional-negotiation/"
-updates: []
+updates:
+  - date: 2026-12-23
+    text: "The loaded cost line now says the example comes to 2.1× base salary."
 ---
 Business reviews run on a few dozen numbers that most engineers were never taught. This sheet puts them on one double-sided page: how to read them on the front, and how to put your own work in the same terms on the back.
 

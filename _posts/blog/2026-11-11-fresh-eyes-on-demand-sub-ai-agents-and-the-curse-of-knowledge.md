@@ -51,7 +51,7 @@ In Elizabeth Newton's 1990 Stanford experiment, people tapped out well-known son
 
 Most of my advice was about team culture, including psychological safety, plain language and a habit of asking questions. I also suggested a simple test, to ask a colleague who has not worked on your project to try your documentation and see how it reads.
 
-It is a good advice, but has a supply problem. That colleague is busy, plus they are only fresh once. After the first read they know more about the system and may start filling gaps without noticing.
+It is good advice, but it has a supply problem. That colleague is busy, plus they are only fresh once. After the first read they know more about the system and may start filling gaps without noticing.
 
 This post is about a new source of fresh readers. Agentic coding tools can now delegate work to sub-agents that start with an empty context. I think that property matters more to engineering leaders than it first appears, as it makes an old technique much easier to use.
 
@@ -87,9 +87,9 @@ In [The bottleneck AI just moved](https://blog.drinkbird.com/ai-bottleneck/) I a
 
 ## Where the idea breaks
 
-A fresh context does not make the AI objective. I think that is the wrong lesson, as there are limits to what such check can tell you.
+A fresh context does not make the AI objective. I think that is the wrong lesson, as there are limits to what such a check can tell you.
 
-1. **Blank context is not blank knowledge.** The sub-agent may have never seen your system, but it already knows a lot about software and it has read more about Kubernetes, OAuth, event sourcing, etc. than anyone on your team. Think of it as an experienced contractor on day one, not as a junior engineer or a customer. It may spot missing local context, such as an unexplained service name or a missing setup step, though may also use jargon that every engineering knows but confuses your product manager.
+1. **Blank context is not blank knowledge.** The sub-agent may have never seen your system, but it already knows a lot about software and it has read more about Kubernetes, OAuth, event sourcing, etc. than anyone on your team. Think of it as an experienced contractor on day one, not as a junior engineer or a customer. It may spot missing local context, such as an unexplained service name or a missing setup step, though may also use jargon that every engineer knows but confuses your product manager.
 
 1. **It fills gaps quietly.** A person may stop at a missing step and ask for help, but an AI model may infer something plausible and carry on. So a sub-agent that succeeds with your runbook does not prove that the instructions are complete. You should ask for its assumptions and questions before any verdict, and treat "it worked" as weaker evidence than "it got stuck here".
 
@@ -122,7 +122,7 @@ This is the [low-context communication](https://blog.drinkbird.com/the-curse-of-
 
 Writing for an agent is the same skill as writing for a new hire, a peer team, or even yourself a year from now, and all of them need the context made explicit. What changes is how quickly you discover it is missing. A person may work around a vague brief for weeks, but an agent can expose the problem in minutes.
 
-Teams that pay attention to those failures write better tickets. They also keep better decision records and have better onbarding docs for their people.
+Teams that pay attention to those failures write better tickets. They also keep better decision records and have better onboarding docs for their people.
 
 There is a huge leadership opportunity here and it costs very little to start. For example, you can pick one document that every newcomer struggles with and run a cold read on it. Separately, you can make "what did the fresh reader get wrong?" a normal question in design and doc review.
 

@@ -5,7 +5,7 @@ excerpt: "A $2M failure no code review would catch. Organizational Behavior is t
 permalink: /organizational-behavior/
 comments: true
 categories: blog
-updated: 2026-12-19
+updated: 2026-12-23
 tags:
   - leadership
 featured: true
@@ -128,6 +128,8 @@ flowchart LR;
     B4 --> C3;
     B6 --> C3;
 </div>
+
+*Adapted from Stephen Robbins and Timothy Judge, [Essentials of Organizational Behavior](https://oreilly.com/library/view/essentials-of-organizational/9780134523859/longalt/la_5238501001.xhtml).*
 
 ## From intuition to insight
 

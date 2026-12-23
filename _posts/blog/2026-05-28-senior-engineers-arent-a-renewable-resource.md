@@ -6,6 +6,7 @@ date: 2026-05-28 00:00:00
 permalink: /senior-engineers-arent-a-renewable-resource/
 comments: true
 categories: blog
+updated: 2026-12-23
 tags:
   - leadership
   - ai
@@ -42,7 +43,7 @@ The pattern is easy to describe. A team trims its junior headcount, often framed
 
 This is not a story about whether AI is useful but rather about a pipeline with a long transit time being mistaken for a tap that can be turned on and off.
 
-None of this is hypothetical anymore. Over the past several months, multiple large engineering organizations (the kind with public CTOs and quarterly earnings calls) have disclosed that they exhausted their annual AI tooling budget within a single quarter, with monthly API costs of five hundred to two thousand dollars per engineer. In at least one case, the executive team has said publicly that the next conversation is about comparing token consumption directly against the cost of engineering headcount. The trade this post is about is no longer a thought experiment, but rather it is being made explicitly, in public, by companies large enough that everyone else is watching how it lands.
+None of this is hypothetical anymore. Uber used up its entire 2026 AI coding budget [in about four months](https://finance.yahoo.com/sectors/technology/articles/uber-burned-entire-2026-ai-180347400.html), with monthly costs [reported at up to two thousand dollars](https://news.designrush.com/uber-2026-ai-budget-claude-code-token-spend) for its heaviest users. Its COO has said publicly that [the trade-offs, headcount among them, are getting harder to justify](https://finance.yahoo.com/sectors/technology/articles/ubers-coo-says-getting-harder-050841491.html). The trade this post is about is no longer a thought experiment, but rather it is being made explicitly, in public, by a company large enough that everyone else is watching how it lands.
 
 ## The pipeline is a queue, and the queue is long
 
@@ -68,7 +69,7 @@ That is the second piece of the pipeline argument. Seniors are not just doing se
 
 Once the trade has been made the dynamics tend to run in a single direction.
 
-Cut juniors, and the volume of code arriving at senior reviewers does not fall, because the [the bottleneck I described last time]({{ site.baseurl }}/ai-bottleneck/) is still loaded by generated output. The review load on seniors rises because there is nobody below them to take the first pass on the work that is genuinely entry-level. The mentoring that used to happen in those first-pass reviews stops happening because there is nobody to mentor. Senior engineers spend more of their week on reviewing and less on the architectural work they were hired to do. The work they actually find meaningful contracts toward zero.
+Cut juniors, and the volume of code arriving at senior reviewers does not fall, because [the bottleneck I described last time]({{ site.baseurl }}/ai-bottleneck/) is still loaded by generated output. The review load on seniors rises because there is nobody below them to take the first pass on the work that is genuinely entry-level. The mentoring that used to happen in those first-pass reviews stops happening because there is nobody to mentor. Senior engineers spend more of their week on reviewing and less on the architectural work they were hired to do. The work they actually find meaningful contracts toward zero.
 
 Seniors leave, some for other companies, where the trade has not yet been made, some leave the profession entirely because the version of the job left over after the cuts is not the one they signed up for. The seniors who remain are now reviewing a larger volume of code with fewer collaborators, which accelerates the same exit dynamic.
 
