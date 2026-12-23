@@ -109,7 +109,7 @@ If any of that resonates, here's where to go from here:
 - **[GitHub](https://github.com/drinkbird)**: this blog's source, course code and side projects.
 - **MongoDB's engineering blog**: I wrote [how we generate the Atlas Go SDK from the API spec](https://www.mongodb.com/company/blog/engineering/enhancing-mongodb-atlas-go-sdk-with-automated-code-generation).
 - **MongoDB's company blog**: [Meet the APIx Team at MongoDB](https://www.mongodb.com/company/blog/culture/serving-digital-bridge-meet-apix-team-mongodb) (2023), a profile of the team I lead.
-- **[MongoDB's API design principles (IPAs)](https://mongodb.github.io/ipa/)**: I co-authored the proposal that became them and drove their public release.
+- **[MongoDB's API design principles (IPAs)](https://mongodb.github.io/ipa/)**: my team wrote these, modeled on [Google's AIPs](https://google.aip.dev/) with strong adaptations. I founded API Champions, the program that helps product teams design APIs that follow them.
 - **[Microservices Development on Azure with Java](/courses/azure-java-microservices-video-course-packt/)**: my 2018 video course for Packt, with its [code on GitHub](https://github.com/drinkbird/Microservices-Development-on-Azure-with-Java).
 
 ## Academic Credentials
