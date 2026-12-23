@@ -43,7 +43,7 @@ You read top-to-bottom. Each section answers one question.
 
 For SaaS, this is almost always recognised *ratably* - a $120k annual contract becomes $10k of revenue each month, not a $120k spike at signing. The cash hit the bank account upfront; the *revenue* line on the P&L doesn't. This is why "ARR" (annual recurring revenue) and "revenue" can diverge sharply when a company is growing fast or signing long deals - more on that in [Cash, profit, accruals: what each actually means](/courses/engineers-mba/01-foundations-business-os/03-cash-profit-accruals/).
 
-Read the year-over-year growth rate (typically shown alongside the absolute number). For B2B SaaS, the rough bar is: 100%+ is hypergrowth, 40–60% is solid growth-stage, 20–30% is late-stage but healthy, sub-20% with profitability is mature, sub-20% without profitability is a problem.
+Read the year-over-year growth rate (typically shown alongside the absolute number). For B2B SaaS, the rough bar is: 100%+ is hypergrowth, 40%+ is solid growth-stage, 20%+ is late-stage but healthy, sub-20% with profitability is mature, sub-20% without profitability is a problem.
 
 ### COGS: what did it cost to *deliver* the revenue we recognised?
 

@@ -315,14 +315,14 @@ th{color:var(--ink2);font-weight:800}
 <li>One team with ten senior seats and twenty junior and mid seats, in quarterly steps from 2026 to 2040.</li>
 <li>Juniors are ready for a senior seat after five to seven years, six on average. The model follows each year's intake as a group, so nobody gets there faster than that.</li>
 <li>With the usual mentoring, people grow at that pace. Without mentoring they grow up to 30% slower. Mentoring is a skill too: it fades over about two years without mentees and takes about as long to come back.</li>
-<li>When a senior seat opens, someone ready from the bench steps up. If nobody is ready, the team hires from the market: about nine months to fill a seat when the market is healthy. A lateral hire then needs nine months, and a quarter of a senior's week, to learn the system.</li>
+<li>When a senior seat opens, someone ready from the bench steps up. If nobody is ready, the team hires from the market. It has a high bar, so filling a seat takes about nine months when the market is healthy. A lateral hire then needs nine months, and a quarter of a senior's week, to learn the system.</li>
 <li>Seniors spend 30% of the week on review with a full team below them. When nobody below takes the first pass, review doubles. Mentoring takes 15% of the week with a full team of mentees and shrinks with fewer of them. The rest goes to design and architecture, so that's where extra review comes from.</li>
 <li>Seniors leave at 10% a year. Once review and onboarding take more than 40% of their week, that rises by 5 points for every 10 points over. Juniors leave at 15% a year, mids at 12%, and people who are ready but have no seat at 30%, because someone else will give them the title.</li>
 <li>Everyone else cuts too runs the same cut across the rest of the market. As the market's benches drain, filling a seat takes longer and other companies poach your seniors, adding up to 6 points of attrition.</li>
 <li>The apprenticeship program protects a fifth of senior time for mentoring, speeds growth by 10% and keeps juniors longer.</li>
 <li>Saved on salaries counts junior and mid pay against a team that kept hiring, in junior-years (a mid costs about 1.3 juniors). It leaves out recruiting fees, the premium for senior hires in a short market and the work that doesn't get done in an empty seat.</li>
 </ul>
-<p class="note">These are rules of thumb picked to make the mechanism visible, not measurements of any team. Change the assumptions in step 6 and the years move. The shape doesn't: a pipeline with a six-year transit can't be refilled in a year.</p>
+<p class="note">These are rules of thumb picked to make the mechanism visible, not measurements of any team. Change the assumptions in step 6 and the years move. The shape doesn't: a pipeline with a six-year transit can't be refilled in a year. At four months to fill a seat, about what an average company needs, the cut team's senior seats stay nearly full. It still hires 22 seniors from the market, and from 2031 nobody on its bench is ready.</p>
 </div></section>
 
 <section class="next band"><div class="wrap">
@@ -660,7 +660,7 @@ const SETS = [
   { k: 'program', g: 'pol', name: 'Apprenticeship program', sw: true, hint: 'Named mentors and protected mentoring time, a fifth of each senior’s week. People grow a little faster and juniors stay longer.' },
   { k: 'market', g: 'pol', name: 'Everyone else cuts too', sw: true, hint: 'The rest of the market makes the same cut, so its benches drain and its companies poach your seniors.' },
   { k: 'transit', g: 'asm', name: 'Years to grow a senior', opts: [[5, '5'], [6, '6'], [7, '7']], hint: 'From first job to ready for a senior seat, with the usual mentoring. The essay says five to seven.' },
-  { k: 'fill', g: 'asm', name: 'Months to fill a senior seat', opts: [[6, '6'], [9, '9'], [12, '12']], hint: 'From the market, while it’s healthy. The essay says nine to twelve. A short market takes longer.' },
+  { k: 'fill', g: 'asm', name: 'Months to fill a senior seat', opts: [[4, '4'], [6, '6'], [9, '9'], [12, '12']], hint: 'From the market, while it’s healthy. This team has a high bar, so the story uses nine. An average company takes 12 to 20 weeks, so try four. A short market takes longer.' },
   { k: 'firstPass', g: 'asm', name: 'Extra review with nobody below', opts: [[0.5, '+50%'], [1, '+100%'], [1.5, '+150%']], hint: 'How much senior review grows when no juniors or mids take the first pass.' }
 ];
 const valStr = v => v === null ? 'null' : String(v);

@@ -5,6 +5,7 @@ excerpt: "Experts forget what it was like not to know. Why that makes technical 
 permalink: /the-curse-of-knowledge/
 comments: true
 categories: blog
+updated: 2026-12-23
 tags:
   - leadership
 featured: true
@@ -56,7 +57,7 @@ Getting out of the labyrinth is possible, but it takes conscious effort and a wi
 
 The Curse of Knowledge is a well-documented cognitive bias, and a now-famous experiment at Stanford University shows it clearly.
 
-In 1990, a group of Stanford psychologists ran a simple game. They split the participants into "tappers" and "listeners". Each tapper picked a well-known song and tapped out its rhythm, and the listener had to guess the song from the tapping alone.
+In 1990, Elizabeth Newton, a PhD student at Stanford, ran a simple game that split the participants into "tappers" and "listeners". Each tapper picked a well-known song and tapped out its rhythm, and the listener had to guess the song from the tapping alone.
 
 The tappers could hear the song playing in their heads (the melody, the lyrics, the beat), so they expected the listeners to guess easily. The listeners identified only about 2.5% of the songs.
 

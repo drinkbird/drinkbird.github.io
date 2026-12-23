@@ -4,7 +4,7 @@ sheet_title: "Claude Code"
 subtitle: "The terminal agent: the keys, commands and flags worth knowing"
 excerpt: "A free two-page cheat sheet for Claude Code in the terminal: keys, commands, flags, CLAUDE.md, settings and extensions. Print-ready PDF for macOS or Windows and Linux."
 series_order: 2
-last_updated: 2026-12-15
+last_updated: 2026-12-23
 pages: 2
 notice: "This cheat sheet is independent. It isn't affiliated with, sponsored by or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic, PBC."
 companions: [claude-desktop, coding-agents]
@@ -63,7 +63,9 @@ sources:
     url: "https://code.claude.com/docs/en/mcp"
   - title: "Advanced setup"
     url: "https://code.claude.com/docs/en/setup"
-updates: []
+updates:
+  - date: 2026-12-23
+    text: "`AGENTS.md` is read only when there's no `CLAUDE.md`. Accept edits also runs `sed` and `rm` in your project without asking. In Plan, file edits wait for your approval, but shell commands can still change files. A message you queue reaches Claude after its current step. In hooks, exit code 2 blocks the call in `PreToolUse`, not in `PostToolUse`. Homebrew installs update with `brew upgrade`."
 ---
 Claude Code works in your terminal, and most of what makes it fast is a key, a slash command or a line in a settings file. This sheet puts them on one double-sided page: working in a session on the front, memory, settings and extensions on the back.
 

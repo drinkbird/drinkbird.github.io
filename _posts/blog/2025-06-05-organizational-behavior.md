@@ -5,7 +5,7 @@ excerpt: "A $2M failure no code review would catch. Organizational Behavior is t
 permalink: /organizational-behavior/
 comments: true
 categories: blog
-updated: 2026-12-19
+updated: 2026-12-23
 tags:
   - leadership
 featured: true
@@ -129,6 +129,8 @@ flowchart LR;
     B6 --> C3;
 </div>
 
+*Adapted from Stephen Robbins and Timothy Judge, [Essentials of Organizational Behavior](https://oreilly.com/library/view/essentials-of-organizational/9780134523859/longalt/la_5238501001.xhtml).*
+
 ## From intuition to insight
 
 In tech, we pride ourselves on making data-driven decisions. Yet when it comes to people and teams, most of us still default to intuition or "what's always worked." OB challenges that habit and replaces simple answers with careful analysis. It asks us to approach human systems with the same rigor we bring to debugging code or designing architecture: gather evidence, analyze the context and test interventions.
@@ -167,7 +169,7 @@ Given how central behavior is to team effectiveness, what's one puzzling challen
 
 OB is a habit of careful observation and evidence-based action more than a set of theories to memorize. It's essential knowledge for anyone who works for, with or leads other people today. It doesn't promise easy answers, but it gives you a framework for asking better questions, which is often where real progress begins.
 
-I've written about several OB topics on this blog: [why Conway's Law means your org chart might be your biggest architectural constraint]({{ site.baseurl }}/conways-law/), [how psychological safety can turn code reviews from battlegrounds into growth sessions]({{ site.baseurl }}/psychological-safety/), [what really fuels (or kills) engineering motivation]({{ site.baseurl }}/motivation/), and why OB matters more than ever in the [age of AI]({{ site.baseurl }}/ai-bottleneck/). Writing them is part of my own ongoing effort to debug my leadership and level up, and I hope you'll learn alongside me.
+I've written about several OB topics on this blog: [why Conway's Law means your org chart might be your biggest architectural constraint]({{ site.baseurl }}/conways-law/), [how fear wears down a team's engineering judgment and what psychological safety does about it]({{ site.baseurl }}/psychological-safety/), [what really fuels (or kills) engineering motivation]({{ site.baseurl }}/motivation/), and why OB matters more than ever in the [age of AI]({{ site.baseurl }}/ai-bottleneck/). Writing them is part of my own ongoing effort to debug my leadership and level up, and I hope you'll learn alongside me.
 
 So, which OB challenge do you want to tackle first in your environment?
 

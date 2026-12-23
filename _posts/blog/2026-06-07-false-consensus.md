@@ -127,7 +127,7 @@ Silence in a decision meeting can reflect agreement, but it can also mean that s
 
 Asking people to be braver is not much of a process improvement, because a consequential decision should not depend on somebody volunteering to become the difficult person in the room.
 
-There is still craft in how an objection is raised. In [The Inverted Pyramid of Problem-Solving]({{ site.baseurl }}/the-inverted-pyramid-of-problem-solving/), I described the *Thought-Provoker* as someone who can say, "Here is the problem; what do you think we should do about it?" That framing matters here because dissent lands better when it invites the room to solve a shared problem rather than asking one person to win an argument.
+There is still craft in how an objection is raised. In [The Inverted Pyramid of Problem-Solving]({{ site.baseurl }}/the-inverted-pyramid-of-problem-solving/), I described the *Thought-Provoker* as someone who can say, "Here's a problem. What do you think we should do about this?" That framing matters here because dissent lands better when it invites the room to solve a shared problem rather than asking one person to win an argument.
 
 I like Toyota's *andon cord* as a comparison because a worker who sees a problem can stop the production line before defective work continues downstream. The interruption protects production, and the improvement routines described in {% include link.html title="Toyota Kata" tag="toyotakata" %} similarly depend on making problems visible early enough to learn from them. Decision meetings need the same norm: a credible concern should bring attention and help, not a debate about whether the person is being a smooth collaborator.
 
