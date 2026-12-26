@@ -51,6 +51,11 @@ layout: default
 					{% endif %}{% endfor %}
 					{% if course %}{% assign course_href = site.baseurl | append: course.url %}
 						{% include cheatsheet-link-card.html href=course_href img=course.image label="The free course behind it" name=course.title sub=course.description %}
+					{% assign sheet_book = site.pages | where_exp: "p", "p.book.course_url == course_url" | where_exp: "p", "p.companion" | first %}
+					{% if sheet_book %}{% assign sheet_book_href = site.baseurl | append: sheet_book.url %}{% assign sheet_book_data = site.data.companions[sheet_book.companion] %}
+						{% if sheet_book.downloads %}{% assign sheet_book_label = "The course as a book · Free PDF and EPUB" %}{% else %}{% assign sheet_book_label = "The course as a book" %}{% endif %}{% assign sheet_book_paperback = sheet_book.stores | where_exp: "s", "s.name contains 'Paperback'" %}{% if sheet_book_paperback.size > 0 %}{% assign sheet_book_label = sheet_book_label | append: " · Paperback" %}{% endif %}
+						{% include cheatsheet-link-card.html href=sheet_book_href label=sheet_book_label name=sheet_book_data.title sub=sheet_book_data.subtitle %}
+					{% endif %}
 					{% endif %}
 					</div>
 					{% endif %}

@@ -202,11 +202,14 @@ as the paperback on Amazon, with `amazon_local: true` on our KDP books' Amazon
 links, or `amazon_local: kindle` on a Kindle edition). See `kit/jekyll-blog.md`. A book with a store named "Paperback ..." gets
 "· Paperback" on its cards.
 
-The pages show up in three places without further edits:
+The pages show up in four places without further edits:
 
 - `/books/` lists them at the top in `series_order` (`_includes/field-guides.html`).
 - A course page whose URL matches a book's `book.course_url` gets a card for
   that book under its cheat sheets.
+- A cheat sheet whose `course` is that course gets a card for the book under
+  its course card, and the book's companion page gets a "Cheat sheet" section
+  with a card for each such sheet.
 - `llms.txt` lists them under Books.
 
 ## Deployment
