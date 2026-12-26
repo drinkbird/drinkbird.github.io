@@ -13,7 +13,7 @@ image:
 
 ## Background
 
-I build teams that can deliver, and help engineers become leaders without leaving the craft. I'm Tasos Piotopoulos, a Senior Engineering Manager at [MongoDB](/projects/mongodb/), where I lead the Atlas API platform team. I stay hands-on where it counts, in architecture and the hard technical calls, and I coach engineers through those calls so they can own them. Several engineers have grown into Staff, Senior and Lead roles while reporting to me. Since 2005, I have worked in diverse industries, shaping systems and teams that create measurable business value.
+I build teams that can deliver, and help engineers become leaders without leaving the craft. I'm Tasos Piotopoulos, a Senior Engineering Manager at [MongoDB](/projects/mongodb/), where I lead the Atlas API platform team. I stay hands-on where it counts, in architecture and the hard technical calls, and I coach engineers through those calls so they can own them. Several engineers have been promoted while reporting to me, including to Senior and Engineering Manager. Since 2005, I have worked in diverse industries, shaping systems and teams that create measurable business value.
 
 I have led engineering teams of different sizes and guided projects that generated or saved tens of millions of dollars for organizations from startups to Fortune 500 companies. My academic foundation includes a Master's in Software Engineering from University College Dublin, and I am currently pursuing an MBA at Frederick University Cyprus. This combination of technical and business studies helps me bridge engineering excellence with organizational impact, and it's where [The Engineer's MBA](/courses/engineers-mba/), my free course on business fluency for technical leaders, comes from.
 
