@@ -63,7 +63,7 @@ sources:
     url: "https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages"
   - title: "Securing your GitHub Pages site with HTTPS (GitHub Docs)"
     url: "https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https"
-  - title: "How to create an engineering blog with Jekyll and host it on GitHub Pages on a custom domain"
+  - title: "Build an Engineering Blog with Jekyll and GitHub Pages"
     url: "/courses/jekyll-engineering-blog-github-pages/"
   - title: "How to start a blog"
     url: "/start-a-blog/"
@@ -71,4 +71,4 @@ updates: []
 ---
 Jekyll turns a folder of Markdown files into a fast static site, and GitHub Pages hosts it for free. This blog runs on exactly that setup. The sheet puts what you look up most on one double-sided page: Jekyll itself on the front, and shipping to GitHub Pages on your own domain on the back.
 
-It follows the free course [How to create an engineering blog with Jekyll and host it on GitHub Pages on a custom domain]({{ site.baseurl }}/courses/jekyll-engineering-blog-github-pages/), and every fact was checked against the Jekyll and GitHub docs in December 2026. If you're still deciding whether to start, [How to start a blog]({{ site.baseurl }}/start-a-blog/) has ideas for your first steps.
+It follows the free course [Build an Engineering Blog with Jekyll and GitHub Pages]({{ site.baseurl }}/courses/jekyll-engineering-blog-github-pages/), and every fact was checked against the Jekyll and GitHub docs in December 2026. If you're still deciding whether to start, [How to start a blog]({{ site.baseurl }}/start-a-blog/) has ideas for your first steps.

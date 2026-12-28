@@ -5,13 +5,19 @@
       {% capture imageSource %}{{ site.baseurl }}/images/{{ post.image.feature }}{% endcapture %}
   {% endif %}
   {% assign imageSource2x = imageSource | replace: '-1x.', '-2x.' %}
+  {% assign imageWebp = post.image.feature | webp_version %}
+  {% if imageWebp %}{% assign imageWebp2x = post.image.feature | replace: '-1x.', '-2x.' | webp_version %}{% if imageWebp2x == imageWebp %}{% assign imageWebp2x = nil %}{% endif %}{% endif %}
   {% capture defaultImageAlt %}{{ post.title }} feature image{% endcapture %}
   {% assign imageAlt = post.image.alt | default: defaultImageAlt %}
   <figure>
   {% if imageSource2x != imageSource %}
+    {% if imageWebp %}<picture><source type="image/webp" srcset="{{ site.baseurl }}/images/{{ imageWebp }}{% if imageWebp2x %} 1x, {{ site.baseurl }}/images/{{ imageWebp2x }} 2x{% endif %}">{% endif %}
     <img src="{{ imageSource }}" srcset="{{ imageSource }} 1x, {{ imageSource2x }} 2x" alt="{{ imageAlt | escape }}" class="img-responsive" width="710" height="360" loading="{{ include.loading | default: 'lazy' }}" decoding="async">
+    {% if imageWebp %}</picture>{% endif %}
   {% else %}
+    {% if imageWebp %}<picture><source type="image/webp" srcset="{{ site.baseurl }}/images/{{ imageWebp }}{% if imageWebp2x %} 1x, {{ site.baseurl }}/images/{{ imageWebp2x }} 2x{% endif %}">{% endif %}
     <img src="{{ imageSource }}" alt="{{ imageAlt | escape }}" class="img-responsive" width="710" height="360" loading="{{ include.loading | default: 'lazy' }}" decoding="async">
+    {% if imageWebp %}</picture>{% endif %}
   {% endif %}
   </figure>
 {% endif %}

@@ -58,7 +58,7 @@ plugins:
   - jekyll-redirect-from
   - jekyll-feed
 
-exclude: [node_modules, vendor, .bundle, Gemfile, Gemfile.lock, cheatsheets-src, Brewfile, README.md, package.json, package-lock.json, scripts]
+exclude: [node_modules, vendor, .bundle, Gemfile, Gemfile.lock, cheatsheets-src, Brewfile, README.md, package.json, package-lock.json, scripts, assets/mermaid]
 include: [.well-known]
 
 # Preserve the Pagefind index across Jekyll rebuilds. CI rebuilds it

@@ -2,14 +2,16 @@
 #
 # Scope is limited to authored content + templates. Third-party Sass
 # (Bootstrap 3), minified JS bundles, generated mermaid/glightbox
-# libraries, and built artifacts are excluded so we don't fight false
-# positives in code we don't maintain.
+# libraries, the pre-rendered diagram SVGs (assets/mermaid/) and built
+# artifacts are excluded so we don't fight false positives in code we
+# don't maintain.
 
 [files]
 extend-exclude = [
   "_sass/bootstrap/",
   "assets/js/*.min.js",
   "assets/js/mermaid.min.js",
+  "assets/mermaid/",
   "assets/js/glightbox.min.js",
   "assets/js/jquery*.js",
   "assets/js/bootstrap.js",

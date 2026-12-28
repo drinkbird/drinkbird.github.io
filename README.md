@@ -95,6 +95,20 @@ Flags:
 
 For courses, set the resulting filename as the `image:` value in `_courses/<slug>/index.md`.
 
+### WebP copies
+
+After adding or replacing a feature image, run `npm run webp` and commit the new `.webp` files. It writes a WebP copy next to each feature image in `images/` (quality 82, usually 70 to 90% smaller), skipping copies that are up to date and any that wouldn't be smaller. The post lists and the post and page headers then serve the copy in a `<picture>` (`_plugins/webp_version.rb`), and fall back to the JPG or PNG, which also stays the social preview image. A feature image without a copy renders as before.
+
+## Diagrams
+
+Write diagrams as ```` ```mermaid ```` fences in posts and course chapters (old posts also use `<div class="mermaid">`). Each one is rendered ahead of time to an SVG in `assets/mermaid/`, and `_plugins/mermaid_svg.rb` puts it inline, so readers don't download the 2.6 MB `mermaid.min.js`. After adding or editing a diagram:
+
+```bash
+npm run build && npm run mermaid && npm run build
+```
+
+`npm run mermaid` finds the diagrams in `_site/` that have no SVG yet, renders them with the site's own `mermaid.min.js` in Edge or Chrome (set `MERMAID_BROWSER` to another Chromium-based browser), and writes `assets/mermaid/<key>.svg`, where the key is a hash of the diagram's source. Commit the new SVGs. Until then the page loads Mermaid in the browser, as every page used to, so a diagram never goes missing. Labels use Nunito Sans, the site font, so the script needs to reach Google Fonts. After editing or removing a diagram, `npm run mermaid -- --prune` deletes the SVGs no page uses any more.
+
 ## Writing posts
 
 - Posts live in `_posts/blog/` and are named `YYYY-MM-DD-slug.md`.
@@ -272,4 +286,4 @@ lychee './_site/**/*.html' --max-concurrency 8 --accept 200,206,429
 
 ### `_typos.toml`
 
-Bootstrap 3 Sass, minified JS bundles (`*.min.js`, `mermaid.min.js`, `glightbox.min.js`), the synced `_data/courses/` mirror, and lockfiles are excluded so we don't fight false positives in code we don't maintain. The `[default.extend-words]` block whitelists intentional words that look like typos: `Packt` (publisher), `Skelton` (Matthew Skelton, Team Topologies co-author), `Ceaser` (the CSS easing tool at matthewlein.com/ceaser/), and `teh` (used as a literal typo example in the editorial-CI course chapter).
+Bootstrap 3 Sass, minified JS bundles (`*.min.js`, `mermaid.min.js`, `glightbox.min.js`), the pre-rendered diagram SVGs in `assets/mermaid/`, the synced `_data/courses/` mirror, and lockfiles are excluded so we don't fight false positives in code we don't maintain. The `[default.extend-words]` block whitelists intentional words that look like typos: `Packt` (publisher), `Skelton` (Matthew Skelton, Team Topologies co-author), `Ceaser` (the CSS easing tool at matthewlein.com/ceaser/), and `teh` (used as a literal typo example in the editorial-CI course chapter).
