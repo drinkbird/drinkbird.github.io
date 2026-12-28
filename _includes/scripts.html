@@ -12,8 +12,10 @@
 
 {% include cookie-consent.html %}
 
-{% assign needs_mermaid = page.mermaid %}
-{% if content contains 'language-mermaid' %}{% assign needs_mermaid = true %}{% endif %}
+{% comment %}Diagrams with an SVG in assets/mermaid/ are already inline (_plugins/mermaid_svg.rb).
+  Load Mermaid only for a diagram that's still source, until `npm run mermaid` renders it.{% endcomment %}
+{% assign needs_mermaid = false %}
+{% if content contains 'language-mermaid' or content contains '<div class="mermaid">' %}{% assign needs_mermaid = true %}{% endif %}
 {% if needs_mermaid %}
 <script>
     SVGElement.prototype.getTransformToElement = SVGElement.prototype.getTransformToElement || function(elem) {

@@ -696,6 +696,40 @@ ul.gallery {
 	text-align: center;
 }
 
+/* Diagrams rendered ahead of time by `npm run mermaid` (_plugins/mermaid_svg.rb) */
+.mermaid-diagram {
+	margin: 24px 0;
+	text-align: center;
+	overflow-x: auto;
+
+	svg {
+		display: block;
+		margin: 0 auto;
+		max-width: 100%;
+		height: auto;
+	}
+
+	// Label boxes were sized for the SVG's own 16px text. Keep Bootstrap's
+	// .label badge style and the page's paragraph styles off the labels, or
+	// the text comes out bigger than its box.
+	.label {
+		font-size: inherit !important;
+		font-weight: normal !important;
+		line-height: normal !important;
+		padding: 0;
+	}
+
+	foreignObject p,
+	foreignObject span {
+		font-family: inherit !important;
+		font-size: inherit !important;
+		font-weight: inherit !important;
+		line-height: inherit !important;
+		letter-spacing: inherit !important;
+		margin: 0 !important;
+	}
+}
+
 .list-inline {
 	text-align: center;
 

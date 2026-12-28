@@ -3,7 +3,7 @@ layout: course-index
 course_slug: jekyll-engineering-blog-github-pages
 course_order: 2
 permalink: /courses/jekyll-engineering-blog-github-pages/
-title: "How to create an engineering blog with Jekyll and host it on GitHub Pages on a custom domain"
+title: "Build an Engineering Blog with Jekyll and GitHub Pages"
 image: course-jekyll.jpg
 description: "A free, hands-on course that takes you from your first `jekyll new` to a polished engineering blog live on your own domain - with SEO, social previews, GitHub Actions deployment, dark mode, and a writing workflow you can sustain."
 last_updated: 2026-12-15

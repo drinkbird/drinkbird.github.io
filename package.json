@@ -17,6 +17,8 @@
     "publish": "node scripts/publish-draft.js",
     "cover": "node scripts/cover-image.js",
     "cheatsheets": "node cheatsheets-src/build.mjs",
+    "mermaid": "node scripts/render-mermaid.mjs",
+    "webp": "node scripts/webp-images.mjs",
     "import-course": "node scripts/import-course.js",
     "export-course": "node scripts/export-course.js",
     "retrofit-course-workload": "node scripts/retrofit-course-workload.js"

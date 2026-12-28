@@ -130,7 +130,7 @@ Each collection has its own folder (`_projects/`, `_talks/`), its own schema (fr
 flowchart LR
   src["_projects/*.md"] --> jekyll[Jekyll build]
   cfg[_config.yml collections + defaults] --> jekyll
-  jekyll --> pages["/projects/<slug>/"]
+  jekyll --> pages["/projects/#lt;slug#gt;/"]
   jekyll --> obj[site.projects array]
   obj --> index["/projects/ index page"]
   obj --> home[homepage section]

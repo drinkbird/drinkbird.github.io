@@ -105,7 +105,7 @@ The budget bytes are post-compression transfer size. Adjust to taste; the point 
 ```mermaid
 flowchart LR
   src[hero.jpg original] -->|export| sizes["800/1200/2400 WebP + JPEG fallback"]
-  sizes --> html["<img srcset+sizes+lazy>"]
+  sizes --> html["#lt;img srcset+sizes+lazy#gt;"]
   html -->|viewport + DPR| browser[browser picks best file]
   ci[Lighthouse CI budget] -.->|gates merge| html
 ```
