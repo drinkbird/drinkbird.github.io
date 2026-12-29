@@ -24,6 +24,7 @@ stores:
   - name: "Free on Kindle"
     url: "https://www.amazon.com/dp/B0HWTWK5W2"
     amazon_local: kindle
+    note: "Free in most countries. Check the price on your Amazon store before you buy. The PDF and EPUB here are always free."
   - name: "Paperback on Amazon"
     url: "https://www.amazon.com/dp/B0HWWFHMW5"
     amazon_local: true
