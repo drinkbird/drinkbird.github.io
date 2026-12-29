@@ -2,7 +2,7 @@
 layout: page
 title: "Build an Engineering Blog with Jekyll and GitHub Pages"
 permalink: /kit/jekyll-blog/
-excerpt: "A DrinkBird Field Guide on building an engineering blog with Jekyll and hosting it on GitHub Pages under your own domain. Free as a PDF and an EPUB, also on Kindle and in paperback, with the files from its chapters and every link in it."
+excerpt: "A DrinkBird Field Guide on building an engineering blog with Jekyll and hosting it on GitHub Pages under your own domain. Free as a PDF and an EPUB, on Apple Books and on Kindle. Also in paperback. This page has the files from its chapters and every link in it."
 top_share: false
 hide_subscribe: true
 series_order: 4
@@ -21,13 +21,17 @@ downloads:
 stores:
   - name: "Free on Apple Books"
     url: "https://books.apple.com/us/book/build-an-engineering-blog-with-jekyll-and-github-pages/id6848128611"
-  - name: "Kindle edition on Amazon"
+  - name: "Free on Kindle"
     url: "https://www.amazon.com/dp/B0HWTWK5W2"
     amazon_local: kindle
   - name: "Paperback on Amazon"
     url: "https://www.amazon.com/dp/B0HWWFHMW5"
     amazon_local: true
-updates: []
+updates:
+  - date: 2026-12-28
+    text: "Three diagrams showed an empty box or lost part of a label: the project URL in 2.4, the feed tags in 4.3 and the image tag in 4.5. They now show the whole label, and the text descriptions of five diagrams, used by screen readers, now include their dotted arrows. Download the PDF or EPUB again for the fixed version."
+  - date: 2026-12-23
+    text: "The sample project in 2.4 is now Linkwatch, a small tool that finds dead links in a folder of Markdown files."
 book:
   course_url: /courses/jekyll-engineering-blog-github-pages/
 ---
