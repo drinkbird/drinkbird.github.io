@@ -324,10 +324,11 @@
       "description": "MBA candidate"
     },
     "sameAs": [
-      {% if site.owner.linkedin %}"https://www.linkedin.com/in/{{ site.owner.linkedin }}"{% if site.owner.github or site.owner.twitter or site.owner.youtube %},{% endif %}{% endif %}
-      {% if site.owner.github %}"https://github.com/{{ site.owner.github }}"{% if site.owner.twitter or site.owner.youtube %},{% endif %}{% endif %}
-      {% if site.owner.twitter %}"https://twitter.com/{{ site.owner.twitter }}"{% if site.owner.youtube %},{% endif %}{% endif %}
-      {% if site.owner.youtube %}"https://www.youtube.com/@{{ site.owner.youtube }}"{% endif %}
+      {% if site.owner.linkedin %}"https://www.linkedin.com/in/{{ site.owner.linkedin }}"{% if site.owner.github or site.owner.twitter or site.owner.youtube or site.owner.amazon_author %},{% endif %}{% endif %}
+      {% if site.owner.github %}"https://github.com/{{ site.owner.github }}"{% if site.owner.twitter or site.owner.youtube or site.owner.amazon_author %},{% endif %}{% endif %}
+      {% if site.owner.twitter %}"https://twitter.com/{{ site.owner.twitter }}"{% if site.owner.youtube or site.owner.amazon_author %},{% endif %}{% endif %}
+      {% if site.owner.youtube %}"https://www.youtube.com/@{{ site.owner.youtube }}"{% if site.owner.amazon_author %},{% endif %}{% endif %}
+      {% if site.owner.amazon_author %}"{{ site.owner.amazon_author }}"{% endif %}
     ]
   }
 }

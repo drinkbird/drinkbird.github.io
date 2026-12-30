@@ -107,6 +107,7 @@ If any of that resonates, here's where to go from here:
 
 - **[LinkedIn](https://www.linkedin.com/in/piotopoulos/)**: where I share new essays, and where most of the conversation about them happens.
 - **[GitHub](https://github.com/drinkbird)**: this blog's source, course code and side projects.
+- **[Amazon]({{ site.owner.amazon_author }})**: my author page, with the DrinkBird Field Guides on Kindle and in paperback. Follow it, and Amazon will let you know about new releases.
 - **MongoDB's engineering blog**: I wrote [how we generate the Atlas Go SDK from the API spec](https://www.mongodb.com/company/blog/engineering/enhancing-mongodb-atlas-go-sdk-with-automated-code-generation).
 - **MongoDB's company blog**: [Meet the APIx Team at MongoDB](https://www.mongodb.com/company/blog/culture/serving-digital-bridge-meet-apix-team-mongodb) (2023), a profile of the team I lead.
 - **[MongoDB's API design principles (IPAs)](https://mongodb.github.io/ipa/)**: I co-authored the proposal that became them, and my team wrote the principles themselves, modeled on [Google's AIPs](https://google.aip.dev/) with strong adaptations. I founded API Champions, the program that helps product teams design APIs that follow them.
