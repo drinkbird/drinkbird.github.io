@@ -14,6 +14,8 @@
             KDP books' Amazon links amazon_local: true to send readers to their own store,
             or amazon_local: kindle for a Kindle edition (only stores that sell Kindle books)
     updates: optional list of { date, text } corrections, newest first
+  The store links end with a link to follow the author on Amazon, from
+  site.owner.amazon_author in _config.yml.
     book:
       course_url              optional, the free course on this blog the book is based on.
                               Keep it: course pages use it to link to their book, and
@@ -54,6 +56,7 @@
     <li><a href="{{ s.url }}" rel="noopener"{% if s.amazon_local %} data-amazon-local="{{ s.amazon_local }}"{% endif %}>{{ s.name }}</a>{% if s.note %} <span class="companion-from">{{ s.note }}</span>{% endif %}</li>
     {% endfor %}
   </ul>
+  {% if site.owner.amazon_author %}<p>To hear when the next DrinkBird Field Guide is out, <a href="{{ site.owner.amazon_author }}" rel="noopener">follow me on Amazon</a>.</p>{% endif %}
   {% endif %}
   {% endif %}
 

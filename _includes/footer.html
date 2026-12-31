@@ -14,6 +14,7 @@
             <ul class="social large list-inline">
               {% if site.owner.linkedin %}<li><a href="https://linkedin.com/in/{{ site.owner.linkedin }}" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a></li>{% endif %}
               {% if site.owner.github %}<li><a href="https://github.com/{{ site.owner.github }}" target="_blank" title="Github"><i class="fab fa-github"></i></a></li>{% endif %}
+              {% if site.owner.amazon_author %}<li><a href="{{ site.owner.amazon_author }}" target="_blank" title="Amazon author page"><i class="fab fa-amazon"></i></a></li>{% endif %}
               <li><a href="{{ '/feed.xml' | prepend: site.baseurl }}" target="_blank" title="RSS"><i class="fas fa-rss"></i></a></li>
             </ul>
           </nav>

@@ -61,7 +61,7 @@ I update this list every so often.
 
 ## DrinkBird Field Guides
 
-These are my own books: practical guides, most of them built from a free course on this blog. Once a book is out, its page has the ebook as a free PDF and EPUB. While a book is in progress, you can sign up there to hear when it's out.
+These are my own books: practical guides, most of them built from a free course on this blog. Once a book is out, its page has the ebook as a free PDF and EPUB. While a book is in progress, you can sign up there to hear when it's out. You can also [follow me on Amazon]({{ site.owner.amazon_author }}), and Amazon will let you know about new releases.
 
 {% include field-guides.html %}
 
